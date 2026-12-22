@@ -96,6 +96,8 @@ struct Request {
   Settings settings;
   std::map<std::string, std::string> headers;
   std::map<std::string, Json> body;
+
+  bool operator==(const Request &) const = default;
 };
 
 struct Info {

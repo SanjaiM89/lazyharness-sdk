@@ -7,17 +7,21 @@ Just finished:
   hash, path, record, text-boundary, uuid, abort, activity-calendar, artifact,
   execute-output, go-models, open, session-mention, session-title-fallback,
   session-turn, teardown, patch, flock, global-roots, global, media, qr.
-- Schema foundations (25 rows): codec framework (ObjectDecoder + Codec<T>),
+- Schema foundations (44 rows): codec framework (ObjectDecoder + Codec<T>),
   identifier, go-refusal, llm, money, model-compatibility, integration-id,
   session-metadata, instruction, instruction-entry, workspace-id, project-id,
   location, event runtime (Definition/durable/ephemeral/inventory/latest/
   durableMap), event-log, form, credential, connection, integration,
-  provider, model (model.test.ts passes), tool content/freeform slice.
+  provider, model (model.test.ts passes), tool content/freeform slice,
+  session-id, agent (agent.test.ts passes), permission, automation
+  (automation.test.ts passes), artifact, blob-store, command, snapshot,
+  lsp/location/server/models-dev events, pty-ticket, token-usage, file-diff,
+  permission-saved, reference.
 
 Next step:
-- Continue schema in dependency order: agent, permission, session-id,
-  session-message, session, session-event, file-diff, snapshot, reference,
-  project, workspace, plugin, mcp, pty, push, vcs, then event-manifest +
+- Continue schema in dependency order: session-message, session, session-event,
+  project, workspace, plugin, mcp, pty, push, vcs, prompt, skill, question,
+  rpc, shell, filesystem, environment, then config/*, event-manifest +
   contract-hygiene + compatibility + v1 isolation tests. tool.ts stays TODO
   until its execution contract is ported.
 
@@ -29,3 +33,5 @@ Open problems:
   runtime-import, effect-flock.
 - Branded upstream strings are std::string aliases; validation lives in
   codecs/functions instead of distinct types (see ARCHITECTURE.md).
+- Automation.durationMillis parses Effect-style duration strings locally; move
+  it to a shared util when config/warming needs the same parser.

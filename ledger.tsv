@@ -1,8 +1,8 @@
-packages/schema/src/agent.ts	TODO		
-packages/schema/src/artifact.ts	TODO		
-packages/schema/src/automation.ts	TODO		
-packages/schema/src/blob-store.ts	TODO		
-packages/schema/src/command.ts	TODO		
+packages/schema/src/agent.ts	DONE	src/schema/agent.hpp,src/schema/agent.cpp	
+packages/schema/src/artifact.ts	DONE	src/schema/artifact.hpp,src/schema/artifact.cpp	
+packages/schema/src/automation.ts	DONE	src/schema/automation.hpp,src/schema/automation.cpp	
+packages/schema/src/blob-store.ts	DONE	src/schema/blob_store.hpp,src/schema/blob_store.cpp	
+packages/schema/src/command.ts	DONE	src/schema/command.hpp,src/schema/command.cpp	
 packages/schema/src/config/agent.ts	TODO		
 packages/schema/src/config/command.ts	TODO		
 packages/schema/src/config/compaction.ts	TODO		
@@ -33,7 +33,7 @@ packages/schema/src/environment.ts	TODO
 packages/schema/src/event-log.ts	DONE	src/schema/event_log.hpp,src/schema/event_log.cpp	
 packages/schema/src/event-manifest.ts	TODO		
 packages/schema/src/event.ts	DONE	src/schema/event.hpp,src/schema/event.cpp	
-packages/schema/src/file-diff.ts	TODO		
+packages/schema/src/file-diff.ts	DONE	src/schema/file_diff.hpp,src/schema/file_diff.cpp	
 packages/schema/src/filesystem-v1.ts	TODO		
 packages/schema/src/filesystem.ts	TODO		
 packages/schema/src/form.ts	DONE	src/schema/form.hpp,src/schema/form.cpp	
@@ -50,19 +50,19 @@ packages/schema/src/integration.ts	DONE	src/schema/integration.hpp,src/schema/in
 packages/schema/src/job.ts	TODO		
 packages/schema/src/legacy-event.ts	TODO		
 packages/schema/src/llm.ts	DONE	src/schema/llm.hpp,src/schema/llm.cpp	
-packages/schema/src/location-event.ts	TODO		
+packages/schema/src/location-event.ts	DONE	src/schema/location_event.hpp,src/schema/location_event.cpp	
 packages/schema/src/location.ts	DONE	src/schema/location.hpp,src/schema/location.cpp	
-packages/schema/src/lsp-event.ts	TODO		
+packages/schema/src/lsp-event.ts	DONE	src/schema/lsp_event.hpp,src/schema/lsp_event.cpp	
 packages/schema/src/machine.ts	TODO		
 packages/schema/src/mcp-event.ts	TODO		
 packages/schema/src/mcp.ts	TODO		
 packages/schema/src/model-compatibility.ts	DONE	src/schema/model_compatibility.hpp,src/schema/model_compatibility.cpp	
 packages/schema/src/model.ts	DONE	src/schema/model.hpp,src/schema/model.cpp	
-packages/schema/src/models-dev.ts	TODO		
+packages/schema/src/models-dev.ts	DONE	src/schema/models_dev.hpp,src/schema/models_dev.cpp	
 packages/schema/src/money.ts	DONE	src/schema/money.hpp	
-packages/schema/src/permission-saved.ts	TODO		
+packages/schema/src/permission-saved.ts	DONE	src/schema/permission_saved.hpp,src/schema/permission_saved.cpp	
 packages/schema/src/permission-v1.ts	TODO		
-packages/schema/src/permission.ts	TODO		
+packages/schema/src/permission.ts	DONE	src/schema/permission.hpp,src/schema/permission.cpp	
 packages/schema/src/persistent-pty.ts	TODO		
 packages/schema/src/plugin.ts	TODO		
 packages/schema/src/project-id.ts	DONE	src/schema/workspace_id.hpp	
@@ -70,14 +70,14 @@ packages/schema/src/project.ts	TODO
 packages/schema/src/prompt-input.ts	TODO		
 packages/schema/src/prompt.ts	TODO		
 packages/schema/src/provider.ts	DONE	src/schema/provider.hpp,src/schema/provider.cpp	
-packages/schema/src/pty-ticket.ts	TODO		
+packages/schema/src/pty-ticket.ts	DONE	src/schema/pty_ticket.hpp,src/schema/pty_ticket.cpp	
 packages/schema/src/pty.ts	TODO		
 packages/schema/src/push.ts	TODO		
 packages/schema/src/question.ts	TODO		
-packages/schema/src/reference.ts	TODO		
+packages/schema/src/reference.ts	DONE	src/schema/reference.hpp,src/schema/reference.cpp	
 packages/schema/src/rpc.ts	TODO		
 packages/schema/src/schema.ts	TODO		
-packages/schema/src/server-event.ts	TODO		
+packages/schema/src/server-event.ts	DONE	src/schema/server_event.hpp,src/schema/server_event.cpp	
 packages/schema/src/session-asset.ts	TODO		
 packages/schema/src/session-context-usage.ts	TODO		
 packages/schema/src/session-error.ts	TODO		
@@ -97,9 +97,9 @@ packages/schema/src/session.ts	TODO
 packages/schema/src/shell-persistent.ts	TODO		
 packages/schema/src/shell.ts	TODO		
 packages/schema/src/skill.ts	TODO		
-packages/schema/src/snapshot.ts	TODO		
+packages/schema/src/snapshot.ts	DONE	src/schema/snapshot.hpp	
 packages/schema/src/space.ts	TODO		
-packages/schema/src/token-usage.ts	TODO		
+packages/schema/src/token-usage.ts	DONE	src/schema/token_usage.hpp,src/schema/token_usage.cpp	
 packages/schema/src/tool.ts	TODO		partial: src/schema/tool.hpp,src/schema/tool.cpp (freeform/content contracts only)
 packages/schema/src/tui-event.ts	TODO		
 packages/schema/src/usage-limits.ts	TODO		
@@ -115,8 +115,8 @@ packages/schema/src/workspace-id.ts	DONE	src/schema/workspace_id.hpp,src/schema/
 packages/schema/src/workspace.ts	TODO		
 packages/schema/src/worktree-event.ts	TODO		
 packages/schema/src/worktree.ts	TODO		
-packages/schema/test/agent.test.ts	TODO		
-packages/schema/test/automation.test.ts	TODO		
+packages/schema/test/agent.test.ts	DONE	tests/schema/agent_test.cpp	
+packages/schema/test/automation.test.ts	DONE	tests/schema/automation_test.cpp	
 packages/schema/test/compatibility.test.ts	TODO		
 packages/schema/test/config.test.ts	TODO		
 packages/schema/test/contract-hygiene.test.ts	TODO		
