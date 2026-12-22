@@ -12,6 +12,7 @@ add_library(lazycode_util STATIC
   util/go_models.cpp
   util/hash.cpp
   util/js_text.cpp
+  util/media.cpp
   util/open.cpp
   util/session_mention.cpp
   util/session_title_fallback.cpp

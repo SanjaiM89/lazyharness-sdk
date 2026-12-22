@@ -9,6 +9,7 @@ add_executable(util_tests
   util/global_roots_test.cpp
   util/global_test.cpp
   util/go_models_test.cpp
+  util/media_test.cpp
   util/open_test.cpp
   util/path_test.cpp
   util/qr_test.cpp
