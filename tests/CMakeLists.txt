@@ -1,8 +1,13 @@
 add_executable(util_tests
+  util/activity_calendar_test.cpp
+  util/artifact_test.cpp
   util/base64_test.cpp
   util/binary_test.cpp
   util/bom_test.cpp
   util/encode_test.cpp
+  util/execute_output_test.cpp
+  util/go_models_test.cpp
+  util/open_test.cpp
   util/path_test.cpp
   util/text_boundary_test.cpp
   util/uuid_test.cpp

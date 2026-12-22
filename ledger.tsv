@@ -138,11 +138,11 @@ packages/schema/test/vcs.test.ts	TODO
 packages/schema/test/workspace-id.test.ts	TODO		
 packages/schema/test/worktree.test.ts	TODO		
 packages/util/src/abort.test.ts	TODO		
-packages/util/src/abort.ts	TODO		
-packages/util/src/activity-calendar.test.ts	TODO		
-packages/util/src/activity-calendar.ts	TODO		
-packages/util/src/artifact.test.ts	TODO		
-packages/util/src/artifact.ts	TODO		
+packages/util/src/abort.ts	DONE	src/util/abort.hpp,src/util/abort.cpp	
+packages/util/src/activity-calendar.test.ts	DONE	tests/util/activity_calendar_test.cpp	
+packages/util/src/activity-calendar.ts	DONE	src/util/activity_calendar.hpp,src/util/activity_calendar.cpp	
+packages/util/src/artifact.test.ts	DONE	tests/util/artifact_test.cpp	
+packages/util/src/artifact.ts	DONE	src/util/artifact.hpp,src/util/artifact.cpp	
 packages/util/src/base64.test.ts	DONE	tests/util/base64_test.cpp	
 packages/util/src/base64.ts	DONE	src/util/base64.hpp,src/util/base64.cpp	
 packages/util/src/binary.test.ts	DONE	tests/util/binary_test.cpp	
@@ -157,16 +157,16 @@ packages/util/src/effect/layer-node.ts	TODO
 packages/util/src/effect-flock.ts	TODO		
 packages/util/src/encode.test.ts	DONE	tests/util/encode_test.cpp	
 packages/util/src/encode.ts	DONE	src/util/encode.hpp,src/util/encode.cpp	
-packages/util/src/execute-output.test.ts	TODO		
-packages/util/src/execute-output.ts	TODO		
+packages/util/src/execute-output.test.ts	DONE	tests/util/execute_output_test.cpp	
+packages/util/src/execute-output.ts	DONE	src/util/execute_output.hpp,src/util/execute_output.cpp	
 packages/util/src/flock.ts	TODO		
 packages/util/src/fs-util.ts	TODO		
 packages/util/src/glob.ts	TODO		
 packages/util/src/global-roots.ts	TODO		
 packages/util/src/global-roots.workerd.ts	TODO		
 packages/util/src/global.ts	TODO		
-packages/util/src/go-models.test.ts	TODO		
-packages/util/src/go-models.ts	TODO		
+packages/util/src/go-models.test.ts	DONE	tests/util/go_models_test.cpp	
+packages/util/src/go-models.ts	DONE	src/util/go_models.hpp,src/util/go_models.cpp	
 packages/util/src/hash.ts	DONE	src/util/hash.hpp,src/util/hash.cpp	
 packages/util/src/heap-snapshot.ts	TODO		
 packages/util/src/media.ts	TODO		
@@ -179,8 +179,8 @@ packages/util/src/observability/otlp.ts	TODO
 packages/util/src/observability/shared.ts	TODO		
 packages/util/src/observability/tracing.ts	TODO		
 packages/util/src/observability.ts	TODO		
-packages/util/src/open.test.ts	TODO		
-packages/util/src/open.ts	TODO		
+packages/util/src/open.test.ts	DONE	tests/util/open_test.cpp	
+packages/util/src/open.ts	DONE	src/util/open.hpp,src/util/open.cpp,src/platform/opener_linux.cpp	
 packages/util/src/patch.ts	TODO		
 packages/util/src/path.test.ts	DONE	tests/util/path_test.cpp	
 packages/util/src/path.ts	DONE	src/util/path.hpp,src/util/path.cpp	

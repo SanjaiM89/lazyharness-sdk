@@ -1,13 +1,20 @@
 add_library(lazycode_util STATIC
+  util/abort.cpp
+  util/activity_calendar.cpp
+  util/artifact.cpp
   util/base64.cpp
   util/bom.cpp
   util/duration.cpp
   util/encode.cpp
+  util/execute_output.cpp
+  util/go_models.cpp
   util/hash.cpp
   util/js_text.cpp
+  util/open.cpp
   util/path.cpp
   util/text_boundary.cpp
   util/uuid.cpp
+  platform/opener_linux.cpp
 )
 
 target_include_directories(lazycode_util PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
