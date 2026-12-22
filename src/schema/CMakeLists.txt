@@ -14,6 +14,7 @@ add_library(lazycode_schema STATIC
   filesystem.cpp
   form.cpp
   go_refusal.cpp
+  goal.cpp
   identifier.cpp
   instruction.cpp
   instruction_entry.cpp
@@ -33,6 +34,7 @@ add_library(lazycode_schema STATIC
   permission_saved.cpp
   plugin.cpp
   project.cpp
+  prompt.cpp
   provider.cpp
   pty.cpp
   pty_ticket.cpp
@@ -41,8 +43,11 @@ add_library(lazycode_schema STATIC
   reference.cpp
   rpc.cpp
   server_event.cpp
+  session_error.cpp
   session_id.cpp
+  session_message.cpp
   session_stats.cpp
+  shell.cpp
   shell_persistent.cpp
   skill.cpp
   space.cpp
@@ -51,6 +56,8 @@ add_library(lazycode_schema STATIC
   usage_limits.cpp
   vcs.cpp
   websearch.cpp
+  workspace.cpp
+  workspace_event.cpp
   workspace_id.cpp
   worktree.cpp
   worktree_event.cpp

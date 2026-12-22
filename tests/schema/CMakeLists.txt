@@ -8,6 +8,7 @@ add_executable(schema_tests
   go_refusal_test.cpp
   identifier_test.cpp
   model_test.cpp
+  session_message_test.cpp
   workspace_id_test.cpp
 )
 target_link_libraries(schema_tests PRIVATE Catch2::Catch2WithMain lazycode_schema)
