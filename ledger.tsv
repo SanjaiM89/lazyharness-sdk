@@ -46,7 +46,7 @@ packages/schema/src/installation-event.ts	TODO
 packages/schema/src/instruction-entry.ts	DONE	src/schema/instruction_entry.hpp,src/schema/instruction_entry.cpp	
 packages/schema/src/instruction.ts	DONE	src/schema/instruction.hpp,src/schema/instruction.cpp	
 packages/schema/src/integration-id.ts	DONE	src/schema/integration_id.hpp	
-packages/schema/src/integration.ts	TODO		
+packages/schema/src/integration.ts	DONE	src/schema/integration.hpp,src/schema/integration.cpp	
 packages/schema/src/job.ts	TODO		
 packages/schema/src/legacy-event.ts	TODO		
 packages/schema/src/llm.ts	DONE	src/schema/llm.hpp,src/schema/llm.cpp	
@@ -57,7 +57,7 @@ packages/schema/src/machine.ts	TODO
 packages/schema/src/mcp-event.ts	TODO		
 packages/schema/src/mcp.ts	TODO		
 packages/schema/src/model-compatibility.ts	DONE	src/schema/model_compatibility.hpp,src/schema/model_compatibility.cpp	
-packages/schema/src/model.ts	TODO		
+packages/schema/src/model.ts	DONE	src/schema/model.hpp,src/schema/model.cpp	
 packages/schema/src/models-dev.ts	TODO		
 packages/schema/src/money.ts	DONE	src/schema/money.hpp	
 packages/schema/src/permission-saved.ts	TODO		
@@ -69,7 +69,7 @@ packages/schema/src/project-id.ts	DONE	src/schema/workspace_id.hpp
 packages/schema/src/project.ts	TODO		
 packages/schema/src/prompt-input.ts	TODO		
 packages/schema/src/prompt.ts	TODO		
-packages/schema/src/provider.ts	TODO		
+packages/schema/src/provider.ts	DONE	src/schema/provider.hpp,src/schema/provider.cpp	
 packages/schema/src/pty-ticket.ts	TODO		
 packages/schema/src/pty.ts	TODO		
 packages/schema/src/push.ts	TODO		
@@ -100,7 +100,7 @@ packages/schema/src/skill.ts	TODO
 packages/schema/src/snapshot.ts	TODO		
 packages/schema/src/space.ts	TODO		
 packages/schema/src/token-usage.ts	TODO		
-packages/schema/src/tool.ts	TODO		
+packages/schema/src/tool.ts	TODO		partial: src/schema/tool.hpp,src/schema/tool.cpp (freeform/content contracts only)
 packages/schema/src/tui-event.ts	TODO		
 packages/schema/src/usage-limits.ts	TODO		
 packages/schema/src/v1/filesystem.ts	TODO		
@@ -127,7 +127,7 @@ packages/schema/test/go-refusal.test.ts	DONE	tests/schema/go_refusal_test.cpp
 packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp	
 packages/schema/test/legacy-event.test.ts	TODO		
 packages/schema/test/mcp.test.ts	TODO		
-packages/schema/test/model.test.ts	TODO		
+packages/schema/test/model.test.ts	DONE	tests/schema/model_test.cpp	
 packages/schema/test/session-cursor.test.ts	TODO		
 packages/schema/test/session-error.test.ts	TODO		
 packages/schema/test/session-legacy.test.ts	TODO		

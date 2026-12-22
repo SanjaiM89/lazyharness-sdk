@@ -9,9 +9,13 @@ add_library(lazycode_schema STATIC
   identifier.cpp
   instruction.cpp
   instruction_entry.cpp
+  integration.cpp
   llm.cpp
   location.cpp
+  model.cpp
   model_compatibility.cpp
+  provider.cpp
+  tool.cpp
   workspace_id.cpp
 )
 
