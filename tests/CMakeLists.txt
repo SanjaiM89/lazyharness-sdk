@@ -6,10 +6,13 @@ add_executable(util_tests
   util/bom_test.cpp
   util/encode_test.cpp
   util/execute_output_test.cpp
+  util/global_roots_test.cpp
+  util/global_test.cpp
   util/go_models_test.cpp
   util/open_test.cpp
   util/path_test.cpp
   util/session_mention_test.cpp
+  util/session_title_fallback_test.cpp
   util/session_turn_test.cpp
   util/text_boundary_test.cpp
   util/uuid_test.cpp

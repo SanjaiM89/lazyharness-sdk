@@ -38,7 +38,7 @@ std::string withTimestampedFallback(const Info &info) {
 }
 
 std::string displayLabel(const LabelInfo &info) {
-  if (!info.title) return info.parentID ? "Child session" : "New session";
+  if (!info.title || info.title->empty()) return info.parentID ? "Child session" : "New session";
   std::smatch match;
   if (std::regex_match(*info.title, match, pattern())) return match[1].str();
   return *info.title;

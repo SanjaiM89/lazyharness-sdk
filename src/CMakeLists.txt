@@ -7,6 +7,8 @@ add_library(lazycode_util STATIC
   util/duration.cpp
   util/encode.cpp
   util/execute_output.cpp
+  util/global.cpp
+  util/global_roots.cpp
   util/go_models.cpp
   util/hash.cpp
   util/js_text.cpp

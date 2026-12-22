@@ -162,9 +162,9 @@ packages/util/src/execute-output.ts	DONE	src/util/execute_output.hpp,src/util/ex
 packages/util/src/flock.ts	TODO		
 packages/util/src/fs-util.ts	TODO		
 packages/util/src/glob.ts	TODO		
-packages/util/src/global-roots.ts	TODO		
+packages/util/src/global-roots.ts	DONE	src/util/global_roots.hpp,src/util/global_roots.cpp	
 packages/util/src/global-roots.workerd.ts	TODO		
-packages/util/src/global.ts	TODO		
+packages/util/src/global.ts	DONE	src/util/global.hpp,src/util/global.cpp	
 packages/util/src/go-models.test.ts	DONE	tests/util/go_models_test.cpp	
 packages/util/src/go-models.ts	DONE	src/util/go_models.hpp,src/util/go_models.cpp	
 packages/util/src/hash.ts	DONE	src/util/hash.hpp,src/util/hash.cpp	
@@ -206,12 +206,12 @@ packages/util/src/text-boundary.ts	DONE	src/util/text_boundary.hpp,src/util/text
 packages/util/src/uuid.test.ts	DONE	tests/util/uuid_test.cpp	
 packages/util/src/uuid.ts	DONE	src/util/uuid.hpp,src/util/uuid.cpp	
 packages/util/test/glob.test.ts	TODO		
-packages/util/test/global-roots.test.ts	TODO		
-packages/util/test/global.test.ts	TODO		
+packages/util/test/global-roots.test.ts	DONE	tests/util/global_roots_test.cpp	
+packages/util/test/global.test.ts	DONE	tests/util/global_test.cpp	
 packages/util/test/media.test.ts	TODO		
 packages/util/test/observability-otlp.test.ts	TODO		
 packages/util/test/qr.test.ts	TODO		
-packages/util/test/session-title-fallback.test.ts	TODO		
+packages/util/test/session-title-fallback.test.ts	DONE	tests/util/session_title_fallback_test.cpp	
 packages/ai/src/ai-service.ts	TODO		
 packages/ai/src/ai.ts	TODO		
 packages/ai/src/api-internal.ts	TODO		
