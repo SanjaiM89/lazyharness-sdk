@@ -159,7 +159,7 @@ packages/util/src/encode.test.ts	DONE	tests/util/encode_test.cpp
 packages/util/src/encode.ts	DONE	src/util/encode.hpp,src/util/encode.cpp	
 packages/util/src/execute-output.test.ts	DONE	tests/util/execute_output_test.cpp	
 packages/util/src/execute-output.ts	DONE	src/util/execute_output.hpp,src/util/execute_output.cpp	
-packages/util/src/flock.ts	TODO		
+packages/util/src/flock.ts	DONE	src/util/flock.hpp,src/util/flock.cpp	
 packages/util/src/fs-util.ts	TODO		
 packages/util/src/glob.ts	TODO		
 packages/util/src/global-roots.ts	DONE	src/util/global_roots.hpp,src/util/global_roots.cpp	
