@@ -15,6 +15,7 @@ add_library(lazycode_schema STATIC
   model.cpp
   model_compatibility.cpp
   provider.cpp
+  session_id.cpp
   tool.cpp
   workspace_id.cpp
 )

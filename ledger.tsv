@@ -83,7 +83,7 @@ packages/schema/src/session-context-usage.ts	TODO
 packages/schema/src/session-error.ts	TODO		
 packages/schema/src/session-event.ts	TODO		
 packages/schema/src/session-fork.ts	TODO		
-packages/schema/src/session-id.ts	TODO		
+packages/schema/src/session-id.ts	DONE	src/schema/session_id.hpp,src/schema/session_id.cpp	
 packages/schema/src/session-inbox.ts	TODO		
 packages/schema/src/session-legacy.ts	TODO		
 packages/schema/src/session-message.ts	TODO		
