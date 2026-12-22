@@ -47,14 +47,14 @@ packages/schema/src/instruction-entry.ts	DONE	src/schema/instruction_entry.hpp,s
 packages/schema/src/instruction.ts	DONE	src/schema/instruction.hpp,src/schema/instruction.cpp	
 packages/schema/src/integration-id.ts	DONE	src/schema/integration_id.hpp	
 packages/schema/src/integration.ts	DONE	src/schema/integration.hpp,src/schema/integration.cpp	
-packages/schema/src/job.ts	TODO		
+packages/schema/src/job.ts	DONE	src/schema/job.hpp,src/schema/job.cpp	
 packages/schema/src/legacy-event.ts	TODO		
 packages/schema/src/llm.ts	DONE	src/schema/llm.hpp,src/schema/llm.cpp	
 packages/schema/src/location-event.ts	DONE	src/schema/location_event.hpp,src/schema/location_event.cpp	
 packages/schema/src/location.ts	DONE	src/schema/location.hpp,src/schema/location.cpp	
 packages/schema/src/lsp-event.ts	DONE	src/schema/lsp_event.hpp,src/schema/lsp_event.cpp	
-packages/schema/src/machine.ts	TODO		
-packages/schema/src/mcp-event.ts	TODO		
+packages/schema/src/machine.ts	DONE	src/schema/machine.hpp,src/schema/machine.cpp	
+packages/schema/src/mcp-event.ts	DONE	src/schema/mcp_event.hpp,src/schema/mcp_event.cpp	
 packages/schema/src/mcp.ts	TODO		
 packages/schema/src/model-compatibility.ts	DONE	src/schema/model_compatibility.hpp,src/schema/model_compatibility.cpp	
 packages/schema/src/model.ts	DONE	src/schema/model.hpp,src/schema/model.cpp	
@@ -64,15 +64,15 @@ packages/schema/src/permission-saved.ts	DONE	src/schema/permission_saved.hpp,src
 packages/schema/src/permission-v1.ts	TODO		
 packages/schema/src/permission.ts	DONE	src/schema/permission.hpp,src/schema/permission.cpp	
 packages/schema/src/persistent-pty.ts	TODO		
-packages/schema/src/plugin.ts	TODO		
+packages/schema/src/plugin.ts	DONE	src/schema/plugin.hpp,src/schema/plugin.cpp	
 packages/schema/src/project-id.ts	DONE	src/schema/workspace_id.hpp	
-packages/schema/src/project.ts	TODO		
+packages/schema/src/project.ts	DONE	src/schema/project.hpp,src/schema/project.cpp	
 packages/schema/src/prompt-input.ts	TODO		
 packages/schema/src/prompt.ts	TODO		
 packages/schema/src/provider.ts	DONE	src/schema/provider.hpp,src/schema/provider.cpp	
 packages/schema/src/pty-ticket.ts	DONE	src/schema/pty_ticket.hpp,src/schema/pty_ticket.cpp	
-packages/schema/src/pty.ts	TODO		
-packages/schema/src/push.ts	TODO		
+packages/schema/src/pty.ts	DONE	src/schema/pty.hpp,src/schema/pty.cpp	
+packages/schema/src/push.ts	DONE	src/schema/push.hpp,src/schema/push.cpp	
 packages/schema/src/question.ts	DONE	src/schema/question.hpp,src/schema/question.cpp	
 packages/schema/src/reference.ts	DONE	src/schema/reference.hpp,src/schema/reference.cpp	
 packages/schema/src/rpc.ts	TODO		
@@ -114,7 +114,7 @@ packages/schema/src/workspace-event.ts	TODO
 packages/schema/src/workspace-id.ts	DONE	src/schema/workspace_id.hpp,src/schema/workspace_id.cpp	
 packages/schema/src/workspace.ts	TODO		
 packages/schema/src/worktree-event.ts	DONE	src/schema/worktree_event.hpp,src/schema/worktree_event.cpp	
-packages/schema/src/worktree.ts	TODO		
+packages/schema/src/worktree.ts	DONE	src/schema/worktree.hpp,src/schema/worktree.cpp	
 packages/schema/test/agent.test.ts	DONE	tests/schema/agent_test.cpp	
 packages/schema/test/automation.test.ts	DONE	tests/schema/automation_test.cpp	
 packages/schema/test/compatibility.test.ts	TODO		

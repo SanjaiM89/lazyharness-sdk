@@ -18,17 +18,24 @@ add_library(lazycode_schema STATIC
   instruction.cpp
   instruction_entry.cpp
   integration.cpp
+  job.cpp
   llm.cpp
   location.cpp
   location_event.cpp
   lsp_event.cpp
+  machine.cpp
+  mcp_event.cpp
   model.cpp
   model_compatibility.cpp
   models_dev.cpp
   permission.cpp
   permission_saved.cpp
+  plugin.cpp
+  project.cpp
   provider.cpp
+  pty.cpp
   pty_ticket.cpp
+  push.cpp
   question.cpp
   reference.cpp
   server_event.cpp
@@ -43,6 +50,7 @@ add_library(lazycode_schema STATIC
   vcs.cpp
   websearch.cpp
   workspace_id.cpp
+  worktree.cpp
   worktree_event.cpp
 )
 
