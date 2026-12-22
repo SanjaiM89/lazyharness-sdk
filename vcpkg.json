@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "lazycode",
+  "version-string": "0.0.1",
+  "description": "C++ port of the OpenCode agent engine",
+  "builtin-baseline": "a1a481ffa1643ace9c52b416a862a10537467ea1",
+  "dependencies": [
+    "catch2",
+    "nlohmann-json"
+  ]
+}
