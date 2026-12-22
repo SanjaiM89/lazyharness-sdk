@@ -30,9 +30,9 @@ packages/schema/src/credential-legacy.ts	TODO
 packages/schema/src/credential.ts	TODO		
 packages/schema/src/durable-event-manifest.ts	TODO		
 packages/schema/src/environment.ts	TODO		
-packages/schema/src/event-log.ts	TODO		
+packages/schema/src/event-log.ts	DONE	src/schema/event_log.hpp,src/schema/event_log.cpp	
 packages/schema/src/event-manifest.ts	TODO		
-packages/schema/src/event.ts	TODO		
+packages/schema/src/event.ts	DONE	src/schema/event.hpp,src/schema/event.cpp	
 packages/schema/src/file-diff.ts	TODO		
 packages/schema/src/filesystem-v1.ts	TODO		
 packages/schema/src/filesystem.ts	TODO		
@@ -51,7 +51,7 @@ packages/schema/src/job.ts	TODO
 packages/schema/src/legacy-event.ts	TODO		
 packages/schema/src/llm.ts	DONE	src/schema/llm.hpp,src/schema/llm.cpp	
 packages/schema/src/location-event.ts	TODO		
-packages/schema/src/location.ts	TODO		
+packages/schema/src/location.ts	DONE	src/schema/location.hpp,src/schema/location.cpp	
 packages/schema/src/lsp-event.ts	TODO		
 packages/schema/src/machine.ts	TODO		
 packages/schema/src/mcp-event.ts	TODO		
@@ -122,7 +122,7 @@ packages/schema/test/config.test.ts	TODO
 packages/schema/test/contract-hygiene.test.ts	TODO		
 packages/schema/test/credential-legacy.test.ts	TODO		
 packages/schema/test/event-manifest.test.ts	TODO		
-packages/schema/test/event.test.ts	TODO		
+packages/schema/test/event.test.ts	DONE	tests/schema/event_test.cpp	
 packages/schema/test/go-refusal.test.ts	DONE	tests/schema/go_refusal_test.cpp	
 packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp	
 packages/schema/test/legacy-event.test.ts	TODO		

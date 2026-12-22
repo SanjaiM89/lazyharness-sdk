@@ -1,10 +1,13 @@
 add_library(lazycode_schema STATIC
   codec.cpp
+  event.cpp
+  event_log.cpp
   go_refusal.cpp
   identifier.cpp
   instruction.cpp
   instruction_entry.cpp
   llm.cpp
+  location.cpp
   model_compatibility.cpp
   workspace_id.cpp
 )

@@ -10,11 +10,12 @@ Just finished:
   All green on the gate preset.
 - Schema foundations: codec framework (src/schema/codec.hpp), identifier,
   go-refusal, llm, money, model-compatibility, integration-id,
-  session-metadata, instruction, instruction-entry, workspace-id, project-id.
+  session-metadata, instruction, instruction-entry, workspace-id, project-id,
+  location, event (runtime Definition/durable/ephemeral/inventory/latest/
+  durableMap), event-log.
 
 Next step:
-- Continue schema in dependency order: location (needs project/workspace IDs),
-  form, event definitions (durable/ephemeral/inventory), credential,
+- Continue schema in dependency order: form (uses event definitions), credential,
   connection, integration, provider, tool, model + model.test.ts.
 
 Open problems:
