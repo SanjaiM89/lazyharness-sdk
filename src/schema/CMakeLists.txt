@@ -5,6 +5,23 @@ add_library(lazycode_schema STATIC
   blob_store.cpp
   codec.cpp
   command.cpp
+  config/command.cpp
+  config/compaction.cpp
+  config/flag.cpp
+  config/formatter.cpp
+  config/identity.cpp
+  config/lsp.cpp
+  config/mcp.cpp
+  config/media.cpp
+  config/model.cpp
+  config/plugin.cpp
+  config/policy.cpp
+  config/reference.cpp
+  config/tool_output.cpp
+  config/warming.cpp
+  config/watcher.cpp
+  config/websearch.cpp
+  config/worktree.cpp
   connection.cpp
   credential.cpp
   environment.cpp
@@ -35,6 +52,7 @@ add_library(lazycode_schema STATIC
   plugin.cpp
   project.cpp
   prompt.cpp
+  prompt_input.cpp
   provider.cpp
   pty.cpp
   pty_ticket.cpp
@@ -44,8 +62,10 @@ add_library(lazycode_schema STATIC
   rpc.cpp
   server_event.cpp
   session_error.cpp
+  session_fork.cpp
   session_id.cpp
   session_message.cpp
+  session_revert.cpp
   session_stats.cpp
   shell.cpp
   shell_persistent.cpp

@@ -4,26 +4,26 @@ packages/schema/src/automation.ts	DONE	src/schema/automation.hpp,src/schema/auto
 packages/schema/src/blob-store.ts	DONE	src/schema/blob_store.hpp,src/schema/blob_store.cpp	
 packages/schema/src/command.ts	DONE	src/schema/command.hpp,src/schema/command.cpp	
 packages/schema/src/config/agent.ts	TODO		
-packages/schema/src/config/command.ts	TODO		
-packages/schema/src/config/compaction.ts	TODO		
+packages/schema/src/config/command.ts	DONE	src/schema/config/command.hpp,src/schema/config/command.cpp	
+packages/schema/src/config/compaction.ts	DONE	src/schema/config/compaction.hpp,src/schema/config/compaction.cpp	
 packages/schema/src/config/experimental.ts	TODO		
-packages/schema/src/config/flag.ts	TODO		
-packages/schema/src/config/formatter.ts	TODO		
-packages/schema/src/config/identity.ts	TODO		
-packages/schema/src/config/lsp.ts	TODO		
-packages/schema/src/config/mcp.ts	TODO		
-packages/schema/src/config/media.ts	TODO		
-packages/schema/src/config/model.ts	TODO		
-packages/schema/src/config/plugin.ts	TODO		
-packages/schema/src/config/policy.ts	TODO		
+packages/schema/src/config/flag.ts	DONE	src/schema/config/flag.hpp,src/schema/config/flag.cpp	
+packages/schema/src/config/formatter.ts	DONE	src/schema/config/formatter.hpp,src/schema/config/formatter.cpp	
+packages/schema/src/config/identity.ts	DONE	src/schema/config/identity.hpp,src/schema/config/identity.cpp	
+packages/schema/src/config/lsp.ts	DONE	src/schema/config/lsp.hpp,src/schema/config/lsp.cpp	
+packages/schema/src/config/mcp.ts	DONE	src/schema/config/mcp.hpp,src/schema/config/mcp.cpp	
+packages/schema/src/config/media.ts	DONE	src/schema/config/media.hpp,src/schema/config/media.cpp	
+packages/schema/src/config/model.ts	DONE	src/schema/config/model.hpp,src/schema/config/model.cpp	
+packages/schema/src/config/plugin.ts	DONE	src/schema/config/plugin.hpp,src/schema/config/plugin.cpp	
+packages/schema/src/config/policy.ts	DONE	src/schema/config/policy.hpp,src/schema/config/policy.cpp	
 packages/schema/src/config/provider.ts	TODO		
-packages/schema/src/config/reference.ts	TODO		
+packages/schema/src/config/reference.ts	DONE	src/schema/config/reference.hpp,src/schema/config/reference.cpp	
 packages/schema/src/config/shell.ts	TODO		
-packages/schema/src/config/tool-output.ts	TODO		
-packages/schema/src/config/warming.ts	TODO		
-packages/schema/src/config/watcher.ts	TODO		
-packages/schema/src/config/websearch.ts	TODO		
-packages/schema/src/config/worktree.ts	TODO		
+packages/schema/src/config/tool-output.ts	DONE	src/schema/config/tool_output.hpp,src/schema/config/tool_output.cpp	
+packages/schema/src/config/warming.ts	DONE	src/schema/config/warming.hpp,src/schema/config/warming.cpp	
+packages/schema/src/config/watcher.ts	DONE	src/schema/config/watcher.hpp,src/schema/config/watcher.cpp	
+packages/schema/src/config/websearch.ts	DONE	src/schema/config/websearch.hpp,src/schema/config/websearch.cpp	
+packages/schema/src/config/worktree.ts	DONE	src/schema/config/worktree.hpp,src/schema/config/worktree.cpp	
 packages/schema/src/config.ts	TODO		
 packages/schema/src/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	
 packages/schema/src/credential-legacy.ts	TODO		
@@ -67,7 +67,7 @@ packages/schema/src/persistent-pty.ts	TODO
 packages/schema/src/plugin.ts	DONE	src/schema/plugin.hpp,src/schema/plugin.cpp	
 packages/schema/src/project-id.ts	DONE	src/schema/workspace_id.hpp	
 packages/schema/src/project.ts	DONE	src/schema/project.hpp,src/schema/project.cpp	
-packages/schema/src/prompt-input.ts	TODO		
+packages/schema/src/prompt-input.ts	DONE	src/schema/prompt_input.hpp,src/schema/prompt_input.cpp	
 packages/schema/src/prompt.ts	DONE	src/schema/prompt.hpp,src/schema/prompt.cpp	
 packages/schema/src/provider.ts	DONE	src/schema/provider.hpp,src/schema/provider.cpp	
 packages/schema/src/pty-ticket.ts	DONE	src/schema/pty_ticket.hpp,src/schema/pty_ticket.cpp	
@@ -82,13 +82,13 @@ packages/schema/src/session-asset.ts	TODO
 packages/schema/src/session-context-usage.ts	TODO		
 packages/schema/src/session-error.ts	DONE	src/schema/session_error.hpp,src/schema/session_error.cpp	
 packages/schema/src/session-event.ts	TODO		
-packages/schema/src/session-fork.ts	TODO		
+packages/schema/src/session-fork.ts	DONE	src/schema/session_fork.hpp,src/schema/session_fork.cpp	
 packages/schema/src/session-id.ts	DONE	src/schema/session_id.hpp,src/schema/session_id.cpp	
 packages/schema/src/session-inbox.ts	TODO		
 packages/schema/src/session-legacy.ts	TODO		
 packages/schema/src/session-message.ts	DONE	src/schema/session_message.hpp,src/schema/session_message.cpp	
 packages/schema/src/session-metadata.ts	DONE	src/schema/session_metadata.hpp	
-packages/schema/src/session-revert.ts	TODO		
+packages/schema/src/session-revert.ts	DONE	src/schema/session_revert.hpp,src/schema/session_revert.cpp	
 packages/schema/src/session-stats.ts	DONE	src/schema/session_stats.hpp,src/schema/session_stats.cpp	
 packages/schema/src/session-status-event.ts	TODO		
 packages/schema/src/session-transfer.ts	TODO		
