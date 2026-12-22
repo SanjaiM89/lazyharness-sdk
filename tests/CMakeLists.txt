@@ -1,4 +1,13 @@
-add_executable(smoke_test smoke_test.cpp)
-target_link_libraries(smoke_test PRIVATE Catch2::Catch2WithMain nlohmann_json::nlohmann_json)
+add_executable(util_tests
+  util/base64_test.cpp
+  util/binary_test.cpp
+  util/bom_test.cpp
+  util/encode_test.cpp
+  util/path_test.cpp
+  util/text_boundary_test.cpp
+  util/uuid_test.cpp
+)
+target_link_libraries(util_tests PRIVATE Catch2::Catch2WithMain lazycode_util)
+target_compile_definitions(util_tests PRIVATE TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
 
-add_test(NAME smoke_test COMMAND smoke_test)
+add_test(NAME util_tests COMMAND util_tests)

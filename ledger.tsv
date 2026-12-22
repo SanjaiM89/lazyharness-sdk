@@ -143,20 +143,20 @@ packages/util/src/activity-calendar.test.ts	TODO
 packages/util/src/activity-calendar.ts	TODO		
 packages/util/src/artifact.test.ts	TODO		
 packages/util/src/artifact.ts	TODO		
-packages/util/src/base64.test.ts	TODO		
-packages/util/src/base64.ts	TODO		
-packages/util/src/binary.test.ts	TODO		
-packages/util/src/binary.ts	TODO		
-packages/util/src/bom.test.ts	TODO		
-packages/util/src/bom.ts	TODO		
+packages/util/src/base64.test.ts	DONE	tests/util/base64_test.cpp	
+packages/util/src/base64.ts	DONE	src/util/base64.hpp,src/util/base64.cpp	
+packages/util/src/binary.test.ts	DONE	tests/util/binary_test.cpp	
+packages/util/src/binary.ts	DONE	src/util/binary.hpp	
+packages/util/src/bom.test.ts	DONE	tests/util/bom_test.cpp	
+packages/util/src/bom.ts	DONE	src/util/bom.hpp,src/util/bom.cpp	
 packages/util/src/cross-spawn-spawner.ts	TODO		
-packages/util/src/duration.ts	TODO		
+packages/util/src/duration.ts	DONE	src/util/duration.hpp,src/util/duration.cpp	
 packages/util/src/effect/app-node-platform.ts	TODO		
 packages/util/src/effect/app-node.ts	TODO		
 packages/util/src/effect/layer-node.ts	TODO		
 packages/util/src/effect-flock.ts	TODO		
-packages/util/src/encode.test.ts	TODO		
-packages/util/src/encode.ts	TODO		
+packages/util/src/encode.test.ts	DONE	tests/util/encode_test.cpp	
+packages/util/src/encode.ts	DONE	src/util/encode.hpp,src/util/encode.cpp	
 packages/util/src/execute-output.test.ts	TODO		
 packages/util/src/execute-output.ts	TODO		
 packages/util/src/flock.ts	TODO		
@@ -167,7 +167,7 @@ packages/util/src/global-roots.workerd.ts	TODO
 packages/util/src/global.ts	TODO		
 packages/util/src/go-models.test.ts	TODO		
 packages/util/src/go-models.ts	TODO		
-packages/util/src/hash.ts	TODO		
+packages/util/src/hash.ts	DONE	src/util/hash.hpp,src/util/hash.cpp	
 packages/util/src/heap-snapshot.ts	TODO		
 packages/util/src/media.ts	TODO		
 packages/util/src/no-timeout-fetch.test.ts	TODO		
@@ -182,13 +182,13 @@ packages/util/src/observability.ts	TODO
 packages/util/src/open.test.ts	TODO		
 packages/util/src/open.ts	TODO		
 packages/util/src/patch.ts	TODO		
-packages/util/src/path.test.ts	TODO		
-packages/util/src/path.ts	TODO		
+packages/util/src/path.test.ts	DONE	tests/util/path_test.cpp	
+packages/util/src/path.ts	DONE	src/util/path.hpp,src/util/path.cpp	
 packages/util/src/process-signal.test.ts	TODO		
 packages/util/src/process-signal.ts	TODO		
 packages/util/src/process.ts	TODO		
 packages/util/src/qr.ts	TODO		
-packages/util/src/record.ts	TODO		
+packages/util/src/record.ts	DONE	src/util/record.hpp	
 packages/util/src/retry.test.ts	TODO		
 packages/util/src/retry.ts	TODO		
 packages/util/src/runtime/import.bun.ts	TODO		
@@ -201,10 +201,10 @@ packages/util/src/session-title-fallback.ts	TODO
 packages/util/src/session-turn.test.ts	TODO		
 packages/util/src/session-turn.ts	TODO		
 packages/util/src/teardown.ts	TODO		
-packages/util/src/text-boundary.test.ts	TODO		
-packages/util/src/text-boundary.ts	TODO		
-packages/util/src/uuid.test.ts	TODO		
-packages/util/src/uuid.ts	TODO		
+packages/util/src/text-boundary.test.ts	DONE	tests/util/text_boundary_test.cpp	
+packages/util/src/text-boundary.ts	DONE	src/util/text_boundary.hpp,src/util/text_boundary.cpp	
+packages/util/src/uuid.test.ts	DONE	tests/util/uuid_test.cpp	
+packages/util/src/uuid.ts	DONE	src/util/uuid.hpp,src/util/uuid.cpp	
 packages/util/test/glob.test.ts	TODO		
 packages/util/test/global-roots.test.ts	TODO		
 packages/util/test/global.test.ts	TODO		

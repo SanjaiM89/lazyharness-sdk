@@ -17,6 +17,8 @@ endif()
 
 find_package(Catch2 3 CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
+find_package(OpenSSL REQUIRED)
 
 enable_testing()
+add_subdirectory(src)
 add_subdirectory(tests)
