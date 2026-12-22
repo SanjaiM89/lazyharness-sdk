@@ -1,5 +1,7 @@
 add_library(lazycode_schema STATIC
   codec.cpp
+  connection.cpp
+  credential.cpp
   event.cpp
   event_log.cpp
   go_refusal.cpp

@@ -25,9 +25,9 @@ packages/schema/src/config/watcher.ts	TODO
 packages/schema/src/config/websearch.ts	TODO		
 packages/schema/src/config/worktree.ts	TODO		
 packages/schema/src/config.ts	TODO		
-packages/schema/src/connection.ts	TODO		
+packages/schema/src/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	
 packages/schema/src/credential-legacy.ts	TODO		
-packages/schema/src/credential.ts	TODO		
+packages/schema/src/credential.ts	DONE	src/schema/credential.hpp,src/schema/credential.cpp	
 packages/schema/src/durable-event-manifest.ts	TODO		
 packages/schema/src/environment.ts	TODO		
 packages/schema/src/event-log.ts	DONE	src/schema/event_log.hpp,src/schema/event_log.cpp	
