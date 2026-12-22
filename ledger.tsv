@@ -137,7 +137,7 @@ packages/schema/test/v1-isolation.test.ts	TODO
 packages/schema/test/vcs.test.ts	TODO		
 packages/schema/test/workspace-id.test.ts	TODO		
 packages/schema/test/worktree.test.ts	TODO		
-packages/util/src/abort.test.ts	TODO		
+packages/util/src/abort.test.ts	DONE	tests/util/abort_test.cpp	
 packages/util/src/abort.ts	DONE	src/util/abort.hpp,src/util/abort.cpp	
 packages/util/src/activity-calendar.test.ts	DONE	tests/util/activity_calendar_test.cpp	
 packages/util/src/activity-calendar.ts	DONE	src/util/activity_calendar.hpp,src/util/activity_calendar.cpp	
@@ -181,7 +181,7 @@ packages/util/src/observability/tracing.ts	TODO
 packages/util/src/observability.ts	TODO		
 packages/util/src/open.test.ts	DONE	tests/util/open_test.cpp	
 packages/util/src/open.ts	DONE	src/util/open.hpp,src/util/open.cpp,src/platform/opener_linux.cpp	
-packages/util/src/patch.ts	TODO		
+packages/util/src/patch.ts	DONE	src/util/patch.hpp,src/util/patch.cpp	
 packages/util/src/path.test.ts	DONE	tests/util/path_test.cpp	
 packages/util/src/path.ts	DONE	src/util/path.hpp,src/util/path.cpp	
 packages/util/src/process-signal.test.ts	TODO		

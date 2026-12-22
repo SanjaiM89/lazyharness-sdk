@@ -1,4 +1,5 @@
 add_executable(util_tests
+  util/abort_test.cpp
   util/activity_calendar_test.cpp
   util/artifact_test.cpp
   util/base64_test.cpp
@@ -11,6 +12,7 @@ add_executable(util_tests
   util/go_models_test.cpp
   util/media_test.cpp
   util/open_test.cpp
+  util/patch_test.cpp
   util/path_test.cpp
   util/qr_test.cpp
   util/session_mention_test.cpp
