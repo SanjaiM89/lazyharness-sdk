@@ -40,7 +40,7 @@ packages/schema/src/form.ts	TODO
 packages/schema/src/generate.ts	TODO		
 packages/schema/src/go-refusal.ts	TODO		
 packages/schema/src/goal.ts	TODO		
-packages/schema/src/identifier.ts	TODO		
+packages/schema/src/identifier.ts	DONE	src/schema/identifier.hpp,src/schema/identifier.cpp	
 packages/schema/src/index.ts	TODO		
 packages/schema/src/installation-event.ts	TODO		
 packages/schema/src/instruction-entry.ts	TODO		
@@ -124,7 +124,7 @@ packages/schema/test/credential-legacy.test.ts	TODO
 packages/schema/test/event-manifest.test.ts	TODO		
 packages/schema/test/event.test.ts	TODO		
 packages/schema/test/go-refusal.test.ts	TODO		
-packages/schema/test/identifier.test.ts	TODO		
+packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp	
 packages/schema/test/legacy-event.test.ts	TODO		
 packages/schema/test/mcp.test.ts	TODO		
 packages/schema/test/model.test.ts	TODO		

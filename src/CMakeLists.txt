@@ -30,3 +30,4 @@ add_library(lazycode_util STATIC
 target_include_directories(lazycode_util PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 find_package(utf8proc CONFIG REQUIRED)
 target_link_libraries(lazycode_util PUBLIC nlohmann_json::nlohmann_json OpenSSL::Crypto utf8proc::utf8proc)
+add_subdirectory(schema)

@@ -26,3 +26,4 @@ target_link_libraries(util_tests PRIVATE Catch2::Catch2WithMain lazycode_util)
 target_compile_definitions(util_tests PRIVATE TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
 
 add_test(NAME util_tests COMMAND util_tests)
+add_subdirectory(schema)
