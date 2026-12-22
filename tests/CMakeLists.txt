@@ -9,6 +9,8 @@ add_executable(util_tests
   util/go_models_test.cpp
   util/open_test.cpp
   util/path_test.cpp
+  util/session_mention_test.cpp
+  util/session_turn_test.cpp
   util/text_boundary_test.cpp
   util/uuid_test.cpp
 )

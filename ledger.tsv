@@ -195,12 +195,12 @@ packages/util/src/runtime/import.bun.ts	TODO
 packages/util/src/runtime/import.node.ts	TODO		
 packages/util/src/runtime/import.workerd.ts	TODO		
 packages/util/src/runtime-import.ts	TODO		
-packages/util/src/session-mention.test.ts	TODO		
-packages/util/src/session-mention.ts	TODO		
-packages/util/src/session-title-fallback.ts	TODO		
-packages/util/src/session-turn.test.ts	TODO		
-packages/util/src/session-turn.ts	TODO		
-packages/util/src/teardown.ts	TODO		
+packages/util/src/session-mention.test.ts	DONE	tests/util/session_mention_test.cpp	
+packages/util/src/session-mention.ts	DONE	src/util/session_mention.hpp,src/util/session_mention.cpp	
+packages/util/src/session-title-fallback.ts	DONE	src/util/session_title_fallback.hpp,src/util/session_title_fallback.cpp	
+packages/util/src/session-turn.test.ts	DONE	tests/util/session_turn_test.cpp	
+packages/util/src/session-turn.ts	DONE	src/util/session_turn.hpp,src/util/session_turn.cpp	
+packages/util/src/teardown.ts	DONE	src/util/teardown.hpp,src/util/teardown.cpp	
 packages/util/src/text-boundary.test.ts	DONE	tests/util/text_boundary_test.cpp	
 packages/util/src/text-boundary.ts	DONE	src/util/text_boundary.hpp,src/util/text_boundary.cpp	
 packages/util/src/uuid.test.ts	DONE	tests/util/uuid_test.cpp	
