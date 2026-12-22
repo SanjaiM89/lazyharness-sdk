@@ -29,20 +29,20 @@ packages/schema/src/connection.ts	DONE	src/schema/connection.hpp,src/schema/conn
 packages/schema/src/credential-legacy.ts	TODO		
 packages/schema/src/credential.ts	DONE	src/schema/credential.hpp,src/schema/credential.cpp	
 packages/schema/src/durable-event-manifest.ts	TODO		
-packages/schema/src/environment.ts	TODO		
+packages/schema/src/environment.ts	DONE	src/schema/environment.hpp,src/schema/environment.cpp	
 packages/schema/src/event-log.ts	DONE	src/schema/event_log.hpp,src/schema/event_log.cpp	
 packages/schema/src/event-manifest.ts	TODO		
 packages/schema/src/event.ts	DONE	src/schema/event.hpp,src/schema/event.cpp	
 packages/schema/src/file-diff.ts	DONE	src/schema/file_diff.hpp,src/schema/file_diff.cpp	
 packages/schema/src/filesystem-v1.ts	TODO		
-packages/schema/src/filesystem.ts	TODO		
+packages/schema/src/filesystem.ts	DONE	src/schema/filesystem.hpp,src/schema/filesystem.cpp	
 packages/schema/src/form.ts	DONE	src/schema/form.hpp,src/schema/form.cpp	
 packages/schema/src/generate.ts	TODO		
 packages/schema/src/go-refusal.ts	DONE	src/schema/go_refusal.hpp,src/schema/go_refusal.cpp	
 packages/schema/src/goal.ts	TODO		
 packages/schema/src/identifier.ts	DONE	src/schema/identifier.hpp,src/schema/identifier.cpp	
 packages/schema/src/index.ts	TODO		
-packages/schema/src/installation-event.ts	TODO		
+packages/schema/src/installation-event.ts	DONE	src/schema/installation_event.hpp,src/schema/installation_event.cpp	
 packages/schema/src/instruction-entry.ts	DONE	src/schema/instruction_entry.hpp,src/schema/instruction_entry.cpp	
 packages/schema/src/instruction.ts	DONE	src/schema/instruction.hpp,src/schema/instruction.cpp	
 packages/schema/src/integration-id.ts	DONE	src/schema/integration_id.hpp	
@@ -73,7 +73,7 @@ packages/schema/src/provider.ts	DONE	src/schema/provider.hpp,src/schema/provider
 packages/schema/src/pty-ticket.ts	DONE	src/schema/pty_ticket.hpp,src/schema/pty_ticket.cpp	
 packages/schema/src/pty.ts	TODO		
 packages/schema/src/push.ts	TODO		
-packages/schema/src/question.ts	TODO		
+packages/schema/src/question.ts	DONE	src/schema/question.hpp,src/schema/question.cpp	
 packages/schema/src/reference.ts	DONE	src/schema/reference.hpp,src/schema/reference.cpp	
 packages/schema/src/rpc.ts	TODO		
 packages/schema/src/schema.ts	TODO		
@@ -89,31 +89,31 @@ packages/schema/src/session-legacy.ts	TODO
 packages/schema/src/session-message.ts	TODO		
 packages/schema/src/session-metadata.ts	DONE	src/schema/session_metadata.hpp	
 packages/schema/src/session-revert.ts	TODO		
-packages/schema/src/session-stats.ts	TODO		
+packages/schema/src/session-stats.ts	DONE	src/schema/session_stats.hpp,src/schema/session_stats.cpp	
 packages/schema/src/session-status-event.ts	TODO		
 packages/schema/src/session-transfer.ts	TODO		
 packages/schema/src/session-v1.ts	TODO		
 packages/schema/src/session.ts	TODO		
-packages/schema/src/shell-persistent.ts	TODO		
+packages/schema/src/shell-persistent.ts	DONE	src/schema/shell_persistent.hpp,src/schema/shell_persistent.cpp	
 packages/schema/src/shell.ts	TODO		
-packages/schema/src/skill.ts	TODO		
+packages/schema/src/skill.ts	DONE	src/schema/skill.hpp,src/schema/skill.cpp	
 packages/schema/src/snapshot.ts	DONE	src/schema/snapshot.hpp	
-packages/schema/src/space.ts	TODO		
+packages/schema/src/space.ts	DONE	src/schema/space.hpp,src/schema/space.cpp	
 packages/schema/src/token-usage.ts	DONE	src/schema/token_usage.hpp,src/schema/token_usage.cpp	
 packages/schema/src/tool.ts	TODO		partial: src/schema/tool.hpp,src/schema/tool.cpp (freeform/content contracts only)
 packages/schema/src/tui-event.ts	TODO		
-packages/schema/src/usage-limits.ts	TODO		
+packages/schema/src/usage-limits.ts	DONE	src/schema/usage_limits.hpp,src/schema/usage_limits.cpp	
 packages/schema/src/v1/filesystem.ts	TODO		
 packages/schema/src/v1/legacy-event.ts	TODO		
 packages/schema/src/v1/permission.ts	TODO		
 packages/schema/src/v1/session.ts	TODO		
 packages/schema/src/vcs-event.ts	TODO		
-packages/schema/src/vcs.ts	TODO		
-packages/schema/src/websearch.ts	TODO		
+packages/schema/src/vcs.ts	DONE	src/schema/vcs.hpp,src/schema/vcs.cpp	
+packages/schema/src/websearch.ts	DONE	src/schema/websearch.hpp,src/schema/websearch.cpp	
 packages/schema/src/workspace-event.ts	TODO		
 packages/schema/src/workspace-id.ts	DONE	src/schema/workspace_id.hpp,src/schema/workspace_id.cpp	
 packages/schema/src/workspace.ts	TODO		
-packages/schema/src/worktree-event.ts	TODO		
+packages/schema/src/worktree-event.ts	DONE	src/schema/worktree_event.hpp,src/schema/worktree_event.cpp	
 packages/schema/src/worktree.ts	TODO		
 packages/schema/test/agent.test.ts	DONE	tests/schema/agent_test.cpp	
 packages/schema/test/automation.test.ts	DONE	tests/schema/automation_test.cpp	

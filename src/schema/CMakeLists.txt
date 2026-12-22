@@ -7,9 +7,11 @@ add_library(lazycode_schema STATIC
   command.cpp
   connection.cpp
   credential.cpp
+  environment.cpp
   event.cpp
   event_log.cpp
   file_diff.cpp
+  filesystem.cpp
   form.cpp
   go_refusal.cpp
   identifier.cpp
@@ -27,12 +29,21 @@ add_library(lazycode_schema STATIC
   permission_saved.cpp
   provider.cpp
   pty_ticket.cpp
+  question.cpp
   reference.cpp
   server_event.cpp
   session_id.cpp
+  session_stats.cpp
+  shell_persistent.cpp
+  skill.cpp
+  space.cpp
   token_usage.cpp
   tool.cpp
+  usage_limits.cpp
+  vcs.cpp
+  websearch.cpp
   workspace_id.cpp
+  worktree_event.cpp
 )
 
 target_include_directories(lazycode_schema PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
