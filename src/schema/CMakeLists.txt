@@ -21,6 +21,7 @@ add_library(lazycode_schema STATIC
   config/policy.cpp
   config/provider.cpp
   config/reference.cpp
+  config/shell.cpp
   config/tool_output.cpp
   config/warming.cpp
   config/watcher.cpp
@@ -36,6 +37,7 @@ add_library(lazycode_schema STATIC
   form.cpp
   go_refusal.cpp
   goal.cpp
+  helpers.cpp
   identifier.cpp
   instruction.cpp
   instruction_entry.cpp
@@ -71,6 +73,7 @@ add_library(lazycode_schema STATIC
   session_message.cpp
   session_revert.cpp
   session_stats.cpp
+  session_status_event.cpp
   shell.cpp
   shell_persistent.cpp
   skill.cpp
@@ -79,6 +82,7 @@ add_library(lazycode_schema STATIC
   tool.cpp
   usage_limits.cpp
   vcs.cpp
+  vcs_event.cpp
   websearch.cpp
   workspace.cpp
   workspace_event.cpp

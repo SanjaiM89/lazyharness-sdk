@@ -18,7 +18,7 @@ packages/schema/src/config/plugin.ts	DONE	src/schema/config/plugin.hpp,src/schem
 packages/schema/src/config/policy.ts	DONE	src/schema/config/policy.hpp,src/schema/config/policy.cpp	
 packages/schema/src/config/provider.ts	DONE	src/schema/config/provider.hpp,src/schema/config/provider.cpp	
 packages/schema/src/config/reference.ts	DONE	src/schema/config/reference.hpp,src/schema/config/reference.cpp	
-packages/schema/src/config/shell.ts	TODO		
+packages/schema/src/config/shell.ts	DONE	src/schema/config/shell.hpp,src/schema/config/shell.cpp	
 packages/schema/src/config/tool-output.ts	DONE	src/schema/config/tool_output.hpp,src/schema/config/tool_output.cpp	
 packages/schema/src/config/warming.ts	DONE	src/schema/config/warming.hpp,src/schema/config/warming.cpp	
 packages/schema/src/config/watcher.ts	DONE	src/schema/config/watcher.hpp,src/schema/config/watcher.cpp	
@@ -76,7 +76,7 @@ packages/schema/src/push.ts	DONE	src/schema/push.hpp,src/schema/push.cpp
 packages/schema/src/question.ts	DONE	src/schema/question.hpp,src/schema/question.cpp	
 packages/schema/src/reference.ts	DONE	src/schema/reference.hpp,src/schema/reference.cpp	
 packages/schema/src/rpc.ts	DONE	src/schema/rpc.hpp,src/schema/rpc.cpp	
-packages/schema/src/schema.ts	TODO		
+packages/schema/src/schema.ts	DONE	src/schema/helpers.hpp,src/schema/helpers.cpp	
 packages/schema/src/server-event.ts	DONE	src/schema/server_event.hpp,src/schema/server_event.cpp	
 packages/schema/src/session-asset.ts	TODO		
 packages/schema/src/session-context-usage.ts	TODO		
@@ -90,7 +90,7 @@ packages/schema/src/session-message.ts	DONE	src/schema/session_message.hpp,src/s
 packages/schema/src/session-metadata.ts	DONE	src/schema/session_metadata.hpp	
 packages/schema/src/session-revert.ts	DONE	src/schema/session_revert.hpp,src/schema/session_revert.cpp	
 packages/schema/src/session-stats.ts	DONE	src/schema/session_stats.hpp,src/schema/session_stats.cpp	
-packages/schema/src/session-status-event.ts	TODO		
+packages/schema/src/session-status-event.ts	DONE	src/schema/session_status_event.hpp,src/schema/session_status_event.cpp	
 packages/schema/src/session-transfer.ts	TODO		
 packages/schema/src/session-v1.ts	TODO		
 packages/schema/src/session.ts	TODO		
@@ -107,7 +107,7 @@ packages/schema/src/v1/filesystem.ts	TODO
 packages/schema/src/v1/legacy-event.ts	TODO		
 packages/schema/src/v1/permission.ts	TODO		
 packages/schema/src/v1/session.ts	TODO		
-packages/schema/src/vcs-event.ts	TODO		
+packages/schema/src/vcs-event.ts	DONE	src/schema/vcs_event.hpp,src/schema/vcs_event.cpp	
 packages/schema/src/vcs.ts	DONE	src/schema/vcs.hpp,src/schema/vcs.cpp	
 packages/schema/src/websearch.ts	DONE	src/schema/websearch.hpp,src/schema/websearch.cpp	
 packages/schema/src/workspace-event.ts	DONE	src/schema/workspace_event.hpp,src/schema/workspace_event.cpp	
