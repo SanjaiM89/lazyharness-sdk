@@ -5,8 +5,11 @@ add_library(lazycode_schema STATIC
   blob_store.cpp
   codec.cpp
   command.cpp
+  config.cpp
+  config/agent.cpp
   config/command.cpp
   config/compaction.cpp
+  config/experimental.cpp
   config/flag.cpp
   config/formatter.cpp
   config/identity.cpp
@@ -16,6 +19,7 @@ add_library(lazycode_schema STATIC
   config/model.cpp
   config/plugin.cpp
   config/policy.cpp
+  config/provider.cpp
   config/reference.cpp
   config/tool_output.cpp
   config/warming.cpp

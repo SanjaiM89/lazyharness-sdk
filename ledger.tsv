@@ -3,10 +3,10 @@ packages/schema/src/artifact.ts	DONE	src/schema/artifact.hpp,src/schema/artifact
 packages/schema/src/automation.ts	DONE	src/schema/automation.hpp,src/schema/automation.cpp	
 packages/schema/src/blob-store.ts	DONE	src/schema/blob_store.hpp,src/schema/blob_store.cpp	
 packages/schema/src/command.ts	DONE	src/schema/command.hpp,src/schema/command.cpp	
-packages/schema/src/config/agent.ts	TODO		
+packages/schema/src/config/agent.ts	DONE	src/schema/config/agent.hpp,src/schema/config/agent.cpp	
 packages/schema/src/config/command.ts	DONE	src/schema/config/command.hpp,src/schema/config/command.cpp	
 packages/schema/src/config/compaction.ts	DONE	src/schema/config/compaction.hpp,src/schema/config/compaction.cpp	
-packages/schema/src/config/experimental.ts	TODO		
+packages/schema/src/config/experimental.ts	DONE	src/schema/config/experimental.hpp,src/schema/config/experimental.cpp	
 packages/schema/src/config/flag.ts	DONE	src/schema/config/flag.hpp,src/schema/config/flag.cpp	
 packages/schema/src/config/formatter.ts	DONE	src/schema/config/formatter.hpp,src/schema/config/formatter.cpp	
 packages/schema/src/config/identity.ts	DONE	src/schema/config/identity.hpp,src/schema/config/identity.cpp	
@@ -16,7 +16,7 @@ packages/schema/src/config/media.ts	DONE	src/schema/config/media.hpp,src/schema/
 packages/schema/src/config/model.ts	DONE	src/schema/config/model.hpp,src/schema/config/model.cpp	
 packages/schema/src/config/plugin.ts	DONE	src/schema/config/plugin.hpp,src/schema/config/plugin.cpp	
 packages/schema/src/config/policy.ts	DONE	src/schema/config/policy.hpp,src/schema/config/policy.cpp	
-packages/schema/src/config/provider.ts	TODO		
+packages/schema/src/config/provider.ts	DONE	src/schema/config/provider.hpp,src/schema/config/provider.cpp	
 packages/schema/src/config/reference.ts	DONE	src/schema/config/reference.hpp,src/schema/config/reference.cpp	
 packages/schema/src/config/shell.ts	TODO		
 packages/schema/src/config/tool-output.ts	DONE	src/schema/config/tool_output.hpp,src/schema/config/tool_output.cpp	
@@ -24,7 +24,7 @@ packages/schema/src/config/warming.ts	DONE	src/schema/config/warming.hpp,src/sch
 packages/schema/src/config/watcher.ts	DONE	src/schema/config/watcher.hpp,src/schema/config/watcher.cpp	
 packages/schema/src/config/websearch.ts	DONE	src/schema/config/websearch.hpp,src/schema/config/websearch.cpp	
 packages/schema/src/config/worktree.ts	DONE	src/schema/config/worktree.hpp,src/schema/config/worktree.cpp	
-packages/schema/src/config.ts	TODO		
+packages/schema/src/config.ts	DONE	src/schema/config.hpp,src/schema/config.cpp	
 packages/schema/src/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	
 packages/schema/src/credential-legacy.ts	TODO		
 packages/schema/src/credential.ts	DONE	src/schema/credential.hpp,src/schema/credential.cpp	
