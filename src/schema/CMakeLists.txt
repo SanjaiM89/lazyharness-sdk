@@ -24,6 +24,7 @@ add_library(lazycode_schema STATIC
   location_event.cpp
   lsp_event.cpp
   machine.cpp
+  mcp.cpp
   mcp_event.cpp
   model.cpp
   model_compatibility.cpp
@@ -38,6 +39,7 @@ add_library(lazycode_schema STATIC
   push.cpp
   question.cpp
   reference.cpp
+  rpc.cpp
   server_event.cpp
   session_id.cpp
   session_stats.cpp

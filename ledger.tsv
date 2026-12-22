@@ -55,7 +55,7 @@ packages/schema/src/location.ts	DONE	src/schema/location.hpp,src/schema/location
 packages/schema/src/lsp-event.ts	DONE	src/schema/lsp_event.hpp,src/schema/lsp_event.cpp	
 packages/schema/src/machine.ts	DONE	src/schema/machine.hpp,src/schema/machine.cpp	
 packages/schema/src/mcp-event.ts	DONE	src/schema/mcp_event.hpp,src/schema/mcp_event.cpp	
-packages/schema/src/mcp.ts	TODO		
+packages/schema/src/mcp.ts	DONE	src/schema/mcp.hpp,src/schema/mcp.cpp	
 packages/schema/src/model-compatibility.ts	DONE	src/schema/model_compatibility.hpp,src/schema/model_compatibility.cpp	
 packages/schema/src/model.ts	DONE	src/schema/model.hpp,src/schema/model.cpp	
 packages/schema/src/models-dev.ts	DONE	src/schema/models_dev.hpp,src/schema/models_dev.cpp	
@@ -75,7 +75,7 @@ packages/schema/src/pty.ts	DONE	src/schema/pty.hpp,src/schema/pty.cpp
 packages/schema/src/push.ts	DONE	src/schema/push.hpp,src/schema/push.cpp	
 packages/schema/src/question.ts	DONE	src/schema/question.hpp,src/schema/question.cpp	
 packages/schema/src/reference.ts	DONE	src/schema/reference.hpp,src/schema/reference.cpp	
-packages/schema/src/rpc.ts	TODO		
+packages/schema/src/rpc.ts	DONE	src/schema/rpc.hpp,src/schema/rpc.cpp	
 packages/schema/src/schema.ts	TODO		
 packages/schema/src/server-event.ts	DONE	src/schema/server_event.hpp,src/schema/server_event.cpp	
 packages/schema/src/session-asset.ts	TODO		
