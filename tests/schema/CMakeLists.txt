@@ -1,5 +1,6 @@
 add_executable(schema_tests
   event_test.cpp
+  form_test.cpp
   go_refusal_test.cpp
   identifier_test.cpp
   workspace_id_test.cpp

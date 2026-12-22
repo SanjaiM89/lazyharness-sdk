@@ -4,6 +4,7 @@ add_library(lazycode_schema STATIC
   credential.cpp
   event.cpp
   event_log.cpp
+  form.cpp
   go_refusal.cpp
   identifier.cpp
   instruction.cpp

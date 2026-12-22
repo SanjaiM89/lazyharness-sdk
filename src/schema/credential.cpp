@@ -5,7 +5,7 @@
 namespace lazycode::schema::credential {
 namespace {
 
-std::optional<Metadata> decodeMetadata(Fields &fields) { return fields.optional<Metadata>("metadata"); }
+std::optional<Metadata> decodeMetadata(ObjectDecoder &fields) { return fields.optional<Metadata>("metadata"); }
 
 }  // namespace
 
@@ -44,7 +44,7 @@ namespace lazycode::schema {
 namespace cred = credential;
 
 cred::OAuth Codec<cred::OAuth>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   if (fields.required<std::string>("type") != "oauth") fields.fail("type", "expected oauth");
   cred::OAuth out;
   out.methodID = fields.required<std::string>("methodID");
@@ -68,7 +68,7 @@ Json Codec<cred::OAuth>::encode(const cred::OAuth &value) {
 }
 
 cred::Key Codec<cred::Key>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   if (fields.required<std::string>("type") != "key") fields.fail("type", "expected key");
   cred::Key out;
   out.key = fields.required<std::string>("key");
@@ -85,7 +85,7 @@ Json Codec<cred::Key>::encode(const cred::Key &value) {
 }
 
 cred::External Codec<cred::External>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   if (fields.required<std::string>("type") != "external") fields.fail("type", "expected external");
   cred::External out;
   out.methodID = fields.required<std::string>("methodID");
@@ -102,7 +102,7 @@ Json Codec<cred::External>::encode(const cred::External &value) {
 }
 
 cred::Value Codec<cred::Value>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   const std::string type = fields.required<std::string>("type");
   if (type == "oauth") return decodeValue<cred::OAuth>(value);
   if (type == "key") return decodeValue<cred::Key>(value);
@@ -113,7 +113,7 @@ cred::Value Codec<cred::Value>::decode(const Json &value) {
 Json Codec<cred::Value>::encode(const cred::Value &value) { return std::visit([](const auto &item) { return encodeValue(item); }, value); }
 
 cred::Entry Codec<cred::Entry>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   cred::Entry out;
   out.id = fields.required<std::string>("id");
   out.integrationID = fields.required<std::string>("integrationID");
@@ -134,7 +134,7 @@ Json Codec<cred::Entry>::encode(const cred::Entry &value) {
 }
 
 cred::CreateInput Codec<cred::CreateInput>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   cred::CreateInput out;
   out.id = fields.optional<std::string>("id");
   out.integrationID = fields.required<std::string>("integrationID");

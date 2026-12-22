@@ -36,7 +36,7 @@ packages/schema/src/event.ts	DONE	src/schema/event.hpp,src/schema/event.cpp
 packages/schema/src/file-diff.ts	TODO		
 packages/schema/src/filesystem-v1.ts	TODO		
 packages/schema/src/filesystem.ts	TODO		
-packages/schema/src/form.ts	TODO		
+packages/schema/src/form.ts	DONE	src/schema/form.hpp,src/schema/form.cpp	
 packages/schema/src/generate.ts	TODO		
 packages/schema/src/go-refusal.ts	DONE	src/schema/go_refusal.hpp,src/schema/go_refusal.cpp	
 packages/schema/src/goal.ts	TODO		

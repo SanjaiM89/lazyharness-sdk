@@ -15,16 +15,16 @@ DecodeFailure::DecodeFailure(DecodeError error) : error(std::move(error)), rende
 
 const char *DecodeFailure::what() const noexcept { return rendered_.c_str(); }
 
-Fields::Fields(const Json &value, std::string path) : value_(value), path_(std::move(path)) {}
+ObjectDecoder::ObjectDecoder(const Json &value, std::string path) : value_(value), path_(std::move(path)) {}
 
-const Json *Fields::find(std::string_view key) const {
+const Json *ObjectDecoder::find(std::string_view key) const {
   if (!value_.is_object()) return nullptr;
   const auto found = value_.find(std::string(key));
   if (found == value_.end()) return nullptr;
   return &*found;
 }
 
-DecodeError Fields::prefixed(const DecodeError &error, std::string_view key) const {
+DecodeError ObjectDecoder::prefixed(const DecodeError &error, std::string_view key) const {
   DecodeError result = error;
   for (auto &issue : result.issues) {
     issue.path = path_.empty() ? std::string(key) + (issue.path.empty() ? "" : "." + issue.path)
@@ -33,12 +33,12 @@ DecodeError Fields::prefixed(const DecodeError &error, std::string_view key) con
   return result;
 }
 
-void Fields::fail(std::string_view key, std::string message) const {
+void ObjectDecoder::fail(std::string_view key, std::string message) const {
   const std::string path = path_.empty() ? std::string(key) : path_ + "." + std::string(key);
   throw DecodeFailure{DecodeError{{Issue{path, std::move(message)}}}};
 }
 
-void Fields::failHere(std::string message) const {
+void ObjectDecoder::failHere(std::string message) const {
   throw DecodeFailure{DecodeError{{Issue{path_, std::move(message)}}}};
 }
 

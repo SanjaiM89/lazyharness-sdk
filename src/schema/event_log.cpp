@@ -3,7 +3,7 @@
 namespace lazycode::schema {
 
 event_log::Synced Codec<event_log::Synced>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   const std::string type = fields.required<std::string>("type");
   if (type != "log.synced") fields.fail("type", "expected log.synced");
   event_log::Synced synced;

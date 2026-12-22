@@ -21,7 +21,7 @@ bool isValidKey(std::string_view value) {
 namespace lazycode::schema {
 
 instruction_entry::Info Codec<instruction_entry::Info>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   instruction_entry::Info info;
   info.key = fields.required<std::string>("key");
   if (!instruction_entry::isValidKey(info.key)) fields.fail("key", "invalid instruction entry key");
@@ -37,7 +37,7 @@ Json Codec<instruction_entry::Info>::encode(const instruction_entry::Info &value
 }
 
 instruction_entry::SnapshotEntry Codec<instruction_entry::SnapshotEntry>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   instruction_entry::SnapshotEntry entry;
   entry.key = fields.required<std::string>("key");
   if (!instruction_entry::isValidKey(entry.key)) fields.fail("key", "invalid instruction entry key");

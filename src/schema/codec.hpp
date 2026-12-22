@@ -223,9 +223,9 @@ struct Codec<std::variant<Ts...>> {
 // --- fields -----------------------------------------------------------------
 
 // Field access for object structs.
-class Fields {
+class ObjectDecoder {
  public:
-  explicit Fields(const Json &value, std::string path = "");
+  explicit ObjectDecoder(const Json &value, std::string path = "");
 
   template <class T>
   T required(std::string_view key) {

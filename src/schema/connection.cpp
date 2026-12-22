@@ -27,7 +27,7 @@ namespace lazycode::schema {
 namespace conn = connection;
 
 conn::Status Codec<conn::Status>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   conn::Status out;
   out.status = fields.required<std::string>("status");
   if (out.status != "needs_auth") fields.fail("status", "expected needs_auth");
@@ -45,7 +45,7 @@ Json Codec<conn::Status>::encode(const conn::Status &value) {
 }
 
 conn::Experimental Codec<conn::Experimental>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   conn::Experimental out;
   out.identity = fields.optional<std::string>("identity");
   return out;
@@ -58,7 +58,7 @@ Json Codec<conn::Experimental>::encode(const conn::Experimental &value) {
 }
 
 conn::CredentialInfo Codec<conn::CredentialInfo>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   conn::CredentialInfo out;
   if (fields.required<std::string>("type") != "credential") fields.fail("type", "expected credential");
   out.id = fields.required<std::string>("id");
@@ -83,7 +83,7 @@ Json Codec<conn::CredentialInfo>::encode(const conn::CredentialInfo &value) {
 }
 
 conn::EnvInfo Codec<conn::EnvInfo>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   conn::EnvInfo out;
   if (fields.required<std::string>("type") != "env") fields.fail("type", "expected env");
   out.name = fields.required<std::string>("name");
@@ -100,7 +100,7 @@ Json Codec<conn::EnvInfo>::encode(const conn::EnvInfo &value) {
 }
 
 conn::Info Codec<conn::Info>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   const std::string type = fields.required<std::string>("type");
   if (type == "credential") return decodeValue<conn::CredentialInfo>(value);
   if (type == "env") return decodeValue<conn::EnvInfo>(value);

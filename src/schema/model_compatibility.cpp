@@ -69,7 +69,7 @@ mc::CacheFormat Codec<mc::CacheFormat>::decode(const Json &value) {
 Json Codec<mc::CacheFormat>::encode(mc::CacheFormat value) { return std::string(mc::toString(value)); }
 
 mc::Compatibility Codec<mc::Compatibility>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   mc::Compatibility out;
   out.reasoningField = fields.optional<std::string>("reasoningField");
   out.requireReasoning = fields.optional<bool>("requireReasoning");
@@ -106,7 +106,7 @@ Json Codec<mc::Compatibility>::encode(const mc::Compatibility &value) {
 }
 
 mc::ProviderCompatibility Codec<mc::ProviderCompatibility>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   mc::ProviderCompatibility out;
   out.reasoningField = fields.optional<std::string>("reasoningField");
   out.requireReasoning = fields.optional<bool>("requireReasoning");

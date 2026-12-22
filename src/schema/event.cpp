@@ -88,7 +88,7 @@ Json Definition::encodeData(const Json &value) const {
 }
 
 Result<Json, DecodeError> Definition::decodePayload(const Json &value) const {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   try {
     Json out = Json::object();
     out["id"] = encodeValue(fields.required<std::string>("id"));
@@ -104,7 +104,7 @@ Result<Json, DecodeError> Definition::decodePayload(const Json &value) const {
     out["type"] = type;
     if (state_->durable) {
       if (!fields.has("durable")) fields.fail("durable", "missing required property");
-      Fields durableFields(fields.value()["durable"], "durable");
+      ObjectDecoder durableFields(fields.value()["durable"], "durable");
       Json durableOut = Json::object();
       durableOut["aggregateID"] = encodeValue(durableFields.required<std::string>("aggregateID"));
       const int64_t seq = durableFields.required<int64_t>("seq");
@@ -127,7 +127,7 @@ Result<Json, DecodeError> Definition::decodePayload(const Json &value) const {
 }
 
 Json Definition::encodePayload(const Json &value) const {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   Json out = Json::object();
   out["id"] = fields.required<std::string>("id");
   out["created"] = fields.required<double>("created");
@@ -137,7 +137,7 @@ Json Definition::encodePayload(const Json &value) const {
   out["type"] = type;
   if (state_->durable) {
     if (!value.contains("durable")) fields.fail("durable", "missing required property");
-    Fields durableFields(value["durable"], "durable");
+    ObjectDecoder durableFields(value["durable"], "durable");
     Json durableOut = Json::object();
     durableOut["aggregateID"] = durableFields.required<std::string>("aggregateID");
     durableOut["seq"] = durableFields.required<int64_t>("seq");

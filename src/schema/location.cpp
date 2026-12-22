@@ -17,7 +17,7 @@ namespace loc = location;
 
 namespace {
 
-std::optional<std::string> workspaceID(Fields &fields) {
+std::optional<std::string> workspaceID(ObjectDecoder &fields) {
   auto value = fields.optional<std::string>("workspaceID");
   if (value && !workspace_id::isValid(*value)) fields.fail("workspaceID", "invalid workspace ID");
   return value;
@@ -26,7 +26,7 @@ std::optional<std::string> workspaceID(Fields &fields) {
 }  // namespace
 
 loc::Ref Codec<loc::Ref>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   loc::Ref ref;
   ref.directory = fields.required<std::string>("directory");
   ref.workspaceID = workspaceID(fields);
@@ -41,7 +41,7 @@ Json Codec<loc::Ref>::encode(const loc::Ref &value) {
 }
 
 loc::PublicRef Codec<loc::PublicRef>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   return loc::PublicRef{fields.required<std::string>("directory")};
 }
 
@@ -52,7 +52,7 @@ Json Codec<loc::PublicRef>::encode(const loc::PublicRef &value) {
 }
 
 loc::ProjectRef Codec<loc::ProjectRef>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   return loc::ProjectRef{
       fields.required<std::string>("id"),
       fields.required<std::string>("directory"),
@@ -69,7 +69,7 @@ Json Codec<loc::ProjectRef>::encode(const loc::ProjectRef &value) {
 }
 
 loc::Info Codec<loc::Info>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   loc::Info info;
   info.directory = fields.required<std::string>("directory");
   info.workspaceID = workspaceID(fields);
@@ -86,7 +86,7 @@ Json Codec<loc::Info>::encode(const loc::Info &value) {
 }
 
 loc::PublicInfo Codec<loc::PublicInfo>::decode(const Json &value) {
-  Fields fields(value);
+  ObjectDecoder fields(value);
   loc::PublicInfo info;
   info.directory = fields.required<std::string>("directory");
   info.project = fields.required<loc::ProjectRef>("project");
