@@ -1,5 +1,12 @@
 add_library(lazycode_schema STATIC
+  codec.cpp
+  go_refusal.cpp
   identifier.cpp
+  instruction.cpp
+  instruction_entry.cpp
+  llm.cpp
+  model_compatibility.cpp
+  workspace_id.cpp
 )
 
 target_include_directories(lazycode_schema PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)

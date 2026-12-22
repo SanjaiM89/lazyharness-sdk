@@ -38,34 +38,34 @@ packages/schema/src/filesystem-v1.ts	TODO
 packages/schema/src/filesystem.ts	TODO		
 packages/schema/src/form.ts	TODO		
 packages/schema/src/generate.ts	TODO		
-packages/schema/src/go-refusal.ts	TODO		
+packages/schema/src/go-refusal.ts	DONE	src/schema/go_refusal.hpp,src/schema/go_refusal.cpp	
 packages/schema/src/goal.ts	TODO		
 packages/schema/src/identifier.ts	DONE	src/schema/identifier.hpp,src/schema/identifier.cpp	
 packages/schema/src/index.ts	TODO		
 packages/schema/src/installation-event.ts	TODO		
-packages/schema/src/instruction-entry.ts	TODO		
-packages/schema/src/instruction.ts	TODO		
-packages/schema/src/integration-id.ts	TODO		
+packages/schema/src/instruction-entry.ts	DONE	src/schema/instruction_entry.hpp,src/schema/instruction_entry.cpp	
+packages/schema/src/instruction.ts	DONE	src/schema/instruction.hpp,src/schema/instruction.cpp	
+packages/schema/src/integration-id.ts	DONE	src/schema/integration_id.hpp	
 packages/schema/src/integration.ts	TODO		
 packages/schema/src/job.ts	TODO		
 packages/schema/src/legacy-event.ts	TODO		
-packages/schema/src/llm.ts	TODO		
+packages/schema/src/llm.ts	DONE	src/schema/llm.hpp,src/schema/llm.cpp	
 packages/schema/src/location-event.ts	TODO		
 packages/schema/src/location.ts	TODO		
 packages/schema/src/lsp-event.ts	TODO		
 packages/schema/src/machine.ts	TODO		
 packages/schema/src/mcp-event.ts	TODO		
 packages/schema/src/mcp.ts	TODO		
-packages/schema/src/model-compatibility.ts	TODO		
+packages/schema/src/model-compatibility.ts	DONE	src/schema/model_compatibility.hpp,src/schema/model_compatibility.cpp	
 packages/schema/src/model.ts	TODO		
 packages/schema/src/models-dev.ts	TODO		
-packages/schema/src/money.ts	TODO		
+packages/schema/src/money.ts	DONE	src/schema/money.hpp	
 packages/schema/src/permission-saved.ts	TODO		
 packages/schema/src/permission-v1.ts	TODO		
 packages/schema/src/permission.ts	TODO		
 packages/schema/src/persistent-pty.ts	TODO		
 packages/schema/src/plugin.ts	TODO		
-packages/schema/src/project-id.ts	TODO		
+packages/schema/src/project-id.ts	DONE	src/schema/workspace_id.hpp	
 packages/schema/src/project.ts	TODO		
 packages/schema/src/prompt-input.ts	TODO		
 packages/schema/src/prompt.ts	TODO		
@@ -87,7 +87,7 @@ packages/schema/src/session-id.ts	TODO
 packages/schema/src/session-inbox.ts	TODO		
 packages/schema/src/session-legacy.ts	TODO		
 packages/schema/src/session-message.ts	TODO		
-packages/schema/src/session-metadata.ts	TODO		
+packages/schema/src/session-metadata.ts	DONE	src/schema/session_metadata.hpp	
 packages/schema/src/session-revert.ts	TODO		
 packages/schema/src/session-stats.ts	TODO		
 packages/schema/src/session-status-event.ts	TODO		
@@ -111,7 +111,7 @@ packages/schema/src/vcs-event.ts	TODO
 packages/schema/src/vcs.ts	TODO		
 packages/schema/src/websearch.ts	TODO		
 packages/schema/src/workspace-event.ts	TODO		
-packages/schema/src/workspace-id.ts	TODO		
+packages/schema/src/workspace-id.ts	DONE	src/schema/workspace_id.hpp,src/schema/workspace_id.cpp	
 packages/schema/src/workspace.ts	TODO		
 packages/schema/src/worktree-event.ts	TODO		
 packages/schema/src/worktree.ts	TODO		
@@ -123,7 +123,7 @@ packages/schema/test/contract-hygiene.test.ts	TODO
 packages/schema/test/credential-legacy.test.ts	TODO		
 packages/schema/test/event-manifest.test.ts	TODO		
 packages/schema/test/event.test.ts	TODO		
-packages/schema/test/go-refusal.test.ts	TODO		
+packages/schema/test/go-refusal.test.ts	DONE	tests/schema/go_refusal_test.cpp	
 packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp	
 packages/schema/test/legacy-event.test.ts	TODO		
 packages/schema/test/mcp.test.ts	TODO		
@@ -135,7 +135,7 @@ packages/schema/test/session-terminal.test.ts	TODO
 packages/schema/test/token-usage.test.ts	TODO		
 packages/schema/test/v1-isolation.test.ts	TODO		
 packages/schema/test/vcs.test.ts	TODO		
-packages/schema/test/workspace-id.test.ts	TODO		
+packages/schema/test/workspace-id.test.ts	DONE	tests/schema/workspace_id_test.cpp	
 packages/schema/test/worktree.test.ts	TODO		
 packages/util/src/abort.test.ts	DONE	tests/util/abort_test.cpp	
 packages/util/src/abort.ts	DONE	src/util/abort.hpp,src/util/abort.cpp	

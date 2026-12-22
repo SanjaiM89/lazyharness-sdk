@@ -3,18 +3,25 @@
 Current milestone: M1 (schema, util).
 
 Just finished:
-- M0 skeleton (vcpkg manifest, gate/asan/ubsan presets, Catch2 smoke).
-- util batch 1: base64, binary, bom, duration, encode, hash, path, record,
-  text-boundary, uuid + their tests. All green on gate and asan presets.
+- Util pure-logic modules: base64, binary, bom, duration, encode, hash, path,
+  record, text-boundary, uuid, abort, activity-calendar, artifact,
+  execute-output, go-models, open, session-mention, session-title-fallback,
+  session-turn, teardown, patch, flock, global-roots, global, media, qr.
+  All green on the gate preset.
+- Schema foundations: codec framework (src/schema/codec.hpp), identifier,
+  go-refusal, llm, money, model-compatibility, integration-id,
+  session-metadata, instruction, instruction-entry, workspace-id, project-id.
 
 Next step:
-- util batch 2: read and port abort, activity-calendar, artifact, execute-output,
-  go-models, heap-snapshot, media, no-timeout-fetch, open, patch, process,
-  process-signal, qr, retry, session-mention, session-title-fallback,
-  session-turn, teardown, glob, fs-util, flock, effect/*, observability/*,
-  runtime/* (in that order, smallest dependency first).
+- Continue schema in dependency order: location (needs project/workspace IDs),
+  form, event definitions (durable/ephemeral/inventory), credential,
+  connection, integration, provider, tool, model + model.test.ts.
 
 Open problems:
 - vcpkg is not committed; it must exist at ../vcpkg in the workspace for builds.
-- Glob needs a minimatch-compatible matcher; decide between a vcpkg port and a
-  faithful in-repo implementation when the row is taken.
+- util glue still TODO: fs-util, glob (needs a minimatch-compatible matcher),
+  process, cross-spawn-spawner, npm, npm-config, effect/*, runtime/*,
+  observability/*, heap-snapshot, no-timeout-fetch, process-signal, retry,
+  runtime-import, effect-flock.
+- Branded upstream strings (WorkspaceID, SessionID, ...) are std::string
+  aliases; validation lives in codecs/functions instead of distinct types.
