@@ -18,6 +18,7 @@ add_library(lazycode_util STATIC
   util/session_turn.cpp
   util/teardown.cpp
   util/path.cpp
+  util/qr.cpp
   util/text_boundary.cpp
   util/uuid.cpp
   platform/opener_linux.cpp

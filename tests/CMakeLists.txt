@@ -11,6 +11,7 @@ add_executable(util_tests
   util/go_models_test.cpp
   util/open_test.cpp
   util/path_test.cpp
+  util/qr_test.cpp
   util/session_mention_test.cpp
   util/session_title_fallback_test.cpp
   util/session_turn_test.cpp

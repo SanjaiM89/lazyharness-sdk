@@ -187,7 +187,7 @@ packages/util/src/path.ts	DONE	src/util/path.hpp,src/util/path.cpp
 packages/util/src/process-signal.test.ts	TODO		
 packages/util/src/process-signal.ts	TODO		
 packages/util/src/process.ts	TODO		
-packages/util/src/qr.ts	TODO		
+packages/util/src/qr.ts	DONE	src/util/qr.hpp,src/util/qr.cpp	
 packages/util/src/record.ts	DONE	src/util/record.hpp	
 packages/util/src/retry.test.ts	TODO		
 packages/util/src/retry.ts	TODO		
@@ -210,7 +210,7 @@ packages/util/test/global-roots.test.ts	DONE	tests/util/global_roots_test.cpp
 packages/util/test/global.test.ts	DONE	tests/util/global_test.cpp	
 packages/util/test/media.test.ts	TODO		
 packages/util/test/observability-otlp.test.ts	TODO		
-packages/util/test/qr.test.ts	TODO		
+packages/util/test/qr.test.ts	DONE	tests/util/qr_test.cpp	
 packages/util/test/session-title-fallback.test.ts	DONE	tests/util/session_title_fallback_test.cpp	
 packages/ai/src/ai-service.ts	TODO		
 packages/ai/src/ai.ts	TODO		
