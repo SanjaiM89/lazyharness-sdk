@@ -15,4 +15,7 @@ std::string bytesToBase64(std::span<const uint8_t> bytes);
 // like the browser atob.
 std::vector<uint8_t> base64ToBytes(std::string_view value);
 
+// Whether a value is standard base64 with padding.
+bool isBase64(std::string_view value);
+
 }  // namespace lazycode::util

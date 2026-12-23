@@ -43,3 +43,19 @@ struct FinishRecordingResponse {
 const RpcGroup &rpcs();
 
 }  // namespace lazycode::protocol::simulation::image
+
+namespace lazycode::schema {
+
+template <>
+struct Codec<lazycode::protocol::simulation::image::CapturedFrame> {
+  static lazycode::protocol::simulation::image::CapturedFrame decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::image::CapturedFrame &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::image::FinishRecordingResponse> {
+  static lazycode::protocol::simulation::image::FinishRecordingResponse decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::image::FinishRecordingResponse &value);
+};
+
+}  // namespace lazycode::schema

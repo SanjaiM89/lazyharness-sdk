@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <map>
@@ -166,6 +167,21 @@ struct Codec<std::optional<T>> {
   static Json encode(const std::optional<T> &value) {
     if (!value) return nullptr;
     return encodeValue(*value);
+  }
+};
+
+template <class T, size_t N>
+struct Codec<std::array<T, N>> {
+  static std::array<T, N> decode(const Json &value) {
+    if (!value.is_array() || value.size() != N) detail::mismatch("array of " + std::to_string(N), value);
+    std::array<T, N> out;
+    for (size_t index = 0; index < N; index++) out[index] = decodeValue<T>(value[index]);
+    return out;
+  }
+  static Json encode(const std::array<T, N> &value) {
+    Json out = Json::array();
+    for (const T &item : value) out.push_back(encodeValue(item));
+    return out;
   }
 };
 

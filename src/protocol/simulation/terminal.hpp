@@ -64,3 +64,31 @@ using RecordingFinish = std::string;
 const RpcGroup &rpcs();
 
 }  // namespace lazycode::protocol::simulation::terminal
+
+namespace lazycode::schema {
+
+template <>
+struct Codec<lazycode::protocol::simulation::terminal::CapturedImage> {
+  static lazycode::protocol::simulation::terminal::CapturedImage decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::terminal::CapturedImage &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::terminal::Span> {
+  static lazycode::protocol::simulation::terminal::Span decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::terminal::Span &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::terminal::Line> {
+  static lazycode::protocol::simulation::terminal::Line decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::terminal::Line &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::terminal::CapturedFrame> {
+  static lazycode::protocol::simulation::terminal::CapturedFrame decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::terminal::CapturedFrame &value);
+};
+
+}  // namespace lazycode::schema

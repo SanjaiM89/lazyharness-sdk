@@ -6,6 +6,8 @@
 #include <vector>
 
 #include "protocol/simulation.hpp"
+#include "protocol/simulation/image.hpp"
+#include "protocol/simulation/terminal.hpp"
 
 using namespace lazycode::protocol::simulation;
 using lazycode::schema::decode;
@@ -244,4 +246,30 @@ TEST_CASE("backend requests and notifications dispatch on their method", "[proto
       Json{{"jsonrpc", "2.0"}, {"method", "tool.cancel"}, {"params", Json{{"id", "t1"}, {"reason", "interrupted"}}}});
   REQUIRE(notification.method == "tool.cancel");
   REQUIRE_THROWS(backend::decodeNotification(Json{{"jsonrpc", "2.0"}, {"method", "nope"}}));
+}
+
+TEST_CASE("surface frames round-trip", "[protocol-simulation]") {
+  namespace simulation = lazycode::protocol::simulation;
+  const simulation::image::CapturedFrame imageFrame{"png", 2, 1, 2.0, "AQID"};
+  REQUIRE(decode<simulation::image::CapturedFrame>(encode(imageFrame)).value() == imageFrame);
+  REQUIRE(!decode<simulation::image::CapturedFrame>(
+      Json{{"format", "jpeg"}, {"width", 2}, {"height", 1}, {"scale", 1}, {"data", "AQID"}}));
+  REQUIRE(!decode<simulation::image::CapturedFrame>(
+      Json{{"format", "png"}, {"width", 0}, {"height", 1}, {"scale", 1}, {"data", "AQID"}}));
+
+  simulation::terminal::CapturedFrame terminalFrame;
+  terminalFrame.cols = 2;
+  terminalFrame.rows = 1;
+  terminalFrame.cursor = {1, 0};
+  terminalFrame.lines = {simulation::terminal::Line{
+      {simulation::terminal::Span{"hi", simulation::terminal::Color{1, 2, 3, 4},
+                                 simulation::terminal::Color{0, 0, 0, 1}, 0, 2}}}};
+  REQUIRE(decode<simulation::terminal::CapturedFrame>(encode(terminalFrame)).value() == terminalFrame);
+
+  REQUIRE(simulation::image::SURFACE == "image");
+  REQUIRE(simulation::terminal::SURFACE == "terminal");
+  REQUIRE(simulation::image::rpcs().size() == 2);
+  REQUIRE(simulation::terminal::rpcs().size() == 2);
+  REQUIRE(simulation::uiRpcs().size() == 12);
+  REQUIRE(simulation::backendRpcs().size() == 10);
 }

@@ -81,4 +81,13 @@ std::vector<uint8_t> base64ToBytes(std::string_view value) {
   return out;
 }
 
+bool isBase64(std::string_view value) {
+  try {
+    (void)base64ToBytes(value);
+    return true;
+  } catch (const std::invalid_argument &) {
+    return false;
+  }
+}
+
 }  // namespace lazycode::util

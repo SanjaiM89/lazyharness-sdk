@@ -1824,9 +1824,9 @@ packages/protocol/src/groups/websearch.ts	DONE	src/protocol/groups/websearch.hpp
 packages/protocol/src/groups/worktree.ts	DONE	src/protocol/groups/worktree.hpp,src/protocol/groups/worktree.cpp	
 packages/protocol/src/middleware/authorization.ts	DONE	src/protocol/middleware/authorization.hpp	
 packages/protocol/src/middleware/schema-error.ts	DONE	src/protocol/middleware/schema_error.hpp	
-packages/protocol/src/simulation/image.ts	TODO		capabilities, frames and RPCs ported in src/protocol/simulation/image.*; frame codecs pending
-packages/protocol/src/simulation/terminal.ts	TODO		capabilities, frames and RPCs ported in src/protocol/simulation/terminal.*; frame codecs pending
-packages/protocol/src/simulation.ts	TODO		JsonRpc, Handshake, Frontend, Backend and RPC groups ported in src/protocol/simulation.*; remaining schema codecs pending
+packages/protocol/src/simulation/image.ts	DONE	src/protocol/simulation/image.hpp,src/protocol/simulation/image.cpp	
+packages/protocol/src/simulation/terminal.ts	DONE	src/protocol/simulation/terminal.hpp,src/protocol/simulation/terminal.cpp	
+packages/protocol/src/simulation.ts	DONE	src/protocol/simulation.hpp,src/protocol/simulation.cpp	
 packages/protocol/test/event.test.ts	DONE	tests/protocol/event_test.cpp	
 packages/protocol/test/experimental-identifiers.test.ts	DONE	tests/protocol/api_test.cpp	
 packages/protocol/test/openapi-parameters.test.ts	DONE	tests/protocol/openapi_test.cpp	

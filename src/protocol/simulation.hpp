@@ -596,6 +596,13 @@ struct Rpc {
 // RpcGroup analogue: the RPCs one endpoint role serves.
 using RpcGroup = std::vector<Rpc>;
 
+// One simulation RPC: every request fails with SimulationRequestError.
+Rpc request(std::string tag, std::optional<std::string> payload = std::nullopt,
+            std::optional<std::string> success = std::nullopt);
+
+// `ui.matches` answers with a plain boolean.
+using Matches = bool;
+
 // The core frontend RPCs. A client merges the group of the surface it drives.
 const RpcGroup &uiRpcs();
 

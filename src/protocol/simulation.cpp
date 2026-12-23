@@ -1108,6 +1108,10 @@ Json Codec<Notification>::encode(const Notification &value) {
 
 namespace lazycode::protocol::simulation {
 
+Rpc request(std::string tag, std::optional<std::string> payload, std::optional<std::string> success) {
+  return Rpc{std::move(tag), std::move(payload), std::move(success)};
+}
+
 const RpcGroup &uiRpcs() {
   static const RpcGroup value = {
       {"simulation.handshake", "Handshake.Params", "Handshake.Response"},
