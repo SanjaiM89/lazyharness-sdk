@@ -15,6 +15,10 @@ add_library(lazycode_protocol STATIC
   groups/experimental/browser_tunnel.cpp
   groups/debug.cpp
   groups/event.cpp
+  groups/fs.cpp
+  groups/message.cpp
+  groups/reference.cpp
+  groups/voice.cpp
   groups/flag.cpp
   groups/form.cpp
   groups/location.cpp

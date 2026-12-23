@@ -1792,7 +1792,7 @@ packages/protocol/src/groups/experimental/browser-tunnel.ts	DONE	src/protocol/gr
 packages/protocol/src/groups/experimental.ts	TODO		partial aggregation in src/protocol/groups; remaining endpoint modules pending
 packages/protocol/src/groups/flag.ts	DONE	src/protocol/groups/flag.hpp,src/protocol/groups/flag.cpp	
 packages/protocol/src/groups/form.ts	DONE	src/protocol/groups/form.hpp,src/protocol/groups/form.cpp	
-packages/protocol/src/groups/fs.ts	TODO		
+packages/protocol/src/groups/fs.ts	DONE	src/protocol/groups/fs.hpp,src/protocol/groups/fs.cpp	
 packages/protocol/src/groups/generate.ts	TODO		
 packages/protocol/src/groups/integration.ts	TODO		
 packages/protocol/src/groups/job.ts	DONE	src/protocol/groups/job.hpp,src/protocol/groups/job.cpp	
@@ -1800,7 +1800,7 @@ packages/protocol/src/groups/location.ts	DONE	src/protocol/groups/location.hpp,s
 packages/protocol/src/groups/machine.ts	TODO		upgrade helpers ported in src/protocol/groups/machine.*; routes pending
 packages/protocol/src/groups/mcp.ts	TODO		
 packages/protocol/src/groups/media.ts	DONE	src/protocol/groups/media.hpp,src/protocol/groups/media.cpp	
-packages/protocol/src/groups/message.ts	TODO		
+packages/protocol/src/groups/message.ts	DONE	src/protocol/groups/message.hpp,src/protocol/groups/message.cpp	
 packages/protocol/src/groups/migration.ts	DONE	src/protocol/groups/migration.hpp,src/protocol/groups/migration.cpp	
 packages/protocol/src/groups/model.ts	DONE	src/protocol/groups/model.hpp,src/protocol/groups/model.cpp	
 packages/protocol/src/groups/permission.ts	TODO		
@@ -1810,7 +1810,7 @@ packages/protocol/src/groups/project.ts	DONE	src/protocol/groups/project.hpp,src
 packages/protocol/src/groups/provider.ts	DONE	src/protocol/groups/provider.hpp,src/protocol/groups/provider.cpp	
 packages/protocol/src/groups/pty.ts	TODO		
 packages/protocol/src/groups/push.ts	DONE	src/protocol/groups/push.hpp,src/protocol/groups/push.cpp	
-packages/protocol/src/groups/reference.ts	TODO		
+packages/protocol/src/groups/reference.ts	DONE	src/protocol/groups/reference.hpp,src/protocol/groups/reference.cpp	
 packages/protocol/src/groups/rpc.ts	DONE	src/protocol/groups/rpc.hpp,src/protocol/groups/rpc.cpp	
 packages/protocol/src/groups/server.ts	DONE	src/protocol/groups/server.hpp,src/protocol/groups/server.cpp	
 packages/protocol/src/groups/session.ts	TODO		
@@ -1819,7 +1819,7 @@ packages/protocol/src/groups/skill.ts	DONE	src/protocol/groups/skill.hpp,src/pro
 packages/protocol/src/groups/space.ts	DONE	src/protocol/groups/space.hpp,src/protocol/groups/space.cpp	
 packages/protocol/src/groups/usage.ts	DONE	src/protocol/groups/usage.hpp,src/protocol/groups/usage.cpp	
 packages/protocol/src/groups/vcs.ts	DONE	src/protocol/groups/vcs.hpp,src/protocol/groups/vcs.cpp	
-packages/protocol/src/groups/voice.ts	TODO		
+packages/protocol/src/groups/voice.ts	DONE	src/protocol/groups/voice.hpp,src/protocol/groups/voice.cpp	
 packages/protocol/src/groups/websearch.ts	DONE	src/protocol/groups/websearch.hpp,src/protocol/groups/websearch.cpp	
 packages/protocol/src/groups/worktree.ts	DONE	src/protocol/groups/worktree.hpp,src/protocol/groups/worktree.cpp	
 packages/protocol/src/middleware/authorization.ts	TODO		
