@@ -10,6 +10,7 @@ add_executable(ai_tests
   mistral_tool_id_test.cpp
   partial_json_test.cpp
   shared_test.cpp
+  tool_history_test.cpp
   tool_updates_test.cpp
   utils_test.cpp
 )

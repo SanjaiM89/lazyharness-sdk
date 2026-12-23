@@ -509,7 +509,7 @@ packages/ai/src/speech.ts	TODO
 packages/ai/src/test-ai.ts	TODO		
 packages/ai/src/testing.ts	TODO		
 packages/ai/src/text.ts	TODO		
-packages/ai/src/tool-history.ts	TODO		
+packages/ai/src/tool-history.ts	DONE	src/ai/tool_history.hpp,src/ai/tool_history.cpp	
 packages/ai/src/tool-runtime.ts	TODO		
 packages/ai/src/tool-updates.ts	TODO		
 packages/ai/src/tool.ts	TODO		
@@ -703,7 +703,7 @@ packages/ai/test/speech.test.ts	TODO
 packages/ai/test/stream-diagnostics.test.ts	TODO		
 packages/ai/test/stream-sequence.test.ts	TODO		
 packages/ai/test/testing.test.ts	TODO		
-packages/ai/test/tool-history.test.ts	TODO		
+packages/ai/test/tool-history.test.ts	DONE	tests/ai/tool_history_test.cpp	
 packages/ai/test/tool-runtime.test.ts	TODO		
 packages/ai/test/tool-schema-projection.test.ts	TODO		
 packages/ai/test/tool-standard-schema.test.ts	TODO		

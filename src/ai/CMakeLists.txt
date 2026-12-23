@@ -23,6 +23,7 @@ add_library(lazycode_ai STATIC
   media.cpp
   media_state.cpp
   secret.cpp
+  tool_history.cpp
   utils/bytes.cpp
   utils/media_type.cpp
   utils/sanitize.cpp
