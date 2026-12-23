@@ -2,6 +2,7 @@
 
 #include "ai/protocols/shared.hpp"
 #include "ai/schema/events.hpp"
+#include "util/js_text.hpp"
 
 using namespace lazycode::ai::protocols::shared;
 using namespace lazycode::ai::schema;
@@ -72,4 +73,72 @@ TEST_CASE("reportedBilling reads provider charges", "[shared]") {
                                        {lazycode::schema::Json{{"copilot_usage", {{"total_nano_aiu", 2000000000}}}}});
   REQUIRE(copilot.has_value());
   REQUIRE(copilot->usd == 0.02);
+}
+
+namespace {
+
+lazycode::ai::model::Model modelWithCache(
+    std::optional<std::variant<bool, lazycode::ai::schema::Capabilities::Cache>> cache) {
+  lazycode::ai::api::LanguageApi value;
+  value.name = "chat-completions";
+  lazycode::ai::model::Model out;
+  out.kind = lazycode::ai::api::Kind::language;
+  out.id = "m";
+  out.provider = "p";
+  out.language = lazycode::ai::model::LanguageFields{.api = value};
+  if (cache) out.language->capabilities = lazycode::ai::schema::Capabilities{.cache = cache};
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("prompt cache keys follow affinity and the 64-code-point limit", "[shared]") {
+  using namespace lazycode::ai;
+  const auto withCache = [](std::optional<bool> affinity) {
+    schema::Capabilities::Cache cache;
+    cache.affinity = affinity;
+    route::Request request;
+    request.model = modelWithCache(std::variant<bool, schema::Capabilities::Cache>(cache));
+    return request;
+  };
+
+  // No cache facts: affinity is left to the protocol, and the key is sent.
+  route::Request plain;
+  plain.model = modelWithCache(std::nullopt);
+  plain.affinity = std::string("session-1");
+  REQUIRE(!acceptsAffinity(plain.model).has_value());
+  REQUIRE(sendsPromptCacheKey(plain));
+  REQUIRE(promptCacheKey(plain) == std::optional<std::string>("session-1"));
+  route::Request noAffinity;
+  noAffinity.model = plain.model;
+  REQUIRE(!promptCacheKey(noAffinity).has_value());
+
+  // A model that rejects the field sends no key.
+  REQUIRE(acceptsAffinity(withCache(false).model) == std::optional<bool>(false));
+  REQUIRE(!sendsPromptCacheKey(withCache(false)));
+
+  // An explicit object form with affinity.
+  REQUIRE(acceptsAffinity(withCache(true).model) == std::optional<bool>(true));
+  REQUIRE(sendsPromptCacheKey(withCache(true)));
+
+  // A `none` policy disables the body key but not the header-based affinity.
+  auto none = withCache(true);
+  none.cache = schema::CachePolicy(std::string("none"));
+  REQUIRE(!sendsPromptCacheKey(none));
+
+  const std::string longKey = [] {
+    std::string out;
+    for (int index = 0; index < 70; ++index) out += "é";
+    return out;
+  }();
+  auto clamped = plain;
+  clamped.affinity = longKey;
+  const auto key = promptCacheKey(clamped);
+  REQUIRE(key.has_value());
+  REQUIRE(lazycode::util::jsLength(*key) == 64);
+  REQUIRE(*key + std::string("éééééé") == longKey);
+
+  auto exact = plain;
+  exact.affinity = std::string(64, 'a');
+  REQUIRE(promptCacheKey(exact) == std::optional<std::string>(std::string(64, 'a')));
 }

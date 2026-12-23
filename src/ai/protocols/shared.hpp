@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "ai/media.hpp"
+#include "ai/model.hpp"
+#include "ai/route/request.hpp"
 #include "ai/schema/errors.hpp"
 #include "ai/schema/events.hpp"
 #include "ai/schema/messages.hpp"
@@ -85,6 +87,20 @@ std::string joinText(const std::vector<std::string> &texts);
 // Stable fallback representation for chronological system updates on routes
 // without that privileged role: visible, lower-authority user text.
 std::string wrapSystemUpdate(const std::vector<std::string> &texts);
+
+// --- prompt cache affinity --------------------------------------------------
+
+// Whether the model accepts request affinity in the body; nullopt leaves it
+// to the protocol's default.
+std::optional<bool> acceptsAffinity(const model::Model &model);
+
+// Body-level `prompt_cache_key` is off when caching is disabled or the model
+// explicitly rejects the field. Header-based affinity is unaffected.
+bool sendsPromptCacheKey(const route::Request &request);
+
+// The affinity clamped to the providers' 64-code-point key limit, or nullopt
+// when it is not sent.
+std::optional<std::string> promptCacheKey(const route::Request &request);
 
 // --- media ------------------------------------------------------------------
 

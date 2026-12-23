@@ -122,6 +122,46 @@ std::string wrapSystemUpdate(const std::vector<std::string> &texts) {
   return "<system-update>\n" + escapeSystemUpdateText(joinText(texts)) + "\n</system-update>";
 }
 
+namespace {
+
+// Array.from counts code points, so clamp on UTF-8 sequence leaders.
+std::string clampPromptCacheKey(const std::string &value) {
+  size_t count = 0;
+  size_t index = 0;
+  while (index < value.size() && count < OPENAI_PROMPT_CACHE_KEY_MAX_LENGTH) {
+    const auto lead = static_cast<unsigned char>(value[index]);
+    size_t width = 1;
+    if ((lead & 0xE0) == 0xC0) width = 2;
+    else if ((lead & 0xF0) == 0xE0) width = 3;
+    else if ((lead & 0xF8) == 0xF0) width = 4;
+    index = std::min(value.size(), index + width);
+    count += 1;
+  }
+  return value.substr(0, index);
+}
+
+}  // namespace
+
+std::optional<bool> acceptsAffinity(const model::Model &value) {
+  if (!value.language || !value.language->capabilities || !value.language->capabilities->cache)
+    return std::nullopt;
+  const auto &cache = *value.language->capabilities->cache;
+  if (std::holds_alternative<bool>(cache)) return std::nullopt;
+  return std::get<schema::Capabilities::Cache>(cache).affinity;
+}
+
+bool sendsPromptCacheKey(const route::Request &request) {
+  if (request.cache && std::holds_alternative<std::string>(*request.cache) &&
+      std::get<std::string>(*request.cache) == "none")
+    return false;
+  return acceptsAffinity(request.model) != std::optional<bool>(false);
+}
+
+std::optional<std::string> promptCacheKey(const route::Request &request) {
+  if (!sendsPromptCacheKey(request) || !request.affinity) return std::nullopt;
+  return clampPromptCacheKey(*request.affinity);
+}
+
 std::optional<std::string> mediaUrl(const media::Asset &asset) {
   if (const auto *urlSource = std::get_if<media::UrlSource>(&asset.source)) return urlSource->url;
   return std::nullopt;
