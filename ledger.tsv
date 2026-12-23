@@ -240,7 +240,7 @@ packages/ai/src/loop.ts	TODO
 packages/ai/src/media-client.ts	TODO		
 packages/ai/src/media-io.ts	TODO		
 packages/ai/src/media-model.ts	TODO		
-packages/ai/src/media-state.ts	TODO		ported in src/ai/media_state.*
+packages/ai/src/media-state.ts	DONE	src/ai/media_state.hpp,src/ai/media_state.cpp	shared handle instead of the WeakMap; the download middleware is omitted (DIVERGENCES.md)
 packages/ai/src/media.ts	TODO		ported in src/ai/media.*; url download middleware waits for the executor; tests pending
 packages/ai/src/model.ts	DONE	src/ai/model.hpp,src/ai/model.cpp	the plain model record and isModel, tested in model_test.cpp
 packages/ai/src/promise-api.ts	TODO		
