@@ -3,24 +3,23 @@
 Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer). M1 is complete: schema 139/139, util 75/75.
 
 Just finished:
-- M1's last rows: the full `tool.ts` contract (freeform formats, content union,
-  Tool errors with tags, value schemas, context/calls, durable and idempotent
-  executes; the runtime part lives in `src/schema/tool_runtime.hpp` to keep
-  `tool.hpp` cycle-free), and the Effect graph glue: `util::layer_node`
-  (tagged graph, replacements/mocks, cycle detection, shared memo domains,
-  host borrowing), `app_node` tags and `app_node_platform` (filesystem/path
-  function tables, fetch/httpClient nodes).
-- Earlier in M1: all schema domains and the util runtime adapters (process,
-  npm, logging, tracing, observability, OTLP, no-timeout-fetch, HTTP client,
-  runtime imports, glob/fs-util, effect-flock).
+- M2 foundations in `port/src/ai`: the schema data model (ids, finish,
+  errors with the reason union, messages, tools, events with Usage and
+  ResponseFold, media assets with their JSON codec), the AI schema barrel,
+  shared provider helpers (`protocols/shared`: token math, media
+  references, error constructors, billing readers), partial-JSON parsing
+  and magic-byte media type detection. Tests live in `port/tests/ai`.
+- M1's last rows: the full `tool.ts` contract and `util::layer_node`
+  composition with `app_node`/`app_node_platform`.
 
 Next step:
-- M2. Start with `upstream/packages/ai/src/` core (ai.ts, ai-service.ts,
-  api.ts, apis.ts, model/catalog files), then the OpenAI Chat and Anthropic
-  Messages protocols, then `bin/cassette_replay` over
-  `upstream/packages/ai/test/fixtures/recordings/` (study the Rust port in
-  `upstream/packages/ai-rs/` for replay matching). Add vcpkg deps as needed
-  (libcurl, boost-beast, sqlite3, json-schema-validator).
+- M2 continues with `src/api.ts`, `src/apis.ts`, `src/route/*` (protocol,
+  endpoint, executor) and the first protocols. `route/framing.ts` needs the
+  port's async `Stream` abstraction, which is not designed yet: decide it
+  (bounded channel or pull-based async generator over asio) before porting
+  framing and the HTTP route client. Then port OpenAI Chat and Anthropic
+  Messages, and add `bin/cassette_replay` (study
+  `upstream/packages/ai-rs/` for replay matching).
 
 Open problems:
 - vcpkg is not committed; it must exist at ../vcpkg in the workspace.
@@ -35,3 +34,6 @@ Open problems:
 - The layer-node port resolves and validates graphs like upstream, but Effect
   scopes/memo maps are RAII + memo maps; core's ported layer-node tests
   (M6) may need the memo semantics tightened.
+- AI ledger rows stay TODO until their upstream test files are ported even
+  where the source is done; `packages/ai/test/schema.test.ts` alone covers
+  the schema rows, framing and tool-result helpers.
