@@ -311,7 +311,7 @@ packages/ai/src/protocols/utils/gemini-json-schema.ts	TODO		ported in src/ai/pro
 packages/ai/src/protocols/utils/google-adc.ts	TODO		
 packages/ai/src/protocols/utils/image-sizing.ts	TODO		fit, nearest and tier ported in src/ai/protocols/utils/image_sizing.*; exact pending the media protocol
 packages/ai/src/protocols/utils/interactions-job.ts	TODO		
-packages/ai/src/protocols/utils/lifecycle.ts	TODO		
+packages/ai/src/protocols/utils/lifecycle.ts	TODO		ported in src/ai/protocols/utils/lifecycle.*; upstream coverage is the provider lifecycle tests
 packages/ai/src/protocols/utils/media-input.ts	TODO		
 packages/ai/src/protocols/utils/mistral-tool-id.ts	DONE	src/ai/protocols/utils/mistral_tool_id.hpp,src/ai/protocols/utils/mistral_tool_id.cpp	
 packages/ai/src/protocols/utils/open-responses-options.ts	TODO		

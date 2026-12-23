@@ -9,6 +9,7 @@ add_library(lazycode_ai STATIC
   protocols/utils/cache.cpp
   protocols/utils/claude_model.cpp
   protocols/utils/image_sizing.cpp
+  protocols/utils/lifecycle.cpp
   protocols/utils/mistral_tool_id.cpp
   protocols/utils/partial_json.cpp
   protocols/utils/tool_schema.cpp
