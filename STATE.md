@@ -5,7 +5,8 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
-- ai request-body preparation (`route/send.ts` body overlay) with a test; the
+- ai request preparation (`route/send.ts` body overlay and `jsonParts`: endpoint URL,
+  query, authorized headers) with tests; the
   rest of the transport needs the streaming HTTP client.
 - ai Gemini JSON schema normalization (`protocols/utils/gemini-json-schema.ts`):
   required-name filtering, boolean exclusive bounds, tuple items, and

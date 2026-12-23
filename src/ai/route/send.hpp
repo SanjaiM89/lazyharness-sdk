@@ -1,9 +1,13 @@
 #pragma once
 
 #include <functional>
+#include <map>
 #include <optional>
 #include <string>
 
+#include "ai/headers.hpp"
+#include "ai/route/auth.hpp"
+#include "ai/route/endpoint.hpp"
 #include "ai/schema/errors.hpp"
 #include "schema/codec.hpp"
 #include "util/result.hpp"
@@ -27,5 +31,59 @@ struct BodyOverlay {
 lazycode::Result<BodyOverlay, schema::AIError> bodyWithOverlay(
     const Json &body, const std::optional<Json> &overlay,
     const std::function<std::string(const Json &)> &encodeBody);
+
+// What preparing one JSON request takes. Bodies are JSON records in the port.
+template <class Request>
+struct JsonPartsInput {
+  Json body;
+  Request request;
+  endpoint::Resolved<Json, Request> endpoint;
+  auth::Definition auth;
+  std::function<std::string(const Json &)> encodeBody;
+  std::function<std::map<std::string, std::string>(const Request &)> headers;
+};
+
+struct JsonRequestParts {
+  std::string url;
+  Json jsonBody;
+  std::string bodyText;
+  Headers headers;
+};
+
+// The URL (endpoint plus request query), the overlaid body and its text, and
+// the authorized headers (request headers win over the callback's).
+template <class Request>
+lazycode::Result<JsonRequestParts, schema::AIError> jsonParts(const JsonPartsInput<Request> &input) {
+  using Outcome = lazycode::Result<JsonRequestParts, schema::AIError>;
+  const auto rendered =
+      endpoint::render(input.endpoint, endpoint::EndpointInput<Json, Request>{input.request, input.body});
+  if (!rendered) return Outcome::err(rendered.error());
+
+  std::map<std::string, endpoint::QueryValues> query;
+  if (input.request.http && input.request.http->query.has_value()) {
+    for (const auto &[key, value] : *input.request.http->query) query[key] = value;
+  }
+  const std::string url = endpoint::applyQuery(rendered.value(), query).toString();
+
+  const auto body =
+      bodyWithOverlay(input.body, input.request.http ? input.request.http->body : std::nullopt, input.encodeBody);
+  if (!body) return Outcome::err(body.error());
+
+  std::map<std::string, std::string> merged;
+  if (input.headers) merged = input.headers(input.request);
+  if (input.request.http && input.request.http->headers.has_value()) {
+    for (const auto &[key, value] : *input.request.http->headers) merged[key] = value;
+  }
+
+  auth::AuthInput authInput;
+  if (input.request.http) authInput.http = schema::HttpOptions(*input.request.http);
+  authInput.method = "POST";
+  authInput.url = url;
+  authInput.body = body.value().bodyText;
+  authInput.headers = Headers(std::move(merged));
+  const auto authorized = auth::toEffect(input.auth)(authInput);
+  if (!authorized) return Outcome::err(authorized.error());
+  return Outcome::ok(JsonRequestParts{url, body.value().jsonBody, body.value().bodyText, authorized.value()});
+}
 
 }  // namespace lazycode::ai::route::send

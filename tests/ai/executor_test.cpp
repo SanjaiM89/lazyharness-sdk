@@ -217,3 +217,51 @@ TEST_CASE("prepares a request body with an http overlay", "[executor]") {
   REQUIRE(!rejected);
   REQUIRE(ais::tag(rejected.error().reason) == "InvalidRequest");
 }
+
+namespace {
+using Json = lazycode::schema::Json;
+using Headers = lazycode::ai::Headers;
+struct FakeRequest {
+  std::optional<ais::RequestHttpOptions> http;
+};
+}  // namespace
+
+TEST_CASE("prepares a JSON request from endpoint, auth and http options", "[executor]") {
+  using lazycode::ai::route::auth::AuthInput;
+  using lazycode::ai::route::auth::AuthResult;
+  using lazycode::ai::route::auth::Definition;
+  using lazycode::ai::route::endpoint::Resolved;
+  using lazycode::ai::route::send::JsonPartsInput;
+  using lazycode::ai::route::send::jsonParts;
+
+  ais::RequestHttpOptions http;
+  http.query = std::map<std::string, std::string>{{"debug", "1"}};
+  http.headers = std::map<std::string, std::string>{{"x-app", "opencode"}};
+  http.body = Json{{"b", 2}};
+  FakeRequest request;
+  request.http = http;
+
+  Definition auth;
+  auth.apply = [](const AuthInput &input) {
+    Headers headers = input.headers;
+    headers.set("authorization", "Bearer secret");
+    return AuthResult::ok(std::move(headers));
+  };
+
+  JsonPartsInput<FakeRequest> input;
+  input.body = Json{{"a", 1}};
+  input.request = request;
+  input.endpoint = Resolved<Json, FakeRequest>{.baseURL = "https://api.test/v1/", .path = std::string("/chat")};
+  input.auth = auth;
+  input.encodeBody = [](const Json &value) { return value.dump(); };
+  input.headers = [](const FakeRequest &) { return std::map<std::string, std::string>{{"x-extra", "yes"}}; };
+
+  const auto parts = jsonParts(input);
+  REQUIRE(parts);
+  REQUIRE(parts.value().url == "https://api.test/v1/chat?debug=1");
+  REQUIRE(parts.value().jsonBody == Json{{"a", 1}, {"b", 2}});
+  REQUIRE(parts.value().bodyText == Json{{"a", 1}, {"b", 2}}.dump());
+  REQUIRE(parts.value().headers.get("authorization").value_or("") == "Bearer secret");
+  REQUIRE(parts.value().headers.get("x-app").value_or("") == "opencode");
+  REQUIRE(parts.value().headers.get("x-extra").value_or("") == "yes");
+}
