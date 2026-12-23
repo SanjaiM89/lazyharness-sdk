@@ -333,7 +333,7 @@ packages/ai/src/protocols/zai-chat.ts	TODO
 packages/ai/src/protocols/zai-images.ts	TODO		
 packages/ai/src/protocols/zai-messages.ts	TODO		
 packages/ai/src/provider-error.ts	DONE	src/ai/provider_error.hpp,src/ai/provider_error.cpp	
-packages/ai/src/provider-package.ts	TODO		
+packages/ai/src/provider-package.ts	DONE	src/ai/provider_package.hpp	type-only; generic parameter lists collapse to concrete types
 packages/ai/src/provider.ts	TODO		declaration, credential, base URL, binding and bundled-model selection in src/ai/provider.*; entrypoint and catalog facts pending
 packages/ai/src/providers/alibaba/chat.ts	TODO		
 packages/ai/src/providers/alibaba/embeddings.ts	TODO		
