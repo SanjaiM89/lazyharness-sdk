@@ -17,4 +17,15 @@ lazycode::Result<BodyOverlay, schema::AIError> bodyWithOverlay(
   return BodyOverlay{overlaid, encodeBody(overlaid)};
 }
 
+executor::HttpRequest jsonPost(const JsonRequestParts &parts) {
+  Headers headers = parts.headers;
+  headers.set("content-type", "application/json");
+  executor::HttpRequest request;
+  request.method = "POST";
+  request.url = parts.url;
+  request.headers = headers.toMap();
+  request.body = parts.bodyText;
+  return request;
+}
+
 }  // namespace lazycode::ai::route::send

@@ -7,6 +7,7 @@
 
 #include "ai/headers.hpp"
 #include "ai/route/auth.hpp"
+#include "ai/route/executor_service.hpp"
 #include "ai/route/endpoint.hpp"
 #include "ai/schema/errors.hpp"
 #include "schema/codec.hpp"
@@ -84,6 +85,20 @@ lazycode::Result<JsonRequestParts, schema::AIError> jsonParts(const JsonPartsInp
   const auto authorized = auth::toEffect(input.auth)(authInput);
   if (!authorized) return Outcome::err(authorized.error());
   return Outcome::ok(JsonRequestParts{url, body.value().jsonBody, body.value().bodyText, authorized.value()});
+}
+
+// The executable POST for prepared parts: JSON content type after the caller's
+// headers, and the body text. Upstream compresses gzip/zstd bodies when the
+// runtime has zlib; the port has no zlib dependency, so it sends plain JSON
+// like a runtime without it.
+executor::HttpRequest jsonPost(const JsonRequestParts &parts);
+
+// The full request preparation: parts, then the executable request.
+template <class Request>
+lazycode::Result<executor::HttpRequest, schema::AIError> prepareJson(const JsonPartsInput<Request> &input) {
+  const auto parts = jsonParts(input);
+  if (!parts) return lazycode::Result<executor::HttpRequest, schema::AIError>::err(parts.error());
+  return lazycode::Result<executor::HttpRequest, schema::AIError>::ok(jsonPost(parts.value()));
 }
 
 }  // namespace lazycode::ai::route::send

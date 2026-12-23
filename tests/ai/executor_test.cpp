@@ -296,3 +296,29 @@ TEST_CASE("applies tls and timeout to the executor context", "[executor]") {
   REQUIRE(!failed);
   REQUIRE(ais::tag(failed.error().reason) == "InvalidRequest");
 }
+
+TEST_CASE("prepares an executable JSON POST", "[executor]") {
+  using lazycode::ai::route::send::JsonPartsInput;
+  using lazycode::ai::route::send::prepareJson;
+  ais::RequestHttpOptions http;
+  http.headers = std::map<std::string, std::string>{{"content-type", "text/plain"}};
+  FakeRequest request;
+  request.http = http;
+  JsonPartsInput<FakeRequest> input;
+  input.body = Json{{"a", 1}};
+  input.request = request;
+  input.endpoint = lazycode::ai::route::endpoint::Resolved<Json, FakeRequest>{.baseURL = "https://api.test/v1/",
+                                                                            .path = std::string("/chat")};
+  input.auth = lazycode::ai::route::auth::Definition{
+      .apply = [](const lazycode::ai::route::auth::AuthInput &authInput) {
+        return lazycode::ai::route::auth::AuthResult::ok(authInput.headers);
+      }};
+  input.encodeBody = [](const Json &value) { return value.dump(); };
+
+  const auto prepared = prepareJson(input);
+  REQUIRE(prepared);
+  REQUIRE(prepared.value().method == "POST");
+  REQUIRE(prepared.value().url == "https://api.test/v1/chat");
+  REQUIRE(prepared.value().headers.at("content-type") == "application/json");
+  REQUIRE(prepared.value().body.value_or("") == Json{{"a", 1}}.dump());
+}
