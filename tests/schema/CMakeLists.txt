@@ -10,6 +10,7 @@ add_executable(schema_tests
   form_test.cpp
   go_refusal_test.cpp
   identifier_test.cpp
+  legacy_event_test.cpp
   mcp_test.cpp
   permission_v1_test.cpp
   model_test.cpp
@@ -26,10 +27,12 @@ add_executable(schema_tests
   session_v1_test.cpp
   tui_event_test.cpp
   token_usage_test.cpp
+  v1_isolation_test.cpp
   vcs_test.cpp
   workspace_id_test.cpp
   worktree_test.cpp
 )
 target_link_libraries(schema_tests PRIVATE Catch2::Catch2WithMain lazycode_schema)
+target_compile_definitions(schema_tests PRIVATE SCHEMA_SRC_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../src/schema")
 
 add_test(NAME schema_tests COMMAND schema_tests)

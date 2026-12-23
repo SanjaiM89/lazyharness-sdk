@@ -48,7 +48,7 @@ packages/schema/src/instruction.ts	DONE	src/schema/instruction.hpp,src/schema/in
 packages/schema/src/integration-id.ts	DONE	src/schema/integration_id.hpp	
 packages/schema/src/integration.ts	DONE	src/schema/integration.hpp,src/schema/integration.cpp	
 packages/schema/src/job.ts	DONE	src/schema/job.hpp,src/schema/job.cpp	
-packages/schema/src/legacy-event.ts	TODO		
+packages/schema/src/legacy-event.ts	DONE	src/schema/legacy_event.hpp	
 packages/schema/src/llm.ts	DONE	src/schema/llm.hpp,src/schema/llm.cpp	
 packages/schema/src/location-event.ts	DONE	src/schema/location_event.hpp,src/schema/location_event.cpp	
 packages/schema/src/location.ts	DONE	src/schema/location.hpp,src/schema/location.cpp	
@@ -92,7 +92,7 @@ packages/schema/src/session-revert.ts	DONE	src/schema/session_revert.hpp,src/sch
 packages/schema/src/session-stats.ts	DONE	src/schema/session_stats.hpp,src/schema/session_stats.cpp	
 packages/schema/src/session-status-event.ts	DONE	src/schema/session_status_event.hpp,src/schema/session_status_event.cpp	
 packages/schema/src/session-transfer.ts	DONE	src/schema/session_transfer.hpp,src/schema/session_transfer.cpp	
-packages/schema/src/session-v1.ts	TODO		
+packages/schema/src/session-v1.ts	DONE	src/schema/session_v1.hpp	
 packages/schema/src/session.ts	DONE	src/schema/session.hpp,src/schema/session.cpp	
 packages/schema/src/shell-persistent.ts	DONE	src/schema/shell_persistent.hpp,src/schema/shell_persistent.cpp	
 packages/schema/src/shell.ts	DONE	src/schema/shell.hpp,src/schema/shell.cpp	
@@ -104,7 +104,7 @@ packages/schema/src/tool.ts	TODO		partial: src/schema/tool.hpp,src/schema/tool.c
 packages/schema/src/tui-event.ts	DONE	src/schema/tui_event.hpp,src/schema/tui_event.cpp	
 packages/schema/src/usage-limits.ts	DONE	src/schema/usage_limits.hpp,src/schema/usage_limits.cpp	
 packages/schema/src/v1/filesystem.ts	DONE	src/schema/v1/filesystem.hpp,src/schema/v1/filesystem.cpp	
-packages/schema/src/v1/legacy-event.ts	TODO		
+packages/schema/src/v1/legacy-event.ts	DONE	src/schema/v1/legacy_event.hpp,src/schema/v1/legacy_event.cpp	
 packages/schema/src/v1/permission.ts	DONE	src/schema/v1/permission.hpp,src/schema/v1/permission.cpp	
 packages/schema/src/v1/session.ts	DONE	src/schema/v1/session.hpp,src/schema/v1/session.cpp	
 packages/schema/src/vcs-event.ts	DONE	src/schema/vcs_event.hpp,src/schema/vcs_event.cpp	
@@ -125,7 +125,7 @@ packages/schema/test/event-manifest.test.ts	TODO
 packages/schema/test/event.test.ts	DONE	tests/schema/event_test.cpp	
 packages/schema/test/go-refusal.test.ts	DONE	tests/schema/go_refusal_test.cpp	
 packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp	
-packages/schema/test/legacy-event.test.ts	TODO		
+packages/schema/test/legacy-event.test.ts	DONE	tests/schema/legacy_event_test.cpp	
 packages/schema/test/mcp.test.ts	DONE	tests/schema/mcp_test.cpp	
 packages/schema/test/model.test.ts	DONE	tests/schema/model_test.cpp	
 packages/schema/test/session-cursor.test.ts	DONE	tests/schema/session_test.cpp	
@@ -133,7 +133,7 @@ packages/schema/test/session-error.test.ts	DONE	tests/schema/session_error_test.
 packages/schema/test/session-legacy.test.ts	DONE	tests/schema/session_legacy_test.cpp	
 packages/schema/test/session-terminal.test.ts	DONE	tests/schema/session_event_test.cpp	
 packages/schema/test/token-usage.test.ts	DONE	tests/schema/token_usage_test.cpp	
-packages/schema/test/v1-isolation.test.ts	TODO		
+packages/schema/test/v1-isolation.test.ts	DONE	tests/schema/v1_isolation_test.cpp	
 packages/schema/test/vcs.test.ts	DONE	tests/schema/vcs_test.cpp	
 packages/schema/test/workspace-id.test.ts	DONE	tests/schema/workspace_id_test.cpp	
 packages/schema/test/worktree.test.ts	DONE	tests/schema/worktree_test.cpp	
