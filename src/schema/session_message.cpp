@@ -638,6 +638,17 @@ Json encodeMessage(const Message &value) {
 
 }  // namespace
 
+sm::CompactionReason Codec<sm::CompactionReason>::decode(const Json &value) {
+  const std::string text = Codec<std::string>::decode(value);
+  if (text == "auto") return sm::CompactionReason::auto_;
+  if (text == "manual") return sm::CompactionReason::manual;
+  detail::mismatch("a compaction reason", value);
+}
+
+Json Codec<sm::CompactionReason>::encode(sm::CompactionReason value) {
+  return std::string(sm::toString(value));
+}
+
 sm::ToolState Codec<sm::ToolState>::decode(const Json &value) { return decodeToolState(value); }
 
 Json Codec<sm::ToolState>::encode(const sm::ToolState &value) { return encodeToolState(value); }

@@ -1,6 +1,17 @@
 #include "schema/tui_event.hpp"
 
 namespace lazycode::schema::tui_event {
+
+std::string_view toString(ToastVariant value) {
+  switch (value) {
+    case ToastVariant::info: return "info";
+    case ToastVariant::success: return "success";
+    case ToastVariant::warning: return "warning";
+    case ToastVariant::error: return "error";
+  }
+  return "info";
+}
+
 namespace {
 
 event::Field toastDuration() {
@@ -41,7 +52,7 @@ const event::Definition &ToastShow() {
   static const event::Definition definition = event::ephemeral(event::Input{
       .type = "tui.toast.show",
       .schema = {event::optionalField<std::string>("title"), event::field<std::string>("message"),
-                 event::field<std::string>("variant"), toastDuration()},
+                 event::field<ToastVariant>("variant"), toastDuration()},
   });
   return definition;
 }
@@ -63,3 +74,20 @@ const std::vector<event::Definition> &Definitions() {
 }  // namespace events
 
 }  // namespace lazycode::schema::tui_event
+
+namespace lazycode::schema {
+
+tui_event::ToastVariant Codec<tui_event::ToastVariant>::decode(const Json &value) {
+  const std::string text = Codec<std::string>::decode(value);
+  if (text == "info") return tui_event::ToastVariant::info;
+  if (text == "success") return tui_event::ToastVariant::success;
+  if (text == "warning") return tui_event::ToastVariant::warning;
+  if (text == "error") return tui_event::ToastVariant::error;
+  detail::mismatch("a toast variant", value);
+}
+
+Json Codec<tui_event::ToastVariant>::encode(tui_event::ToastVariant value) {
+  return std::string(tui_event::toString(value));
+}
+
+}  // namespace lazycode::schema

@@ -68,6 +68,7 @@ add_library(lazycode_schema STATIC
   rpc.cpp
   server_event.cpp
   session_error.cpp
+  session_event.cpp
   session_fork.cpp
   session_id.cpp
   session_inbox.cpp
@@ -76,6 +77,7 @@ add_library(lazycode_schema STATIC
   session_stats.cpp
   session_status_event.cpp
   session_asset.cpp
+  session.cpp
   shell.cpp
   shell_persistent.cpp
   skill.cpp

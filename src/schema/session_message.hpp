@@ -313,6 +313,12 @@ using MediaInfo = std::variant<AgentSelected, ModelSelected, LocationSwitched, M
 namespace lazycode::schema {
 
 template <>
+struct Codec<session_message::CompactionReason> {
+  static session_message::CompactionReason decode(const Json &value);
+  static Json encode(session_message::CompactionReason value);
+};
+
+template <>
 struct Codec<session_message::ToolState> {
   static session_message::ToolState decode(const Json &value);
   static Json encode(const session_message::ToolState &value);

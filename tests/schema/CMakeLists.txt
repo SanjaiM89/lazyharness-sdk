@@ -10,8 +10,13 @@ add_executable(schema_tests
   identifier_test.cpp
   mcp_test.cpp
   model_test.cpp
+  session_asset_test.cpp
   session_error_test.cpp
+  session_event_test.cpp
+  session_inbox_test.cpp
   session_message_test.cpp
+  session_test.cpp
+  tui_event_test.cpp
   token_usage_test.cpp
   vcs_test.cpp
   workspace_id_test.cpp

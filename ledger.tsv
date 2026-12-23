@@ -81,7 +81,7 @@ packages/schema/src/server-event.ts	DONE	src/schema/server_event.hpp,src/schema/
 packages/schema/src/session-asset.ts	DONE	src/schema/session_asset.hpp,src/schema/session_asset.cpp	
 packages/schema/src/session-context-usage.ts	TODO		
 packages/schema/src/session-error.ts	DONE	src/schema/session_error.hpp,src/schema/session_error.cpp	
-packages/schema/src/session-event.ts	TODO		
+packages/schema/src/session-event.ts	DONE	src/schema/session_event.hpp,src/schema/session_event.cpp	
 packages/schema/src/session-fork.ts	DONE	src/schema/session_fork.hpp,src/schema/session_fork.cpp	
 packages/schema/src/session-id.ts	DONE	src/schema/session_id.hpp,src/schema/session_id.cpp	
 packages/schema/src/session-inbox.ts	DONE	src/schema/session_inbox.hpp,src/schema/session_inbox.cpp	
@@ -93,7 +93,7 @@ packages/schema/src/session-stats.ts	DONE	src/schema/session_stats.hpp,src/schem
 packages/schema/src/session-status-event.ts	DONE	src/schema/session_status_event.hpp,src/schema/session_status_event.cpp	
 packages/schema/src/session-transfer.ts	TODO		
 packages/schema/src/session-v1.ts	TODO		
-packages/schema/src/session.ts	TODO		
+packages/schema/src/session.ts	DONE	src/schema/session.hpp,src/schema/session.cpp	
 packages/schema/src/shell-persistent.ts	DONE	src/schema/shell_persistent.hpp,src/schema/shell_persistent.cpp	
 packages/schema/src/shell.ts	DONE	src/schema/shell.hpp,src/schema/shell.cpp	
 packages/schema/src/skill.ts	DONE	src/schema/skill.hpp,src/schema/skill.cpp	
@@ -128,10 +128,10 @@ packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp
 packages/schema/test/legacy-event.test.ts	TODO		
 packages/schema/test/mcp.test.ts	DONE	tests/schema/mcp_test.cpp	
 packages/schema/test/model.test.ts	DONE	tests/schema/model_test.cpp	
-packages/schema/test/session-cursor.test.ts	TODO		
+packages/schema/test/session-cursor.test.ts	DONE	tests/schema/session_test.cpp	
 packages/schema/test/session-error.test.ts	DONE	tests/schema/session_error_test.cpp	
 packages/schema/test/session-legacy.test.ts	TODO		
-packages/schema/test/session-terminal.test.ts	TODO		
+packages/schema/test/session-terminal.test.ts	DONE	tests/schema/session_event_test.cpp	
 packages/schema/test/token-usage.test.ts	DONE	tests/schema/token_usage_test.cpp	
 packages/schema/test/v1-isolation.test.ts	TODO		
 packages/schema/test/vcs.test.ts	DONE	tests/schema/vcs_test.cpp	
