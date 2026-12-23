@@ -5,6 +5,8 @@ add_library(lazycode_protocol STATIC
   client.cpp
   errors.cpp
   simulation.cpp
+  simulation/terminal.cpp
+  simulation/image.cpp
   openapi.cpp
   groups/agent.cpp
   groups/artifact.cpp

@@ -190,3 +190,58 @@ TEST_CASE("frontend requests dispatch on their method", "[protocol-simulation]")
   REQUIRE_THROWS(frontend::decodeRequest(Json{{"jsonrpc", "2.0"}, {"method", "ui.unknown"}}));
   REQUIRE_THROWS(frontend::decodeRequest(Json{{"jsonrpc", "2.0"}, {"method", "ui.press"}}));
 }
+
+TEST_CASE("backend tool registrations validate their exposed names", "[protocol-simulation]") {
+  backend::ToolRegistration tool;
+  tool.name = "read";
+  tool.description = "Read a file";
+  tool.inputSchema = {{"type", "object"}};
+  REQUIRE(backend::exposedToolName(tool) == "read");
+  tool.options = backend::ToolRegistration::Options{"fs.ops", std::nullopt};
+  REQUIRE(backend::exposedToolName(tool) == "fs_ops_read");
+
+  const Json encoded = encode(tool);
+  REQUIRE(decode<backend::ToolRegistration>(encoded).value() == tool);
+
+  Json unsafe = encoded;
+  unsafe["name"] = "9bad";
+  REQUIRE(!decode<backend::ToolRegistration>(unsafe));
+
+  Json badNamespace = encoded;
+  badNamespace["options"]["namespace"] = "good.9bad";
+  REQUIRE(!decode<backend::ToolRegistration>(badNamespace));
+
+  REQUIRE(decode<backend::ToolAttachParams>(Json{{"tools", Json::array({encoded})}}));
+  REQUIRE(!decode<backend::ToolAttachParams>(Json{{"tools", Json::array({encoded, encoded})}}));
+}
+
+
+TEST_CASE("backend finish reasons default to stop", "[protocol-simulation]") {
+  const auto params = decode<backend::FinishParams>(Json{{"id", "x"}});
+  REQUIRE(params);
+  REQUIRE(params->reason == backend::FinishReason::stop);
+  REQUIRE(encode(*params) == Json{{"id", "x"}, {"reason", "stop"}});
+  REQUIRE(!decode<backend::FinishParams>(Json{{"id", "x"}, {"reason", "sideways"}}));
+}
+
+TEST_CASE("backend requests and notifications dispatch on their method", "[protocol-simulation]") {
+  const backend::Request chunk = backend::decodeRequest(
+      Json{{"jsonrpc", "2.0"},
+           {"id", 1},
+           {"method", "llm.chunk"},
+           {"params", Json{{"id", "x"}, {"items", Json::array({Json{{"type", "textDelta"}, {"text", "hi"}}})}}}});
+  REQUIRE(chunk.method == "llm.chunk");
+  REQUIRE(chunk.params ==
+          Json{{"id", "x"}, {"items", Json::array({Json{{"type", "textDelta"}, {"text", "hi"}}})}});
+  REQUIRE_THROWS(backend::decodeRequest(
+      Json{{"jsonrpc", "2.0"},
+           {"method", "tool.attach"},
+           {"params", Json{{"tools", Json::array({Json{{"name", "9bad"},
+                                                     {"description", "d"},
+                                                     {"inputSchema", Json::object()}}})}}}}));
+
+  const backend::Notification notification = backend::decodeNotification(
+      Json{{"jsonrpc", "2.0"}, {"method", "tool.cancel"}, {"params", Json{{"id", "t1"}, {"reason", "interrupted"}}}});
+  REQUIRE(notification.method == "tool.cancel");
+  REQUIRE_THROWS(backend::decodeNotification(Json{{"jsonrpc", "2.0"}, {"method", "nope"}}));
+}

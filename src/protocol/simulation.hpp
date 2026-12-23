@@ -345,6 +345,263 @@ Request decodeRequest(const Json &value);
 
 }  // namespace frontend
 
+// The backend (model server) protocol: an LLM or tool host that answers the
+// frontend's calls.
+namespace backend {
+
+using Capability = handshake::Capability;
+const std::vector<Capability> &capabilities();
+
+// One streamed item of an LLM response, tagged by `type`.
+struct TextDelta {
+  std::string text;
+  bool operator==(const TextDelta &) const = default;
+};
+struct ReasoningDelta {
+  std::string text;
+  bool operator==(const ReasoningDelta &) const = default;
+};
+struct ToolInputStart {
+  double index = 0;
+  std::string id;
+  std::string name;
+  bool operator==(const ToolInputStart &) const = default;
+};
+struct ToolInputDelta {
+  double index = 0;
+  std::string text;
+  bool operator==(const ToolInputDelta &) const = default;
+};
+struct ToolCallItem {
+  double index = 0;
+  std::string id;
+  std::string name;
+  Json input;
+  bool operator==(const ToolCallItem &) const = default;
+};
+struct RawItem {
+  Json chunk;
+  bool operator==(const RawItem &) const = default;
+};
+using Item = std::variant<TextDelta, ReasoningDelta, ToolInputStart, ToolInputDelta, ToolCallItem, RawItem>;
+
+enum class FinishReason { stop, toolCalls, length, contentFilter };
+std::string_view toString(FinishReason reason);
+std::optional<FinishReason> finishReasonFromString(std::string_view value);
+
+// One content block of a tool's output, tagged by `type`.
+struct TextContent {
+  std::string text;
+  bool operator==(const TextContent &) const = default;
+};
+struct FileContent {
+  std::string data;
+  std::string mime;
+  std::optional<std::string> name;
+  bool operator==(const FileContent &) const = default;
+};
+using ToolContent = std::variant<TextContent, FileContent>;
+
+struct ToolRegistration {
+  struct Options {
+    std::optional<std::string> namespace_;
+    std::optional<bool> codemode;
+
+    bool operator==(const Options &) const = default;
+  };
+
+  std::string name;
+  std::string description;
+  std::map<std::string, Json> inputSchema;
+  std::optional<std::map<std::string, Json>> outputSchema;
+  std::optional<std::string> permission;
+  std::optional<Options> options;
+
+  bool operator==(const ToolRegistration &) const = default;
+};
+
+// The name the provider sees: the namespace's segments joined with `_`,
+// then the tool name.
+std::string exposedToolName(const ToolRegistration &registration);
+
+struct ToolAttachParams {
+  std::vector<ToolRegistration> tools;
+
+  bool operator==(const ToolAttachParams &) const = default;
+};
+
+// Free-form progress a tool reports; keys are the tool's own.
+using ToolProgress = std::map<std::string, Json>;
+
+struct ToolOutput {
+  Json structured;
+  std::vector<ToolContent> content;
+
+  bool operator==(const ToolOutput &) const = default;
+};
+
+struct ToolUpdateParams {
+  std::string id;
+  int sequence = 0;
+  ToolProgress update;
+
+  bool operator==(const ToolUpdateParams &) const = default;
+};
+
+struct ToolFinishParams {
+  std::string id;
+  ToolOutput output;
+
+  bool operator==(const ToolFinishParams &) const = default;
+};
+
+struct ToolFailParams {
+  std::string id;
+  std::string message;
+
+  bool operator==(const ToolFailParams &) const = default;
+};
+
+struct ToolInvocation {
+  struct Context {
+    std::string sessionID;
+    std::string agent;
+    std::string messageID;
+    std::string id;
+
+    bool operator==(const Context &) const = default;
+  };
+
+  std::string id;
+  std::string name;
+  Json input;
+  Context context;
+
+  bool operator==(const ToolInvocation &) const = default;
+};
+
+struct ToolCancellation {
+  std::string id;
+  std::string reason = "interrupted";
+
+  bool operator==(const ToolCancellation &) const = default;
+};
+
+// Acknowledgements: the wire literals are always true.
+struct Attached {
+  bool attached = true;
+  bool operator==(const Attached &) const = default;
+};
+struct Ok {
+  bool ok = true;
+  bool operator==(const Ok &) const = default;
+};
+
+struct ChunkParams {
+  std::string id;
+  std::vector<Item> items;
+
+  bool operator==(const ChunkParams &) const = default;
+};
+
+struct FinishParams {
+  std::string id;
+  FinishReason reason = FinishReason::stop;
+
+  bool operator==(const FinishParams &) const = default;
+};
+
+struct FinishPayload {
+  std::string id;
+  std::optional<FinishReason> reason;
+
+  bool operator==(const FinishPayload &) const = default;
+};
+
+struct DisconnectParams {
+  std::string id;
+
+  bool operator==(const DisconnectParams &) const = default;
+};
+
+// A decoded backend request: the method and its validated params.
+struct Request {
+  std::optional<Id> id;
+  std::string method;
+  std::optional<Json> params;
+
+  bool operator==(const Request &) const = default;
+};
+
+// Decode a backend request, validating the method and its params.
+Request decodeRequest(const Json &value);
+
+struct ProviderInvocation {
+  std::string id;
+  std::string url;
+  Json body;
+
+  bool operator==(const ProviderInvocation &) const = default;
+};
+
+struct Pending {
+  std::vector<ProviderInvocation> invocations;
+
+  bool operator==(const Pending &) const = default;
+};
+
+struct NetworkLogEntry {
+  double time = 0;
+  std::string method;
+  std::string url;
+  bool matched = false;
+
+  bool operator==(const NetworkLogEntry &) const = default;
+};
+
+// A notification the backend sends: llm.request, tool.invocation or
+// tool.cancel.
+struct Notification {
+  std::string method;
+  Json params;
+
+  bool operator==(const Notification &) const = default;
+};
+
+// Decode a backend notification.
+Notification decodeNotification(const Json &value);
+
+}  // namespace backend
+
+// The error every simulation RPC fails with.
+struct SimulationRequestError {
+  std::string method;
+  double code = 0;
+  std::string message;
+  std::optional<Json> data;
+
+  bool operator==(const SimulationRequestError &) const = default;
+};
+
+// One simulation RPC: a method tag with its payload and success schemas,
+// identified by name.
+struct Rpc {
+  std::string tag;
+  std::optional<std::string> payload;
+  std::optional<std::string> success;
+
+  bool operator==(const Rpc &) const = default;
+};
+
+// RpcGroup analogue: the RPCs one endpoint role serves.
+using RpcGroup = std::vector<Rpc>;
+
+// The core frontend RPCs. A client merges the group of the surface it drives.
+const RpcGroup &uiRpcs();
+
+// The backend RPCs.
+const RpcGroup &backendRpcs();
+
 }  // namespace lazycode::protocol::simulation
 
 namespace lazycode::schema {
@@ -468,6 +725,127 @@ template <>
 struct Codec<lazycode::protocol::simulation::frontend::ResizeParams> {
   static lazycode::protocol::simulation::frontend::ResizeParams decode(const Json &value);
   static Json encode(const lazycode::protocol::simulation::frontend::ResizeParams &value);
+};
+
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::Item> {
+  static lazycode::protocol::simulation::backend::Item decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::Item &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolContent> {
+  static lazycode::protocol::simulation::backend::ToolContent decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolContent &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolRegistration> {
+  static lazycode::protocol::simulation::backend::ToolRegistration decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolRegistration &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolAttachParams> {
+  static lazycode::protocol::simulation::backend::ToolAttachParams decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolAttachParams &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolOutput> {
+  static lazycode::protocol::simulation::backend::ToolOutput decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolOutput &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolUpdateParams> {
+  static lazycode::protocol::simulation::backend::ToolUpdateParams decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolUpdateParams &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolFinishParams> {
+  static lazycode::protocol::simulation::backend::ToolFinishParams decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolFinishParams &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolFailParams> {
+  static lazycode::protocol::simulation::backend::ToolFailParams decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolFailParams &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolInvocation> {
+  static lazycode::protocol::simulation::backend::ToolInvocation decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolInvocation &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ToolCancellation> {
+  static lazycode::protocol::simulation::backend::ToolCancellation decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ToolCancellation &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::Attached> {
+  static lazycode::protocol::simulation::backend::Attached decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::Attached &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::Ok> {
+  static lazycode::protocol::simulation::backend::Ok decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::Ok &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ChunkParams> {
+  static lazycode::protocol::simulation::backend::ChunkParams decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ChunkParams &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::FinishParams> {
+  static lazycode::protocol::simulation::backend::FinishParams decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::FinishParams &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::FinishPayload> {
+  static lazycode::protocol::simulation::backend::FinishPayload decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::FinishPayload &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::DisconnectParams> {
+  static lazycode::protocol::simulation::backend::DisconnectParams decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::DisconnectParams &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::ProviderInvocation> {
+  static lazycode::protocol::simulation::backend::ProviderInvocation decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::ProviderInvocation &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::Pending> {
+  static lazycode::protocol::simulation::backend::Pending decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::Pending &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::NetworkLogEntry> {
+  static lazycode::protocol::simulation::backend::NetworkLogEntry decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::NetworkLogEntry &value);
+};
+
+template <>
+struct Codec<lazycode::protocol::simulation::backend::Notification> {
+  static lazycode::protocol::simulation::backend::Notification decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::backend::Notification &value);
 };
 
 }  // namespace lazycode::schema

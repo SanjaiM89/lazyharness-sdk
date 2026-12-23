@@ -1,6 +1,7 @@
 #include "protocol/simulation.hpp"
 
 #include <algorithm>
+#include <regex>
 #include <set>
 #include <string>
 #include <utility>
@@ -646,3 +647,499 @@ Json Codec<ResizeParams>::encode(const ResizeParams &value) {
 }
 
 }  // namespace lazycode::schema
+
+namespace lazycode::protocol::simulation {
+
+namespace backend {
+
+namespace {
+
+const std::regex &providerSafeName() {
+  static const std::regex pattern(R"(^[A-Za-z][A-Za-z0-9_-]{0,63}$)");
+  return pattern;
+}
+
+const std::vector<std::string> &namespaceSegments(const std::string &value) {
+  static thread_local std::vector<std::string> segments;
+  segments.clear();
+  size_t start = 0;
+  while (true) {
+    const size_t dot = value.find('.', start);
+    segments.push_back(value.substr(start, dot == std::string::npos ? std::string::npos : dot - start));
+    if (dot == std::string::npos) break;
+    start = dot + 1;
+  }
+  return segments;
+}
+
+}  // namespace
+
+const std::vector<Capability> &capabilities() {
+  static const std::vector<Capability> value = {
+      "llm.attach",          "llm.chunk",         "llm.finish",     "llm.disconnect", "llm.pending",
+      "llm.request",         "llm.tool-input-delta", "tool.attach", "tool.update",   "tool.finish",
+      "tool.fail",           "tool.invocation",   "tool.cancel",
+  };
+  return value;
+}
+
+std::string_view toString(FinishReason reason) {
+  switch (reason) {
+    case FinishReason::stop: return "stop";
+    case FinishReason::toolCalls: return "tool-calls";
+    case FinishReason::length: return "length";
+    case FinishReason::contentFilter: return "content-filter";
+  }
+  return "stop";
+}
+
+std::optional<FinishReason> finishReasonFromString(std::string_view value) {
+  if (value == "stop") return FinishReason::stop;
+  if (value == "tool-calls") return FinishReason::toolCalls;
+  if (value == "length") return FinishReason::length;
+  if (value == "content-filter") return FinishReason::contentFilter;
+  return std::nullopt;
+}
+
+std::string exposedToolName(const ToolRegistration &registration) {
+  if (!registration.options || !registration.options->namespace_) return registration.name;
+  std::string prefix = *registration.options->namespace_;
+  size_t start = 0;
+  while (true) {
+    const size_t dot = prefix.find('.', start);
+    if (dot == std::string::npos) break;
+    prefix.replace(dot, 1, "_");
+    start = dot + 1;
+  }
+  return prefix + "_" + registration.name;
+}
+
+Request decodeRequest(const Json &value) {
+  lazycode::schema::ObjectDecoder fields(value);
+  const std::string version = fields.required<std::string>("jsonrpc");
+  if (version != "2.0") fields.fail("jsonrpc", "expected 2.0");
+  Request out;
+  if (fields.has("id")) {
+    const Json id = fields.value()["id"];
+    if (!json_rpc::isValidId(id)) fields.fail("id", "expected a string, number or null");
+    out.id = id;
+  }
+  out.method = fields.required<std::string>("method");
+  const auto validate = [&fields]<class T>() -> Json {
+    if (!fields.has("params")) fields.fail("params", "missing required property");
+    return lazycode::schema::encodeValue(lazycode::schema::decodeValue<T>(fields.value()["params"]));
+  };
+  if (out.method == "simulation.handshake") out.params = validate.template operator()<handshake::Params>();
+  else if (out.method == "llm.chunk") out.params = validate.template operator()<ChunkParams>();
+  else if (out.method == "llm.finish") out.params = validate.template operator()<FinishParams>();
+  else if (out.method == "llm.disconnect") out.params = validate.template operator()<DisconnectParams>();
+  else if (out.method == "tool.attach") out.params = validate.template operator()<ToolAttachParams>();
+  else if (out.method == "tool.update") out.params = validate.template operator()<ToolUpdateParams>();
+  else if (out.method == "tool.finish") out.params = validate.template operator()<ToolFinishParams>();
+  else if (out.method == "tool.fail") out.params = validate.template operator()<ToolFailParams>();
+  else if (out.method != "llm.attach" && out.method != "llm.pending") fields.fail("method", "unknown backend method");
+  return out;
+}
+
+Notification decodeNotification(const Json &value) {
+  lazycode::schema::ObjectDecoder fields(value);
+  const std::string version = fields.required<std::string>("jsonrpc");
+  if (version != "2.0") fields.fail("jsonrpc", "expected 2.0");
+  Notification out;
+  out.method = fields.required<std::string>("method");
+  if (out.method == "llm.request") out.params = lazycode::schema::encodeValue(lazycode::schema::decodeValue<ProviderInvocation>(fields.value()["params"]));
+  else if (out.method == "tool.invocation") out.params = lazycode::schema::encodeValue(lazycode::schema::decodeValue<ToolInvocation>(fields.value()["params"]));
+  else if (out.method == "tool.cancel") out.params = lazycode::schema::encodeValue(lazycode::schema::decodeValue<ToolCancellation>(fields.value()["params"]));
+  else fields.fail("method", "unknown backend notification");
+  return out;
+}
+
+}  // namespace backend
+
+}  // namespace lazycode::protocol::simulation
+
+namespace lazycode::schema {
+
+using namespace lazycode::protocol::simulation::backend;
+
+Item Codec<Item>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  const std::string type = fields.required<std::string>("type");
+  if (type == "textDelta") return TextDelta{fields.required<std::string>("text")};
+  if (type == "reasoningDelta") return ReasoningDelta{fields.required<std::string>("text")};
+  if (type == "toolInputStart") {
+    return ToolInputStart{fields.required<double>("index"), fields.required<std::string>("id"),
+                          fields.required<std::string>("name")};
+  }
+  if (type == "toolInputDelta") return ToolInputDelta{fields.required<double>("index"), fields.required<std::string>("text")};
+  if (type == "toolCall") {
+    return ToolCallItem{fields.required<double>("index"), fields.required<std::string>("id"),
+                        fields.required<std::string>("name"), fields.required<Json>("input")};
+  }
+  if (type == "raw") return RawItem{fields.required<Json>("chunk")};
+  fields.fail("type", "unknown item type");
+}
+
+Json Codec<Item>::encode(const Item &value) {
+  return std::visit(
+      [](const auto &item) -> Json {
+        using T = std::decay_t<decltype(item)>;
+        if constexpr (std::is_same_v<T, TextDelta>) return Json{{"type", "textDelta"}, {"text", item.text}};
+        else if constexpr (std::is_same_v<T, ReasoningDelta>) return Json{{"type", "reasoningDelta"}, {"text", item.text}};
+        else if constexpr (std::is_same_v<T, ToolInputStart>)
+          return Json{{"type", "toolInputStart"}, {"index", item.index}, {"id", item.id}, {"name", item.name}};
+        else if constexpr (std::is_same_v<T, ToolInputDelta>)
+          return Json{{"type", "toolInputDelta"}, {"index", item.index}, {"text", item.text}};
+        else if constexpr (std::is_same_v<T, ToolCallItem>)
+          return Json{{"type", "toolCall"}, {"index", item.index}, {"id", item.id}, {"name", item.name}, {"input", item.input}};
+        else return Json{{"type", "raw"}, {"chunk", item.chunk}};
+      },
+      value);
+}
+
+ToolContent Codec<ToolContent>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  const std::string type = fields.required<std::string>("type");
+  if (type == "text") return TextContent{fields.required<std::string>("text")};
+  if (type == "file") {
+    FileContent out;
+    out.data = fields.required<std::string>("data");
+    out.mime = fields.required<std::string>("mime");
+    if (out.mime.empty()) fields.fail("mime", "expected a non-empty string");
+    out.name = fields.optional<std::string>("name");
+    return out;
+  }
+  fields.fail("type", "expected text or file");
+}
+
+Json Codec<ToolContent>::encode(const ToolContent &value) {
+  return std::visit(
+      [](const auto &item) -> Json {
+        using T = std::decay_t<decltype(item)>;
+        if constexpr (std::is_same_v<T, TextContent>) {
+          return Json{{"type", "text"}, {"text", item.text}};
+        } else {
+          Json out = Json{{"type", "file"}, {"data", item.data}, {"mime", item.mime}};
+          put(out, "name", item.name);
+          return out;
+        }
+      },
+      value);
+}
+
+ToolRegistration Codec<ToolRegistration>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  ToolRegistration out;
+  out.name = fields.required<std::string>("name");
+  if (out.name.empty()) fields.fail("name", "expected a non-empty string");
+  if (!std::regex_match(out.name, lazycode::protocol::simulation::backend::providerSafeName()))
+    fields.fail("name", "simulated tool names must be provider-safe");
+  out.description = fields.required<std::string>("description");
+  out.inputSchema = fields.required<std::map<std::string, Json>>("inputSchema");
+  out.outputSchema = fields.optional<std::map<std::string, Json>>("outputSchema");
+  out.permission = fields.optional<std::string>("permission");
+  if (out.permission && out.permission->empty()) fields.fail("permission", "expected a non-empty string");
+  if (fields.has("options")) {
+    ObjectDecoder options(fields.value()["options"], "options");
+    ToolRegistration::Options decoded;
+    decoded.namespace_ = options.optional<std::string>("namespace");
+    if (decoded.namespace_) {
+      if (decoded.namespace_->empty()) options.fail("namespace", "expected a non-empty string");
+      for (const std::string &segment : lazycode::protocol::simulation::backend::namespaceSegments(*decoded.namespace_)) {
+        if (!std::regex_match(segment, lazycode::protocol::simulation::backend::providerSafeName()))
+          options.fail("namespace", "simulated tool namespaces must contain provider-safe segments");
+      }
+    }
+    decoded.codemode = options.optional<bool>("codemode");
+    out.options = decoded;
+  }
+  return out;
+}
+
+Json Codec<ToolRegistration>::encode(const ToolRegistration &value) {
+  Json out = Json::object();
+  out["name"] = value.name;
+  out["description"] = value.description;
+  out["inputSchema"] = value.inputSchema;
+  put(out, "outputSchema", value.outputSchema);
+  put(out, "permission", value.permission);
+  if (value.options) {
+    Json options = Json::object();
+    put(options, "namespace", value.options->namespace_);
+    put(options, "codemode", value.options->codemode);
+    out["options"] = std::move(options);
+  }
+  return out;
+}
+
+ToolAttachParams Codec<ToolAttachParams>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  ToolAttachParams out;
+  out.tools = fields.required<std::vector<ToolRegistration>>("tools");
+  std::vector<std::string> names;
+  for (const ToolRegistration &tool : out.tools) names.push_back(exposedToolName(tool));
+  for (const std::string &name : names) {
+    if (!std::regex_match(name, lazycode::protocol::simulation::backend::providerSafeName()))
+      fields.fail("tools", "simulated tool names including namespaces must be provider-safe");
+  }
+  if (std::set<std::string>(names.begin(), names.end()).size() != names.size())
+    fields.fail("tools", "simulated tool registrations must have unique exposed names");
+  for (const ToolRegistration &tool : out.tools) {
+    if (tool.name == "execute" && (!tool.options || !tool.options->namespace_) && tool.options &&
+        tool.options->codemode && !*tool.options->codemode)
+      fields.fail("tools", "direct simulated tool name \"execute\" is reserved");
+  }
+  return out;
+}
+
+Json Codec<ToolAttachParams>::encode(const ToolAttachParams &value) {
+  Json tools = Json::array();
+  for (const ToolRegistration &tool : value.tools) tools.push_back(encodeValue(tool));
+  return Json{{"tools", std::move(tools)}};
+}
+
+ToolOutput Codec<ToolOutput>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  ToolOutput out;
+  out.structured = fields.required<Json>("structured");
+  out.content = fields.required<std::vector<ToolContent>>("content");
+  return out;
+}
+
+Json Codec<ToolOutput>::encode(const ToolOutput &value) {
+  Json content = Json::array();
+  for (const ToolContent &item : value.content) content.push_back(encodeValue(item));
+  return Json{{"structured", value.structured}, {"content", std::move(content)}};
+}
+
+ToolUpdateParams Codec<ToolUpdateParams>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  ToolUpdateParams out;
+  out.id = fields.required<std::string>("id");
+  out.sequence = fields.required<int>("sequence");
+  if (out.sequence < 0) fields.fail("sequence", "expected a non-negative integer");
+  out.update = fields.required<ToolProgress>("update");
+  return out;
+}
+
+Json Codec<ToolUpdateParams>::encode(const ToolUpdateParams &value) {
+  return Json{{"id", value.id}, {"sequence", value.sequence}, {"update", value.update}};
+}
+
+ToolFinishParams Codec<ToolFinishParams>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  return ToolFinishParams{fields.required<std::string>("id"), fields.required<ToolOutput>("output")};
+}
+
+Json Codec<ToolFinishParams>::encode(const ToolFinishParams &value) {
+  return Json{{"id", value.id}, {"output", encodeValue(value.output)}};
+}
+
+ToolFailParams Codec<ToolFailParams>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  return ToolFailParams{fields.required<std::string>("id"), fields.required<std::string>("message")};
+}
+
+Json Codec<ToolFailParams>::encode(const ToolFailParams &value) {
+  return Json{{"id", value.id}, {"message", value.message}};
+}
+
+ToolInvocation Codec<ToolInvocation>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  ToolInvocation out;
+  out.id = fields.required<std::string>("id");
+  out.name = fields.required<std::string>("name");
+  out.input = fields.required<Json>("input");
+  if (!fields.has("context")) fields.fail("context", "missing required property");
+  ObjectDecoder context(fields.value()["context"], "context");
+  out.context.sessionID = context.required<std::string>("sessionID");
+  out.context.agent = context.required<std::string>("agent");
+  out.context.messageID = context.required<std::string>("messageID");
+  out.context.id = context.required<std::string>("id");
+  return out;
+}
+
+Json Codec<ToolInvocation>::encode(const ToolInvocation &value) {
+  return Json{{"id", value.id},
+              {"name", value.name},
+              {"input", value.input},
+              {"context", Json{{"sessionID", value.context.sessionID},
+                               {"agent", value.context.agent},
+                               {"messageID", value.context.messageID},
+                               {"id", value.context.id}}}};
+}
+
+ToolCancellation Codec<ToolCancellation>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  const std::string id = fields.required<std::string>("id");
+  const std::string reason = fields.required<std::string>("reason");
+  if (reason != "interrupted") fields.fail("reason", "expected interrupted");
+  return ToolCancellation{id, reason};
+}
+
+Json Codec<ToolCancellation>::encode(const ToolCancellation &value) {
+  return Json{{"id", value.id}, {"reason", value.reason}};
+}
+
+Attached Codec<Attached>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  if (!fields.required<bool>("attached")) fields.fail("attached", "expected true");
+  return Attached{};
+}
+
+Json Codec<Attached>::encode(const Attached &) { return Json{{"attached", true}}; }
+
+Ok Codec<Ok>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  if (!fields.required<bool>("ok")) fields.fail("ok", "expected true");
+  return Ok{};
+}
+
+Json Codec<Ok>::encode(const Ok &) { return Json{{"ok", true}}; }
+
+ChunkParams Codec<ChunkParams>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  return ChunkParams{fields.required<std::string>("id"), fields.required<std::vector<Item>>("items")};
+}
+
+Json Codec<ChunkParams>::encode(const ChunkParams &value) {
+  Json items = Json::array();
+  for (const Item &item : value.items) items.push_back(encodeValue(item));
+  return Json{{"id", value.id}, {"items", std::move(items)}};
+}
+
+FinishParams Codec<FinishParams>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  FinishParams out;
+  out.id = fields.required<std::string>("id");
+  if (fields.has("reason")) {
+    const std::string reason = fields.required<std::string>("reason");
+    const auto parsed = lazycode::protocol::simulation::backend::finishReasonFromString(reason);
+    if (!parsed) fields.fail("reason", "expected stop, tool-calls, length or content-filter");
+    out.reason = *parsed;
+  }
+  return out;
+}
+
+Json Codec<FinishParams>::encode(const FinishParams &value) {
+  return Json{{"id", value.id},
+              {"reason", std::string(lazycode::protocol::simulation::backend::toString(value.reason))}};
+}
+
+FinishPayload Codec<FinishPayload>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  FinishPayload out;
+  out.id = fields.required<std::string>("id");
+  if (fields.has("reason")) {
+    const std::string reason = fields.required<std::string>("reason");
+    const auto parsed = lazycode::protocol::simulation::backend::finishReasonFromString(reason);
+    if (!parsed) fields.fail("reason", "expected stop, tool-calls, length or content-filter");
+    out.reason = *parsed;
+  }
+  return out;
+}
+
+Json Codec<FinishPayload>::encode(const FinishPayload &value) {
+  Json out = Json{{"id", value.id}};
+  if (value.reason) out["reason"] = std::string(lazycode::protocol::simulation::backend::toString(*value.reason));
+  return out;
+}
+
+DisconnectParams Codec<DisconnectParams>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  return DisconnectParams{fields.required<std::string>("id")};
+}
+
+Json Codec<DisconnectParams>::encode(const DisconnectParams &value) { return Json{{"id", value.id}}; }
+
+ProviderInvocation Codec<ProviderInvocation>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  return ProviderInvocation{fields.required<std::string>("id"), fields.required<std::string>("url"),
+                            fields.required<Json>("body")};
+}
+
+Json Codec<ProviderInvocation>::encode(const ProviderInvocation &value) {
+  return Json{{"id", value.id}, {"url", value.url}, {"body", value.body}};
+}
+
+Pending Codec<Pending>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  return Pending{fields.required<std::vector<ProviderInvocation>>("invocations")};
+}
+
+Json Codec<Pending>::encode(const Pending &value) {
+  Json invocations = Json::array();
+  for (const ProviderInvocation &invocation : value.invocations) invocations.push_back(encodeValue(invocation));
+  return Json{{"invocations", std::move(invocations)}};
+}
+
+NetworkLogEntry Codec<NetworkLogEntry>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  NetworkLogEntry out;
+  out.time = fields.required<double>("time");
+  out.method = fields.required<std::string>("method");
+  out.url = fields.required<std::string>("url");
+  out.matched = fields.required<bool>("matched");
+  return out;
+}
+
+Json Codec<NetworkLogEntry>::encode(const NetworkLogEntry &value) {
+  return Json{{"time", value.time}, {"method", value.method}, {"url", value.url}, {"matched", value.matched}};
+}
+
+Notification Codec<Notification>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  const std::string version = fields.required<std::string>("jsonrpc");
+  if (version != "2.0") fields.fail("jsonrpc", "expected 2.0");
+  Notification out;
+  out.method = fields.required<std::string>("method");
+  if (out.method == "llm.request") out.params = encodeValue(fields.required<ProviderInvocation>("params"));
+  else if (out.method == "tool.invocation") out.params = encodeValue(fields.required<ToolInvocation>("params"));
+  else if (out.method == "tool.cancel") out.params = encodeValue(fields.required<ToolCancellation>("params"));
+  else fields.fail("method", "unknown backend notification");
+  return out;
+}
+
+Json Codec<Notification>::encode(const Notification &value) {
+  return Json{{"jsonrpc", "2.0"}, {"method", value.method}, {"params", value.params}};
+}
+
+}  // namespace lazycode::schema
+
+namespace lazycode::protocol::simulation {
+
+const RpcGroup &uiRpcs() {
+  static const RpcGroup value = {
+      {"simulation.handshake", "Handshake.Params", "Handshake.Response"},
+      {"ui.state", std::nullopt, "Frontend.State"},
+      {"ui.snapshot", std::nullopt, "Frontend.SemanticSnapshot"},
+      {"ui.matches", "Frontend.MatchesParams", "boolean"},
+      {"ui.type", "Frontend.TypeParams", "Frontend.State"},
+      {"ui.press", "Frontend.PressParams", "Frontend.State"},
+      {"ui.enter", std::nullopt, "Frontend.State"},
+      {"ui.arrow", "Frontend.ArrowParams", "Frontend.State"},
+      {"ui.focus", "Frontend.FocusParams", "Frontend.State"},
+      {"ui.click", "Frontend.ClickParams", "Frontend.State"},
+      {"ui.mouse", "Frontend.MouseParams", "Frontend.State"},
+      {"ui.resize", "Frontend.ResizeParams", "Frontend.State"},
+  };
+  return value;
+}
+
+const RpcGroup &backendRpcs() {
+  static const RpcGroup value = {
+      {"simulation.handshake", "Handshake.Params", "Handshake.Response"},
+      {"llm.attach", std::nullopt, "Backend.Attached"},
+      {"llm.pending", std::nullopt, "Backend.Pending"},
+      {"llm.chunk", "Backend.ChunkParams", "Backend.Ok"},
+      {"llm.finish", "Backend.FinishPayload", "Backend.Ok"},
+      {"llm.disconnect", "Backend.DisconnectParams", "Backend.Ok"},
+      {"tool.attach", "Backend.ToolAttachParams", "Backend.Attached"},
+      {"tool.update", "Backend.ToolUpdateParams", "Backend.Ok"},
+      {"tool.finish", "Backend.ToolFinishParams", "Backend.Ok"},
+      {"tool.fail", "Backend.ToolFailParams", "Backend.Ok"},
+  };
+  return value;
+}
+
+}  // namespace lazycode::protocol::simulation
