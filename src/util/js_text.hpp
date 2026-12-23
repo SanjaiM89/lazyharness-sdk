@@ -14,5 +14,7 @@ size_t jsLength(std::string_view text);
 std::u16string jsSliceUtf16(std::u16string_view text, int64_t start, int64_t end);
 std::string jsSlice(std::string_view text, int64_t start, int64_t end);
 bool isWellFormed(std::u16string_view text);
+// Lone surrogates replaced with U+FFFD, like String.prototype.toWellFormed.
+std::u16string toWellFormed(std::u16string_view text);
 
 }  // namespace lazycode::util

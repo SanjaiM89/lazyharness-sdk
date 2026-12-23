@@ -132,4 +132,25 @@ bool isWellFormed(std::u16string_view text) {
   return true;
 }
 
+std::u16string toWellFormed(std::u16string_view text) {
+  std::u16string out;
+  out.reserve(text.size());
+  for (size_t index = 0; index < text.size(); index++) {
+    const char16_t code = text[index];
+    if (code >= 0xd800 && code <= 0xdbff) {
+      if (index + 1 < text.size() && text[index + 1] >= 0xdc00 && text[index + 1] <= 0xdfff) {
+        out.push_back(code);
+        out.push_back(text[++index]);
+      } else {
+        out.push_back(static_cast<char16_t>(0xfffd));
+      }
+    } else if (code >= 0xdc00 && code <= 0xdfff) {
+      out.push_back(static_cast<char16_t>(0xfffd));
+    } else {
+      out.push_back(code);
+    }
+  }
+  return out;
+}
+
 }  // namespace lazycode::util

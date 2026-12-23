@@ -1,6 +1,7 @@
 add_library(lazycode_ai STATIC
   protocols/shared.cpp
   protocols/utils/partial_json.cpp
+  route/endpoint.cpp
   schema/errors.cpp
   schema/events.cpp
   schema/finish.cpp

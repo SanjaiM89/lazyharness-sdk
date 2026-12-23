@@ -1,4 +1,5 @@
 add_executable(ai_tests
+  endpoint_test.cpp
   errors_test.cpp
   media_test.cpp
   partial_json_test.cpp
