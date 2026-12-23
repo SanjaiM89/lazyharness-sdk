@@ -1826,7 +1826,7 @@ packages/protocol/src/middleware/authorization.ts	DONE	src/protocol/middleware/a
 packages/protocol/src/middleware/schema-error.ts	DONE	src/protocol/middleware/schema_error.hpp	
 packages/protocol/src/simulation/image.ts	TODO		
 packages/protocol/src/simulation/terminal.ts	TODO		
-packages/protocol/src/simulation.ts	TODO		
+packages/protocol/src/simulation.ts	TODO		JsonRpc, Handshake and Frontend ported in src/protocol/simulation.*; Backend, RPC groups and surfaces pending
 packages/protocol/test/event.test.ts	DONE	tests/protocol/event_test.cpp	
 packages/protocol/test/experimental-identifiers.test.ts	DONE	tests/protocol/api_test.cpp	
 packages/protocol/test/openapi-parameters.test.ts	DONE	tests/protocol/openapi_test.cpp	
