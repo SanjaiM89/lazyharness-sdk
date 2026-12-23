@@ -15,7 +15,10 @@
 #include "ai/protocols/openai_freeform.hpp"
 #include "ai/protocols/shared.hpp"
 #include "ai/protocols/utils/cache.hpp"
+#include "ai/protocols/utils/lifecycle.hpp"
 #include "ai/protocols/utils/open_responses_options.hpp"
+#include "ai/protocols/utils/tool_stream.hpp"
+#include "ai/provider_error.hpp"
 #include "ai/route/wire.hpp"
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
@@ -877,6 +880,10 @@ route::LanguageProtocol protocol() {
   out.nativeKeys = nativeKeys;
   out.body.from = [](const route::Request &request) { return fromRequest(request); };
   out.stream.event = [](const std::string &frame) { return decodeEvent(frame); };
+  out.stream.initial = [](const route::Request &request) { return initialState(request); };
+  out.stream.step = [](const Json &state, const Json &event) { return step(state, event); };
+  out.stream.terminal = terminal;
+  out.stream.onHalt = [](const Json &state) { return finishEvents(state); };
   return route::protocol::make(out);
 }
 
@@ -1061,6 +1068,807 @@ lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame) {
   if (!validEvent(parsed.value()))
     return EventOutcome::err(shared::eventError("openai-chat", "Invalid event", frame));
   return EventOutcome::ok(std::move(parsed).value());
+}
+
+// --- the stream parser ------------------------------------------------------
+
+namespace lifecycle = utils::lifecycle;
+namespace tool_stream = utils::tool_stream;
+
+namespace {
+
+// A tool call delta that is not yet a started tool: identity may still be
+// missing and its argument text accumulates here first.
+struct PendingToolDelta {
+  std::optional<std::string> id;
+  std::optional<std::string> name;
+  std::string input;
+  std::optional<Json> extraContent;
+};
+
+// The streaming parser's state, JSON-encoded between steps.
+struct ParserState {
+  std::string metadataKey;
+  tool_stream::State<double> tools;
+  std::map<std::string, openai_freeform::Custom> custom;
+  // Stream indexes of custom tool calls, in opening order; their JSON
+  // fragment closes when the call finishes.
+  std::vector<double> customCalls;
+  std::map<double, PendingToolDelta> pendingTools;
+  std::vector<schema::StreamEvent> toolCallEvents;
+  std::optional<schema::Usage> usage;
+  std::optional<schema::FinishDetails> finish;
+  lifecycle::State lifecycle;
+  std::optional<std::string> reasoningField;
+  // A scalar reasoning field has carried text in this stream.
+  bool reasoningTextObserved = false;
+  std::vector<Json> reasoningDetails;
+  bool reasoningDetailsObserved = false;
+  // Latest opaque reasoning; interleaved reasoning sends a new one before
+  // each tool call.
+  std::optional<std::string> reasoningOpaque;
+  bool reasoningEmitted = false;
+  std::optional<double> latestToolIndex;
+  double nextToolIndex = 0;
+  // Where a wire index reused by a call with a new id now points.
+  std::map<double, double> toolIndexAliases;
+  bool requireFinishReason = true;
+};
+
+bool truthy(const Json &value) {
+  if (value.is_null()) return false;
+  if (value.is_boolean()) return value.get<bool>();
+  if (value.is_number()) return value.get<double>() != 0;
+  if (value.is_string()) return !value.get<std::string>().empty();
+  return true;
+}
+
+std::optional<std::string> stringAt(const Json &object, const std::string &key) {
+  const Json *value = member(object, key.c_str());
+  if (value == nullptr || !value->is_string()) return std::nullopt;
+  return value->get<std::string>();
+}
+
+bool nonEmpty(const std::optional<std::string> &value) { return value && !value->empty(); }
+
+// --- reasoning details ------------------------------------------------------
+
+std::optional<std::string> detailString(const Json &detail, const char *key) {
+  const Json *value = member(detail, key);
+  if (value == nullptr || !value->is_string()) return std::nullopt;
+  return value->get<std::string>();
+}
+
+std::optional<double> detailIndex(const Json &detail) {
+  const Json *value = member(detail, "index");
+  if (value == nullptr || !value->is_number()) return std::nullopt;
+  return value->get<double>();
+}
+
+// Both values are present (not undefined or null) and different.
+template <class T>
+bool conflictingDetailValue(const std::optional<T> &previous, const std::optional<T> &current) {
+  return previous && current && *previous != *current;
+}
+
+bool conflictingReasoningDetails(const Json &previous, const Json &current) {
+  const auto previousSignature = detailString(previous, "signature");
+  const auto currentSignature = detailString(current, "signature");
+  return conflictingDetailValue(detailString(previous, "id"), detailString(current, "id")) ||
+         conflictingDetailValue(detailIndex(previous), detailIndex(current)) ||
+         conflictingDetailValue(detailString(previous, "format"), detailString(current, "format")) ||
+         (nonEmpty(previousSignature) && nonEmpty(currentSignature) && previousSignature != currentSignature);
+}
+
+// The first non-empty signature and format win; a later delta may carry the
+// signature for text that streamed earlier.
+std::optional<std::string> mergeDetailValue(const std::optional<std::string> &previous,
+                                            const std::optional<std::string> &current) {
+  if (nonEmpty(previous)) return previous;
+  if (nonEmpty(current)) return current;
+  return previous ? previous : current;
+}
+
+Json mergeDetailIdentity(const Json &previous, const Json &current) {
+  Json out = Json::object();
+  if (const auto signature = mergeDetailValue(detailString(previous, "signature"), detailString(current, "signature")))
+    out["signature"] = *signature;
+  if (const auto format = mergeDetailValue(detailString(previous, "format"), detailString(current, "format")))
+    out["format"] = *format;
+  return out;
+}
+
+// Consecutive text or summary deltas of the same kind accumulate into one
+// entry; encrypted entries are opaque and never merge.
+std::optional<Json> mergeReasoningDetails(const Json &previous, const Json &detail) {
+  if (!previous.is_object() || !detail.is_object()) return std::nullopt;
+  if (conflictingReasoningDetails(previous, detail)) return std::nullopt;
+  const std::string previousType = previous.value("type", std::string());
+  const std::string detailType = detail.value("type", std::string());
+  const auto overlay = [&]() {
+    Json out = previous;
+    for (const auto &[key, value] : detail.items()) out[key] = value;
+    const Json identity = mergeDetailIdentity(previous, detail);
+    for (const auto &[key, value] : identity.items()) out[key] = value;
+    return out;
+  };
+  if (previousType == "reasoning.text" && detailType == "reasoning.text") {
+    Json out = overlay();
+    out["text"] = previous.value("text", std::string()) + detail.value("text", std::string());
+    return out;
+  }
+  if (previousType == "reasoning.summary" && detailType == "reasoning.summary") {
+    Json out = overlay();
+    out["summary"] = previous.value("summary", std::string()) + detail.value("summary", std::string());
+    return out;
+  }
+  if (previousType == "summary" && detailType == "summary") {
+    Json out = previous;
+    for (const auto &[key, value] : detail.items()) out[key] = value;
+    out["summary"] = previous.value("summary", std::string()) + detail.value("summary", std::string());
+    return out;
+  }
+  return std::nullopt;
+}
+
+void appendReasoningDetails(std::vector<Json> &result, const std::vector<Json> &details) {
+  for (const auto &detail : details) {
+    if (!result.empty()) {
+      if (auto merged = mergeReasoningDetails(result.back(), detail)) {
+        result.back() = std::move(*merged);
+        continue;
+      }
+    }
+    result.push_back(detail);
+  }
+}
+
+// The display text details carry: text and summary entries joined, Kimi's
+// summary only when nothing else shows it.
+std::optional<std::string> detailText(const std::vector<Json> &details, bool hideKimiSummary) {
+  std::string out;
+  bool any = false;
+  for (const auto &detail : details) {
+    const std::string type = detail.is_object() ? detail.value("type", std::string()) : std::string();
+    std::optional<std::string> text;
+    if (type == "reasoning.text") text = detailString(detail, "text");
+    else if (type == "reasoning.summary") text = detailString(detail, "summary");
+    else if (type == "summary" && !hideKimiSummary) text = detailString(detail, "summary");
+    if (!nonEmpty(text)) continue;
+    out += *text;
+    any = true;
+  }
+  if (!any) return std::nullopt;
+  return out;
+}
+
+Json reasoningMetadata(const std::string &metadataKey, const std::optional<std::string> &field,
+                       const std::optional<std::vector<Json>> &details = std::nullopt,
+                       const std::optional<std::string> &opaque = std::nullopt) {
+  Json inner = Json::object();
+  if (nonEmpty(field)) inner["reasoningField"] = *field;
+  if (details) inner["reasoningDetails"] = *details;
+  if (nonEmpty(opaque)) inner["reasoningOpaque"] = *opaque;
+  return Json{{metadataKey, std::move(inner)}};
+}
+
+struct ReasoningDelta {
+  std::string field;
+  std::string text;
+};
+
+std::optional<ReasoningDelta> reasoningDelta(const Json *delta,
+                                            const std::optional<std::string> &configuredField) {
+  if (delta == nullptr) return std::nullopt;
+  if (configuredField) {
+    if (const auto text = stringAt(*delta, *configuredField); nonEmpty(text))
+      return ReasoningDelta{*configuredField, *text};
+  }
+  for (const char *field : {"reasoning_content", "reasoning", "reasoning_text"})
+    if (const auto text = stringAt(*delta, field); nonEmpty(text)) return ReasoningDelta{field, *text};
+  return std::nullopt;
+}
+
+std::optional<std::string> toolID(const tool_stream::State<double> &tools,
+                                  const std::map<double, PendingToolDelta> &pendingTools, double index) {
+  if (const auto found = tools.find(index); found != tools.end()) return found->second.id;
+  if (const auto found = pendingTools.find(index); found != pendingTools.end()) return found->second.id;
+  return std::nullopt;
+}
+
+std::optional<double> toolIndexByID(const tool_stream::State<double> &tools,
+                                    const std::map<double, PendingToolDelta> &pendingTools,
+                                    const std::optional<std::string> &id) {
+  if (!nonEmpty(id)) return std::nullopt;
+  for (const auto &[key, tool] : tools)
+    if (tool.id == *id) return key;
+  for (const auto &[key, tool] : pendingTools)
+    if (tool.id == id) return key;
+  return std::nullopt;
+}
+
+bool hasToolDeltaContent(const Json &tool) {
+  if (!tool.is_object()) return false;
+  if (const Json *id = member(tool, "id"); id != nullptr && truthy(*id)) return true;
+  if (const Json *function = member(tool, "function"); function != nullptr && function->is_object()) {
+    for (const char *key : {"name", "arguments"})
+      if (const Json *value = member(*function, key); value != nullptr && truthy(*value)) return true;
+  }
+  if (const Json *custom = member(tool, "custom"); custom != nullptr && custom->is_object())
+    if (const Json *input = member(*custom, "input"); input != nullptr && truthy(*input)) return true;
+  return false;
+}
+
+// --- parser state encoding --------------------------------------------------
+
+Json encodeLifecycle(const lifecycle::State &state) {
+  Json text = Json::array();
+  for (const auto &id : state.text) text.push_back(id);
+  Json reasoning = Json::array();
+  for (const auto &id : state.reasoning) reasoning.push_back(id);
+  return Json{{"started", state.started},
+              {"text", std::move(text)},
+              {"reasoning", std::move(reasoning)},
+              {"refused", state.refused}};
+}
+
+lifecycle::State decodeLifecycle(const Json &input) {
+  lifecycle::State state;
+  if (!input.is_object()) return state;
+  state.started = input.value("started", false);
+  state.refused = input.value("refused", false);
+  if (const Json *text = member(input, "text"); text != nullptr && text->is_array())
+    for (const auto &id : *text)
+      if (id.is_string()) state.text.insert(id.get<std::string>());
+  if (const Json *reasoning = member(input, "reasoning"); reasoning != nullptr && reasoning->is_array())
+    for (const auto &id : *reasoning)
+      if (id.is_string()) state.reasoning.insert(id.get<std::string>());
+  return state;
+}
+
+Json encodeTool(const tool_stream::PendingTool &tool) {
+  Json out{{"id", tool.id}, {"name", tool.name}, {"input", tool.input}};
+  if (tool.nameSpace) out["nameSpace"] = *tool.nameSpace;
+  if (tool.providerExecuted) out["providerExecuted"] = *tool.providerExecuted;
+  if (tool.native) out["native"] = *tool.native;
+  return out;
+}
+
+tool_stream::PendingTool decodeTool(const Json &input) {
+  tool_stream::PendingTool tool;
+  if (!input.is_object()) return tool;
+  tool.id = input.value("id", std::string());
+  tool.name = input.value("name", std::string());
+  tool.input = input.value("input", std::string());
+  if (const Json *nameSpace = member(input, "nameSpace"); nameSpace != nullptr && nameSpace->is_string())
+    tool.nameSpace = nameSpace->get<std::string>();
+  if (const Json *providerExecuted = member(input, "providerExecuted");
+      providerExecuted != nullptr && providerExecuted->is_boolean())
+    tool.providerExecuted = providerExecuted->get<bool>();
+  if (const Json *native = member(input, "native"); native != nullptr && !native->is_null())
+    tool.native = *native;
+  return tool;
+}
+
+Json encodeCustom(const openai_freeform::Custom &custom) {
+  Json out{{"field", custom.field}, {"format", lazycode::schema::encode(custom.format)}};
+  if (custom.options) {
+    Json fields = Json::array();
+    for (const auto &field : custom.options->fields)
+      fields.push_back(Json{{"name", field.name}, {"schema", field.schema}, {"required", field.required}});
+    Json options{{"description", custom.options->description}, {"fields", std::move(fields)}};
+    if (custom.options->grammar) options["grammar"] = *custom.options->grammar;
+    out["options"] = std::move(options);
+  }
+  return out;
+}
+
+openai_freeform::Custom decodeCustom(const Json &input) {
+  openai_freeform::Custom custom;
+  if (!input.is_object()) return custom;
+  custom.field = input.value("field", std::string());
+  if (const Json *format = member(input, "format"))
+    custom.format = lazycode::schema::decodeSync<lazycode::schema::tool::Freeform>(*format);
+  if (const Json *options = member(input, "options"); options != nullptr && options->is_object()) {
+    openai_freeform::CustomOptions decoded;
+    decoded.description = options->value("description", std::string());
+    if (const Json *fields = member(*options, "fields"); fields != nullptr && fields->is_array()) {
+      for (const auto &field : *fields) {
+        openai_freeform::OptionField option;
+        option.name = field.value("name", std::string());
+        if (const Json *value = member(field, "schema")) option.schema = *value;
+        option.required = field.value("required", false);
+        decoded.fields.push_back(std::move(option));
+      }
+    }
+    if (const Json *grammar = member(*options, "grammar"); grammar != nullptr && grammar->is_string())
+      decoded.grammar = grammar->get<std::string>();
+    custom.options = std::move(decoded);
+  }
+  return custom;
+}
+
+Json encodePending(const PendingToolDelta &pending) {
+  Json out{{"input", pending.input}};
+  if (pending.id) out["id"] = *pending.id;
+  if (pending.name) out["name"] = *pending.name;
+  if (pending.extraContent) out["extraContent"] = *pending.extraContent;
+  return out;
+}
+
+PendingToolDelta decodePending(const Json &input) {
+  PendingToolDelta pending;
+  if (!input.is_object()) return pending;
+  pending.input = input.value("input", std::string());
+  if (const Json *id = member(input, "id"); id != nullptr && id->is_string())
+    pending.id = id->get<std::string>();
+  if (const Json *name = member(input, "name"); name != nullptr && name->is_string())
+    pending.name = name->get<std::string>();
+  if (const Json *extra = member(input, "extraContent"); extra != nullptr && !extra->is_null())
+    pending.extraContent = *extra;
+  return pending;
+}
+
+Json encodeState(const ParserState &state) {
+  Json tools = Json::object();
+  for (const auto &[index, tool] : state.tools) tools[std::to_string(index)] = encodeTool(tool);
+  Json custom = Json::object();
+  for (const auto &[name, value] : state.custom) custom[name] = encodeCustom(value);
+  Json customCalls = Json::array();
+  for (const double index : state.customCalls) customCalls.push_back(index);
+  Json pendingTools = Json::object();
+  for (const auto &[index, pending] : state.pendingTools)
+    pendingTools[std::to_string(index)] = encodePending(pending);
+  Json toolCallEvents = Json::array();
+  for (const auto &event : state.toolCallEvents) toolCallEvents.push_back(lazycode::schema::encode(event));
+  Json aliases = Json::object();
+  for (const auto &[wire, index] : state.toolIndexAliases) aliases[std::to_string(wire)] = index;
+  Json out{
+      {"metadataKey", state.metadataKey},
+      {"tools", std::move(tools)},
+      {"custom", std::move(custom)},
+      {"customCalls", std::move(customCalls)},
+      {"pendingTools", std::move(pendingTools)},
+      {"toolCallEvents", std::move(toolCallEvents)},
+      {"lifecycle", encodeLifecycle(state.lifecycle)},
+      {"reasoningTextObserved", state.reasoningTextObserved},
+      {"reasoningDetails", state.reasoningDetails},
+      {"reasoningDetailsObserved", state.reasoningDetailsObserved},
+      {"reasoningEmitted", state.reasoningEmitted},
+      {"nextToolIndex", state.nextToolIndex},
+      {"toolIndexAliases", std::move(aliases)},
+      {"requireFinishReason", state.requireFinishReason},
+  };
+  if (state.usage) out["usage"] = lazycode::schema::encode(*state.usage);
+  if (state.finish) out["finish"] = lazycode::schema::encode(*state.finish);
+  if (state.reasoningField) out["reasoningField"] = *state.reasoningField;
+  if (state.reasoningOpaque) out["reasoningOpaque"] = *state.reasoningOpaque;
+  if (state.latestToolIndex) out["latestToolIndex"] = *state.latestToolIndex;
+  return out;
+}
+
+ParserState decodeState(const Json &input) {
+  ParserState state;
+  if (!input.is_object()) return state;
+  state.metadataKey = input.value("metadataKey", std::string());
+  if (const Json *tools = member(input, "tools"); tools != nullptr && tools->is_object())
+    for (const auto &[key, value] : tools->items()) state.tools[std::stod(key)] = decodeTool(value);
+  if (const Json *custom = member(input, "custom"); custom != nullptr && custom->is_object())
+    for (const auto &[name, value] : custom->items()) state.custom[name] = decodeCustom(value);
+  if (const Json *calls = member(input, "customCalls"); calls != nullptr && calls->is_array())
+    for (const auto &index : *calls)
+      if (index.is_number()) state.customCalls.push_back(index.get<double>());
+  if (const Json *pending = member(input, "pendingTools"); pending != nullptr && pending->is_object())
+    for (const auto &[key, value] : pending->items()) state.pendingTools[std::stod(key)] = decodePending(value);
+  if (const Json *toolEvents = member(input, "toolCallEvents"); toolEvents != nullptr && toolEvents->is_array())
+    for (const auto &event : *toolEvents)
+      state.toolCallEvents.push_back(lazycode::schema::decodeSync<schema::StreamEvent>(event));
+  if (const Json *lifecycleState = member(input, "lifecycle")) state.lifecycle = decodeLifecycle(*lifecycleState);
+  if (const Json *field = member(input, "reasoningField"); field != nullptr && field->is_string())
+    state.reasoningField = field->get<std::string>();
+  state.reasoningTextObserved = input.value("reasoningTextObserved", false);
+  if (const Json *details = member(input, "reasoningDetails"); details != nullptr && details->is_array())
+    for (const auto &detail : *details) state.reasoningDetails.push_back(detail);
+  state.reasoningDetailsObserved = input.value("reasoningDetailsObserved", false);
+  if (const Json *opaque = member(input, "reasoningOpaque"); opaque != nullptr && opaque->is_string())
+    state.reasoningOpaque = opaque->get<std::string>();
+  state.reasoningEmitted = input.value("reasoningEmitted", false);
+  if (const Json *latest = member(input, "latestToolIndex"); latest != nullptr && latest->is_number())
+    state.latestToolIndex = latest->get<double>();
+  state.nextToolIndex = input.value("nextToolIndex", 0.0);
+  if (const Json *aliases = member(input, "toolIndexAliases"); aliases != nullptr && aliases->is_object())
+    for (const auto &[key, value] : aliases->items())
+      if (value.is_number()) state.toolIndexAliases[std::stod(key)] = value.get<double>();
+  state.requireFinishReason = input.value("requireFinishReason", true);
+  if (const Json *usage = member(input, "usage"); usage != nullptr && !usage->is_null())
+    state.usage = lazycode::schema::decodeSync<schema::Usage>(*usage);
+  if (const Json *finish = member(input, "finish"); finish != nullptr && !finish->is_null())
+    state.finish = lazycode::schema::decodeSync<schema::FinishDetails>(*finish);
+  return state;
+}
+
+// Custom calls close their JSON fragment before every pending call finishes.
+struct FinishedTools {
+  tool_stream::State<double> tools;
+  std::vector<schema::StreamEvent> events;
+};
+
+lazycode::Result<FinishedTools, schema::AIError> finishTools(const ParserState &state,
+                                                             const tool_stream::State<double> &tools,
+                                                             const std::vector<double> &customCalls) {
+  using Outcome = lazycode::Result<FinishedTools, schema::AIError>;
+  auto closed = openai_freeform::close(tools, customCalls, state.custom, state.metadataKey);
+  auto finished = tool_stream::finishAll("openai-chat", std::move(closed.tools));
+  if (!finished) return Outcome::err(finished.error());
+  FinishedTools out;
+  out.events = std::move(closed.events);
+  auto value = std::move(finished).value();
+  for (auto &event : value.events) out.events.push_back(std::move(event));
+  out.tools = std::move(value.tools);
+  return Outcome::ok(std::move(out));
+}
+
+}  // namespace
+
+Json initialState(const route::Request &request) {
+  ParserState state;
+  const auto &language = request.model.language;
+  state.metadataKey = language && language->api.host.metadataKey ? *language->api.host.metadataKey
+                                                                : request.model.provider;
+  state.custom = openai_freeform::tools(request);
+  state.lifecycle = lifecycle::initial();
+  if (language && language->compatibility) {
+    state.reasoningField = language->compatibility->reasoningField;
+    state.requireFinishReason = language->compatibility->requireFinishReason.value_or(true);
+  }
+  return encodeState(state);
+}
+
+asio::awaitable<lazycode::Result<std::pair<Json, std::vector<schema::StreamEvent>>, schema::AIError>> step(
+    const Json &stateJson, const Json &event) {
+  using Outcome = lazycode::Result<std::pair<Json, std::vector<schema::StreamEvent>>, schema::AIError>;
+  ParserState state = decodeState(stateJson);
+  if (terminal(event)) co_return Outcome::ok(std::make_pair(stateJson, std::vector<schema::StreamEvent>{}));
+
+  std::vector<schema::StreamEvent> events;
+
+  if (const Json *error = member(event, "error"); error != nullptr && !error->is_null()) {
+    const std::string body = lazycode::ai::utils::json::encodeJson(event);
+    provider_error::ProviderFailure failure;
+    if (const Json *message = member(*error, "message"); message != nullptr && message->is_string())
+      failure.message = message->get<std::string>();
+    if (const Json *code = member(*error, "code"); code != nullptr && code->is_number())
+      failure.status = static_cast<int>(code->get<double>());
+    failure.rawBody = body;
+    co_return Outcome::err(schema::AIError{provider_error::classifyProviderFailure(failure), std::nullopt});
+  }
+
+  const Json *choices = member(event, "choices");
+  const Json *choice = nullptr;
+  if (choices != nullptr && choices->is_array() && !choices->empty()) {
+    const Json &first = (*choices)[0];
+    if (!first.is_null()) choice = &first;
+  }
+
+  // Moonshot attaches usage to `choice.usage` instead of the top-level field.
+  std::optional<schema::Usage> usage = mapUsage(member(event, "usage"), state.metadataKey, event);
+  if (!usage && choice != nullptr) usage = mapUsage(member(*choice, "usage"), state.metadataKey, event);
+  if (!usage) usage = state.usage;
+
+  std::optional<std::string> rawFinishReason;
+  if (choice != nullptr) {
+    const Json *reason = member(*choice, "finish_reason");
+    if (reason != nullptr && reason->is_string()) {
+      const std::string value = reason->get<std::string>();
+      if (!value.empty()) rawFinishReason = value;
+    }
+  }
+
+  std::optional<schema::FinishDetails> finish = state.finish;
+  if (rawFinishReason) {
+    auto reason = mapFinishReason(event, *rawFinishReason);
+    if (!reason) co_return Outcome::err(std::move(reason).error());
+    schema::FinishDetails details;
+    details.reason = reason.value();
+    const Json *native = member(*choice, "native_finish_reason");
+    details.raw = native != nullptr && native->is_string()
+                      ? std::optional<std::string>(native->get<std::string>())
+                      : rawFinishReason;
+    if (*rawFinishReason == "content_filter") {
+      std::vector<Json> sources;
+      const Json *delta = member(*choice, "delta");
+      if (delta != nullptr && delta->is_object())
+        if (const Json *annotations = member(*delta, "copilot_annotations");
+            annotations != nullptr && !annotations->is_null())
+          sources.push_back(*annotations);
+      if (const Json *results = member(*choice, "content_filter_results");
+          results != nullptr && !results->is_null())
+        sources.push_back(*results);
+      details.detail = shared::contentFilterCategory(sources);
+    }
+    finish = std::move(details);
+  }
+
+  const Json *delta = choice != nullptr ? member(*choice, "delta") : nullptr;
+  if (delta != nullptr && delta->is_null()) delta = nullptr;
+  std::vector<Json> toolDeltas;
+  if (delta != nullptr)
+    if (const Json *calls = member(*delta, "tool_calls"); calls != nullptr && calls->is_array())
+      for (const auto &call : *calls) toolDeltas.push_back(call);
+
+  auto tools = state.tools;
+  auto pendingTools = state.pendingTools;
+  auto customCalls = state.customCalls;
+  auto latestToolIndex = state.latestToolIndex;
+  double nextToolIndex = state.nextToolIndex;
+  auto toolIndexAliases = state.toolIndexAliases;
+  auto lifecycle = state.lifecycle;
+
+  const auto reasoning = reasoningDelta(delta, state.reasoningField);
+  if (state.finish && std::any_of(toolDeltas.begin(), toolDeltas.end(), hasToolDeltaContent))
+    co_return Outcome::err(shared::eventError(
+        "openai-chat", "OpenAI Chat received content after the finish reason",
+        lazycode::ai::utils::json::encodeJson(event)));
+
+  const std::optional<std::string> reasoningField =
+      state.reasoningField ? state.reasoningField
+                           : (reasoning ? std::optional<std::string>(reasoning->field) : std::nullopt);
+  const bool reasoningTextObserved = state.reasoningTextObserved || reasoning.has_value();
+
+  std::optional<std::vector<Json>> detailDelta;
+  if (delta != nullptr)
+    if (const Json *details = member(*delta, "reasoning_details"); details != nullptr && details->is_array()) {
+      std::vector<Json> observed;
+      for (const auto &detail : *details) observed.push_back(detail);
+      detailDelta = knownReasoningDetails(observed);
+    }
+  std::vector<Json> reasoningDetails = state.reasoningDetails;
+  if (detailDelta) appendReasoningDetails(reasoningDetails, *detailDelta);
+  const bool reasoningDetailsObserved = state.reasoningDetailsObserved || detailDelta.has_value();
+  std::optional<std::string> reasoningOpaque = state.reasoningOpaque;
+  if (delta != nullptr)
+    if (const auto opaque = stringAt(*delta, "reasoning_opaque"); nonEmpty(opaque)) reasoningOpaque = opaque;
+
+  std::optional<std::string> text;
+  if (detailDelta && !detailDelta->empty()) text = detailText(*detailDelta, reasoningTextObserved);
+  if (!text && reasoning) text = reasoning->text;
+  if (text) {
+    lifecycle = lifecycle::reasoningDelta(lifecycle, events, "reasoning-0", *text,
+                                          reasoningMetadata(state.metadataKey, reasoningField));
+  } else if ((reasoningDetailsObserved || reasoningOpaque.has_value()) &&
+             lifecycle.reasoning.count("reasoning-0") == 0 &&
+             ((delta != nullptr &&
+               (nonEmpty(stringAt(*delta, "content")) || nonEmpty(stringAt(*delta, "refusal")))) ||
+              !toolDeltas.empty())) {
+    lifecycle = lifecycle::reasoningStart(lifecycle, events, "reasoning-0",
+                                          reasoningMetadata(state.metadataKey, reasoningField));
+  }
+  const bool reasoningEmitted = state.reasoningEmitted || lifecycle.reasoning.count("reasoning-0") != 0;
+
+  // Reasoning is one response-wide channel: it stays open alongside text and
+  // refusal output so late reasoning deltas and details join the same block,
+  // and `finishEvents` closes it once with the complete metadata.
+  if (delta != nullptr) {
+    if (const auto content = stringAt(*delta, "content"); nonEmpty(content))
+      lifecycle = lifecycle::textDelta(lifecycle, events, "text-0", *content);
+    if (const auto refusal = stringAt(*delta, "refusal"); nonEmpty(refusal))
+      lifecycle = lifecycle::refused(lifecycle::textDelta(lifecycle, events, "text-0", *refusal));
+  }
+
+  // Compatible providers may omit indexes. Prefer durable identity, then use
+  // batch position for parallel deltas or the latest call for sparse chunks.
+  // Some (Ollama) send every parallel call at the same `index`, each with a new
+  // `id`: that `index` then names the newest call.
+  for (size_t position = 0; position < toolDeltas.size(); ++position) {
+    const Json &tool = toolDeltas[position];
+    if (!tool.is_object()) continue;
+
+    const auto id = stringAt(tool, "id");
+    const auto matched = toolIndexByID(tools, pendingTools, id);
+
+    std::optional<double> rawIndex;
+    if (const Json *index = member(tool, "index"); index != nullptr && index->is_number())
+      rawIndex = index->get<double>();
+    std::optional<double> wire;
+    if (rawIndex) {
+      const auto alias = toolIndexAliases.find(*rawIndex);
+      wire = alias != toolIndexAliases.end() ? std::optional<double>(alias->second) : rawIndex;
+    }
+    const auto occupantID = wire ? toolID(tools, pendingTools, *wire) : std::nullopt;
+    const bool reused = nonEmpty(id) && nonEmpty(occupantID) && *occupantID != *id;
+
+    const double fallback = toolDeltas.size() > 1 ? static_cast<double>(position)
+                                                 : latestToolIndex.value_or(static_cast<double>(position));
+    const auto fallbackID = toolID(tools, pendingTools, fallback);
+    const bool diverges = nonEmpty(id) && nonEmpty(fallbackID) && *fallbackID != *id;
+
+    std::optional<double> index;
+    if (reused)
+      index = matched ? matched : std::optional<double>(nextToolIndex);
+    else
+      index = wire;
+    if (!index) index = matched;
+    if (!index) index = diverges ? std::optional<double>(nextToolIndex) : std::optional<double>(fallback);
+
+    if (reused && rawIndex) toolIndexAliases[*rawIndex] = *index;
+
+    const bool hasCurrent = tools.count(*index) != 0;
+    const auto pending = pendingTools.find(*index);
+    const bool hasPending = pending != pendingTools.end();
+
+    std::optional<std::string> resolvedID;
+    if (hasCurrent) resolvedID = tools[*index].id;
+    else if (hasPending && pending->second.id) resolvedID = pending->second.id;
+    else resolvedID = id;
+
+    std::optional<std::string> resolvedName;
+    if (hasCurrent) {
+      resolvedName = tools[*index].name;
+    } else if (hasPending && pending->second.name) {
+      resolvedName = pending->second.name;
+    } else {
+      if (const Json *function = member(tool, "function"); function != nullptr && function->is_object())
+        if (const auto name = stringAt(*function, "name"); nonEmpty(name)) resolvedName = name;
+      if (!nonEmpty(resolvedName))
+        if (const Json *custom = member(tool, "custom"); custom != nullptr && custom->is_object())
+          if (const auto name = stringAt(*custom, "name"); nonEmpty(name)) resolvedName = name;
+    }
+
+    // Custom calls stream raw text; re-encode it as JSON arguments for the
+    // call's field.
+    const Json *custom = member(tool, "custom");
+    const bool isCustom = custom != nullptr && custom->is_object();
+    const bool opening =
+        isCustom && std::find(customCalls.begin(), customCalls.end(), *index) == customCalls.end();
+    if (opening) customCalls.push_back(*index);
+    const std::string raw = isCustom && custom->contains("input") && custom->at("input").is_string()
+                                ? custom->at("input").get<std::string>()
+                                : std::string();
+    std::string fragment;
+    if (isCustom) {
+      const auto definition = state.custom.find(resolvedName.value_or(std::string()));
+      const std::optional<openai_freeform::Custom> found =
+          definition == state.custom.end() ? std::nullopt
+                                           : std::optional<openai_freeform::Custom>(definition->second);
+      fragment = opening ? openai_freeform::streamStart(found, raw) : openai_freeform::streamDelta(raw);
+    } else if (const Json *function = member(tool, "function");
+               function != nullptr && function->is_object()) {
+      if (const Json *arguments = member(*function, "arguments");
+          arguments != nullptr && arguments->is_string())
+        fragment = arguments->get<std::string>();
+    }
+    const std::string textInput = (hasPending ? pending->second.input : std::string()) + fragment;
+
+    std::optional<Json> extraContent;
+    if (hasPending && pending->second.extraContent) {
+      extraContent = pending->second.extraContent;
+    } else if (Json decoded = decodeExtraContent(member(tool, "extra_content")); !decoded.is_null()) {
+      extraContent = std::move(decoded);
+    }
+
+    latestToolIndex = *index;
+    nextToolIndex = std::max(nextToolIndex, *index + 1);
+    if (!hasCurrent && (!nonEmpty(resolvedID) || !nonEmpty(resolvedName))) {
+      PendingToolDelta next;
+      if (nonEmpty(resolvedID)) next.id = resolvedID;
+      if (nonEmpty(resolvedName)) next.name = resolvedName;
+      next.input = textInput;
+      next.extraContent = std::move(extraContent);
+      pendingTools[*index] = std::move(next);
+      continue;
+    }
+    if (hasPending) pendingTools.erase(*index);
+
+    tool_stream::Delta toolDelta;
+    if (nonEmpty(resolvedID)) toolDelta.id = resolvedID;
+    if (nonEmpty(resolvedName)) toolDelta.name = resolvedName;
+    toolDelta.text = textInput;
+    if (extraContent) toolDelta.native = Json{{state.metadataKey, {{"extraContent", *extraContent}}}};
+    auto appended = tool_stream::appendOrStart(
+        "openai-chat", std::move(tools), *index, toolDelta,
+        "OpenAI Chat tool call delta is missing id or name");
+    if (!appended) {
+      const std::string body = lazycode::ai::utils::json::encodeJson(event);
+      co_return Outcome::err(schema::AIError{
+          schema::withContext(appended.error().reason, std::optional<std::string>(body), std::nullopt),
+          appended.error().partial});
+    }
+    auto outcome = std::move(appended).value();
+    tools = std::move(outcome.tools);
+    if (!outcome.events.empty()) lifecycle = lifecycle::start(lifecycle);
+    for (auto &toolEvent : outcome.events) events.push_back(std::move(toolEvent));
+  }
+
+  const bool incompleteTools = finish && (finish->reason == schema::FinishReason::content_filter ||
+                                          finish->reason == schema::FinishReason::length);
+  if (finish && !incompleteTools && !state.finish && !pendingTools.empty())
+    co_return Outcome::err(shared::eventError("openai-chat", "OpenAI Chat tool call delta is missing id or name",
+                                             lazycode::ai::utils::json::encodeJson(event)));
+
+  // Filtering or truncation terminates the response without confirming
+  // pending tool calls.
+  std::optional<FinishedTools> finished;
+  if (finish && !incompleteTools && !state.finish && !tools.empty()) {
+    auto all = finishTools(state, tools, customCalls);
+    if (!all) co_return Outcome::err(all.error());
+    finished = std::move(all).value();
+  }
+
+  ParserState next = state;
+  if (finished) {
+    next.tools = std::move(finished->tools);
+    next.toolCallEvents = std::move(finished->events);
+  } else {
+    next.tools = std::move(tools);
+  }
+  next.customCalls = std::move(customCalls);
+  next.pendingTools = std::move(pendingTools);
+  next.usage = std::move(usage);
+  if (!next.finish) next.finish = std::move(finish);
+  next.lifecycle = std::move(lifecycle);
+  next.reasoningField = reasoningField;
+  next.reasoningTextObserved = reasoningTextObserved;
+  next.reasoningDetails = std::move(reasoningDetails);
+  next.reasoningDetailsObserved = reasoningDetailsObserved;
+  next.reasoningOpaque = std::move(reasoningOpaque);
+  next.reasoningEmitted = reasoningEmitted;
+  next.latestToolIndex = latestToolIndex;
+  next.nextToolIndex = nextToolIndex;
+  next.toolIndexAliases = std::move(toolIndexAliases);
+  co_return Outcome::ok(std::make_pair(encodeState(next), std::move(events)));
+}
+
+asio::awaitable<lazycode::Result<std::vector<schema::StreamEvent>, schema::AIError>> finishEvents(
+    const Json &stateJson) {
+  using Outcome = lazycode::Result<std::vector<schema::StreamEvent>, schema::AIError>;
+  ParserState state = decodeState(stateJson);
+  if (!state.finish && state.requireFinishReason) {
+    schema::Provider failure;
+    failure.message = "OpenAI Chat stream ended without finish_reason";
+    failure.problem = schema::ProviderProblem::incomplete_stream;
+    co_return Outcome::err(schema::AIError{failure, std::nullopt});
+  }
+
+  std::vector<schema::StreamEvent> events;
+  std::vector<schema::StreamEvent> toolCallEvents = state.toolCallEvents;
+  if (!state.finish && !state.tools.empty()) {
+    auto all = finishTools(state, state.tools, state.customCalls);
+    if (!all) co_return Outcome::err(all.error());
+    toolCallEvents = std::move(all).value().events;
+  }
+  const bool hasToolCalls = !toolCallEvents.empty();
+  schema::Finish input;
+  if (state.finish) {
+    input.reason = state.finish->reason == schema::FinishReason::stop && hasToolCalls
+                       ? schema::FinishReason::tool_calls
+                       : state.finish->reason;
+    input.raw = state.finish->raw;
+    input.detail = state.finish->detail;
+  } else {
+    input.reason = hasToolCalls ? schema::FinishReason::tool_calls : schema::FinishReason::stop;
+  }
+  // Snapshot details at publish time so the emitted event never observes
+  // later mutation of the accumulated array.
+  const auto metadata = reasoningMetadata(
+      state.metadataKey, state.reasoningField,
+      state.reasoningDetailsObserved ? std::optional<std::vector<Json>>(state.reasoningDetails)
+                                     : std::nullopt,
+      state.reasoningOpaque);
+  lifecycle::State current = state.lifecycle;
+  if ((state.reasoningDetailsObserved || state.reasoningOpaque.has_value()) && !state.reasoningEmitted)
+    current = lifecycle::reasoningStart(state.lifecycle, events, "reasoning-0",
+                                        reasoningMetadata(state.metadataKey, state.reasoningField));
+  current = lifecycle::reasoningEnd(current, events, "reasoning-0",
+                                    std::optional<schema::NativeMetadata>(metadata));
+  if (!toolCallEvents.empty()) current = lifecycle::start(current);
+  for (auto &event : toolCallEvents) events.push_back(std::move(event));
+  input.usage = state.usage;
+  lifecycle::finish(current, events, std::move(input));
+  co_return Outcome::ok(std::move(events));
+}
+
+bool terminal(const Json &event) {
+  return event.is_string() && event.get<std::string>() == "[DONE]";
 }
 
 }  // namespace lazycode::ai::protocols::openai_chat

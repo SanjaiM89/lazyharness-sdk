@@ -371,3 +371,501 @@ TEST_CASE("maps OpenAI usage to the inclusive contract", "[openai-chat]") {
 
   REQUIRE(!openai::mapUsage(nullptr, "openai", frame).has_value());
 }
+
+namespace {
+
+using Events = std::vector<schema::StreamEvent>;
+
+Json deltaChunk(const Json &delta, const std::optional<std::string> &finish = std::nullopt) {
+  Json choice{{"delta", delta}};
+  if (finish) choice["finish_reason"] = *finish;
+  return Json{{"id", "chatcmpl_fixture"}, {"choices", Json::array({choice})}, {"usage", nullptr}};
+}
+
+Json usageChunk(const Json &usage) {
+  return Json{{"id", "chatcmpl_fixture"}, {"choices", Json::array()}, {"usage", usage}};
+}
+
+// One tool-call delta entry: identity and argument text may arrive in any
+// combination.
+Json toolEntry(int index, const std::optional<std::string> &id = std::nullopt,
+               const std::optional<std::string> &name = std::nullopt,
+               const std::optional<std::string> &arguments = std::nullopt,
+               Json extraContent = Json()) {
+  Json entry{{"index", index}};
+  if (id) entry["id"] = *id;
+  Json function = Json::object();
+  if (name) function["name"] = *name;
+  if (arguments) function["arguments"] = *arguments;
+  if (!function.empty()) entry["function"] = std::move(function);
+  if (!extraContent.is_null()) entry["extra_content"] = std::move(extraContent);
+  return entry;
+}
+
+Json toolChunk(const Json &entry) { return deltaChunk(Json{{"tool_calls", Json::array({entry})}}); }
+
+Json parserState(const model::Model &value = languageModel()) {
+  return openai::initialState(text::request(baseRequest(value)));
+}
+
+Events stepEvents(Json &state, const Json &event) {
+  auto result = runAwaitable(openai::step(state, event));
+  REQUIRE(result);
+  state = result.value().first;
+  return result.value().second;
+}
+
+Events drive(Json &state, std::initializer_list<Json> events) {
+  Events out;
+  for (const auto &event : events)
+    for (auto &produced : stepEvents(state, event)) out.push_back(std::move(produced));
+  return out;
+}
+
+Events halt(Json &state) {
+  auto result = runAwaitable(openai::finishEvents(state));
+  REQUIRE(result);
+  return result.value();
+}
+
+Events driveAll(Json &state, std::initializer_list<Json> events) {
+  Events out = drive(state, events);
+  for (auto &event : halt(state)) out.push_back(std::move(event));
+  return out;
+}
+
+template <class T>
+std::vector<T> ofType(const Events &events) {
+  std::vector<T> out;
+  for (const auto &event : events)
+    if (const auto *value = std::get_if<T>(&event)) out.push_back(*value);
+  return out;
+}
+
+std::string joined(const Events &events, bool reasoning) {
+  std::string out;
+  for (const auto &event : events) {
+    if (!reasoning)
+      if (const auto *delta = std::get_if<schema::TextDelta>(&event)) out += delta->text;
+    if (reasoning)
+      if (const auto *delta = std::get_if<schema::ReasoningDelta>(&event)) out += delta->text;
+  }
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("OpenAI Chat parses text and usage stream fixtures", "[openai-chat]") {
+  Json state = parserState();
+  Events events = drive(state, {
+      deltaChunk(Json{{"role", "assistant"}, {"content", "Hello"}}),
+      deltaChunk(Json{{"content", "!"}}),
+      deltaChunk(Json::object(), "stop"),
+      usageChunk(Json::parse(R"({"prompt_tokens": 5, "completion_tokens": 2, "total_tokens": 7,
+          "prompt_tokens_details": {"cached_tokens": 1, "cache_write_tokens": 2},
+          "completion_tokens_details": {"reasoning_tokens": 0}})")),
+  });
+  for (auto &event : halt(state)) events.push_back(std::move(event));
+
+  // text-start, both deltas, text-end, finish.
+  REQUIRE(events.size() == 5);
+  REQUIRE(std::holds_alternative<schema::TextStart>(events[0]));
+  REQUIRE(std::holds_alternative<schema::TextDelta>(events[1]));
+  REQUIRE(std::holds_alternative<schema::TextDelta>(events[2]));
+  REQUIRE(std::holds_alternative<schema::TextEnd>(events[3]));
+  REQUIRE(std::holds_alternative<schema::Finish>(events[4]));
+  REQUIRE(joined(events, false) == "Hello!");
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].reason == schema::FinishReason::stop);
+  REQUIRE(finishes[0].raw == std::optional<std::string>("stop"));
+  REQUIRE(finishes[0].usage.has_value());
+  REQUIRE(finishes[0].usage->inputTokens == std::optional<double>(5));
+  REQUIRE(finishes[0].usage->outputTokens == std::optional<double>(2));
+  REQUIRE(finishes[0].usage->nonCachedInputTokens == std::optional<double>(2));
+  REQUIRE(finishes[0].usage->cacheReadInputTokens == std::optional<double>(1));
+  REQUIRE(finishes[0].usage->cacheWriteInputTokens == std::optional<double>(2));
+  REQUIRE(finishes[0].usage->reasoningTokens == std::optional<double>(0));
+  REQUIRE(finishes[0].usage->totalTokens == std::optional<double>(7));
+}
+
+TEST_CASE("OpenAI Chat keeps a streamed refusal and finishes it as content-filter", "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"role", "assistant"}, {"refusal", "I can't"}}),
+      deltaChunk(Json{{"refusal", " help with that."}}),
+      deltaChunk(Json::object(), "stop"),
+  });
+  REQUIRE(joined(events, false) == "I can't help with that.");
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].reason == schema::FinishReason::content_filter);
+  REQUIRE(finishes[0].raw == std::optional<std::string>("refusal"));
+}
+
+TEST_CASE("OpenAI Chat joins content and refusal deltas into one text block", "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"refusal", "No."}}),
+      deltaChunk(Json{{"content", " Alternative."}}),
+      deltaChunk(Json{{"refusal", " Still no."}}),
+      deltaChunk(Json::object(), "stop"),
+  });
+  REQUIRE(joined(events, false) == "No. Alternative. Still no.");
+  REQUIRE(ofType<schema::TextStart>(events).size() == 1);
+  REQUIRE(ofType<schema::TextEnd>(events).size() == 1);
+}
+
+TEST_CASE("OpenAI Chat parses and replays OpenAI-compatible reasoning fields", "[openai-chat]") {
+  for (const std::string field : {"reasoning_content", "reasoning", "reasoning_text"}) {
+    Json state = parserState();
+    Events events = driveAll(state, {
+        deltaChunk(Json{{field, "thinking"}}),
+        deltaChunk(Json{{"content", "Hello"}}),
+        deltaChunk(Json::object(), "stop"),
+    });
+    REQUIRE(joined(events, true) == "thinking");
+    REQUIRE(joined(events, false) == "Hello");
+    const auto ends = ofType<schema::ReasoningEnd>(events);
+    REQUIRE(ends.size() == 1);
+    REQUIRE(ends[0].native == std::optional<schema::NativeMetadata>(
+                                Json{{"openai", {{"reasoningField", field}}}}));
+  }
+}
+
+TEST_CASE("OpenAI Chat preserves an explicitly empty reasoning details array", "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"reasoning_details", Json::array()}}),
+      deltaChunk(Json{{"refusal", "I can't help with that."}}),
+      deltaChunk(Json::object(), "stop"),
+  });
+  REQUIRE(!events.empty());
+  REQUIRE(std::holds_alternative<schema::ReasoningStart>(events.front()));
+  const auto ends = ofType<schema::ReasoningEnd>(events);
+  REQUIRE(ends.size() == 1);
+  REQUIRE(ends[0].native == std::optional<schema::NativeMetadata>(
+                              Json{{"openai", {{"reasoningDetails", Json::array()}}}}));
+}
+
+TEST_CASE("OpenAI Chat merges Kimi summary deltas and keeps details without the streaming index",
+          "[openai-chat]") {
+  Json state = parserState();
+  const Json plan = Json{{"index", 0}, {"type", "summary"}, {"summary", "Plan"}};
+  const Json planTools = Json{{"index", 0}, {"type", "summary"}, {"summary", " tools"}};
+  const Json encrypted = Json{{"index", 1}, {"type", "encrypted"}, {"encrypted", "opaque"}};
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"reasoning_content", "Let me"}}),
+      deltaChunk(Json{{"reasoning_content", " think"}}),
+      deltaChunk(Json{{"reasoning_details", Json::array({plan})}}),
+      deltaChunk(Json{{"reasoning_details", Json::array({planTools})}}),
+      deltaChunk(Json{{"reasoning_details", Json::array({encrypted})}}),
+      toolChunk(toolEntry(0, "call_1", "get_time", "{}")),
+      deltaChunk(Json::object(), "tool_calls"),
+  });
+  REQUIRE(joined(events, true) == "Let me think");
+  const auto ends = ofType<schema::ReasoningEnd>(events);
+  REQUIRE(ends.size() == 1);
+  const Json stored = Json::array({Json{{"index", 0}, {"type", "summary"}, {"summary", "Plan tools"}},
+                                   Json{{"index", 1}, {"type", "encrypted"}, {"encrypted", "opaque"}}});
+  REQUIRE(ends[0].native ==
+          std::optional<schema::NativeMetadata>(
+              Json{{"openai", {{"reasoningField", "reasoning_content"}, {"reasoningDetails", stored}}}}));
+}
+
+TEST_CASE("OpenAI Chat merges consecutive OpenRouter summary deltas", "[openai-chat]") {
+  Json state = parserState();
+  const Json merged = Json::array({
+      Json{{"type", "reasoning.summary"}, {"summary", "Plan tools"}, {"format", "openai-responses-v1"}, {"index", 0}},
+      Json{{"type", "reasoning.encrypted"}, {"data", "opaque"}, {"format", "openai-responses-v1"}, {"index", 0}}});
+  const Json plan = Json{{"type", "reasoning.summary"}, {"summary", "Plan"}, {"format", "openai-responses-v1"}, {"index", 0}};
+  const Json tools = Json{{"type", "reasoning.summary"}, {"summary", " tools"}, {"format", "openai-responses-v1"}, {"index", 0}};
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"reasoning_details", Json::array({plan})}}),
+      deltaChunk(Json{{"reasoning_details", Json::array({tools})}}),
+      deltaChunk(Json{{"reasoning_details", Json::array({merged[1]})}}),
+      deltaChunk(Json{{"content", "Hello"}}),
+      deltaChunk(Json::object(), "stop"),
+  });
+  REQUIRE(joined(events, true) == "Plan tools");
+  const auto ends = ofType<schema::ReasoningEnd>(events);
+  REQUIRE(ends.size() == 1);
+  REQUIRE(ends[0].native ==
+          std::optional<schema::NativeMetadata>(Json{{"openai", {{"reasoningDetails", merged}}}}));
+}
+
+TEST_CASE("OpenAI Chat preserves metadata-only reasoning arriving after the finish reason",
+          "[openai-chat]") {
+  const Json details = Json::array(
+      {Json{{"type", "reasoning.encrypted"}, {"data", "opaque"}, {"format", "openai-responses-v1"}, {"index", 0}}});
+  Json state = parserState();
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"content", "Hello"}}),
+      deltaChunk(Json::object(), "stop"),
+      deltaChunk(Json{{"reasoning_details", details}}),
+  });
+  REQUIRE(ofType<schema::ReasoningStart>(events).size() == 1);
+  const auto ends = ofType<schema::ReasoningEnd>(events);
+  REQUIRE(ends.size() == 1);
+  REQUIRE(ends[0].native ==
+          std::optional<schema::NativeMetadata>(Json{{"openai", {{"reasoningDetails", details}}}}));
+}
+
+TEST_CASE("OpenAI Chat flushes details-only display reasoning when the stream ends", "[openai-chat]") {
+  const Json details = Json::array(
+      {Json{{"type", "reasoning.summary"}, {"summary", "summary"}, {"format", "openai-responses-v1"}, {"index", 0}}});
+  Json state = parserState();
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"reasoning_details", details}}),
+      deltaChunk(Json::object(), "stop"),
+  });
+  REQUIRE(joined(events, true) == "summary");
+}
+
+TEST_CASE("OpenAI Chat assembles streamed tool call input", "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_1", "lookup", R"({"query")")),
+      toolChunk(toolEntry(0, std::nullopt, std::nullopt, R"(: "weather"})")),
+      deltaChunk(Json::object(), "tool_calls"),
+  });
+  const auto starts = ofType<schema::ToolInputStart>(events);
+  REQUIRE(starts.size() == 1);
+  REQUIRE(starts[0].id == "call_1");
+  REQUIRE(starts[0].name == "lookup");
+  const auto calls = ofType<schema::ToolCall>(events);
+  REQUIRE(calls.size() == 1);
+  REQUIRE(calls[0].input == Json{{"query", "weather"}});
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].reason == schema::FinishReason::tool_calls);
+  REQUIRE(finishes[0].raw == std::optional<std::string>("tool_calls"));
+}
+
+TEST_CASE("OpenAI Chat preserves Gemini thought signatures on streamed parallel tool calls",
+          "[openai-chat]") {
+  Json state = parserState();
+  const Json signature = Json{{"google", {{"thought_signature", "sig_1"}}}};
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_1", "lookup", R"({"city":"Paris"})", signature)),
+      toolChunk(toolEntry(0, "call_2", "lookup", R"({"city":"Tokyo"})")),
+      deltaChunk(Json::object(), "stop"),
+  });
+  const auto calls = ofType<schema::ToolCall>(events);
+  REQUIRE(calls.size() == 2);
+  REQUIRE(calls[0].id == "call_1");
+  REQUIRE(calls[0].native ==
+          std::optional<schema::NativeMetadata>(Json{{"openai", {{"extraContent", signature}}}}));
+  REQUIRE(calls[1].id == "call_2");
+  REQUIRE(!calls[1].native.has_value());
+}
+
+TEST_CASE("OpenAI Chat keeps parallel calls apart when each new id reuses index 0", "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_paris", "lookup", R"({"city":"Paris"})")),
+      toolChunk(toolEntry(0, "call_london", "lookup", R"({"city":")")),
+      toolChunk(toolEntry(0, std::nullopt, std::nullopt, R"(London"})")),
+      deltaChunk(Json::object(), "tool_calls"),
+  });
+  std::vector<std::pair<std::string, Json>> calls;
+  for (const auto &call : ofType<schema::ToolCall>(events)) calls.emplace_back(call.id, call.input);
+  REQUIRE(calls == std::vector<std::pair<std::string, Json>>{
+                      {"call_paris", Json{{"city", "Paris"}}},
+                      {"call_london", Json{{"city", "London"}}},
+                  });
+}
+
+TEST_CASE("OpenAI Chat keeps extra content that arrives before the tool identity", "[openai-chat]") {
+  Json state = parserState();
+  const Json signature = Json{{"google", {{"thought_signature", "sig_1"}}}};
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, std::nullopt, std::nullopt, "{", signature)),
+      toolChunk(toolEntry(0, "call_1", "lookup", "}")),
+      deltaChunk(Json::object(), "tool_calls"),
+  });
+  const auto calls = ofType<schema::ToolCall>(events);
+  REQUIRE(calls.size() == 1);
+  REQUIRE(calls[0].native ==
+          std::optional<schema::NativeMetadata>(Json{{"openai", {{"extraContent", signature}}}}));
+}
+
+TEST_CASE("OpenAI Chat does not finalize streamed tool calls when content is filtered",
+          "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_1", "lookup", R"({"query":"weather")")),
+      deltaChunk(Json::object(), "content_filter"),
+  });
+  REQUIRE(ofType<schema::ToolCall>(events).empty());
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].reason == schema::FinishReason::content_filter);
+  REQUIRE(finishes[0].raw == std::optional<std::string>("content_filter"));
+
+  // A call still missing its name does not fail the filtered stream either.
+  Json missing = parserState();
+  Events missingEvents = driveAll(missing, {
+      toolChunk(toolEntry(0, "call_2", std::nullopt, "{}")),
+      deltaChunk(Json::object(), "content_filter"),
+  });
+  REQUIRE(ofType<schema::ToolCall>(missingEvents).empty());
+  REQUIRE(ofType<schema::Finish>(missingEvents).size() == 1);
+}
+
+TEST_CASE("OpenAI Chat does not finalize streamed tool calls when output is truncated",
+          "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_1", "lookup", R"({"query":"weather"})")),
+      deltaChunk(Json::object(), "length"),
+  });
+  REQUIRE(ofType<schema::ToolCall>(events).empty());
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].reason == schema::FinishReason::length);
+  REQUIRE(finishes[0].raw == std::optional<std::string>("length"));
+}
+
+TEST_CASE("OpenAI Chat maps unknown finish reasons to unknown and keeps the raw value",
+          "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"content", "Hello"}}),
+      deltaChunk(Json::object(), "future_reason"),
+  });
+  REQUIRE(joined(events, false) == "Hello");
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].reason == schema::FinishReason::unknown);
+  REQUIRE(finishes[0].raw == std::optional<std::string>("future_reason"));
+}
+
+TEST_CASE("OpenAI Chat ignores empty identity fields on later tool call deltas", "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_1", "lookup", "{")),
+      toolChunk(toolEntry(0, std::string(), std::string(), R"("query":"weather"})")),
+      deltaChunk(Json::object(), "tool_calls"),
+  });
+  const auto calls = ofType<schema::ToolCall>(events);
+  REQUIRE(calls.size() == 1);
+  REQUIRE(calls[0].id == "call_1");
+  REQUIRE(calls[0].name == "lookup");
+  REQUIRE(calls[0].input == Json{{"query", "weather"}});
+}
+
+TEST_CASE("OpenAI Chat buffers tool call deltas until the function name arrives",
+          "[openai-chat]") {
+  Json state = parserState();
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_1", std::nullopt, "{")),
+      toolChunk(toolEntry(0, std::nullopt, "lookup", R"("query":)")),
+      toolChunk(toolEntry(0, std::nullopt, std::nullopt, R"("weather"})")),
+      deltaChunk(Json::object(), "tool_calls"),
+  });
+  const auto calls = ofType<schema::ToolCall>(events);
+  REQUIRE(calls.size() == 1);
+  REQUIRE(calls[0].id == "call_1");
+  REQUIRE(calls[0].name == "lookup");
+  REQUIRE(calls[0].input == Json{{"query", "weather"}});
+}
+
+TEST_CASE("OpenAI Chat fails when a buffered tool call never receives a function name",
+          "[openai-chat]") {
+  Json state = parserState();
+  drive(state, {toolChunk(toolEntry(0, "call_1", std::nullopt, "{}"))});
+  const Json finish = deltaChunk(Json::object(), "tool_calls");
+  auto result = runAwaitable(openai::step(state, finish));
+  REQUIRE(!result);
+  REQUIRE(std::holds_alternative<schema::InvalidOutput>(result.error().reason));
+  const auto &reason = std::get<schema::InvalidOutput>(result.error().reason);
+  REQUIRE(reason.message.find("OpenAI Chat tool call delta is missing id or name") != std::string::npos);
+  const Json body = Json::parse(reason.body.value_or("null"));
+  REQUIRE(body["choices"][0]["finish_reason"] == Json("tool_calls"));
+}
+
+TEST_CASE("OpenAI Chat finalizes a streamed tool call when the provider ends without a finish reason",
+          "[openai-chat]") {
+  schema::LanguageModelCompatibility compatibility;
+  compatibility.requireFinishReason = false;
+  Json state = parserState(languageModel("gpt-4o-mini", "openai",
+                                         std::string("https://api.openai.test/v1"), std::nullopt, compatibility));
+  Events events = driveAll(state, {
+      toolChunk(toolEntry(0, "call_1", "lookup", R"({"query")")),
+      toolChunk(toolEntry(0, std::nullopt, std::nullopt, R"(: "weather"})")),
+  });
+  const auto calls = ofType<schema::ToolCall>(events);
+  REQUIRE(calls.size() == 1);
+  REQUIRE(calls[0].input == Json{{"query", "weather"}});
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].reason == schema::FinishReason::tool_calls);
+  REQUIRE(!finishes[0].raw.has_value());
+}
+
+TEST_CASE("OpenAI Chat requires a finish reason by default", "[openai-chat]") {
+  Json state = parserState();
+  drive(state, {deltaChunk(Json{{"content", "partial"}})});
+  auto result = runAwaitable(openai::finishEvents(state));
+  REQUIRE(!result);
+  REQUIRE(std::holds_alternative<schema::Provider>(result.error().reason));
+  REQUIRE(std::get<schema::Provider>(result.error().reason).problem ==
+          schema::ProviderProblem::incomplete_stream);
+}
+
+TEST_CASE("OpenAI Chat uses the configured provider metadata namespace", "[openai-chat]") {
+  model::Model configured = languageModel("gpt-4o-mini", "deepseek");
+  configured.language->api.host.metadataKey = "custom-openai";
+  Json state = parserState(configured);
+  Events events = driveAll(state, {
+      deltaChunk(Json{{"reasoning_content", "Think"}}),
+      deltaChunk(Json::object(), "stop"),
+  });
+  const auto ends = ofType<schema::ReasoningEnd>(events);
+  REQUIRE(ends.size() == 1);
+  REQUIRE(ends[0].native == std::optional<schema::NativeMetadata>(
+                              Json{{"custom-openai", {{"reasoningField", "reasoning_content"}}}}));
+
+  // Without a configured namespace the selected provider names it.
+  Json fallbackState = parserState(languageModel("gpt-4o-mini", "deepseek"));
+  Events fallbackEvents = driveAll(fallbackState, {
+      deltaChunk(Json{{"reasoning_content", "Think"}}),
+      deltaChunk(Json::object(), "stop"),
+  });
+  const auto fallbackEnds = ofType<schema::ReasoningEnd>(fallbackEvents);
+  REQUIRE(fallbackEnds.size() == 1);
+  REQUIRE(fallbackEnds[0].native == std::optional<schema::NativeMetadata>(
+                                      Json{{"deepseek", {{"reasoningField", "reasoning_content"}}}}));
+}
+
+TEST_CASE("OpenAI Chat signals completion only at the done sentinel", "[openai-chat]") {
+  REQUIRE(!openai::terminal(deltaChunk(Json::object())));
+  REQUIRE(openai::terminal(Json("[DONE]")));
+  Json state = parserState();
+  const Json before = state;
+  REQUIRE(stepEvents(state, Json("[DONE]")).empty());
+  REQUIRE(state == before);
+}
+
+TEST_CASE("OpenAI Chat reads usage attached to a choice", "[openai-chat]") {
+  Json state = parserState();
+  Json event = deltaChunk(Json::object(), "stop");
+  event["choices"][0]["usage"] = Json{{"prompt_tokens", 7}, {"completion_tokens", 3}, {"total_tokens", 10}};
+  Events events = driveAll(state, {event});
+  const auto finishes = ofType<schema::Finish>(events);
+  REQUIRE(finishes.size() == 1);
+  REQUIRE(finishes[0].usage.has_value());
+  REQUIRE(finishes[0].usage->inputTokens == std::optional<double>(7));
+  REQUIRE(finishes[0].usage->outputTokens == std::optional<double>(3));
+  REQUIRE(finishes[0].usage->totalTokens == std::optional<double>(10));
+}
+
+TEST_CASE("OpenAI Chat fails a stream event that carries an error", "[openai-chat]") {
+  Json state = parserState();
+  const Json event{{"error", {{"message", "Overloaded"}, {"code", 503}}}};
+  auto result = runAwaitable(openai::step(state, event));
+  REQUIRE(!result);
+  REQUIRE(!std::holds_alternative<schema::InvalidOutput>(result.error().reason));
+  REQUIRE(result.error().message().find("Overloaded") != std::string::npos);
+}

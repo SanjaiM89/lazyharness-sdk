@@ -2,9 +2,18 @@
 
 Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer).
 
-Progress: schema 139/139 and util 75/75 are complete. ai is 41/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
+Progress: schema 139/139 and util 75/75 are complete. ai is 43/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- the OpenAI Chat parser state machine (`openai-chat.ts`): the JSON-encoded
+  ParserState and its codec, the tool-index resolution (durable identity,
+  batch position, latest call, reused-index aliases), pending tool deltas,
+  custom-call JSON fragments, reasoning channels and details merging, usage
+  and finish tracking, the post-finish checks, and the halt flush that closes
+  pending tools and the reasoning block before the finish event. 25 parser
+  cases in `openai_chat_test.cpp`; the protocol now has its full stream
+  machine, and the remaining upstream body and runtime cases stay on the
+  openai-chat test row.
 - ai image sizing (`protocols/utils/image-sizing.ts`) is complete: `exact`
   fits the requested aspect/resolution and fails with the route's
   Unsupported error naming the closest size, over a minimal media route
@@ -144,17 +153,16 @@ Just finished:
   middleware, simulation.
 
 Next step:
-- Continue ai in milestone order. The pure request pipeline is now in place
-  (text request builder, async tools, cache policy, effort updates, tool
-  updates, tool schema projection), so the next units are the request
-  preparation pipeline in `route/client.ts` (`resolveRequestOptions`,
-  `prepareRequest`, `compile`) and then the protocols (openai-chat,
-  anthropic-messages, ...), the transport index/websocket, and
-  `bin/cassette_replay` over `upstream/packages/ai/test/fixtures/recordings/`
-  (study the Rust port in `upstream/packages/ai-rs/` for replay matching).
-  `text.ts`'s generate/stream/loop and the AI service wait for that runtime.
-  Port `executor.test.ts` and `http-timeout.test.ts` as the route stack they
-  need lands.
+- Continue ai in milestone order. OpenAI Chat now has its full stream machine;
+  port the remaining `openai-chat.test.ts` body and stream cases, then
+  Anthropic Messages (`protocols/anthropic-messages.ts`) over the shared
+  helpers. After the protocols: the transport index and websocket pool, the
+  streaming AI service (`ai-service.ts`, `ai.ts`) with `text.ts`'s
+  generate/stream/loop, and `bin/cassette_replay` over
+  `upstream/packages/ai/test/fixtures/recordings/` (study the Rust port in
+  `upstream/packages/ai-rs/` for replay matching). Port
+  `executor.test.ts`, `http-timeout.test.ts`, `raw-events.test.ts` and
+  `stream-sequence.test.ts` as the route stack and service they need land.
 
 Open problems:
 - `schema::LLMRequest` has no field-wise equality of its own; `a == b`

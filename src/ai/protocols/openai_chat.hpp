@@ -12,11 +12,11 @@
 #include "ai/route/request.hpp"
 #include "ai/route/wire.hpp"
 #include "ai/schema/errors.hpp"
+#include "ai/schema/events.hpp"
 #include "schema/codec.hpp"
 #include "util/result.hpp"
 
-// OpenAI Chat Completions: the request body half. The streaming event decoder
-// follows.
+// OpenAI Chat Completions: request body lowering and stream decoding.
 namespace lazycode::ai::protocols::openai_chat {
 
 using Json = lazycode::schema::Json;
@@ -58,6 +58,21 @@ lazycode::Result<schema::FinishReason, schema::AIError> mapFinishReason(const Js
 // prompt/completion totals pass through and the cached/reasoning subsets are
 // kept beside them. nullopt for no usage.
 std::optional<schema::Usage> mapUsage(const Json *usage, const std::string &metadataKey, const Json &frame);
+
+// The parser state for one response, JSON-encoded between stream steps.
+Json initialState(const route::Request &request);
+
+// One decoded event into the StreamEvents it produced plus the next state.
+asio::awaitable<lazycode::Result<std::pair<Json, std::vector<schema::StreamEvent>>, schema::AIError>> step(
+    const Json &state, const Json &event);
+
+// The events flushed when the stream ends: pending tool calls, the reasoning
+// close and the finish event.
+asio::awaitable<lazycode::Result<std::vector<schema::StreamEvent>, schema::AIError>> finishEvents(
+    const Json &state);
+
+// The request-completion signal: the "[DONE]" sentinel.
+bool terminal(const Json &event);
 
 route::LanguageProtocol protocol();
 

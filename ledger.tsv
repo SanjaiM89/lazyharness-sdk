@@ -287,7 +287,7 @@ packages/ai/src/protocols/mistral-chat.ts	TODO
 packages/ai/src/protocols/open-responses-channel.ts	TODO		
 packages/ai/src/protocols/open-responses-continuation.ts	TODO		
 packages/ai/src/protocols/open-responses.ts	TODO		
-packages/ai/src/protocols/openai-chat.ts	TODO		body lowering, the stream event decoder and the finish/usage mapping in src/ai/protocols/openai_chat.*; the parser state machine follows
+packages/ai/src/protocols/openai-chat.ts	TODO		body lowering, the stream event decoder, the parser state machine and the finish/usage mapping in src/ai/protocols/openai_chat.*
 packages/ai/src/protocols/openai-decisions.ts	TODO		
 packages/ai/src/protocols/openai-embeddings.ts	TODO		
 packages/ai/src/protocols/openai-freeform.ts	TODO		
@@ -655,7 +655,7 @@ packages/ai/test/provider/open-responses-finals.test.ts	TODO
 packages/ai/test/provider/open-responses-lifecycle.test.ts	TODO		
 packages/ai/test/provider/open-responses-replay.test.ts	TODO		
 packages/ai/test/provider/openai-chat-reasoning.recorded.test.ts	TODO		
-packages/ai/test/provider/openai-chat.test.ts	TODO		15 body cases in tests/ai/openai_chat_test.cpp; the stream and runtime cases wait for the stream decoder and AI service
+packages/ai/test/provider/openai-chat.test.ts	TODO		body and event cases plus the parser state machine in tests/ai/openai_chat_test.cpp; the remaining body and runtime cases wait for the AI service
 packages/ai/test/provider/openai-compatible-chat.test.ts	TODO		
 packages/ai/test/provider/openai-compatible-responses.test.ts	TODO		
 packages/ai/test/provider/openai-images.recorded.test.ts	TODO		
