@@ -13,6 +13,7 @@ add_executable(ai_tests
   bedrock_cache_test.cpp
   cache_policy_test.cpp
   cache_test.cpp
+  client_test.cpp
   claude_model_test.cpp
   cost_test.cpp
   effort_updates_test.cpp

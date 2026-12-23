@@ -8,6 +8,8 @@ namespace lazycode::ai::route {
 api::LanguageApi http(HttpInput input) {
   auto wire = std::make_shared<api::LanguageWire>();
   wire->protocol = std::move(input.protocol);
+  wire->path = std::move(input.path.path);
+  wire->headers = std::move(input.headers);
   if (input.transport) {
     wire->transport = std::move(*input.transport);
   } else if (input.framing) {

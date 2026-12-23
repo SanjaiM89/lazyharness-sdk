@@ -15,6 +15,7 @@ add_library(lazycode_ai STATIC
   route/endpoint.cpp
   route/credential.cpp
   route/auth.cpp
+  route/client.cpp
   route/executor.cpp
   route/executor_http.cpp
   route/executor_service.cpp
@@ -44,6 +45,7 @@ add_library(lazycode_ai STATIC
   provider_error.cpp
   secret.cpp
   tool_history.cpp
+  tool_updates.cpp
   utils/bytes.cpp
   utils/media_type.cpp
   utils/sanitize.cpp

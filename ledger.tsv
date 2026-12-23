@@ -242,7 +242,7 @@ packages/ai/src/media-io.ts	TODO
 packages/ai/src/media-model.ts	TODO		
 packages/ai/src/media-state.ts	TODO		ported in src/ai/media_state.*
 packages/ai/src/media.ts	TODO		ported in src/ai/media.*; url download middleware waits for the executor; tests pending
-packages/ai/src/model.ts	TODO		
+packages/ai/src/model.ts	DONE	src/ai/model.hpp,src/ai/model.cpp	the plain model record and isModel, tested in model_test.cpp
 packages/ai/src/promise-api.ts	TODO		
 packages/ai/src/promise-error.ts	TODO		
 packages/ai/src/promise-media.ts	TODO		
@@ -481,7 +481,7 @@ packages/ai/src/providers/zai.ts	TODO
 packages/ai/src/providers.ts	TODO		
 packages/ai/src/public.ts	TODO		
 packages/ai/src/route/auth.ts	DONE	src/ai/route/auth.hpp,src/ai/route/auth.cpp	
-packages/ai/src/route/client.ts	TODO		
+packages/ai/src/route/client.ts	TODO		request preparation and compile in src/ai/route/client.*; the streaming runtime, compaction, custom run and fetch middleware remain
 packages/ai/src/route/credential.ts	TODO		ported in src/ai/route/credential.*
 packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/endpoint.cpp	
 packages/ai/src/route/executor-service.ts	TODO		contract, helpers and response stream in src/ai/route/executor_service.*; upstream executor/http-timeout suites still pending the rest of the route stack
@@ -504,7 +504,7 @@ packages/ai/src/schema/index.ts	DONE	src/ai/schema/index.hpp	barrel of the porte
 packages/ai/src/schema/messages.ts	TODO		ported in src/ai/schema/messages.*
 packages/ai/src/schema/options.ts	TODO		ported in src/ai/schema/options.*
 packages/ai/src/schema/tools.ts	TODO		ported in src/ai/schema/tools.*
-packages/ai/src/secret.ts	DONE	src/ai/secret.hpp,src/ai/secret.cpp	
+packages/ai/src/secret.ts	DONE	src/ai/secret.hpp,src/ai/secret.cpp	covered by the auth and provider tests
 packages/ai/src/speech.ts	TODO		
 packages/ai/src/test-ai.ts	TODO		
 packages/ai/src/testing.ts	TODO		
@@ -531,7 +531,7 @@ packages/ai/test/auth.test.ts	DONE	tests/ai/auth_test.cpp
 packages/ai/test/cache-policy.test.ts	TODO		26 cases ported at the request level in tests/ai/cache_policy_test.cpp; provider-body lowering and the tool dedup case wait for the protocols and route client
 packages/ai/test/compaction-http.test.ts	TODO		
 packages/ai/test/compaction.test.ts	TODO		
-packages/ai/test/compile.test.ts	TODO		
+packages/ai/test/compile.test.ts	TODO		8 pipeline cases in tests/ai/client_test.cpp with a snapshot protocol; provider-body cases wait for the protocols
 packages/ai/test/cost.test.ts	DONE	tests/ai/cost_test.cpp	
 packages/ai/test/decision.test.ts	TODO		
 packages/ai/test/effort-updates.test.ts	TODO		5 pure cases in tests/ai/effort_updates_test.cpp; the Anthropic Messages lowering cases wait for that protocol

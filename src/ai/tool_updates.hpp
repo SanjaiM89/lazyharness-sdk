@@ -12,6 +12,7 @@
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
 #include "ai/schema/tools.hpp"
+#include "ai/route/request.hpp"
 
 namespace lazycode::ai {
 
@@ -286,6 +287,12 @@ template <class Request>
 Request foldToolUpdates(const Request &request) {
   return planToolUpdates(request, {});
 }
+
+// The changes this route sends in place: the model's `tools.updates` that the
+// protocol's encoding covers.
+std::vector<ToolUpdate> toolUpdateKinds(const route::Request &request);
+// planToolUpdates with the route's supported kinds and encoding.
+route::Request planToolUpdates(const route::Request &request);
 
 // Rewrite the tools each marker adds, keeping the request identity when there
 // are no markers.

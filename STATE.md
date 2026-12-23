@@ -5,6 +5,13 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 39/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai route client (`route/client.ts`): the preparation pipeline - model
+  options merged under the request's (transport, generation, native, with
+  unsupported sampling knobs dropped), request sanitization, per-level tool
+  deduplication, tool schema projection, tool update planning, cache and
+  effort markers, API wire headers - plus `compile`/`compileRequest` over the
+  protocol body and HTTP transport. The language wire now carries its endpoint
+  path and headers. Tested in `client_test.cpp` with a snapshot protocol.
 - ai async tools (`async-tools.ts`): whether a route sends async tools, and
   folding running results into ordinary history otherwise (final result in
   place, later results dropped, assistant messages joined). Request-level

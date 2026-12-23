@@ -29,10 +29,12 @@ using LanguageTransport = transport::Transport<transport::HttpPrepared<std::stri
 namespace lazycode::ai::api {
 
 // The wire behind a language API: how a request becomes a body and how the
-// response stream decodes.
+// response stream decodes, plus its path and wire headers.
 struct LanguageWire {
   lazycode::ai::route::LanguageProtocol protocol;
   lazycode::ai::route::LanguageTransport transport;
+  lazycode::ai::route::endpoint::EndpointPart<lazycode::ai::route::WireJson, lazycode::ai::route::Request> path;
+  std::optional<std::function<std::map<std::string, std::string>(const lazycode::ai::route::Request &)>> headers;
 };
 
 }  // namespace lazycode::ai::api
