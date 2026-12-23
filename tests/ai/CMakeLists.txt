@@ -14,6 +14,7 @@ add_executable(ai_tests
   image_sizing_test.cpp
   media_test.cpp
   mistral_tool_id_test.cpp
+  model_test.cpp
   partial_json_test.cpp
   provider_error_body_test.cpp
   response_test.cpp

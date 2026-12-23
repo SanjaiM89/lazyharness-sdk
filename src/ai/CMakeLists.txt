@@ -1,4 +1,6 @@
 add_library(lazycode_ai STATIC
+  api.cpp
+  model.cpp
   protocols/shared.cpp
   protocols/utils/bedrock_cache.cpp
   protocols/utils/gemini_json_schema.cpp
