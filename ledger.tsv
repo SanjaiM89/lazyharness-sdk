@@ -118,7 +118,7 @@ packages/schema/src/worktree.ts	DONE	src/schema/worktree.hpp,src/schema/worktree
 packages/schema/test/agent.test.ts	DONE	tests/schema/agent_test.cpp	
 packages/schema/test/automation.test.ts	DONE	tests/schema/automation_test.cpp	
 packages/schema/test/compatibility.test.ts	TODO		
-packages/schema/test/config.test.ts	TODO		
+packages/schema/test/config.test.ts	DONE	tests/schema/config_test.cpp	
 packages/schema/test/contract-hygiene.test.ts	TODO		
 packages/schema/test/credential-legacy.test.ts	TODO		
 packages/schema/test/event-manifest.test.ts	TODO		

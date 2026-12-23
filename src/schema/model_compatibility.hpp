@@ -36,6 +36,8 @@ struct Compatibility {
   std::optional<bool> supportsEffortUpdates;
   std::optional<bool> supportsSystemUpdates;
   std::optional<MediaInput> mediaInput;
+
+  bool operator==(const Compatibility &) const = default;
 };
 
 // Provider defaults inherited by its models; model-version features stay
@@ -51,6 +53,8 @@ struct ProviderCompatibility {
   std::optional<CacheFormat> cacheFormat;
   std::optional<bool> requireSignature;
   std::optional<MediaInput> mediaInput;
+
+  bool operator==(const ProviderCompatibility &) const = default;
 };
 
 }  // namespace lazycode::schema::model_compatibility

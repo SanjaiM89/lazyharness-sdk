@@ -3,6 +3,7 @@ add_executable(schema_tests
   artifact_test.cpp
   automation_test.cpp
   blob_store_test.cpp
+  config_test.cpp
   event_test.cpp
   form_test.cpp
   go_refusal_test.cpp

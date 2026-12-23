@@ -32,6 +32,9 @@
 
 namespace lazycode::schema::config {
 
+// The stable public identifier of the config entry union.
+inline constexpr std::string_view entryIdentifier = "Config.Entry";
+
 enum class UpdateMode { disable, notify, auto_ };
 std::string_view toString(UpdateMode value);
 
