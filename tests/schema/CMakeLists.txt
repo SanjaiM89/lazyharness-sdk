@@ -23,6 +23,7 @@ add_executable(schema_tests
   session_message_test.cpp
   session_test.cpp
   session_transfer_test.cpp
+  session_v1_test.cpp
   tui_event_test.cpp
   token_usage_test.cpp
   vcs_test.cpp

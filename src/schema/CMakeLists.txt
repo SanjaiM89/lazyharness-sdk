@@ -91,6 +91,7 @@ add_library(lazycode_schema STATIC
   tool.cpp
   v1/filesystem.cpp
   v1/permission.cpp
+  v1/session.cpp
   tui_event.cpp
   usage_limits.cpp
   vcs.cpp

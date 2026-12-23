@@ -20,16 +20,18 @@ Just finished:
   session-inbox, tui-event, session-event, session (Info, ListAnchor,
   ListFilter with string transforms, base64url ListCursor),
   credential-legacy, persistent-pty, session-transfer,
-  session-context-usage, permission-v1, filesystem-v1 (v1/), session-legacy.
+  session-context-usage, permission-v1, filesystem-v1, session-v1 (v1/),
+  session-legacy.
 - Schema tests ported: agent, automation, event, form, go-refusal,
   identifier, model, workspace-id, session-message, session-error,
   token-usage, vcs, worktree, mcp, config, session-event (+ terminal),
   session (+ cursor), session-inbox, session-asset, tui-event,
   credential-legacy, persistent-pty, session-transfer,
-  session-context-usage, permission-v1, filesystem-v1 (v1/), session-legacy.
+  session-context-usage, permission-v1, filesystem-v1, session-v1 (v1/),
+  session-legacy.
 
 Next step:
-- Remaining schema src: v1/session, v1/legacy-event, the 1-line shims
+- Remaining schema src: v1/legacy-event, the 1-line shims
   (session-v1, legacy-event), tool.ts
   execution contract (stays TODO with a note until ported), then
   event-manifest + durable-event-manifest, generate.ts, index.ts.

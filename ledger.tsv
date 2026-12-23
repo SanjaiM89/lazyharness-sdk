@@ -106,7 +106,7 @@ packages/schema/src/usage-limits.ts	DONE	src/schema/usage_limits.hpp,src/schema/
 packages/schema/src/v1/filesystem.ts	DONE	src/schema/v1/filesystem.hpp,src/schema/v1/filesystem.cpp	
 packages/schema/src/v1/legacy-event.ts	TODO		
 packages/schema/src/v1/permission.ts	DONE	src/schema/v1/permission.hpp,src/schema/v1/permission.cpp	
-packages/schema/src/v1/session.ts	TODO		
+packages/schema/src/v1/session.ts	DONE	src/schema/v1/session.hpp,src/schema/v1/session.cpp	
 packages/schema/src/vcs-event.ts	DONE	src/schema/vcs_event.hpp,src/schema/vcs_event.cpp	
 packages/schema/src/vcs.ts	DONE	src/schema/vcs.hpp,src/schema/vcs.cpp	
 packages/schema/src/websearch.ts	DONE	src/schema/websearch.hpp,src/schema/websearch.cpp	
