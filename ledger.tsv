@@ -1785,8 +1785,8 @@ packages/protocol/src/groups/automation.ts	TODO
 packages/protocol/src/groups/blob.ts	TODO		
 packages/protocol/src/groups/command.ts	DONE	src/protocol/groups/command.hpp,src/protocol/groups/command.cpp	
 packages/protocol/src/groups/config.ts	DONE	src/protocol/groups/config.hpp,src/protocol/groups/config.cpp	
-packages/protocol/src/groups/credential.ts	TODO		
-packages/protocol/src/groups/debug.ts	TODO		
+packages/protocol/src/groups/credential.ts	DONE	src/protocol/groups/credential.hpp,src/protocol/groups/credential.cpp	
+packages/protocol/src/groups/debug.ts	DONE	src/protocol/groups/debug.hpp,src/protocol/groups/debug.cpp	
 packages/protocol/src/groups/event.ts	TODO		
 packages/protocol/src/groups/experimental/browser-tunnel.ts	DONE	src/protocol/groups/experimental/browser_tunnel.hpp,src/protocol/groups/experimental/browser_tunnel.cpp	
 packages/protocol/src/groups/experimental.ts	TODO		partial aggregation in src/protocol/groups; remaining endpoint modules pending
@@ -1802,11 +1802,11 @@ packages/protocol/src/groups/mcp.ts	TODO
 packages/protocol/src/groups/media.ts	DONE	src/protocol/groups/media.hpp,src/protocol/groups/media.cpp	
 packages/protocol/src/groups/message.ts	TODO		
 packages/protocol/src/groups/migration.ts	DONE	src/protocol/groups/migration.hpp,src/protocol/groups/migration.cpp	
-packages/protocol/src/groups/model.ts	TODO		
+packages/protocol/src/groups/model.ts	DONE	src/protocol/groups/model.hpp,src/protocol/groups/model.cpp	
 packages/protocol/src/groups/permission.ts	TODO		
 packages/protocol/src/groups/persistent-pty.ts	TODO		
 packages/protocol/src/groups/plugin.ts	TODO		
-packages/protocol/src/groups/project.ts	TODO		
+packages/protocol/src/groups/project.ts	DONE	src/protocol/groups/project.hpp,src/protocol/groups/project.cpp	
 packages/protocol/src/groups/provider.ts	DONE	src/protocol/groups/provider.hpp,src/protocol/groups/provider.cpp	
 packages/protocol/src/groups/pty.ts	TODO		
 packages/protocol/src/groups/push.ts	TODO		
