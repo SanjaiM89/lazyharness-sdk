@@ -49,4 +49,5 @@ target_compile_definitions(util_tests PRIVATE
   RUNTIME_IMPORT_FIXTURE="$<TARGET_FILE:runtime_import_fixture>")
 
 add_test(NAME util_tests COMMAND util_tests)
+add_subdirectory(ai)
 add_subdirectory(schema)

@@ -315,8 +315,8 @@ packages/ai/src/protocols/utils/lifecycle.ts	TODO
 packages/ai/src/protocols/utils/media-input.ts	TODO		
 packages/ai/src/protocols/utils/mistral-tool-id.ts	TODO		
 packages/ai/src/protocols/utils/open-responses-options.ts	TODO		
-packages/ai/src/protocols/utils/partial-json-options.ts	TODO		
-packages/ai/src/protocols/utils/partial-json.ts	TODO		
+packages/ai/src/protocols/utils/partial-json-options.ts	DONE	src/ai/protocols/utils/partial_json_options.hpp	
+packages/ai/src/protocols/utils/partial-json.ts	DONE	src/ai/protocols/utils/partial_json.hpp,src/ai/protocols/utils/partial_json.cpp	
 packages/ai/src/protocols/utils/responses-checkpoint.ts	TODO		
 packages/ai/src/protocols/utils/responses-compaction.ts	TODO		
 packages/ai/src/protocols/utils/responses-hosted-tools.ts	TODO		
@@ -515,7 +515,7 @@ packages/ai/src/tool-updates.ts	TODO
 packages/ai/src/tool.ts	TODO		
 packages/ai/src/transcription.ts	TODO		
 packages/ai/src/utils/bytes.ts	TODO		
-packages/ai/src/utils/json.ts	TODO		
+packages/ai/src/utils/json.ts	DONE	src/ai/utils/json.hpp,src/ai/utils/json.cpp	
 packages/ai/src/utils/media-type.ts	TODO		
 packages/ai/src/utils/provider-codes.ts	TODO		
 packages/ai/src/utils/record.ts	TODO		
@@ -563,7 +563,7 @@ packages/ai/test/minimax-video.test.ts	TODO
 packages/ai/test/openai-freeform.test.ts	TODO		
 packages/ai/test/openrouter-video.test.ts	TODO		
 packages/ai/test/package-paths.test.ts	TODO		
-packages/ai/test/partial-json.test.ts	TODO		
+packages/ai/test/partial-json.test.ts	DONE	tests/ai/partial_json_test.cpp	
 packages/ai/test/promise-api.test.ts	TODO		
 packages/ai/test/promise-surface.test.ts	TODO		
 packages/ai/test/promise.test.ts	TODO		

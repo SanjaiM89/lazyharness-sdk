@@ -1,0 +1,6 @@
+add_executable(ai_tests
+  partial_json_test.cpp
+)
+target_link_libraries(ai_tests PRIVATE Catch2::Catch2WithMain lazycode_ai)
+
+add_test(NAME ai_tests COMMAND ai_tests)
