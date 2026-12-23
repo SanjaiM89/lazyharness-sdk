@@ -284,3 +284,28 @@ TEST_CASE("omits the prompt cache key when caching is disabled", "[openai-chat]"
   request_input.cache = schema::CachePolicy(std::string("none"));
   REQUIRE(!compileBody(request_input).contains("prompt_cache_key"));
 }
+
+TEST_CASE("decodes stream events and the done sentinel", "[openai-chat]") {
+  REQUIRE(openai::decodeEvent("[DONE]").value() == Json("[DONE]"));
+  const Json delta = Json::parse(R"({"choices": [{"delta": {"content": "Hi"}, "finish_reason": null}], "id": "x"})");
+  REQUIRE(openai::decodeEvent(delta.dump()).value() == delta);
+  REQUIRE(openai::decodeEvent(R"({"usage": {"prompt_tokens": 5, "completion_tokens_details": {"reasoning_tokens": 2}}})")
+              .hasValue());
+  REQUIRE(openai::decodeEvent(R"({"error": {"message": "Overloaded", "code": 503}})").hasValue());
+  REQUIRE(openai::decodeEvent(
+              R"({"choices": [{"delta": {"tool_calls": [{"index": 0, "id": "call_1", "function": {"name": "f", "arguments": "{}"}}]}}]})")
+              .hasValue());
+}
+
+TEST_CASE("rejects malformed stream events", "[openai-chat]") {
+  const auto invalid = [](const std::string &frame) {
+    const auto decoded = openai::decodeEvent(frame);
+    return !decoded && std::holds_alternative<schema::InvalidOutput>(decoded.error().reason);
+  };
+  REQUIRE(invalid("not json"));
+  REQUIRE(invalid("[]"));
+  REQUIRE(invalid(R"({"choices": [{"delta": {"content": 1}}]})"));
+  REQUIRE(invalid(R"({"choices": [{"delta": {"tool_calls": [{"index": "0"}]}}]})"));
+  REQUIRE(invalid(R"({"usage": 5})"));
+  REQUIRE(invalid(R"({"error": {"code": 1}})"));
+}

@@ -287,7 +287,7 @@ packages/ai/src/protocols/mistral-chat.ts	TODO
 packages/ai/src/protocols/open-responses-channel.ts	TODO		
 packages/ai/src/protocols/open-responses-continuation.ts	TODO		
 packages/ai/src/protocols/open-responses.ts	TODO		
-packages/ai/src/protocols/openai-chat.ts	TODO		body lowering ported in src/ai/protocols/openai_chat.*; the stream decoder follows
+packages/ai/src/protocols/openai-chat.ts	TODO		body lowering and the stream event decoder in src/ai/protocols/openai_chat.*; the parser state machine follows
 packages/ai/src/protocols/openai-decisions.ts	TODO		
 packages/ai/src/protocols/openai-embeddings.ts	TODO		
 packages/ai/src/protocols/openai-freeform.ts	TODO		

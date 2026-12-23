@@ -46,6 +46,10 @@ inline const std::vector<std::string> nativeKeys = {
 asio::awaitable<lazycode::Result<Json, schema::AIError>> fromRequest(const route::Request &request,
                                                                     LoweringOptions options = {});
 
+// One decoded stream event: the parsed JSON payload, or the "[DONE]"
+// sentinel. A malformed known shape is an InvalidOutput error.
+lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame);
+
 route::LanguageProtocol protocol();
 
 // The native API record, with OpenAI's default host.

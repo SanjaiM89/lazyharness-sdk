@@ -875,6 +875,7 @@ route::LanguageProtocol protocol() {
   out.id = "openai-chat";
   out.nativeKeys = nativeKeys;
   out.body.from = [](const route::Request &request) { return fromRequest(request); };
+  out.stream.event = [](const std::string &frame) { return decodeEvent(frame); };
   return route::protocol::make(out);
 }
 
@@ -887,6 +888,97 @@ api::LanguageApi api() {
   auto out = route::http(std::move(input));
   out.host.baseURL = api::BaseURL(std::string(DEFAULT_BASE_URL));
   return out;
+}
+
+
+// --- the stream event -------------------------------------------------------
+
+namespace {
+
+bool isNullableString(const Json *value) { return value == nullptr || value->is_null() || value->is_string(); }
+
+bool isNullableNumber(const Json *value) { return value == nullptr || value->is_null() || value->is_number(); }
+
+bool validUsage(const Json &usage) {
+  if (!usage.is_object()) return false;
+  for (const auto &[key, value] : usage.items()) {
+    if (key == "prompt_tokens_details" || key == "completion_tokens_details") {
+      if (!value.is_null() && !value.is_object()) return false;
+      continue;
+    }
+    if (!value.is_null() && !value.is_number()) return false;
+  }
+  return true;
+}
+
+bool validToolCallDelta(const Json &call) {
+  if (!call.is_object()) return false;
+  if (!isNullableNumber(member(call, "index"))) return false;
+  if (!isNullableString(member(call, "id"))) return false;
+  if (const Json *function = member(call, "function"); function != nullptr && !function->is_null()) {
+    if (!function->is_object()) return false;
+    if (!isNullableString(member(*function, "name")) || !isNullableString(member(*function, "arguments")))
+      return false;
+  }
+  if (const Json *custom = member(call, "custom"); custom != nullptr && !custom->is_null()) {
+    if (!custom->is_object()) return false;
+    if (!isNullableString(member(*custom, "name")) || !isNullableString(member(*custom, "input"))) return false;
+  }
+  return true;
+}
+
+bool validDelta(const Json &delta) {
+  if (!delta.is_object()) return false;
+  for (const auto *key : {"content", "refusal", "reasoning_content", "reasoning", "reasoning_text", "reasoning_opaque"})
+    if (!isNullableString(member(delta, key))) return false;
+  if (const Json *calls = member(delta, "tool_calls"); calls != nullptr && !calls->is_null()) {
+    if (!calls->is_array()) return false;
+    for (const auto &call : *calls)
+      if (!validToolCallDelta(call)) return false;
+  }
+  return true;
+}
+
+bool validChoice(const Json &choice) {
+  if (!choice.is_object()) return false;
+  if (const Json *delta = member(choice, "delta"); delta != nullptr && !delta->is_null() && !validDelta(*delta))
+    return false;
+  if (!isNullableString(member(choice, "finish_reason")) || !isNullableString(member(choice, "native_finish_reason")))
+    return false;
+  if (const Json *usage = member(choice, "usage"); usage != nullptr && !usage->is_null() && !validUsage(*usage))
+    return false;
+  return true;
+}
+
+bool validEvent(const Json &event) {
+  if (!event.is_object()) return false;
+  if (const Json *choices = member(event, "choices"); choices != nullptr && !choices->is_null()) {
+    if (!choices->is_array()) return false;
+    for (const auto &choice : *choices)
+      if (!validChoice(choice)) return false;
+  }
+  if (const Json *usage = member(event, "usage"); usage != nullptr && !usage->is_null() && !validUsage(*usage))
+    return false;
+  if (const Json *error = member(event, "error"); error != nullptr && !error->is_null()) {
+    if (!error->is_object()) return false;
+    const Json *message = member(*error, "message");
+    if (message == nullptr || !message->is_string()) return false;
+    const Json *code = member(*error, "code");
+    if (code != nullptr && !code->is_null() && !code->is_string() && !code->is_number()) return false;
+  }
+  return true;
+}
+
+}  // namespace
+
+lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame) {
+  using EventOutcome = lazycode::Result<Json, schema::AIError>;
+  if (frame == "[DONE]") return EventOutcome::ok(Json("[DONE]"));
+  auto parsed = shared::parseJson("openai-chat", frame, "Invalid JSON");
+  if (!parsed) return EventOutcome::err(parsed.error());
+  if (!validEvent(parsed.value()))
+    return EventOutcome::err(shared::eventError("openai-chat", "Invalid event", frame));
+  return EventOutcome::ok(std::move(parsed).value());
 }
 
 }  // namespace lazycode::ai::protocols::openai_chat
