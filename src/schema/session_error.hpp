@@ -8,6 +8,9 @@
 
 namespace lazycode::schema::session_error {
 
+// The stable public identifier of the error envelope.
+inline constexpr std::string_view identifier = "Session.StructuredError";
+
 struct Error {
   std::string type;
   std::string message;

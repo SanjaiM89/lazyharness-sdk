@@ -102,6 +102,12 @@ const std::vector<event::Definition> &Definitions();
 namespace lazycode::schema {
 
 template <>
+struct Codec<worktree::OperationError> {
+  static worktree::OperationError decode(const Json &value);
+  static Json encode(const worktree::OperationError &value);
+};
+
+template <>
 struct Codec<worktree::CreateInput> {
   static worktree::CreateInput decode(const Json &value);
   static Json encode(const worktree::CreateInput &value);

@@ -126,17 +126,17 @@ packages/schema/test/event.test.ts	DONE	tests/schema/event_test.cpp
 packages/schema/test/go-refusal.test.ts	DONE	tests/schema/go_refusal_test.cpp	
 packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp	
 packages/schema/test/legacy-event.test.ts	TODO		
-packages/schema/test/mcp.test.ts	TODO		
+packages/schema/test/mcp.test.ts	DONE	tests/schema/mcp_test.cpp	
 packages/schema/test/model.test.ts	DONE	tests/schema/model_test.cpp	
 packages/schema/test/session-cursor.test.ts	TODO		
-packages/schema/test/session-error.test.ts	TODO		
+packages/schema/test/session-error.test.ts	DONE	tests/schema/session_error_test.cpp	
 packages/schema/test/session-legacy.test.ts	TODO		
 packages/schema/test/session-terminal.test.ts	TODO		
-packages/schema/test/token-usage.test.ts	TODO		
+packages/schema/test/token-usage.test.ts	DONE	tests/schema/token_usage_test.cpp	
 packages/schema/test/v1-isolation.test.ts	TODO		
-packages/schema/test/vcs.test.ts	TODO		
+packages/schema/test/vcs.test.ts	DONE	tests/schema/vcs_test.cpp	
 packages/schema/test/workspace-id.test.ts	DONE	tests/schema/workspace_id_test.cpp	
-packages/schema/test/worktree.test.ts	TODO		
+packages/schema/test/worktree.test.ts	DONE	tests/schema/worktree_test.cpp	
 packages/util/src/abort.test.ts	DONE	tests/util/abort_test.cpp	
 packages/util/src/abort.ts	DONE	src/util/abort.hpp,src/util/abort.cpp	
 packages/util/src/activity-calendar.test.ts	DONE	tests/util/activity_calendar_test.cpp	

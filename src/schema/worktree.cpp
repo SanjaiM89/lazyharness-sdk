@@ -109,6 +109,21 @@ const std::vector<event::Definition> &Definitions() {
 namespace lazycode::schema {
 namespace wt = worktree;
 
+wt::OperationError Codec<wt::OperationError>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  wt::OperationError out;
+  out.message = fields.required<std::string>("message");
+  out.forceRequired = fields.optional<bool>("forceRequired");
+  return out;
+}
+
+Json Codec<wt::OperationError>::encode(const wt::OperationError &value) {
+  Json out = Json::object();
+  out["message"] = value.message;
+  put(out, "forceRequired", value.forceRequired);
+  return out;
+}
+
 wt::CreateInput Codec<wt::CreateInput>::decode(const Json &value) {
   ObjectDecoder fields(value);
   wt::CreateInput out;
