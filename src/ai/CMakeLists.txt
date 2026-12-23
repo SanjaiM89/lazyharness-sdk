@@ -2,6 +2,10 @@ add_library(lazycode_ai STATIC
   protocols/shared.cpp
   protocols/utils/partial_json.cpp
   route/endpoint.cpp
+  route/credential.cpp
+  route/auth.cpp
+  headers.cpp
+  auth_source.cpp
   schema/errors.cpp
   schema/events.cpp
   schema/finish.cpp
@@ -12,7 +16,10 @@ add_library(lazycode_ai STATIC
   utils/provider_codes.cpp
   media.cpp
   media_state.cpp
+  secret.cpp
+  utils/bytes.cpp
   utils/media_type.cpp
+  utils/sanitize.cpp
   utils/tool_result.cpp
 )
 
