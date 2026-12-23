@@ -345,3 +345,41 @@ TEST_CASE("prepares the HTTP transport with framing", "[executor]") {
   REQUIRE(prepared.value().request.method == "POST");
   REQUIRE(!prepared.value().middleware.has_value());
 }
+
+TEST_CASE("executes the HTTP transport through the executor", "[executor]") {
+  using lazycode::ai::route::send::JsonPartsInput;
+  using lazycode::ai::route::transport::executeHttpJson;
+  using lazycode::ai::route::transport::prepareHttpJson;
+
+  FakeRequest request;
+  JsonPartsInput<FakeRequest> input;
+  input.body = Json{{"a", 1}};
+  input.request = request;
+  input.endpoint = lazycode::ai::route::endpoint::Resolved<Json, FakeRequest>{.baseURL = "https://api.test/v1/",
+                                                                            .path = std::string("/chat")};
+  input.auth = lazycode::ai::route::auth::Definition{
+      .apply = [](const lazycode::ai::route::auth::AuthInput &authInput) {
+        return lazycode::ai::route::auth::AuthResult::ok(authInput.headers);
+      }};
+  input.encodeBody = [](const Json &value) { return value.dump(); };
+  const auto prepared = prepareHttpJson(input, lazycode::ai::route::framing::sse);
+  REQUIRE(prepared);
+
+  rex::Interface http;
+  http.execute = [](const rex::HttpRequest &sent, const rex::HttpMiddleware &,
+                    const rex::ExecuteOptions &) -> asio::awaitable<lazycode::Result<rex::HttpResponse, ais::AIError>> {
+    rex::HttpResponse response;
+    response.request = sent;
+    response.status = 200;
+    response.stream = lazycode::util::fromArray<std::string, ais::AIError>({"data: {\"x\":1}\n\n"});
+    co_return lazycode::Result<rex::HttpResponse, ais::AIError>::ok(std::move(response));
+  };
+
+  const auto execution = runAwaitable(executeHttpJson(prepared.value(), http));
+  REQUIRE(execution);
+  REQUIRE(execution.value().http.has_value());
+  REQUIRE(execution.value().http->url == "https://api.test/v1/chat");
+  const auto frames = runAwaitable(lazycode::util::runCollect(execution.value().frames));
+  REQUIRE(frames);
+  REQUIRE(frames.value() == std::vector<std::string>{"{\"x\":1}"});
+}

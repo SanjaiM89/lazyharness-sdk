@@ -491,7 +491,7 @@ packages/ai/src/route/media-protocol.ts	TODO
 packages/ai/src/route/media.ts	TODO		
 packages/ai/src/route/protocol.ts	TODO		ported in src/ai/route/protocol.hpp; upstream tests are integration tests pending the route layer
 packages/ai/src/route/send.ts	TODO		body overlay, jsonParts and prepareJson in src/ai/route/send.*; body compression and transport execution wait for the streaming HTTP client
-packages/ai/src/route/transport/http.ts	TODO		httpJson preparation in src/ai/route/transport/http.hpp; execution needs the streaming HTTP client
+packages/ai/src/route/transport/http.ts	TODO		httpJson preparation and execution in src/ai/route/transport/http.hpp; the real HTTP client and websocket transport are pending
 packages/ai/src/route/transport/index.ts	TODO		
 packages/ai/src/route/transport/websocket-channel.ts	TODO		
 packages/ai/src/route/transport/websocket-pool.ts	TODO		
