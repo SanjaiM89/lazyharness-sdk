@@ -44,7 +44,7 @@ ToolResultValue defaultToolResultValue(const Json &value);
 
 // Normalizes a raw value: an already-canonical result is returned, otherwise
 // the requested type (or the default) wraps it.
-ToolResultValue make(const Json &value, std::optional<std::string> type = std::nullopt);
+ToolResultValue makeToolResultValue(const Json &value, std::optional<std::string> type = std::nullopt);
 
 bool isToolResultValue(const Json &value);
 
