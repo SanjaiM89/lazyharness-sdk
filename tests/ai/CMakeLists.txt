@@ -10,9 +10,11 @@ add_executable(ai_tests
   generation_test.cpp
   gemini_json_schema_test.cpp
   bedrock_cache_test.cpp
+  cache_policy_test.cpp
   cache_test.cpp
   claude_model_test.cpp
   cost_test.cpp
+  effort_updates_test.cpp
   image_sizing_test.cpp
   loop_steps_test.cpp
   media_test.cpp
@@ -26,6 +28,7 @@ add_executable(ai_tests
   route_protocol_test.cpp
   shared_test.cpp
   tool_history_test.cpp
+  tool_schema_projection_test.cpp
   tool_stream_test.cpp
   tool_updates_test.cpp
   utils_test.cpp

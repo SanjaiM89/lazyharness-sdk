@@ -219,13 +219,13 @@ packages/ai/src/api.ts	TODO
 packages/ai/src/apis.ts	TODO		
 packages/ai/src/async-tools.ts	TODO		
 packages/ai/src/auth-source.ts	TODO		ported in src/ai/auth_source.*
-packages/ai/src/cache-policy.ts	TODO		
+packages/ai/src/cache-policy.ts	TODO		ported in src/ai/cache_policy.*
 packages/ai/src/cost.ts	DONE	src/ai/cost.hpp,src/ai/cost.cpp	
 packages/ai/src/decision-client.ts	TODO		
 packages/ai/src/decision.ts	TODO		
 packages/ai/src/effect-api.ts	TODO		
 packages/ai/src/effect.ts	TODO		
-packages/ai/src/effort-updates.ts	TODO		
+packages/ai/src/effort-updates.ts	TODO		ported in src/ai/effort_updates.*
 packages/ai/src/embedding-client.ts	TODO		
 packages/ai/src/embedding.ts	TODO		
 packages/ai/src/experimental/cloudflare-run-extraction.ts	TODO		
@@ -322,7 +322,7 @@ packages/ai/src/protocols/utils/responses-compaction.ts	TODO
 packages/ai/src/protocols/utils/responses-hosted-tools.ts	TODO		
 packages/ai/src/protocols/utils/speaker-turns.ts	DONE	src/ai/protocols/utils/speaker_turns.hpp	
 packages/ai/src/protocols/utils/speech-stream.ts	TODO		
-packages/ai/src/protocols/utils/tool-schema.ts	TODO		
+packages/ai/src/protocols/utils/tool-schema.ts	TODO		ported in src/ai/protocols/utils/tool_schema.*; the typed empty-struct projection cases wait for tool.ts
 packages/ai/src/protocols/utils/tool-stream.ts	DONE	src/ai/protocols/utils/tool_stream.hpp	
 packages/ai/src/protocols/venice-chat.ts	TODO		
 packages/ai/src/protocols/xai-images.ts	TODO		
@@ -528,13 +528,13 @@ packages/ai/test/api-media.test.ts	TODO
 packages/ai/test/api.test.ts	TODO		
 packages/ai/test/async-tools.test.ts	TODO		
 packages/ai/test/auth.test.ts	DONE	tests/ai/auth_test.cpp	
-packages/ai/test/cache-policy.test.ts	TODO		
+packages/ai/test/cache-policy.test.ts	TODO		26 cases ported at the request level in tests/ai/cache_policy_test.cpp; provider-body lowering and the tool dedup case wait for the protocols and route client
 packages/ai/test/compaction-http.test.ts	TODO		
 packages/ai/test/compaction.test.ts	TODO		
 packages/ai/test/compile.test.ts	TODO		
 packages/ai/test/cost.test.ts	DONE	tests/ai/cost_test.cpp	
 packages/ai/test/decision.test.ts	TODO		
-packages/ai/test/effort-updates.test.ts	TODO		
+packages/ai/test/effort-updates.test.ts	TODO		5 pure cases in tests/ai/effort_updates_test.cpp; the Anthropic Messages lowering cases wait for that protocol
 packages/ai/test/embedding.test.ts	TODO		
 packages/ai/test/endpoint.test.ts	DONE	tests/ai/endpoint_test.cpp	
 packages/ai/test/error-partial.test.ts	TODO		
@@ -705,7 +705,7 @@ packages/ai/test/stream-sequence.test.ts	TODO
 packages/ai/test/testing.test.ts	TODO		
 packages/ai/test/tool-history.test.ts	DONE	tests/ai/tool_history_test.cpp	
 packages/ai/test/tool-runtime.test.ts	TODO		
-packages/ai/test/tool-schema-projection.test.ts	TODO		
+packages/ai/test/tool-schema-projection.test.ts	TODO		5 of 8 cases in tests/ai/tool_schema_projection_test.cpp; the typed empty-struct cases wait for tool.ts
 packages/ai/test/tool-standard-schema.test.ts	TODO		
 packages/ai/test/tool-stream.test.ts	DONE	tests/ai/tool_stream_test.cpp	
 packages/ai/test/tool-updates.test.ts	TODO		

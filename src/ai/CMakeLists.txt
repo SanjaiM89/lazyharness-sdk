@@ -10,6 +10,7 @@ add_library(lazycode_ai STATIC
   protocols/utils/image_sizing.cpp
   protocols/utils/mistral_tool_id.cpp
   protocols/utils/partial_json.cpp
+  protocols/utils/tool_schema.cpp
   route/endpoint.cpp
   route/credential.cpp
   route/auth.cpp
@@ -22,6 +23,8 @@ add_library(lazycode_ai STATIC
   route/transport/websocket_channel.cpp
   headers.cpp
   auth_source.cpp
+  cache_policy.cpp
+  effort_updates.cpp
   generation.cpp
   loop.cpp
   provider.cpp

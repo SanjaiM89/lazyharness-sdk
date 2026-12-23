@@ -2,9 +2,23 @@
 
 Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer).
 
-Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
+Progress: schema 139/139 and util 75/75 are complete. ai is 39/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai tool schema projection (`protocols/utils/tool-schema.ts`): the
+  Gemini/Moonshot schema normalizers, the object-root rule, and the
+  compatibility precedence (explicit sanitizer, protocol default, model-name
+  family) applied recursively over tool entries, with five upstream cases in
+  `tool_schema_projection_test.cpp`. The typed empty-struct cases wait for tool.ts.
+- ai cache policy (`cache-policy.ts`): policy resolution, gateway cache
+  selection, breakpoint budget with manual hints, tool/system/message marker
+  placement (including namespaces, markers and non-cacheable parts), and TTL
+  propagation. All 26 upstream cases are ported at the request level to
+  `cache_policy_test.cpp` except the tool dedup case, which waits for the
+  route client; provider-body lowering waits for the protocols.
+- ai effort updates (`effort-updates.ts`): marker detection, stripping,
+  protocol-aware application and drifted-history resolution, with the pure
+  upstream cases in `effort_updates_test.cpp`.
 - the loop's step bookkeeping (`loop.hpp/.cpp`): pending-call selection with
   invalid-input replays and the output-limit cut-off, step assistant/tool
   messages, the next request with a reset forced tool choice, and usage
