@@ -65,4 +65,16 @@ asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>> statusError(Htt
 // A provider response that ended without completing.
 schema::AIError incompleteStreamError(const std::string &message = "The provider response ended unexpectedly.");
 
+// `execute` presenting `tls` on each request, when set.
+Execute withTls(Execute execute, const std::optional<schema::ClientTls> &tls);
+
+// `execute` with `timeout` applied to the request and its response body. An
+// invalid timeout fails every call with an InvalidRequest.
+Execute withTimeout(Execute execute,
+                                 const std::optional<schema::RequestTimeout> &timeout);
+
+// `execute` with a request's `http` TLS and timeout applied.
+Execute executeWith(Execute execute,
+                                 const std::optional<schema::RequestHttpOptions> &http);
+
 }  // namespace lazycode::ai::route::executor

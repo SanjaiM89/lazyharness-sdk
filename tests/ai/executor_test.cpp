@@ -265,3 +265,34 @@ TEST_CASE("prepares a JSON request from endpoint, auth and http options", "[exec
   REQUIRE(parts.value().headers.get("x-app").value_or("") == "opencode");
   REQUIRE(parts.value().headers.get("x-extra").value_or("") == "yes");
 }
+
+TEST_CASE("applies tls and timeout to the executor context", "[executor]") {
+  rex::ExecuteOptions seen;
+  int calls = 0;
+  rex::Execute base = [&seen, &calls](const rex::HttpRequest &, const rex::HttpMiddleware &,
+                                     const rex::ExecuteOptions &options)
+      -> asio::awaitable<lazycode::Result<rex::HttpResponse, ais::AIError>> {
+    seen = options;
+    ++calls;
+    co_return lazycode::Result<rex::HttpResponse, ais::AIError>::ok(rex::HttpResponse{});
+  };
+
+  ais::RequestHttpOptions http;
+  http.tls = ais::ClientTls{};
+  http.timeout = ais::RequestTimeout(ais::Milliseconds(5000));
+  const auto applied = rex::executeWith(base, http);
+  const auto result = runAwaitable(applied(rex::HttpRequest{}, rex::HttpMiddleware{}, rex::ExecuteOptions{}));
+  REQUIRE(result);
+  REQUIRE(calls == 1);
+  REQUIRE(seen.tls.has_value());
+  REQUIRE(seen.timeouts.has_value());
+  REQUIRE(seen.timeouts->total == ais::Milliseconds(5000));
+
+  // An invalid timeout fails every call with an InvalidRequest.
+  ais::RequestHttpOptions invalid;
+  invalid.timeout = ais::RequestTimeout(std::string("not a duration"));
+  const auto failing = rex::executeWith(base, invalid);
+  const auto failed = runAwaitable(failing(rex::HttpRequest{}, rex::HttpMiddleware{}, rex::ExecuteOptions{}));
+  REQUIRE(!failed);
+  REQUIRE(ais::tag(failed.error().reason) == "InvalidRequest");
+}

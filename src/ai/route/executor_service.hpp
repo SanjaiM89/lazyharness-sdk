@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "ai/schema/errors.hpp"
+#include "ai/schema/options.hpp"
 #include "util/result.hpp"
 #include "util/stream.hpp"
 
@@ -50,9 +51,20 @@ using HttpHandler = std::function<asio::awaitable<HandlerResult>(const HttpReque
 using HttpMiddleware =
     std::function<asio::awaitable<HandlerResult>(const HttpRequest &, const HttpHandler &)>;
 
+// Per-request executor context: the client certificate to present and the
+// per-phase time limits. Upstream provides these as Effect services.
+struct ExecuteOptions {
+  std::optional<schema::ClientTls> tls;
+  std::optional<schema::Timeouts> timeouts;
+
+  bool operator==(const ExecuteOptions &) const = default;
+};
+
+using Execute = std::function<asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>>(
+    const HttpRequest &, const HttpMiddleware &, const ExecuteOptions &)>;
+
 struct Interface {
-  std::function<asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>>(const HttpRequest &,
-                                                                                 const HttpMiddleware &)> execute;
+  Execute execute;
 };
 
 // `outer` wraps `inner`: it sees the request first and the response last.

@@ -222,4 +222,39 @@ schema::AIError incompleteStreamError(const std::string &message) {
   return schema::AIError{schema::AIErrorReason{reason}, std::nullopt};
 }
 
+Execute withTls(Execute execute, const std::optional<schema::ClientTls> &tls) {
+  if (!tls.has_value()) return execute;
+  return [execute, tls](const HttpRequest &request, const HttpMiddleware &middleware,
+                        const ExecuteOptions &options) -> asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>> {
+    ExecuteOptions next = options;
+    next.tls = tls;
+    co_return co_await execute(request, middleware, next);
+  };
+}
+
+Execute withTimeout(Execute execute, const std::optional<schema::RequestTimeout> &timeout) {
+  if (!timeout.has_value()) return execute;
+  const auto timeouts = schema::parseTimeouts(timeout);
+  if (!timeouts.has_value()) {
+    return [](const HttpRequest &, const HttpMiddleware &,
+              const ExecuteOptions &) -> asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>> {
+      schema::InvalidRequest reason;
+      reason.message = "http.timeout is not a valid timeout";
+      co_return lazycode::Result<HttpResponse, schema::AIError>::err(schema::AIError{reason, std::nullopt});
+    };
+  }
+  return [execute, parsed = *timeouts](
+             const HttpRequest &request, const HttpMiddleware &middleware,
+             const ExecuteOptions &options) -> asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>> {
+    ExecuteOptions next = options;
+    next.timeouts = parsed;
+    co_return co_await execute(request, middleware, next);
+  };
+}
+
+Execute executeWith(Execute execute, const std::optional<schema::RequestHttpOptions> &http) {
+  return withTimeout(withTls(std::move(execute), http ? http->tls : std::nullopt),
+                     http ? http->timeout : std::nullopt);
+}
+
 }  // namespace lazycode::ai::route::executor
