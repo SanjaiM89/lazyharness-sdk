@@ -8,6 +8,7 @@
 
 #include "ai/route/executor.hpp"
 #include "ai/route/send.hpp"
+#include "ai/route/transport/http.hpp"
 #include "support/awaitable.hpp"
 #include "util/js_text.hpp"
 
@@ -321,4 +322,26 @@ TEST_CASE("prepares an executable JSON POST", "[executor]") {
   REQUIRE(prepared.value().url == "https://api.test/v1/chat");
   REQUIRE(prepared.value().headers.at("content-type") == "application/json");
   REQUIRE(prepared.value().body.value_or("") == Json{{"a", 1}}.dump());
+}
+
+TEST_CASE("prepares the HTTP transport with framing", "[executor]") {
+  using lazycode::ai::route::send::JsonPartsInput;
+  using lazycode::ai::route::transport::prepareHttpJson;
+  FakeRequest request;
+  JsonPartsInput<FakeRequest> input;
+  input.body = Json{{"a", 1}};
+  input.request = request;
+  input.endpoint = lazycode::ai::route::endpoint::Resolved<Json, FakeRequest>{.baseURL = "https://api.test/v1/",
+                                                                            .path = std::string("/chat")};
+  input.auth = lazycode::ai::route::auth::Definition{
+      .apply = [](const lazycode::ai::route::auth::AuthInput &authInput) {
+        return lazycode::ai::route::auth::AuthResult::ok(authInput.headers);
+      }};
+  input.encodeBody = [](const Json &value) { return value.dump(); };
+
+  const auto prepared = prepareHttpJson(input, lazycode::ai::route::framing::sse);
+  REQUIRE(prepared);
+  REQUIRE(prepared.value().request.url == "https://api.test/v1/chat");
+  REQUIRE(prepared.value().request.method == "POST");
+  REQUIRE(!prepared.value().middleware.has_value());
 }
