@@ -2,6 +2,8 @@ add_library(lazycode_util STATIC
   util/abort.cpp
   util/activity_calendar.cpp
   util/artifact.cpp
+  util/app_node.cpp
+  util/app_node_platform.cpp
   util/base64.cpp
   util/bom.cpp
   util/duration.cpp
@@ -14,6 +16,7 @@ add_library(lazycode_util STATIC
   util/go_models.cpp
   util/hash.cpp
   util/js_text.cpp
+  util/layer_node.cpp
   util/logging.cpp
   util/media.cpp
   util/no_timeout_fetch.cpp

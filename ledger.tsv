@@ -100,7 +100,7 @@ packages/schema/src/skill.ts	DONE	src/schema/skill.hpp,src/schema/skill.cpp
 packages/schema/src/snapshot.ts	DONE	src/schema/snapshot.hpp	
 packages/schema/src/space.ts	DONE	src/schema/space.hpp,src/schema/space.cpp	
 packages/schema/src/token-usage.ts	DONE	src/schema/token_usage.hpp,src/schema/token_usage.cpp	
-packages/schema/src/tool.ts	TODO		partial: src/schema/tool.hpp,src/schema/tool.cpp (freeform/content contracts only)
+packages/schema/src/tool.ts	DONE	src/schema/tool.hpp,src/schema/tool.cpp,src/schema/tool_runtime.hpp,src/schema/tool_runtime.cpp	
 packages/schema/src/tui-event.ts	DONE	src/schema/tui_event.hpp,src/schema/tui_event.cpp	
 packages/schema/src/usage-limits.ts	DONE	src/schema/usage_limits.hpp,src/schema/usage_limits.cpp	
 packages/schema/src/v1/filesystem.ts	DONE	src/schema/v1/filesystem.hpp,src/schema/v1/filesystem.cpp	
@@ -151,9 +151,9 @@ packages/util/src/bom.test.ts	DONE	tests/util/bom_test.cpp
 packages/util/src/bom.ts	DONE	src/util/bom.hpp,src/util/bom.cpp	
 packages/util/src/cross-spawn-spawner.ts	DONE	src/platform/spawner.hpp,src/platform/spawner_linux.cpp	
 packages/util/src/duration.ts	DONE	src/util/duration.hpp,src/util/duration.cpp	
-packages/util/src/effect/app-node-platform.ts	TODO		filesystem/path map to std::filesystem; fetch/httpClient need the HTTP client (M2)
-packages/util/src/effect/app-node.ts	TODO		composition-root tags; C++ wires services by constructor injection at the server root
-packages/util/src/effect/layer-node.ts	TODO		Effect Layer graph compiler; no C++ equivalent under constructor injection
+packages/util/src/effect/app-node-platform.ts	DONE	src/util/app_node_platform.hpp,src/util/app_node_platform.cpp	
+packages/util/src/effect/app-node.ts	DONE	src/util/app_node.hpp,src/util/app_node.cpp	
+packages/util/src/effect/layer-node.ts	DONE	src/util/layer_node.hpp,src/util/layer_node.cpp	
 packages/util/src/effect-flock.ts	DONE	src/util/effect_flock.hpp,src/util/effect_flock.cpp	
 packages/util/src/encode.test.ts	DONE	tests/util/encode_test.cpp	
 packages/util/src/encode.ts	DONE	src/util/encode.hpp,src/util/encode.cpp	

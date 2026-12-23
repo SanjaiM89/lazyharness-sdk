@@ -41,6 +41,34 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   resolution. Both the Bun and Node upstream implementations use this one
   platform-neutral loader.
 
+## Layer graphs (`packages/util/src/effect/layer-node.ts`, `app-node.ts`, `app-node-platform.ts`)
+
+- The Effect Layer graph compiler is ported as `util::layer_node`: services
+  live in a `Context` keyed by `std::type_index`, a `Layer` is a build function
+  with a shared identity token (so deduplication matches upstream's Layer
+  object identity), and graph errors are exceptions instead of an Effect error
+  channel. Effect scopes and memo maps become RAII contexts with per-build and
+  shared memo maps; the resolution rules (tags, replacements, cycle detection,
+  host borrowing, shared domains, duplicate-implementation checks) follow
+  upstream.
+- `app-node.ts` tags are plain values. `app-node-platform.ts` maps
+  `filesystem` and `path` to function tables over `fs_util`/`std::filesystem`
+  instead of `@effect/platform-node` services; `fetch`/`httpClient` become the
+  port's `Fetch` function and its `HttpClient` wrapper, with the embedder
+  supplying the actual transport (there is no implicit global fetch).
+
+## Tool contract (`packages/schema/src/tool.ts`)
+
+- The runtime execution contract is split into `schema/tool_runtime.hpp`
+  because `tool.hpp` is included by `agent.hpp`/`session_message.hpp` and must
+  stay cycle-free; both files are listed for the one upstream row.
+- `Context.cancel` is a `std::stop_token` instead of an `Effect<void>`: C++
+  tools poll or await the token rather than awaiting an effect.
+- `ValueSchema` is a type-erased decode/encode pair over JSON instead of a
+  union of Effect Schema, Standard Schema and JSON Schema values.
+- Code Mode markers that upstream attaches as symbol properties on the
+  execute function are carried in an `ExecuteHandle` beside it.
+
 ## Process API (`packages/util/src/process.ts`)
 
 - `runStream` delivers lines through a `LineHandler` callback instead of a

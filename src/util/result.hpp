@@ -20,6 +20,11 @@ class Result {
   static Result ok(T value) { return Result(std::in_place_index<0>, std::move(value)); }
   static Result err(E error) { return Result(std::in_place_index<1>, std::move(error)); }
 
+  // A default result is a success holding a default value, like the void
+  // specialization: completion machinery such as asio's co_spawn handler
+  // storage default-constructs the result type before filling it in.
+  Result() requires std::is_default_constructible_v<T> : data_(std::in_place_index<0>) {}
+
   template <class U = T>
     requires(std::is_constructible_v<T, U &&> && !std::is_same_v<std::remove_cvref_t<U>, Result>)
   Result(U &&value) : data_(std::in_place_index<0>, std::forward<U>(value)) {}

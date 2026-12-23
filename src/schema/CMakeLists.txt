@@ -93,6 +93,7 @@ add_library(lazycode_schema STATIC
   space.cpp
   token_usage.cpp
   tool.cpp
+  tool_runtime.cpp
   v1/filesystem.cpp
   v1/legacy_event.cpp
   v1/permission.cpp
