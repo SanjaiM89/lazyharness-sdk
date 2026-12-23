@@ -186,3 +186,130 @@ TEST_CASE("Cohere fits thinking budgets under the output limit", "[cohere-chat]"
   const Json body = compileBody(text::request(request_input));
   REQUIRE(body["thinking"] == Json::parse(R"({"type": "enabled", "token_budget": 2048})"));
 }
+
+namespace {
+
+using Events = std::vector<schema::StreamEvent>;
+
+Events runStep(Json &state, const Json &event) {
+  auto result = runAwaitable(cohere::step(state, event));
+  REQUIRE(result);
+  state = result.value().first;
+  return result.value().second;
+}
+
+Json decoded(const std::string &frame) {
+  auto event = cohere::decodeEvent(frame);
+  REQUIRE(event);
+  return event.value();
+}
+
+}  // namespace
+
+TEST_CASE("Cohere maps inclusive usage while retaining distinct billed units", "[cohere-chat]") {
+  Json state = cohere::initialState();
+  for (const auto &frame : {
+           R"({"type": "message-start"})",
+           R"({"type": "content-start", "index": 0, "delta": {"message": {"content": {"type": "thinking", "thinking": ""}}}})",
+           R"({"type": "content-delta", "index": 0, "delta": {"message": {"content": {"thinking": "Think"}}}})",
+           R"({"type": "content-end", "index": 0})",
+           R"({"type": "content-start", "index": 1, "delta": {"message": {"content": {"type": "text", "text": ""}}}})",
+           R"({"type": "content-delta", "index": 1, "delta": {"message": {"content": {"text": "OK"}}}})",
+           R"({"type": "content-end", "index": 1})",
+           R"({"type": "message-end", "delta": {"finish_reason": "COMPLETE", "usage": {
+              "tokens": {"input_tokens": 100, "output_tokens": 20, "reasoning_tokens": 10},
+              "billed_units": {"input_tokens": 30, "output_tokens": 15},
+              "cached_tokens": 60}}})",
+       }) {
+    runStep(state, decoded(frame));
+  }
+  REQUIRE(state["finished"] == Json(true));
+
+  // Re-run the stream collecting the events.
+  Json replay = cohere::initialState();
+  Events all;
+  for (const auto &frame : {
+           R"({"type": "message-start"})",
+           R"({"type": "content-delta", "index": 0, "delta": {"message": {"content": {"thinking": "Think"}}}})",
+           R"({"type": "content-end", "index": 0})",
+           R"({"type": "content-delta", "index": 1, "delta": {"message": {"content": {"text": "OK"}}}})",
+           R"({"type": "content-end", "index": 1})",
+           R"({"type": "message-end", "delta": {"finish_reason": "COMPLETE", "usage": {
+              "tokens": {"input_tokens": 100, "output_tokens": 20, "reasoning_tokens": 10},
+              "billed_units": {"input_tokens": 30, "output_tokens": 15},
+              "cached_tokens": 60}}})",
+       }) {
+    for (auto &event : runStep(replay, decoded(frame))) all.push_back(std::move(event));
+  }
+  std::optional<schema::Usage> usage;
+  for (const auto &event : all)
+    if (const auto *finish = std::get_if<schema::Finish>(&event)) usage = finish->usage;
+  REQUIRE(usage.has_value());
+  REQUIRE(usage->inputTokens == std::optional<double>(100));
+  REQUIRE(usage->nonCachedInputTokens == std::optional<double>(40));
+  REQUIRE(usage->cacheReadInputTokens == std::optional<double>(60));
+  REQUIRE(usage->outputTokens == std::optional<double>(20));
+  REQUIRE(usage->reasoningTokens == std::optional<double>(10));
+  REQUIRE(usage->totalTokens == std::optional<double>(120));
+  REQUIRE(usage->native == std::optional<schema::NativeMetadata>(Json::parse(R"({"cohere": {
+    "tokens": {"input_tokens": 100, "output_tokens": 20, "reasoning_tokens": 10},
+    "billed_units": {"input_tokens": 30, "output_tokens": 15},
+    "cached_tokens": 60}})")));
+}
+
+TEST_CASE("Cohere ignores unknown stream events but rejects malformed known ones", "[cohere-chat]") {
+  REQUIRE(decoded(R"({"type": "debug", "detail": "new event type"})") == Json::parse(R"({"type": "unknown"})"));
+  Json state = cohere::initialState();
+  REQUIRE(runStep(state, decoded(R"({"type": "debug"})")).empty());
+
+  const auto error = cohere::decodeEvent(R"({"type": "content-delta", "delta": {"message": {"content": {"text": "OK"}}}})");
+  REQUIRE(!error);
+  REQUIRE(std::holds_alternative<schema::InvalidOutput>(error.error().reason));
+}
+
+TEST_CASE("Cohere fails a stream that ends with finish_reason ERROR or TIMEOUT", "[cohere-chat]") {
+  for (const auto &[finish, problem] :
+       {std::pair<std::string, schema::ProviderProblem>{"ERROR", schema::ProviderProblem::unknown},
+        {"TIMEOUT", schema::ProviderProblem::internal}}) {
+    Json state = cohere::initialState();
+    runStep(state, decoded(R"({"type": "message-start"})"));
+    runStep(state, decoded(R"({"type": "content-delta", "index": 0, "delta": {"message": {"content": {"text": "Partial ans"}}}})"));
+    const Json event = decoded(R"({"type": "message-end", "delta": {"finish_reason": ")" + finish + R"("}})");
+    const auto result = runAwaitable(cohere::step(state, event));
+    REQUIRE(!result);
+    REQUIRE(std::holds_alternative<schema::Provider>(result.error().reason));
+    REQUIRE(std::get<schema::Provider>(result.error().reason).problem == problem);
+  }
+}
+
+TEST_CASE("Cohere preserves native tool plans in continued history", "[cohere-chat]") {
+  Json state = cohere::initialState();
+  Events events;
+  const auto push = [&](const char *frame) {
+    for (auto &event : runStep(state, decoded(frame))) events.push_back(std::move(event));
+  };
+  push(R"({"type": "message-start"})");
+  push(R"({"type": "tool-plan-delta", "delta": {"message": {"tool_plan": "Look up the weather."}}})");
+  push(R"({"type": "tool-call-start", "index": 0, "delta": {"message": {"tool_calls": {"id": "lookup-1", "function": {"name": "lookup", "arguments": ""}}}}})");
+  push(R"({"type": "tool-call-delta", "index": 0, "delta": {"message": {"tool_calls": {"function": {"arguments": "{\"city\":\"Paris\"}"}}}}})");
+  push(R"({"type": "tool-call-end", "index": 0})");
+  push(R"({"type": "message-end", "delta": {"finish_reason": "TOOL_CALL"}})");
+
+  bool planned = false;
+  for (const auto &event : events)
+    if (const auto *delta = std::get_if<schema::ReasoningDelta>(&event))
+      planned = planned || delta->native == std::optional<schema::NativeMetadata>(Json{{"cohere", {{"toolPlan", true}}}});
+  REQUIRE(planned);
+
+  std::optional<schema::ToolCall> call;
+  for (const auto &event : events)
+    if (const auto *found = std::get_if<schema::ToolCall>(&event)) call = *found;
+  REQUIRE(call.has_value());
+  REQUIRE(call->id == "lookup-1");
+  REQUIRE(call->input == Json{{"city", "Paris"}});
+}
+
+TEST_CASE("Cohere signals completion only at message-end", "[cohere-chat]") {
+  REQUIRE(!cohere::terminal(decoded(R"({"type": "message-start"})")));
+  REQUIRE(cohere::terminal(decoded(R"({"type": "message-end", "delta": {"finish_reason": "COMPLETE"}})")));
+}

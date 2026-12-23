@@ -10,11 +10,11 @@
 #include "ai/route/request.hpp"
 #include "ai/route/wire.hpp"
 #include "ai/schema/errors.hpp"
+#include "ai/schema/events.hpp"
 #include "schema/codec.hpp"
 #include "util/result.hpp"
 
-// Cohere's native v2 Chat protocol: the request body half. The stream decoder
-// follows with the event codec.
+// Cohere's native v2 Chat protocol: request body lowering and stream decoding.
 namespace lazycode::ai::protocols::cohere_chat {
 
 using Json = lazycode::schema::Json;
@@ -36,6 +36,20 @@ struct Options {
 lazycode::Result<Options, schema::AIError> decodeOptions(const Json &input);
 
 asio::awaitable<lazycode::Result<Json, schema::AIError>> fromRequest(const route::Request &request);
+
+// One decoded stream event as JSON; unknown provider events become
+// {"type": "unknown"}, a malformed known one is an InvalidOutput error.
+lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame);
+
+// The JSON-encoded parser state (lifecycle, pending tools, finished).
+Json initialState();
+
+// One event into emitted StreamEvents plus the next state.
+asio::awaitable<lazycode::Result<std::pair<Json, std::vector<schema::StreamEvent>>, schema::AIError>> step(
+    const Json &state, const Json &event);
+
+// The request-completion signal.
+bool terminal(const Json &event);
 
 route::LanguageProtocol protocol();
 

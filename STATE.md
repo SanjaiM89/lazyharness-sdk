@@ -5,6 +5,12 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 39/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai Cohere Chat stream decoding (`protocols/cohere-chat.ts`): the event
+  codec (known events validated, unknown types tolerated), JSON-encoded parser
+  state over the lifecycle and tool accumulators, content and tool-call
+  deltas, usage mapping, error finishes and terminal detection. Five more
+  upstream `cohere.test.ts` cases in `cohere_chat_test.cpp`; the protocol is
+  now complete.
 - ai Cohere Chat body lowering (`protocols/cohere-chat.ts`): system parts,
   tool-plan reasoning, native and content tool results with image hoisting,
   tools and tool choice, thinking options with budget fitting, and sampling

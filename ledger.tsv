@@ -261,7 +261,7 @@ packages/ai/src/protocols/bedrock-event-stream.ts	TODO
 packages/ai/src/protocols/cartesia-speech.ts	TODO		
 packages/ai/src/protocols/cloudflare-run-decisions.ts	TODO		
 packages/ai/src/protocols/cloudflare-workers-ai-images.ts	TODO		
-packages/ai/src/protocols/cohere-chat.ts	TODO		body lowering ported in src/ai/protocols/cohere_chat.*; the stream decoder waits for its event codec
+packages/ai/src/protocols/cohere-chat.ts	TODO		ported in src/ai/protocols/cohere_chat.* (body lowering and stream decoding)
 packages/ai/src/protocols/deepgram-speech.ts	TODO		
 packages/ai/src/protocols/deepgram-transcription.ts	TODO		
 packages/ai/src/protocols/elevenlabs-speech.ts	TODO		
@@ -595,7 +595,7 @@ packages/ai/test/provider/cloudflare-workers-ai-images.recorded.test.ts	TODO
 packages/ai/test/provider/cloudflare-workers-ai-images.test.ts	TODO		
 packages/ai/test/provider/cloudflare.test.ts	TODO		
 packages/ai/test/provider/cohere.recorded.test.ts	TODO		
-packages/ai/test/provider/cohere.test.ts	TODO		5 body cases in tests/ai/cohere_chat_test.cpp; the stream, usage and HTTP-error cases wait for the stream decoder and runtime
+packages/ai/test/provider/cohere.test.ts	TODO		10 body and stream cases in tests/ai/cohere_chat_test.cpp; the HTTP-error and incomplete-stream cases wait for the runtime
 packages/ai/test/provider/compaction-websocket.test.ts	TODO		
 packages/ai/test/provider/compaction.test.ts	TODO		
 packages/ai/test/provider/conversation-lowering.test.ts	TODO		
