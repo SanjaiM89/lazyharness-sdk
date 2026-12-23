@@ -5,6 +5,9 @@ add_library(lazycode_ai STATIC
   schema/options.cpp
   utils/json.cpp
   utils/provider_codes.cpp
+  media.cpp
+  media_state.cpp
+  utils/media_type.cpp
 )
 
 target_include_directories(lazycode_ai PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
