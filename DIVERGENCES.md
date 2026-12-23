@@ -77,3 +77,18 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - `RunOptions::stdinStream` is a pull function returning chunks instead of an
   Effect `Stream<Uint8Array>`.
 - Abort signals use `std::stop_token` instead of `AbortSignal`.
+
+## Media asset (`packages/ai/src/media.ts`, `media-state.ts`)
+
+- `Asset.Input.middleware` is omitted: the runtime-only HTTP middleware for
+  `url` downloads arrives with the request executor instead of the asset.
+  `headers` are kept in `media_state::AssetState`, which the asset owns through
+  a shared `Handle` rather than upstream's `WeakMap` keyed by object identity.
+- `Media.Input` has no `URL` variant (`Asset | std::vector<uint8_t> |
+  std::string`); an `ArrayBuffer` input is a `std::vector<uint8_t>`. A URL
+  object therefore arrives as its string, so only http(s) strings become `url`
+  sources; other schemes (`gs://`) are treated like upstream treats a plain
+  string.
+- `Asset.inline()` is `inline_()` because `inline` is a C++ keyword.
+- `AssetEncoded` is not a separate type: `Codec<Asset>` is the encoded form and
+  `Asset::toJSON()` matches it.

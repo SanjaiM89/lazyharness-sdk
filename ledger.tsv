@@ -240,8 +240,8 @@ packages/ai/src/loop.ts	TODO
 packages/ai/src/media-client.ts	TODO		
 packages/ai/src/media-io.ts	TODO		
 packages/ai/src/media-model.ts	TODO		
-packages/ai/src/media-state.ts	TODO		
-packages/ai/src/media.ts	TODO		
+packages/ai/src/media-state.ts	TODO		ported in src/ai/media_state.*; upstream test files pending
+packages/ai/src/media.ts	TODO		ported in src/ai/media.*; upstream test files pending
 packages/ai/src/model.ts	TODO		
 packages/ai/src/promise-api.ts	TODO		
 packages/ai/src/promise-error.ts	TODO		
@@ -516,7 +516,7 @@ packages/ai/src/tool.ts	TODO
 packages/ai/src/transcription.ts	TODO		
 packages/ai/src/utils/bytes.ts	TODO		
 packages/ai/src/utils/json.ts	DONE	src/ai/utils/json.hpp,src/ai/utils/json.cpp	
-packages/ai/src/utils/media-type.ts	TODO		
+packages/ai/src/utils/media-type.ts	DONE	src/ai/utils/media_type.hpp,src/ai/utils/media_type.cpp	
 packages/ai/src/utils/provider-codes.ts	TODO		ported in src/ai/utils/provider_codes.*; upstream test files pending
 packages/ai/src/utils/record.ts	TODO		ported in src/ai/utils/record.hpp; upstream test files pending
 packages/ai/src/utils/sanitize.ts	TODO		
