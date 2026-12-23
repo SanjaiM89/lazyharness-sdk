@@ -7,6 +7,7 @@
 
 #include "ai/headers.hpp"
 #include "ai/route/auth.hpp"
+#include "ai/route/executor.hpp"
 #include "ai/route/executor_service.hpp"
 #include "ai/route/endpoint.hpp"
 #include "ai/schema/errors.hpp"
@@ -99,6 +100,22 @@ lazycode::Result<executor::HttpRequest, schema::AIError> prepareJson(const JsonP
   const auto parts = jsonParts(input);
   if (!parts) return lazycode::Result<executor::HttpRequest, schema::AIError>::err(parts.error());
   return lazycode::Result<executor::HttpRequest, schema::AIError>::ok(jsonPost(parts.value()));
+}
+
+// The executor with the request's TLS and timeout applied.
+inline executor::Execute execute(const executor::Execute &base,
+                                 const std::optional<schema::RequestHttpOptions> &http) {
+  return executor::executeWith(base, http);
+}
+
+// Sends one request with the request's TLS/timeout applied and `middleware`
+// around the send. Upstream's `fetch` override has no port equivalent.
+inline asio::awaitable<lazycode::Result<executor::HttpResponse, schema::AIError>> run(
+    executor::Execute base, executor::HttpRequest request, std::optional<schema::RequestHttpOptions> http,
+    std::optional<executor::HttpMiddleware> middleware = std::nullopt) {
+  const executor::Execute sender = execute(base, http);
+  co_return co_await sender(std::move(request), middleware.value_or(executor::HttpMiddleware{}),
+                            executor::ExecuteOptions{});
 }
 
 }  // namespace lazycode::ai::route::send

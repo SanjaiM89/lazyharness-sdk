@@ -17,6 +17,7 @@ add_library(lazycode_ai STATIC
   route/executor_service.cpp
   route/framing.cpp
   route/send.cpp
+  route/transport/websocket_channel.cpp
   headers.cpp
   auth_source.cpp
   generation.cpp
