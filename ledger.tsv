@@ -323,7 +323,7 @@ packages/ai/src/protocols/utils/responses-hosted-tools.ts	TODO
 packages/ai/src/protocols/utils/speaker-turns.ts	DONE	src/ai/protocols/utils/speaker_turns.hpp	
 packages/ai/src/protocols/utils/speech-stream.ts	TODO		
 packages/ai/src/protocols/utils/tool-schema.ts	TODO		
-packages/ai/src/protocols/utils/tool-stream.ts	TODO		
+packages/ai/src/protocols/utils/tool-stream.ts	DONE	src/ai/protocols/utils/tool_stream.hpp	
 packages/ai/src/protocols/venice-chat.ts	TODO		
 packages/ai/src/protocols/xai-images.ts	TODO		
 packages/ai/src/protocols/xai-responses.ts	TODO		
@@ -707,7 +707,7 @@ packages/ai/test/tool-history.test.ts	DONE	tests/ai/tool_history_test.cpp
 packages/ai/test/tool-runtime.test.ts	TODO		
 packages/ai/test/tool-schema-projection.test.ts	TODO		
 packages/ai/test/tool-standard-schema.test.ts	TODO		
-packages/ai/test/tool-stream.test.ts	TODO		
+packages/ai/test/tool-stream.test.ts	DONE	tests/ai/tool_stream_test.cpp	
 packages/ai/test/tool-updates.test.ts	TODO		
 packages/ai/test/transcription.test.ts	TODO		
 packages/ai/test/video.test.ts	TODO		

@@ -5,6 +5,12 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai tool streaming (`protocols/utils/tool-stream.ts`) with all twelve
+  upstream `tool-stream.test.ts` cases: accumulating tool identity and JSON
+  argument text by stream key, emitting start/delta events, and finalizing to a
+  tool call or input error (provider-executed malformed input stays terminal).
+  The lazy partial-input getter is eager data in the port. Also added
+  `ToolAccumulator` to the shared protocol helpers.
 - ai API merging (`api.hpp/.cpp`): host/language/media settings, the `with`
   merge for every API kind (records, request options, capabilities,
   compatibility, by-model defaults) with its test, plus the transport contract

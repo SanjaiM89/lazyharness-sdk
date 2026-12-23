@@ -23,6 +23,7 @@ add_executable(ai_tests
   route_protocol_test.cpp
   shared_test.cpp
   tool_history_test.cpp
+  tool_stream_test.cpp
   tool_updates_test.cpp
   utils_test.cpp
 )

@@ -24,6 +24,14 @@ using Json = lazycode::schema::Json;
 
 inline constexpr size_t OPENAI_PROMPT_CACHE_KEY_MAX_LENGTH = 64;
 
+// One streamed tool call's identity and raw JSON argument text so far.
+struct ToolAccumulator {
+  std::string id;
+  std::string name;
+  std::optional<std::string> nameSpace;
+  std::string input;
+};
+
 // --- token math -------------------------------------------------------------
 
 // A provider-supplied total wins; otherwise input + output when either is
