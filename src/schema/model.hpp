@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "schema/codec.hpp"
+#include "schema/event.hpp"
 #include "schema/model_compatibility.hpp"
 #include "schema/money.hpp"
 #include "schema/provider.hpp"
@@ -166,6 +167,13 @@ struct Info {
 };
 
 Info defaultInfo(std::string_view providerID, const ID &id);
+
+namespace events {
+
+const event::Definition &Updated();
+const std::vector<event::Definition> &Definitions();
+
+}  // namespace events
 
 }  // namespace lazycode::schema::model
 

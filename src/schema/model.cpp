@@ -52,6 +52,23 @@ Info defaultInfo(std::string_view providerID, const ID &id) {
   return info;
 }
 
+namespace events {
+
+const event::Definition &Updated() {
+  static const event::Definition definition = event::ephemeral(event::Input{
+      .type = "model.updated",
+      .schema = {},
+  });
+  return definition;
+}
+
+const std::vector<event::Definition> &Definitions() {
+  static const std::vector<event::Definition> definitions = event::inventory({Updated()});
+  return definitions;
+}
+
+}  // namespace events
+
 }  // namespace lazycode::schema::model
 
 namespace lazycode::schema {

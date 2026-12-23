@@ -28,10 +28,10 @@ packages/schema/src/config.ts	DONE	src/schema/config.hpp,src/schema/config.cpp
 packages/schema/src/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	
 packages/schema/src/credential-legacy.ts	DONE	src/schema/credential_legacy.hpp,src/schema/credential_legacy.cpp	
 packages/schema/src/credential.ts	DONE	src/schema/credential.hpp,src/schema/credential.cpp	
-packages/schema/src/durable-event-manifest.ts	TODO		
+packages/schema/src/durable-event-manifest.ts	DONE	src/schema/durable_event_manifest.hpp,src/schema/durable_event_manifest.cpp	
 packages/schema/src/environment.ts	DONE	src/schema/environment.hpp,src/schema/environment.cpp	
 packages/schema/src/event-log.ts	DONE	src/schema/event_log.hpp,src/schema/event_log.cpp	
-packages/schema/src/event-manifest.ts	TODO		
+packages/schema/src/event-manifest.ts	DONE	src/schema/event_manifest.hpp,src/schema/event_manifest.cpp	
 packages/schema/src/event.ts	DONE	src/schema/event.hpp,src/schema/event.cpp	
 packages/schema/src/file-diff.ts	DONE	src/schema/file_diff.hpp,src/schema/file_diff.cpp	
 packages/schema/src/filesystem-v1.ts	DONE	src/schema/filesystem_v1.hpp	
@@ -121,7 +121,7 @@ packages/schema/test/compatibility.test.ts	TODO
 packages/schema/test/config.test.ts	DONE	tests/schema/config_test.cpp	
 packages/schema/test/contract-hygiene.test.ts	TODO		
 packages/schema/test/credential-legacy.test.ts	DONE	tests/schema/credential_legacy_test.cpp	
-packages/schema/test/event-manifest.test.ts	TODO		
+packages/schema/test/event-manifest.test.ts	DONE	tests/schema/event_manifest_test.cpp	
 packages/schema/test/event.test.ts	DONE	tests/schema/event_test.cpp	
 packages/schema/test/go-refusal.test.ts	DONE	tests/schema/go_refusal_test.cpp	
 packages/schema/test/identifier.test.ts	DONE	tests/schema/identifier_test.cpp	

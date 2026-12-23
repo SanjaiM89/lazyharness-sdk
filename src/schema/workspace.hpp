@@ -13,6 +13,9 @@ namespace lazycode::schema::workspace {
 
 using ID = workspace_id::WorkspaceID;
 
+// The workspace event module, as upstream re-exports it.
+namespace event = workspace_event;
+
 struct DestroyResult {
   // True when this request transitioned the workspace from existing to
   // destroyed.

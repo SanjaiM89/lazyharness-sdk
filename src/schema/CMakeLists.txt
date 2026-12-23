@@ -29,9 +29,11 @@ add_library(lazycode_schema STATIC
   config/worktree.cpp
   connection.cpp
   credential.cpp
+  durable_event_manifest.cpp
   credential_legacy.cpp
   environment.cpp
   event.cpp
+  event_manifest.cpp
   event_log.cpp
   file_diff.cpp
   filesystem.cpp
@@ -40,6 +42,7 @@ add_library(lazycode_schema STATIC
   goal.cpp
   helpers.cpp
   identifier.cpp
+  installation_event.cpp
   instruction.cpp
   instruction_entry.cpp
   integration.cpp

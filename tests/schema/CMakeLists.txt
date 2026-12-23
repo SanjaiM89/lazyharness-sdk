@@ -5,6 +5,7 @@ add_executable(schema_tests
   blob_store_test.cpp
   config_test.cpp
   credential_legacy_test.cpp
+  event_manifest_test.cpp
   event_test.cpp
   filesystem_v1_test.cpp
   form_test.cpp
