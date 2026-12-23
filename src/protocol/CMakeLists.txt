@@ -19,6 +19,12 @@ add_library(lazycode_protocol STATIC
   groups/message.cpp
   groups/reference.cpp
   groups/voice.cpp
+  groups/generate.cpp
+  groups/integration.cpp
+  groups/mcp.cpp
+  groups/permission.cpp
+  groups/persistent_pty.cpp
+  groups/pty.cpp
   groups/flag.cpp
   groups/form.cpp
   groups/location.cpp
