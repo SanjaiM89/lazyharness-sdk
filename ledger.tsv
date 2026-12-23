@@ -483,7 +483,7 @@ packages/ai/src/public.ts	TODO
 packages/ai/src/route/auth.ts	TODO		ported in src/ai/route/auth.*
 packages/ai/src/route/client.ts	TODO		
 packages/ai/src/route/credential.ts	TODO		ported in src/ai/route/credential.*
-packages/ai/src/route/endpoint.ts	TODO		ported in src/ai/route/endpoint.*; endpoint.test.ts needs the AI runtime
+packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/endpoint.cpp	
 packages/ai/src/route/executor-service.ts	TODO		
 packages/ai/src/route/executor.ts	TODO		
 packages/ai/src/route/framing.ts	TODO		
@@ -536,7 +536,7 @@ packages/ai/test/cost.test.ts	TODO
 packages/ai/test/decision.test.ts	TODO		
 packages/ai/test/effort-updates.test.ts	TODO		
 packages/ai/test/embedding.test.ts	TODO		
-packages/ai/test/endpoint.test.ts	TODO		
+packages/ai/test/endpoint.test.ts	DONE	tests/ai/endpoint_test.cpp	
 packages/ai/test/error-partial.test.ts	TODO		
 packages/ai/test/examples.test.ts	TODO		
 packages/ai/test/executor.test.ts	TODO		
