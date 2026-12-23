@@ -5,6 +5,13 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai generation (`generation.ts`) with all eleven upstream `generation.test.ts`
+  cases: status shapes, `polling` duration parsing, `wait` with deadline-bounded
+  polls and interruption-driven cancel, and `resultEvents` progress streams
+  that cancel on early close. Time is an injected `util::Clock`
+  (`src/util/clock.*`: system clock plus a manual clock for tests), and the
+  Effect duration parser moved to `util::parseDuration` (fractional
+  milliseconds) shared with the schema timeouts.
 - ai auth (`route/auth.ts`) with all nine upstream `auth.test.ts` cases
   ported to `tests/ai/auth_test.cpp`; the test exposed and fixed a
   moved-from capture in the auth combinators. `utils/provider-codes.ts` is

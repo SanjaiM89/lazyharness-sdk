@@ -1,5 +1,7 @@
 #include "ai/schema/options.hpp"
 
+#include "util/duration.hpp"
+
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -61,52 +63,9 @@ std::optional<T> last(const std::vector<std::optional<T>> &values) {
 
 std::optional<Milliseconds> parseDurationString(std::string_view text) {
   // Effect-style duration input: "10 seconds", "1h30m", "250 millis".
-  double total = 0;
-  bool any = false;
-  size_t index = 0;
-  const auto skipSpace = [&] {
-    while (index < text.size() && std::isspace(static_cast<unsigned char>(text[index])) != 0) index++;
-  };
-  skipSpace();
-  while (index < text.size()) {
-    const size_t numberStart = index;
-    while (index < text.size() && (std::isdigit(static_cast<unsigned char>(text[index])) != 0 || text[index] == '.')) {
-      index++;
-    }
-    if (index == numberStart) return std::nullopt;
-    double number = 0;
-    try {
-      number = std::stod(std::string(text.substr(numberStart, index - numberStart)));
-    } catch (...) {
-      return std::nullopt;
-    }
-    skipSpace();
-    const size_t unitStart = index;
-    while (index < text.size() && std::isalpha(static_cast<unsigned char>(text[index])) != 0) index++;
-    std::string unit(text.substr(unitStart, index - unitStart));
-    std::transform(unit.begin(), unit.end(), unit.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-    double factor = 0;
-    if (unit == "ms" || unit == "milli" || unit == "millis" || unit == "millisecond" || unit == "milliseconds") {
-      factor = 1;
-    } else if (unit == "s" || unit == "sec" || unit == "secs" || unit == "second" || unit == "seconds") {
-      factor = 1000;
-    } else if (unit == "m" || unit == "min" || unit == "mins" || unit == "minute" || unit == "minutes") {
-      factor = 60 * 1000;
-    } else if (unit == "h" || unit == "hour" || unit == "hours") {
-      factor = 60 * 60 * 1000;
-    } else if (unit == "d" || unit == "day" || unit == "days") {
-      factor = 24 * 60 * 60 * 1000;
-    } else if (unit == "w" || unit == "week" || unit == "weeks") {
-      factor = 7 * 24 * 60 * 60 * 1000;
-    } else {
-      return std::nullopt;
-    }
-    total += number * factor;
-    any = true;
-    skipSpace();
-  }
-  if (!any || !std::isfinite(total) || total < 0) return std::nullopt;
-  return Milliseconds(static_cast<int64_t>(total));
+  const auto total = lazycode::util::parseDuration(text);
+  if (!total) return std::nullopt;
+  return Milliseconds(static_cast<int64_t>(*total));
 }
 
 // nullopt inner value means unbounded; nullopt outer value means invalid.

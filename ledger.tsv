@@ -233,7 +233,7 @@ packages/ai/src/experimental/extraction.ts	TODO
 packages/ai/src/experimental/realtime.ts	TODO		
 packages/ai/src/experimental.ts	TODO		
 packages/ai/src/fetch-middleware.ts	TODO		
-packages/ai/src/generation.ts	TODO		
+packages/ai/src/generation.ts	DONE	src/ai/generation.hpp,src/ai/generation.cpp	polling, wait and resultEvents over an injected util::Clock
 packages/ai/src/image.ts	TODO		
 packages/ai/src/index.ts	TODO		
 packages/ai/src/loop.ts	TODO		
@@ -542,7 +542,7 @@ packages/ai/test/examples.test.ts	TODO
 packages/ai/test/executor.test.ts	TODO		
 packages/ai/test/exports.test.ts	TODO		
 packages/ai/test/extraction.test.ts	TODO		
-packages/ai/test/generation.test.ts	TODO		
+packages/ai/test/generation.test.ts	DONE	tests/ai/generation_test.cpp	
 packages/ai/test/google-interactions-images.test.ts	TODO		
 packages/ai/test/google-interactions-video.test.ts	TODO		
 packages/ai/test/http-hooks.test.ts	TODO		

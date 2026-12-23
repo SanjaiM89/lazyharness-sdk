@@ -5,6 +5,7 @@ add_executable(ai_tests
   flatten_test.cpp
   executor_test.cpp
   framing_test.cpp
+  generation_test.cpp
   gemini_json_schema_test.cpp
   bedrock_cache_test.cpp
   cache_test.cpp

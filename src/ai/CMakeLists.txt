@@ -17,6 +17,7 @@ add_library(lazycode_ai STATIC
   route/send.cpp
   headers.cpp
   auth_source.cpp
+  generation.cpp
   cost.cpp
   schema/errors.cpp
   schema/events.cpp

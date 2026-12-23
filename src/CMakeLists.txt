@@ -6,6 +6,7 @@ add_library(lazycode_util STATIC
   util/app_node_platform.cpp
   util/base64.cpp
   util/bom.cpp
+  util/clock.cpp
   util/duration.cpp
   util/effect_flock.cpp
   util/encode.cpp
