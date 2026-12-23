@@ -490,7 +490,7 @@ packages/ai/src/route/framing.ts	DONE	src/ai/route/framing.hpp,src/ai/route/fram
 packages/ai/src/route/media-protocol.ts	TODO		
 packages/ai/src/route/media.ts	TODO		
 packages/ai/src/route/protocol.ts	TODO		ported in src/ai/route/protocol.hpp; upstream tests are integration tests pending the route layer
-packages/ai/src/route/send.ts	TODO		
+packages/ai/src/route/send.ts	TODO		body overlay in src/ai/route/send.*; request preparation and execution wait for the streaming HTTP client and transport
 packages/ai/src/route/transport/http.ts	TODO		
 packages/ai/src/route/transport/index.ts	TODO		
 packages/ai/src/route/transport/websocket-channel.ts	TODO		

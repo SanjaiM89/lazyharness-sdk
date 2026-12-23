@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "ai/route/executor.hpp"
+#include "ai/route/send.hpp"
 #include "support/awaitable.hpp"
 #include "util/js_text.hpp"
 
@@ -195,4 +196,24 @@ TEST_CASE("reads a response body as text", "[executor]") {
   const auto failure = runAwaitable(failed.text());
   REQUIRE(!failure);
   REQUIRE(ais::tag(failure.error().reason) == "InvalidRequest");
+}
+
+TEST_CASE("prepares a request body with an http overlay", "[executor]") {
+  const auto encode = [](const lazycode::schema::Json &value) { return value.dump(); };
+  using lazycode::ai::route::send::bodyWithOverlay;
+
+  const auto plain = bodyWithOverlay(lazycode::schema::Json{{"a", 1}}, std::nullopt, encode);
+  REQUIRE(plain);
+  REQUIRE(plain.value().bodyText == R"({"a":1})");
+
+  const auto overlaid = bodyWithOverlay(
+      lazycode::schema::Json{{"a", 1}, {"nested", {{"x", 1}}}},
+      lazycode::schema::Json{{"nested", {{"y", 2}}}, {"b", 3}}, encode);
+  REQUIRE(overlaid);
+  REQUIRE(overlaid.value().jsonBody ==
+          lazycode::schema::Json{{"a", 1}, {"b", 3}, {"nested", {{"x", 1}, {"y", 2}}}});
+
+  const auto rejected = bodyWithOverlay(lazycode::schema::Json("text"), lazycode::schema::Json{{"a", 1}}, encode);
+  REQUIRE(!rejected);
+  REQUIRE(ais::tag(rejected.error().reason) == "InvalidRequest");
 }
