@@ -3,6 +3,7 @@ add_library(lazycode_ai STATIC
   async_tools.cpp
   api_internal.cpp
   model.cpp
+  protocols/cohere_chat.cpp
   protocols/shared.cpp
   protocols/utils/bedrock_cache.cpp
   protocols/utils/gemini_json_schema.cpp

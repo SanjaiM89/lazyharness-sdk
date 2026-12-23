@@ -88,6 +88,20 @@ std::string joinText(const std::vector<std::string> &texts);
 // without that privileged role: visible, lower-authority user text.
 std::string wrapSystemUpdate(const std::vector<std::string> &texts);
 
+// A text-only system update, already wrapped for a route without the native
+// role; the last part's cache hint is kept. A message with a non-text part is
+// an UnsupportedContent error.
+lazycode::Result<schema::TextPart, schema::AIError> wrappedSystemUpdate(const std::string &route,
+                                                                      const schema::Message &message);
+
+// A codec decode step whose failure becomes an InvalidRequest AIError.
+template <class T>
+lazycode::Result<T, schema::AIError> validateWith(const Json &payload) {
+  auto decoded = lazycode::schema::decode<T>(payload);
+  if (decoded) return lazycode::Result<T, schema::AIError>::ok(std::move(decoded).value());
+  return lazycode::Result<T, schema::AIError>::err(invalidRequest(decoded.error().message()));
+}
+
 // --- prompt cache affinity --------------------------------------------------
 
 // Whether the model accepts request affinity in the body; nullopt leaves it

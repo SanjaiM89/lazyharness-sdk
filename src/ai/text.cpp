@@ -85,7 +85,7 @@ schema::Message inputMessage(const MessageInput &input) {
 }  // namespace
 
 Request request(const RequestInput &input) {
-  if (input.prompt.has_value() == !input.messages.empty())
+  if (!input.prompt.has_value() == input.messages.empty())
     invalid("Pass exactly one of `prompt` or `messages`, not both or neither");
 
   Request out;

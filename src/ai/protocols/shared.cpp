@@ -124,6 +124,59 @@ std::string wrapSystemUpdate(const std::vector<std::string> &texts) {
 
 namespace {
 
+template <class T>
+struct IsVariant : std::false_type {};
+template <class... Ts>
+struct IsVariant<std::variant<Ts...>> : std::true_type {};
+
+// Collects a text part; whether the part is text at all.
+bool appendTextPart(const schema::TextPart &part, std::vector<schema::TextPart> &content) {
+  content.push_back(part);
+  return true;
+}
+
+template <class Part>
+bool appendTextPart(const Part &part, std::vector<schema::TextPart> &content) {
+  if constexpr (IsVariant<Part>::value) {
+    return std::visit(
+        [&](const auto &item) {
+          using Item = std::decay_t<decltype(item)>;
+          if constexpr (std::is_same_v<Item, schema::TextPart>)
+            return appendTextPart(item, content);
+          else
+            return false;
+        },
+        part);
+  } else {
+    (void)part;
+    (void)content;
+    return false;
+  }
+}
+
+}  // namespace
+
+lazycode::Result<schema::TextPart, schema::AIError> wrappedSystemUpdate(const std::string &route,
+                                                                      const schema::Message &message) {
+  using Outcome = lazycode::Result<schema::TextPart, schema::AIError>;
+  std::vector<schema::TextPart> content;
+  bool supported = true;
+  std::visit(
+      [&](const auto &msg) {
+        for (const auto &part : msg.content)
+          supported = appendTextPart(part, content) && supported;
+      },
+      message);
+  if (!supported) return Outcome::err(unsupportedContent(route, "system", {"text"}));
+  std::vector<std::string> texts;
+  for (const auto &part : content) texts.push_back(part.text);
+  schema::TextPart out{.text = wrapSystemUpdate(texts)};
+  if (!content.empty()) out.cache = content.back().cache;
+  return Outcome::ok(std::move(out));
+}
+
+namespace {
+
 // Array.from counts code points, so clamp on UTF-8 sequence leaders.
 std::string clampPromptCacheKey(const std::string &value) {
   size_t count = 0;
