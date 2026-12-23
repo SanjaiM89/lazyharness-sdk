@@ -116,7 +116,15 @@ Definition bearer(const ApiKeyInput &source);
 Definition bearer(const Credential &source);
 Definition header(const std::string &name, const ApiKeyInput &source);
 Definition header(const std::string &name, const Credential &source);
-std::function<Definition(const ApiKeyInput &)> header(const std::string &name);
+
+// The curried header: `header(name)(source)` takes a key or a loaded credential.
+struct HeaderFor {
+  std::string name;
+
+  Definition operator()(const ApiKeyInput &source) const { return header(name, source); }
+  Definition operator()(const Credential &source) const { return header(name, source); }
+};
+HeaderFor header(const std::string &name);
 
 // API key authentication as plain data.
 struct ApiKey {

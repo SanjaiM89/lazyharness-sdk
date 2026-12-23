@@ -14,40 +14,43 @@ Definition makeAuth(std::function<AuthResult(const AuthInput &)> apply,
   Definition self;
   self.apply = std::move(apply);
   self.withKey = std::move(override);
+  // The closures below outlive this call, so they capture copies made before
+  // the members were moved into `self`.
+  const auto base = self.apply;
+  const auto ownKey = self.withKey;
 
-  self.chain = [apply = self.apply, override = self.withKey](const Definition &that) -> Definition {
+  self.chain = [base, ownKey](const Definition &that) -> Definition {
     std::optional<std::function<Definition(const Credential &)>> next;
     if (that.withKey) {
       const auto rightKey = that.withKey;
-      next = [apply, rightKey](const Credential &credential) {
-        Definition left = makeAuth(apply);
-        return left.andThen((*rightKey)(credential));
+      next = [base, rightKey](const Credential &credential) {
+        return makeAuth(base).andThen((*rightKey)(credential));
       };
-    } else if (override) {
-      next = [override, that](const Credential &credential) {
-        return (*override)(credential).andThen(that);
+    } else if (ownKey) {
+      next = [ownKey, that](const Credential &credential) {
+        return (*ownKey)(credential).andThen(that);
       };
     }
     return makeAuth(
-        [apply, that](const AuthInput &input) -> AuthResult {
-          auto headers = apply(input);
+        [base, that](const AuthInput &input) -> AuthResult {
+          auto headers = base(input);
           if (!headers) return headers;
-          AuthInput next = input;
-          next.headers = headers.value();
-          return that.apply(next);
+          AuthInput forwarded = input;
+          forwarded.headers = headers.value();
+          return that.apply(forwarded);
         },
         next);
   };
 
-  self.otherwise = [apply, override](const Definition &that) -> Definition {
+  self.otherwise = [base, ownKey](const Definition &that) -> Definition {
     return makeAuth(
-        [apply, that](const AuthInput &input) -> AuthResult {
-          auto result = apply(input);
+        [base, that](const AuthInput &input) -> AuthResult {
+          auto result = base(input);
           if (result) return result;
           if (result.error().kind != AuthFailure::Kind::missingCredential) return result;
           return that.apply(input);
         },
-        override ? override : that.withKey);
+        ownKey ? ownKey : that.withKey);
   };
   return self;
 }
@@ -156,9 +159,7 @@ Definition bearer(const Credential &source) { return credentialInput(source).bea
 Definition header(const std::string &name, const ApiKeyInput &source) { return credentialInput(source).header(name); }
 Definition header(const std::string &name, const Credential &source) { return credentialInput(source).header(name); }
 
-std::function<Definition(const ApiKeyInput &)> header(const std::string &name) {
-  return [name](const ApiKeyInput &next) { return credentialInput(next).header(name); };
-}
+HeaderFor header(const std::string &name) { return HeaderFor{name}; }
 
 bool isApiKey(const Authentication &auth) { return std::holds_alternative<ApiKey>(auth); }
 

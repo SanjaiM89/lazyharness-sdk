@@ -480,7 +480,7 @@ packages/ai/src/providers/zai-coding-plan.ts	TODO
 packages/ai/src/providers/zai.ts	TODO		
 packages/ai/src/providers.ts	TODO		
 packages/ai/src/public.ts	TODO		
-packages/ai/src/route/auth.ts	TODO		ported in src/ai/route/auth.*
+packages/ai/src/route/auth.ts	DONE	src/ai/route/auth.hpp,src/ai/route/auth.cpp	
 packages/ai/src/route/client.ts	TODO		
 packages/ai/src/route/credential.ts	TODO		ported in src/ai/route/credential.*
 packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/endpoint.cpp	
@@ -517,7 +517,7 @@ packages/ai/src/transcription.ts	TODO
 packages/ai/src/utils/bytes.ts	DONE	src/ai/utils/bytes.hpp,src/ai/utils/bytes.cpp	
 packages/ai/src/utils/json.ts	DONE	src/ai/utils/json.hpp,src/ai/utils/json.cpp	
 packages/ai/src/utils/media-type.ts	DONE	src/ai/utils/media_type.hpp,src/ai/utils/media_type.cpp	
-packages/ai/src/utils/provider-codes.ts	TODO		ported in src/ai/utils/provider_codes.*; upstream test files pending
+packages/ai/src/utils/provider-codes.ts	DONE	src/ai/utils/provider_codes.hpp,src/ai/utils/provider_codes.cpp	
 packages/ai/src/utils/record.ts	DONE	src/ai/utils/record.hpp	
 packages/ai/src/utils/sanitize.ts	TODO		ported in src/ai/utils/sanitize.*; upstream sanitize.test.ts needs the ai request layer
 packages/ai/src/utils/tool-result.ts	DONE	src/ai/utils/tool_result.cpp	
@@ -527,7 +527,7 @@ packages/ai/test/adapter.test.ts	TODO
 packages/ai/test/api-media.test.ts	TODO		
 packages/ai/test/api.test.ts	TODO		
 packages/ai/test/async-tools.test.ts	TODO		
-packages/ai/test/auth.test.ts	TODO		
+packages/ai/test/auth.test.ts	DONE	tests/ai/auth_test.cpp	
 packages/ai/test/cache-policy.test.ts	TODO		
 packages/ai/test/compaction-http.test.ts	TODO		
 packages/ai/test/compaction.test.ts	TODO		

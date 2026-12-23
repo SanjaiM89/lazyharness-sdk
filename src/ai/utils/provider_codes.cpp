@@ -32,7 +32,7 @@ std::vector<std::string> awsErrorType(const Json &value) {
   // Drop a `:uri` suffix, then a `namespace#` prefix.
   text = text.substr(0, text.find(':'));
   text = text.substr(text.find('#') == std::string::npos ? 0 : text.find('#') + 1);
-  return text.empty() ? std::vector<std::string>{} : std::vector<std::string>{text};
+  return std::vector<std::string>{text};
 }
 
 std::vector<std::string> providerCodes(const Json &value) {
