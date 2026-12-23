@@ -2,6 +2,7 @@ add_library(lazycode_ai STATIC
   protocols/utils/partial_json.cpp
   schema/errors.cpp
   schema/finish.cpp
+  schema/options.cpp
   utils/json.cpp
   utils/provider_codes.cpp
 )
