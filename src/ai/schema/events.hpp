@@ -234,6 +234,8 @@ struct StepFinish : FinishDetails {
   double index = 0;
   std::optional<Usage> usage;
   std::optional<NativeMetadata> native;
+
+  bool operator==(const StepFinish &) const = default;
 };
 
 struct Finish : FinishDetails {
@@ -241,12 +243,16 @@ struct Finish : FinishDetails {
   // The final assistant message, set by ai.stream and ai.loop.
   std::optional<AssistantMessage> message;
   std::optional<NativeMetadata> native;
+
+  bool operator==(const Finish &) const = default;
 };
 
 // A generated media asset emitted as first-class output.
 struct MediaEvent {
   media::Asset media;
   std::optional<NativeMetadata> native;
+
+  bool operator==(const MediaEvent &) const = default;
 };
 
 // One provider frame as received, emitted before the events parsed from it
@@ -328,6 +334,9 @@ namespace ResponseFold {
 
 using State = ResponseState;
 
+// The finish details of a `finish` or `step-finish` event, without the event's
+// other fields.
+FinishDetails finish(const FinishDetails &event);
 // Initial empty fold state.
 State empty();
 // Fold one provider-neutral event into the state.

@@ -112,3 +112,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   emits one string per input chunk (possibly empty), like `TextDecoder`.
 - `lines` framing tests blankness with ASCII whitespace only, while
   JavaScript's `String.trim` also drops Unicode space characters.
+
+## Stream events (`packages/ai/src/schema/events.ts`)
+
+- `ToolInputDelta.input` is decoded data, not the lazy getter upstream uses to
+  parse the accumulated text on each read. The fold never touches it either
+  way, but `response.test.ts`'s "completes a step without reading the partial
+  input of its tool-input deltas" cannot count reads; it checks instead that
+  folding a delta adds no content and leaves the delta event unchanged.

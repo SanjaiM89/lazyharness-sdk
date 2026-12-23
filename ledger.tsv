@@ -497,7 +497,7 @@ packages/ai/src/route/transport/websocket-channel.ts	TODO
 packages/ai/src/route/transport/websocket-pool.ts	TODO		
 packages/ai/src/route/transport/websocket.ts	TODO		
 packages/ai/src/schema/errors.ts	TODO		ported in src/ai/schema/errors.*
-packages/ai/src/schema/events.ts	TODO		ported in src/ai/schema/events.*
+packages/ai/src/schema/events.ts	DONE	src/ai/schema/events.hpp,src/ai/schema/events.cpp	certified with test/response.test.ts (ResponseFold)
 packages/ai/src/schema/finish.ts	TODO		ported in src/ai/schema/finish.*
 packages/ai/src/schema/ids.ts	TODO		ported in src/ai/schema/ids.hpp
 packages/ai/src/schema/index.ts	TODO		ported in src/ai/schema/index.hpp
@@ -695,7 +695,7 @@ packages/ai/test/raw-events.test.ts	TODO
 packages/ai/test/realtime.test.ts	TODO		
 packages/ai/test/request-encoding.test.ts	TODO		
 packages/ai/test/request-transport.test.ts	TODO		
-packages/ai/test/response.test.ts	TODO		
+packages/ai/test/response.test.ts	DONE	tests/ai/response_test.cpp	
 packages/ai/test/sanitize.test.ts	TODO		
 packages/ai/test/schema.test.ts	TODO		
 packages/ai/test/seedance-video.test.ts	TODO		

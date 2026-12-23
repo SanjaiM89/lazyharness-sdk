@@ -113,6 +113,11 @@ class Asset {
   [[nodiscard]] Json toJSON() const;
   [[nodiscard]] media_state::AssetState &state() const;
 
+  // Plain-data equality: the runtime state handle is not part of the value.
+  bool operator==(const Asset &other) const {
+    return source == other.source && mediaType == other.mediaType && info == other.info && native == other.native;
+  }
+
   Source source;
   // Derived from the source: declared type, sniffed magic bytes, then
   // application/octet-stream.

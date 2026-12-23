@@ -42,6 +42,8 @@ struct MediaPart {
   std::optional<std::string> filename;
   std::optional<CacheHint> cache;
   std::optional<NativeMetadata> native;
+
+  bool operator==(const MediaPart &) const = default;
 };
 
 struct ToolCallPart {
@@ -147,6 +149,8 @@ struct AssistantMessage {
   std::optional<std::string> id;
   std::vector<AssistantPart> content;
   std::optional<NativeMetadata> native;
+
+  bool operator==(const AssistantMessage &) const = default;
 };
 
 struct ToolMessage {

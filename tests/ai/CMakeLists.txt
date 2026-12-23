@@ -15,6 +15,7 @@ add_executable(ai_tests
   mistral_tool_id_test.cpp
   partial_json_test.cpp
   provider_error_body_test.cpp
+  response_test.cpp
   provider_error_test.cpp
   route_protocol_test.cpp
   shared_test.cpp

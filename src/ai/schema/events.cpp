@@ -151,6 +151,8 @@ namespace ResponseFold {
 
 using State = ResponseState;
 
+FinishDetails finish(const FinishDetails &event) { return finishDetails(event); }
+
 State empty() { return State{}; }
 
 State &reduce(State &state, const StreamEvent &event) {
