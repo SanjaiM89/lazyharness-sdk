@@ -1805,23 +1805,23 @@ packages/protocol/src/groups/migration.ts	DONE	src/protocol/groups/migration.hpp
 packages/protocol/src/groups/model.ts	DONE	src/protocol/groups/model.hpp,src/protocol/groups/model.cpp	
 packages/protocol/src/groups/permission.ts	TODO		
 packages/protocol/src/groups/persistent-pty.ts	TODO		
-packages/protocol/src/groups/plugin.ts	TODO		
+packages/protocol/src/groups/plugin.ts	DONE	src/protocol/groups/plugin.hpp,src/protocol/groups/plugin.cpp	
 packages/protocol/src/groups/project.ts	DONE	src/protocol/groups/project.hpp,src/protocol/groups/project.cpp	
 packages/protocol/src/groups/provider.ts	DONE	src/protocol/groups/provider.hpp,src/protocol/groups/provider.cpp	
 packages/protocol/src/groups/pty.ts	TODO		
 packages/protocol/src/groups/push.ts	TODO		
 packages/protocol/src/groups/reference.ts	TODO		
 packages/protocol/src/groups/rpc.ts	DONE	src/protocol/groups/rpc.hpp,src/protocol/groups/rpc.cpp	
-packages/protocol/src/groups/server.ts	TODO		
+packages/protocol/src/groups/server.ts	DONE	src/protocol/groups/server.hpp,src/protocol/groups/server.cpp	
 packages/protocol/src/groups/session.ts	TODO		
-packages/protocol/src/groups/shell.ts	TODO		
+packages/protocol/src/groups/shell.ts	DONE	src/protocol/groups/shell.hpp,src/protocol/groups/shell.cpp	
 packages/protocol/src/groups/skill.ts	DONE	src/protocol/groups/skill.hpp,src/protocol/groups/skill.cpp	
 packages/protocol/src/groups/space.ts	TODO		
 packages/protocol/src/groups/usage.ts	DONE	src/protocol/groups/usage.hpp,src/protocol/groups/usage.cpp	
 packages/protocol/src/groups/vcs.ts	TODO		
 packages/protocol/src/groups/voice.ts	TODO		
 packages/protocol/src/groups/websearch.ts	DONE	src/protocol/groups/websearch.hpp,src/protocol/groups/websearch.cpp	
-packages/protocol/src/groups/worktree.ts	TODO		
+packages/protocol/src/groups/worktree.ts	DONE	src/protocol/groups/worktree.hpp,src/protocol/groups/worktree.cpp	
 packages/protocol/src/middleware/authorization.ts	TODO		
 packages/protocol/src/middleware/schema-error.ts	TODO		
 packages/protocol/src/simulation/image.ts	TODO		

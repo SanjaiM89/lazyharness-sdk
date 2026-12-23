@@ -15,10 +15,14 @@ add_library(lazycode_protocol STATIC
   groups/model.cpp
   groups/migration.cpp
   groups/project.cpp
+  groups/plugin.cpp
   groups/provider.cpp
   groups/rpc.cpp
+  groups/server.cpp
+  groups/shell.cpp
   groups/skill.cpp
   groups/usage.cpp
+  groups/worktree.cpp
   groups/websearch.cpp
 )
 
