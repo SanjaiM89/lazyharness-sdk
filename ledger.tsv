@@ -1787,7 +1787,7 @@ packages/protocol/src/groups/command.ts	DONE	src/protocol/groups/command.hpp,src
 packages/protocol/src/groups/config.ts	DONE	src/protocol/groups/config.hpp,src/protocol/groups/config.cpp	
 packages/protocol/src/groups/credential.ts	DONE	src/protocol/groups/credential.hpp,src/protocol/groups/credential.cpp	
 packages/protocol/src/groups/debug.ts	DONE	src/protocol/groups/debug.hpp,src/protocol/groups/debug.cpp	
-packages/protocol/src/groups/event.ts	TODO		
+packages/protocol/src/groups/event.ts	DONE	src/protocol/groups/event.hpp,src/protocol/groups/event.cpp	
 packages/protocol/src/groups/experimental/browser-tunnel.ts	DONE	src/protocol/groups/experimental/browser_tunnel.hpp,src/protocol/groups/experimental/browser_tunnel.cpp	
 packages/protocol/src/groups/experimental.ts	TODO		partial aggregation in src/protocol/groups; remaining endpoint modules pending
 packages/protocol/src/groups/flag.ts	DONE	src/protocol/groups/flag.hpp,src/protocol/groups/flag.cpp	
@@ -1827,7 +1827,7 @@ packages/protocol/src/middleware/schema-error.ts	TODO
 packages/protocol/src/simulation/image.ts	TODO		
 packages/protocol/src/simulation/terminal.ts	TODO		
 packages/protocol/src/simulation.ts	TODO		
-packages/protocol/test/event.test.ts	TODO		
+packages/protocol/test/event.test.ts	DONE	tests/protocol/event_test.cpp	
 packages/protocol/test/experimental-identifiers.test.ts	TODO		
 packages/protocol/test/openapi-parameters.test.ts	TODO		
 packages/protocol/test/openapi-patterns.test.ts	TODO		
