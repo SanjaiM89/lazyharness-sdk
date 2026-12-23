@@ -2,24 +2,24 @@
 
 Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer). M1 is complete: schema 139/139, util 75/75.
 
-Just finished:
-- M2 foundations in `port/src/ai`: the schema data model (ids, finish,
-  errors with the reason union, messages, tools, events with Usage and
-  ResponseFold, media assets with their JSON codec), the AI schema barrel,
-  shared provider helpers (`protocols/shared`: token math, media
-  references, error constructors, billing readers), partial-JSON parsing
-  and magic-byte media type detection. Tests live in `port/tests/ai`.
-- M1's last rows: the full `tool.ts` contract and `util::layer_node`
-  composition with `app_node`/`app_node_platform`.
+Just finished (M2 foundations in `port/src/ai`, tests in `port/tests/ai`):
+- The AI schema data model: ids, finish/partial details, options, messages,
+  tools, events (Usage, StreamEvent, ResponseFold), errors (the reason union
+  and its codecs), media assets with their JSON codec, and the schema barrel.
+- Provider helpers: partial-JSON parsing, magic-byte media type detection,
+  shared token math/media references/error constructors/billing readers.
+- Route foundations: endpoint URL construction (URL parsing, query editing,
+  deferred base URLs) and the auth chain (redacted secrets, headers, auth
+  sources, credential/definition composition, request key resolution).
 
 Next step:
-- M2 continues with `src/api.ts`, `src/apis.ts`, `src/route/*` (protocol,
-  endpoint, executor) and the first protocols. `route/framing.ts` needs the
-  port's async `Stream` abstraction, which is not designed yet: decide it
-  (bounded channel or pull-based async generator over asio) before porting
-  framing and the HTTP route client. Then port OpenAI Chat and Anthropic
-  Messages, and add `bin/cassette_replay` (study
-  `upstream/packages/ai-rs/` for replay matching).
+- M2 continues with `src/api.ts` and `src/provider.ts` (the API/model records
+  over these pieces), `src/route/protocol.ts`, then the route executor and the
+  first protocols. `route/framing.ts` needs the port's async `Stream`
+  abstraction, which is not designed yet: decide it (bounded channel or
+  pull-based async generator over asio) before porting framing and the HTTP
+  route client. Then port OpenAI Chat and Anthropic Messages, and add
+  `bin/cassette_replay` (study `upstream/packages/ai-rs/` for replay matching).
 
 Open problems:
 - vcpkg is not committed; it must exist at ../vcpkg in the workspace.
