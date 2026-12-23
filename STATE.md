@@ -5,6 +5,12 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 41/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai OpenAI Chat body lowering (`protocols/openai-chat.ts`): message
+  lowering for every role (system updates, assistant reasoning fields and
+  details, tool calls and results, media), tool and choice lowering, the
+  provider detection rules, native option mapping with prompt cache keys and
+  TTL, and the full request body. Fifteen upstream body cases in
+  `openai_chat_test.cpp`.
 - ai OpenAI freeform tools (`openai-freeform.ts`) with every upstream
   `openai-freeform.test.ts` case: custom tool resolution from the input
   schema and accepted formats, the option-line grammar and description,

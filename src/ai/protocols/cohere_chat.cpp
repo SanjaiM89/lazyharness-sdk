@@ -511,7 +511,7 @@ route::LanguageProtocol protocol() {
   out.stream.initial = [](const route::Request &) { return initialState(); };
   out.stream.step = [](const Json &state, const Json &event) { return step(state, event); };
   out.stream.terminal = terminal;
-  return out;
+  return route::protocol::make(out);
 }
 
 }  // namespace lazycode::ai::protocols::cohere_chat

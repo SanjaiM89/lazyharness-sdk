@@ -4,6 +4,7 @@ add_library(lazycode_ai STATIC
   api_internal.cpp
   model.cpp
   protocols/cohere_chat.cpp
+  protocols/openai_chat.cpp
   protocols/openai_freeform.cpp
   protocols/shared.cpp
   protocols/utils/bedrock_cache.cpp
