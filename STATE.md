@@ -5,6 +5,13 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai executor foundation: the request/response contract
+  (`route/executor-service.ts`) with middleware composition and response
+  context, and the executor's pure helpers (`route/executor.ts`): retry
+  hints from milliseconds, seconds or HTTP dates, OpenAI/Anthropic rate
+  limit details, provider messages, and failure classification with HTTP
+  diagnostics. Unit tested in `executor_test.cpp`. The fetch/stream executor
+  itself waits for the streaming HTTP client.
 - ai request-layer foundation: `flattenRequest` in the shared module (namespace
   lowering, provider-safe call names, forced-choice paths, namespace-removal
   bookkeeping) and the `Protocol` contract (`route/protocol.ts`) with its

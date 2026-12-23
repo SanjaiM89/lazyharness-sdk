@@ -484,8 +484,8 @@ packages/ai/src/route/auth.ts	TODO		ported in src/ai/route/auth.*
 packages/ai/src/route/client.ts	TODO		
 packages/ai/src/route/credential.ts	TODO		ported in src/ai/route/credential.*
 packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/endpoint.cpp	
-packages/ai/src/route/executor-service.ts	TODO		
-packages/ai/src/route/executor.ts	TODO		
+packages/ai/src/route/executor-service.ts	TODO		contract and pure helpers in src/ai/route/executor_service.*; fetch/stream/body-timeout parts wait for the streaming HTTP client
+packages/ai/src/route/executor.ts	TODO		retry hints, rate limit details, provider messages and failure classification in src/ai/route/executor.*; the fetch/stream executor waits for the streaming HTTP client
 packages/ai/src/route/framing.ts	DONE	src/ai/route/framing.hpp,src/ai/route/framing.cpp	
 packages/ai/src/route/media-protocol.ts	TODO		
 packages/ai/src/route/media.ts	TODO		

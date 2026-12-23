@@ -2,6 +2,7 @@ add_executable(ai_tests
   endpoint_test.cpp
   errors_test.cpp
   flatten_test.cpp
+  executor_test.cpp
   framing_test.cpp
   bedrock_cache_test.cpp
   cache_test.cpp

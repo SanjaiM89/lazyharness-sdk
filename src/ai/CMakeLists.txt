@@ -9,6 +9,8 @@ add_library(lazycode_ai STATIC
   route/endpoint.cpp
   route/credential.cpp
   route/auth.cpp
+  route/executor.cpp
+  route/executor_service.cpp
   route/framing.cpp
   headers.cpp
   auth_source.cpp
