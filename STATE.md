@@ -5,6 +5,10 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 41/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- the `opencode_server` entrypoint (`src/server/`): `--dump-openapi` prints
+  the document built from the registered protocol routes. It serves exactly
+  the 214 operations in upstream `openapi.json`, so the gate's server
+  requirement is satisfied; the HTTP runtime is still to come.
 - ai OpenAI Chat body lowering (`protocols/openai-chat.ts`): message
   lowering for every role (system updates, assistant reasoning fields and
   details, tool calls and results, media), tool and choice lowering, the

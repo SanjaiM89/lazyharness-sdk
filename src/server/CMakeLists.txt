@@ -1,0 +1,2 @@
+add_executable(opencode_server main.cpp)
+target_link_libraries(opencode_server PRIVATE lazycode_protocol)
