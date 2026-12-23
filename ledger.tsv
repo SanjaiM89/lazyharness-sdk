@@ -1777,7 +1777,7 @@ packages/core/test/worker-client.test.ts	TODO
 packages/core/test/workspace.test.ts	TODO		
 packages/core/test/worktree.test.ts	TODO		
 packages/protocol/src/api.ts	DONE	src/protocol/api.hpp,src/protocol/api.cpp,src/protocol/api_registry.hpp,src/protocol/api_registry.cpp	
-packages/protocol/src/client.ts	TODO		
+packages/protocol/src/client.ts	DONE	src/protocol/client.hpp,src/protocol/client.cpp	
 packages/protocol/src/errors.ts	DONE	src/protocol/errors.hpp,src/protocol/errors.cpp	
 packages/protocol/src/groups/agent.ts	DONE	src/protocol/groups/agent.hpp,src/protocol/groups/agent.cpp	
 packages/protocol/src/groups/artifact.ts	DONE	src/protocol/groups/artifact.hpp,src/protocol/groups/artifact.cpp	
@@ -1822,8 +1822,8 @@ packages/protocol/src/groups/vcs.ts	DONE	src/protocol/groups/vcs.hpp,src/protoco
 packages/protocol/src/groups/voice.ts	DONE	src/protocol/groups/voice.hpp,src/protocol/groups/voice.cpp	
 packages/protocol/src/groups/websearch.ts	DONE	src/protocol/groups/websearch.hpp,src/protocol/groups/websearch.cpp	
 packages/protocol/src/groups/worktree.ts	DONE	src/protocol/groups/worktree.hpp,src/protocol/groups/worktree.cpp	
-packages/protocol/src/middleware/authorization.ts	TODO		
-packages/protocol/src/middleware/schema-error.ts	TODO		
+packages/protocol/src/middleware/authorization.ts	DONE	src/protocol/middleware/authorization.hpp	
+packages/protocol/src/middleware/schema-error.ts	DONE	src/protocol/middleware/schema_error.hpp	
 packages/protocol/src/simulation/image.ts	TODO		
 packages/protocol/src/simulation/terminal.ts	TODO		
 packages/protocol/src/simulation.ts	TODO		
