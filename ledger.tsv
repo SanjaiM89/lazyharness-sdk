@@ -78,13 +78,13 @@ packages/schema/src/reference.ts	DONE	src/schema/reference.hpp,src/schema/refere
 packages/schema/src/rpc.ts	DONE	src/schema/rpc.hpp,src/schema/rpc.cpp	
 packages/schema/src/schema.ts	DONE	src/schema/helpers.hpp,src/schema/helpers.cpp	
 packages/schema/src/server-event.ts	DONE	src/schema/server_event.hpp,src/schema/server_event.cpp	
-packages/schema/src/session-asset.ts	TODO		
+packages/schema/src/session-asset.ts	DONE	src/schema/session_asset.hpp,src/schema/session_asset.cpp	
 packages/schema/src/session-context-usage.ts	TODO		
 packages/schema/src/session-error.ts	DONE	src/schema/session_error.hpp,src/schema/session_error.cpp	
 packages/schema/src/session-event.ts	TODO		
 packages/schema/src/session-fork.ts	DONE	src/schema/session_fork.hpp,src/schema/session_fork.cpp	
 packages/schema/src/session-id.ts	DONE	src/schema/session_id.hpp,src/schema/session_id.cpp	
-packages/schema/src/session-inbox.ts	TODO		
+packages/schema/src/session-inbox.ts	DONE	src/schema/session_inbox.hpp,src/schema/session_inbox.cpp	
 packages/schema/src/session-legacy.ts	TODO		
 packages/schema/src/session-message.ts	DONE	src/schema/session_message.hpp,src/schema/session_message.cpp	
 packages/schema/src/session-metadata.ts	DONE	src/schema/session_metadata.hpp	
@@ -101,7 +101,7 @@ packages/schema/src/snapshot.ts	DONE	src/schema/snapshot.hpp
 packages/schema/src/space.ts	DONE	src/schema/space.hpp,src/schema/space.cpp	
 packages/schema/src/token-usage.ts	DONE	src/schema/token_usage.hpp,src/schema/token_usage.cpp	
 packages/schema/src/tool.ts	TODO		partial: src/schema/tool.hpp,src/schema/tool.cpp (freeform/content contracts only)
-packages/schema/src/tui-event.ts	TODO		
+packages/schema/src/tui-event.ts	DONE	src/schema/tui_event.hpp,src/schema/tui_event.cpp	
 packages/schema/src/usage-limits.ts	DONE	src/schema/usage_limits.hpp,src/schema/usage_limits.cpp	
 packages/schema/src/v1/filesystem.ts	TODO		
 packages/schema/src/v1/legacy-event.ts	TODO		

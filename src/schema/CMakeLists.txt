@@ -70,16 +70,19 @@ add_library(lazycode_schema STATIC
   session_error.cpp
   session_fork.cpp
   session_id.cpp
+  session_inbox.cpp
   session_message.cpp
   session_revert.cpp
   session_stats.cpp
   session_status_event.cpp
+  session_asset.cpp
   shell.cpp
   shell_persistent.cpp
   skill.cpp
   space.cpp
   token_usage.cpp
   tool.cpp
+  tui_event.cpp
   usage_limits.cpp
   vcs.cpp
   vcs_event.cpp

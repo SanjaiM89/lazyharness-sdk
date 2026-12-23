@@ -72,6 +72,9 @@ struct Field {
   bool optional = false;
   std::function<Result<Json, DecodeError>(const Json &)> decode;
   std::function<Json(const Json &)> encode;
+  // Applied when the key is missing on decode (a decoding default); encoding
+  // still requires the key, like Effect's withDecodingDefault.
+  std::optional<Json> decodingDefault;
 };
 
 // A required field holding T.
@@ -85,6 +88,14 @@ Field field(std::string name) {
       },
       [](const Json &value) -> Json { return encodeValue(decodeValue<T>(value)); },
   };
+}
+
+// A required field holding T that falls back to a default when missing.
+template <class T>
+Field fieldWithDefault(std::string name, T fallback) {
+  Field result = field<T>(std::move(name));
+  result.decodingDefault = encodeValue(fallback);
+  return result;
 }
 
 // A field that may be missing (optionalKey). A present null still goes through

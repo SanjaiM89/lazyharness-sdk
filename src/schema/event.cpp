@@ -30,6 +30,10 @@ struct Definition::State {
       const auto found = value.find(field.name);
       if (found == value.end()) {
         if (field.optional) continue;
+        if (field.decodingDefault) {
+          out[field.name] = *field.decodingDefault;
+          continue;
+        }
         return Result<Json, DecodeError>::err(
             DecodeError{{Issue{field.name, "missing required property"}}});
       }
