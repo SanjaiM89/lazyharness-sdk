@@ -4,8 +4,10 @@
 #include <string>
 
 #include "protocol/api.hpp"
+#include "protocol/groups/experimental/browser_tunnel.hpp"
 #include "protocol/groups/flag.hpp"
 #include "protocol/groups/location.hpp"
+#include "protocol/groups/machine.hpp"
 #include "protocol/groups/media.hpp"
 #include "protocol/groups/usage.hpp"
 
@@ -54,6 +56,22 @@ TEST_CASE("path parameters are templated in the document", "[protocol-api]") {
   REQUIRE(isMediaHash(std::string(64, 'a')));
   REQUIRE(!isMediaHash(std::string(63, 'a')));
   REQUIRE(!isMediaHash(std::string(64, 'A')));
+}
+
+TEST_CASE("websocket upgrade requests are detected", "[protocol-api]") {
+  REQUIRE(isWebSocketUpgrade("GET", {{"upgrade", "WebSocket"}, {"connection", "keep-alive, Upgrade"}}));
+  REQUIRE(!isWebSocketUpgrade("POST", {{"upgrade", "websocket"}, {"connection", "upgrade"}}));
+  REQUIRE(!isWebSocketUpgrade("GET", {{"upgrade", "websocket"}, {"connection", "keep-alive"}}));
+
+  REQUIRE(isMachineLinkUpgrade("GET", "/api/experimental/machine/link?x=1",
+                               {{"upgrade", "websocket"}, {"connection", "upgrade"}}));
+  REQUIRE(!isMachineLinkUpgrade("GET", "/api/other", {{"upgrade", "websocket"}, {"connection", "upgrade"}}));
+
+  const Headers tunnelHeaders{
+      {"upgrade", "websocket"}, {"connection", "upgrade"}, {"x-opencode-browser-ticket", "ticket"}};
+  REQUIRE(hasBrowserTunnelUpgrade("GET", "/api/experimental/browser/tunnel?x=1", tunnelHeaders));
+  REQUIRE(!hasBrowserTunnelUpgrade("GET", "/api/experimental/browser/tunnel",
+                                  {{"upgrade", "websocket"}, {"connection", "upgrade"}, {"x-opencode-browser-ticket", "  "}}));
 }
 
 TEST_CASE("location queries parse the deep-object form", "[protocol-api]") {

@@ -1779,17 +1779,17 @@ packages/core/test/worktree.test.ts	TODO
 packages/protocol/src/api.ts	TODO		
 packages/protocol/src/client.ts	TODO		
 packages/protocol/src/errors.ts	DONE	src/protocol/errors.hpp,src/protocol/errors.cpp	
-packages/protocol/src/groups/agent.ts	TODO		
+packages/protocol/src/groups/agent.ts	DONE	src/protocol/groups/agent.hpp,src/protocol/groups/agent.cpp	
 packages/protocol/src/groups/artifact.ts	TODO		
 packages/protocol/src/groups/automation.ts	TODO		
 packages/protocol/src/groups/blob.ts	TODO		
 packages/protocol/src/groups/command.ts	DONE	src/protocol/groups/command.hpp,src/protocol/groups/command.cpp	
-packages/protocol/src/groups/config.ts	TODO		
+packages/protocol/src/groups/config.ts	DONE	src/protocol/groups/config.hpp,src/protocol/groups/config.cpp	
 packages/protocol/src/groups/credential.ts	TODO		
 packages/protocol/src/groups/debug.ts	TODO		
 packages/protocol/src/groups/event.ts	TODO		
-packages/protocol/src/groups/experimental/browser-tunnel.ts	TODO		
-packages/protocol/src/groups/experimental.ts	TODO		
+packages/protocol/src/groups/experimental/browser-tunnel.ts	DONE	src/protocol/groups/experimental/browser_tunnel.hpp,src/protocol/groups/experimental/browser_tunnel.cpp	
+packages/protocol/src/groups/experimental.ts	TODO		partial aggregation in src/protocol/groups; remaining endpoint modules pending
 packages/protocol/src/groups/flag.ts	DONE	src/protocol/groups/flag.hpp,src/protocol/groups/flag.cpp	
 packages/protocol/src/groups/form.ts	DONE	src/protocol/groups/form.hpp,src/protocol/groups/form.cpp	
 packages/protocol/src/groups/fs.ts	TODO		
@@ -1797,7 +1797,7 @@ packages/protocol/src/groups/generate.ts	TODO
 packages/protocol/src/groups/integration.ts	TODO		
 packages/protocol/src/groups/job.ts	TODO		
 packages/protocol/src/groups/location.ts	DONE	src/protocol/groups/location.hpp,src/protocol/groups/location.cpp	
-packages/protocol/src/groups/machine.ts	TODO		
+packages/protocol/src/groups/machine.ts	TODO		upgrade helpers ported in src/protocol/groups/machine.*; routes pending
 packages/protocol/src/groups/mcp.ts	TODO		
 packages/protocol/src/groups/media.ts	DONE	src/protocol/groups/media.hpp,src/protocol/groups/media.cpp	
 packages/protocol/src/groups/message.ts	TODO		
@@ -1807,7 +1807,7 @@ packages/protocol/src/groups/permission.ts	TODO
 packages/protocol/src/groups/persistent-pty.ts	TODO		
 packages/protocol/src/groups/plugin.ts	TODO		
 packages/protocol/src/groups/project.ts	TODO		
-packages/protocol/src/groups/provider.ts	TODO		
+packages/protocol/src/groups/provider.ts	DONE	src/protocol/groups/provider.hpp,src/protocol/groups/provider.cpp	
 packages/protocol/src/groups/pty.ts	TODO		
 packages/protocol/src/groups/push.ts	TODO		
 packages/protocol/src/groups/reference.ts	TODO		
@@ -1815,12 +1815,12 @@ packages/protocol/src/groups/rpc.ts	DONE	src/protocol/groups/rpc.hpp,src/protoco
 packages/protocol/src/groups/server.ts	TODO		
 packages/protocol/src/groups/session.ts	TODO		
 packages/protocol/src/groups/shell.ts	TODO		
-packages/protocol/src/groups/skill.ts	TODO		
+packages/protocol/src/groups/skill.ts	DONE	src/protocol/groups/skill.hpp,src/protocol/groups/skill.cpp	
 packages/protocol/src/groups/space.ts	TODO		
 packages/protocol/src/groups/usage.ts	DONE	src/protocol/groups/usage.hpp,src/protocol/groups/usage.cpp	
 packages/protocol/src/groups/vcs.ts	TODO		
 packages/protocol/src/groups/voice.ts	TODO		
-packages/protocol/src/groups/websearch.ts	TODO		
+packages/protocol/src/groups/websearch.ts	DONE	src/protocol/groups/websearch.hpp,src/protocol/groups/websearch.cpp	
 packages/protocol/src/groups/worktree.ts	TODO		
 packages/protocol/src/middleware/authorization.ts	TODO		
 packages/protocol/src/middleware/schema-error.ts	TODO		

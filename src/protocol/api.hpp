@@ -65,6 +65,8 @@ struct Route {
   // binary data.
   std::string successContentType = "application/json";
   std::vector<std::string> errors;
+  // Extra operation members merged into the OpenAPI operation (x-websocket...).
+  Json extensions = Json::object();
 };
 
 // A named group of routes, like an HttpApiGroup.

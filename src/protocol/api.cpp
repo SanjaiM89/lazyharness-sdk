@@ -118,6 +118,7 @@ Json Api::toOpenApi() const {
         responses[key] = errorResponse(error);
       }
       operation["responses"] = std::move(responses);
+      for (auto &[key, extension] : route.extensions.items()) operation[key] = extension;
       paths[openApiPath(route.path)][std::string(openApiName(route.method))] = std::move(operation);
     }
   }
