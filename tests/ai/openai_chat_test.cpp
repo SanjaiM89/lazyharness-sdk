@@ -309,3 +309,65 @@ TEST_CASE("rejects malformed stream events", "[openai-chat]") {
   REQUIRE(invalid(R"({"usage": 5})"));
   REQUIRE(invalid(R"({"error": {"code": 1}})"));
 }
+
+TEST_CASE("maps OpenAI finish reasons", "[openai-chat]") {
+  const Json event = Json::object();
+  const auto mapped = [&](const std::string &reason) { return openai::mapFinishReason(event, reason); };
+  REQUIRE(mapped("stop").value() == schema::FinishReason::stop);
+  REQUIRE(mapped("end").value() == schema::FinishReason::stop);
+  REQUIRE(mapped("length").value() == schema::FinishReason::length);
+  REQUIRE(mapped("model_context_window_exceeded").value() == schema::FinishReason::length);
+  REQUIRE(mapped("content_filter").value() == schema::FinishReason::content_filter);
+  REQUIRE(mapped("sensitive").value() == schema::FinishReason::content_filter);
+  REQUIRE(mapped("function_call").value() == schema::FinishReason::tool_calls);
+  REQUIRE(mapped("tool_calls").value() == schema::FinishReason::tool_calls);
+  REQUIRE(mapped("something_else").value() == schema::FinishReason::unknown);
+
+  const auto error = mapped("error");
+  REQUIRE(!error);
+  REQUIRE(std::holds_alternative<schema::Provider>(error.error().reason));
+  REQUIRE(std::get<schema::Provider>(error.error().reason).problem == schema::ProviderProblem::unknown);
+  const auto network = mapped("network_error");
+  REQUIRE(!network);
+  REQUIRE(std::get<schema::Provider>(network.error().reason).problem == schema::ProviderProblem::internal);
+}
+
+TEST_CASE("maps OpenAI usage to the inclusive contract", "[openai-chat]") {
+  const Json frame = Json::object();
+  const Json usage = Json::parse(R"({
+    "prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120,
+    "prompt_tokens_details": {"cached_tokens": 60},
+    "completion_tokens_details": {"reasoning_tokens": 10}
+  })");
+  const auto mapped = openai::mapUsage(&usage, "openai", frame);
+  REQUIRE(mapped.has_value());
+  REQUIRE(mapped->inputTokens == std::optional<double>(100));
+  REQUIRE(mapped->outputTokens == std::optional<double>(20));
+  REQUIRE(mapped->nonCachedInputTokens == std::optional<double>(40));
+  REQUIRE(mapped->cacheReadInputTokens == std::optional<double>(60));
+  REQUIRE(mapped->reasoningTokens == std::optional<double>(10));
+  REQUIRE(mapped->totalTokens == std::optional<double>(120));
+  REQUIRE(mapped->native == std::optional<schema::NativeMetadata>(Json{{"openai", usage}}));
+
+  // The details' cache-write count wins over the top-level one.
+  const Json writes = Json::parse(
+      R"({"prompt_tokens": 10, "prompt_tokens_details": {"cache_write_tokens": 4},
+          "cache_created_input_tokens": 6})");
+  const auto written = openai::mapUsage(&writes, "openai", frame);
+  REQUIRE(written->cacheWriteInputTokens == std::optional<double>(4));
+  REQUIRE(written->nonCachedInputTokens == std::optional<double>(6));
+
+  // DeepSeek reports the cache hit at the top level.
+  const Json deepseek = Json::parse(R"({"prompt_tokens": 10, "prompt_cache_hit_tokens": 7})");
+  REQUIRE(openai::mapUsage(&deepseek, "deepseek", frame)->cacheReadInputTokens == std::optional<double>(7));
+
+  // Copilot's Gemini counts reasoning beside completion_tokens; the total tells which.
+  const Json beside =
+      Json::parse(R"({"prompt_tokens": 5, "completion_tokens": 2, "reasoning_tokens": 3, "total_tokens": 10})");
+  REQUIRE(openai::mapUsage(&beside, "openai", frame)->outputTokens == std::optional<double>(5));
+  const Json inside =
+      Json::parse(R"({"prompt_tokens": 5, "completion_tokens": 2, "reasoning_tokens": 3, "total_tokens": 7})");
+  REQUIRE(openai::mapUsage(&inside, "openai", frame)->outputTokens == std::optional<double>(2));
+
+  REQUIRE(!openai::mapUsage(nullptr, "openai", frame).has_value());
+}

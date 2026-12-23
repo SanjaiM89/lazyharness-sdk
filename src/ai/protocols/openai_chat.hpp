@@ -50,6 +50,15 @@ asio::awaitable<lazycode::Result<Json, schema::AIError>> fromRequest(const route
 // sentinel. A malformed known shape is an InvalidOutput error.
 lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame);
 
+// The normalized finish reason. Provider error reasons fail the call.
+lazycode::Result<schema::FinishReason, schema::AIError> mapFinishReason(const Json &event,
+                                                                       const std::string &reason);
+
+// The provider usage mapped to the inclusive AI.Usage contract: the
+// prompt/completion totals pass through and the cached/reasoning subsets are
+// kept beside them. nullopt for no usage.
+std::optional<schema::Usage> mapUsage(const Json *usage, const std::string &metadataKey, const Json &frame);
+
 route::LanguageProtocol protocol();
 
 // The native API record, with OpenAI's default host.

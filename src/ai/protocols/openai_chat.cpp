@@ -22,6 +22,7 @@
 #include "ai/schema/tools.hpp"
 #include "ai/tool_updates.hpp"
 #include "ai/utils/json.hpp"
+#include "ai/utils/provider_codes.hpp"
 
 namespace lazycode::ai::protocols::openai_chat {
 
@@ -890,6 +891,87 @@ api::LanguageApi api() {
   return out;
 }
 
+
+
+// --- stream helpers ---------------------------------------------------------
+
+namespace {
+
+std::optional<double> firstOf(const std::vector<std::optional<double>> &values) {
+  for (const auto &value : values)
+    if (value) return value;
+  return std::nullopt;
+}
+
+std::optional<double> numberAt(const Json &object, const char *key) {
+  const Json *value = member(object, key);
+  if (value == nullptr || !value->is_number()) return std::nullopt;
+  return value->get<double>();
+}
+
+std::optional<double> detailAt(const Json &object, const char *key, const char *name) {
+  const Json *details = member(object, key);
+  if (details == nullptr || !details->is_object()) return std::nullopt;
+  return numberAt(*details, name);
+}
+
+}  // namespace
+
+lazycode::Result<schema::FinishReason, schema::AIError> mapFinishReason(const Json &event,
+                                                                       const std::string &reason) {
+  using ReasonOutcome = lazycode::Result<schema::FinishReason, schema::AIError>;
+  if (reason == "error" || reason == "network_error") {
+    const std::string body = lazycode::ai::utils::json::encodeJson(event);
+    schema::Provider failure;
+    failure.message = reason == "error" ? "Provider reported an error (finish_reason: error)"
+                                       : "Provider reported a network error (finish_reason: network_error)";
+    failure.body = body;
+    failure.code = lazycode::ai::utils::provider_codes::reportedCode(std::optional<std::string>(body), std::nullopt);
+    failure.problem = reason == "error" ? schema::ProviderProblem::unknown : schema::ProviderProblem::internal;
+    return ReasonOutcome::err(schema::AIError{failure, std::nullopt});
+  }
+  if (reason == "stop" || reason == "end") return ReasonOutcome::ok(schema::FinishReason::stop);
+  // Z.AI stops with model_context_window_exceeded when the prompt plus output fill the context window.
+  if (reason == "length" || reason == "model_context_window_exceeded")
+    return ReasonOutcome::ok(schema::FinishReason::length);
+  // Z.AI ends a response its safety review blocked with "sensitive".
+  if (reason == "content_filter" || reason == "sensitive")
+    return ReasonOutcome::ok(schema::FinishReason::content_filter);
+  if (reason == "function_call" || reason == "tool_calls")
+    return ReasonOutcome::ok(schema::FinishReason::tool_calls);
+  return ReasonOutcome::ok(schema::FinishReason::unknown);
+}
+
+std::optional<schema::Usage> mapUsage(const Json *usage, const std::string &metadataKey, const Json &frame) {
+  if (usage == nullptr || !usage->is_object()) return std::nullopt;
+  // OpenAI reports prompt_tokens (inclusive) with cached-read and cache-write
+  // subsets, and completion_tokens (inclusive) with a reasoning subset.
+  const auto input = numberAt(*usage, "prompt_tokens");
+  const auto completion = numberAt(*usage, "completion_tokens");
+  const auto cached = firstOf({detailAt(*usage, "prompt_tokens_details", "cached_tokens"),
+                               numberAt(*usage, "prompt_cache_hit_tokens"), numberAt(*usage, "cached_tokens"),
+                               numberAt(*usage, "cache_read_input_tokens")});
+  const auto cacheWrite = firstOf({detailAt(*usage, "prompt_tokens_details", "cache_write_tokens"),
+                                   numberAt(*usage, "cache_created_input_tokens")});
+  const auto reasoning = firstOf({detailAt(*usage, "completion_tokens_details", "reasoning_tokens"),
+                                  numberAt(*usage, "reasoning_tokens")});
+  const auto total = numberAt(*usage, "total_tokens");
+  // Copilot's Gemini counts reasoning beside completion_tokens rather than inside it; the total tells which.
+  std::optional<double> output = completion;
+  if (completion && reasoning && total == shared::sumTokens({input, completion, reasoning}))
+    output = *completion + *reasoning;
+  schema::Usage out;
+  out.inputTokens = input;
+  out.outputTokens = output;
+  out.nonCachedInputTokens = shared::subtractTokens(input, shared::sumTokens({cached, cacheWrite}));
+  out.cacheReadInputTokens = cached;
+  out.cacheWriteInputTokens = cacheWrite;
+  out.reasoningTokens = reasoning;
+  out.totalTokens = shared::totalTokens(input, output, total);
+  if (const auto billing = shared::reportedBilling(*usage, {frame})) out.cost = billing;
+  out.native = Json{{metadataKey, *usage}};
+  return out;
+}
 
 // --- the stream event -------------------------------------------------------
 
