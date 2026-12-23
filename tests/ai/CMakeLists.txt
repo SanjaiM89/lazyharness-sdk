@@ -4,6 +4,7 @@ add_executable(ai_tests
   media_test.cpp
   partial_json_test.cpp
   shared_test.cpp
+  tool_updates_test.cpp
   utils_test.cpp
 )
 target_link_libraries(ai_tests PRIVATE Catch2::Catch2WithMain lazycode_ai)
