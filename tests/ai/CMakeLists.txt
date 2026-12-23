@@ -1,6 +1,7 @@
 add_executable(ai_tests
   endpoint_test.cpp
   errors_test.cpp
+  claude_model_test.cpp
   image_sizing_test.cpp
   media_test.cpp
   partial_json_test.cpp

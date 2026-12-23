@@ -303,7 +303,7 @@ packages/ai/src/protocols/utils/bedrock-auth.ts	TODO
 packages/ai/src/protocols/utils/bedrock-cache.ts	TODO		
 packages/ai/src/protocols/utils/bedrock-media.ts	TODO		
 packages/ai/src/protocols/utils/cache.ts	TODO		
-packages/ai/src/protocols/utils/claude-model.ts	TODO		
+packages/ai/src/protocols/utils/claude-model.ts	DONE	src/ai/protocols/utils/claude_model.hpp,src/ai/protocols/utils/claude_model.cpp	
 packages/ai/src/protocols/utils/gateway-protocol.ts	TODO		
 packages/ai/src/protocols/utils/gemini-embed-content.ts	TODO		
 packages/ai/src/protocols/utils/gemini-generate-content.ts	TODO		

@@ -1,5 +1,6 @@
 add_library(lazycode_ai STATIC
   protocols/shared.cpp
+  protocols/utils/claude_model.cpp
   protocols/utils/image_sizing.cpp
   protocols/utils/partial_json.cpp
   route/endpoint.cpp
