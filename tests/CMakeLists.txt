@@ -5,28 +5,47 @@ add_executable(util_tests
   util/base64_test.cpp
   util/binary_test.cpp
   util/bom_test.cpp
+  util/effect_flock_test.cpp
   util/encode_test.cpp
   util/execute_output_test.cpp
   util/global_roots_test.cpp
   util/global_test.cpp
   util/heap_snapshot_test.cpp
   util/flock_test.cpp
+  util/fs_util_test.cpp
+  util/glob_test.cpp
   util/go_models_test.cpp
+  util/logging_test.cpp
   util/media_test.cpp
+  util/no_timeout_fetch_test.cpp
+  util/npm_config_test.cpp
+  util/npm_test.cpp
+  util/observability_test.cpp
   util/open_test.cpp
+  util/otlp_test.cpp
   util/patch_test.cpp
   util/path_test.cpp
+  util/process_test.cpp
   util/process_signal_test.cpp
   util/qr_test.cpp
   util/retry_test.cpp
+  util/runtime_import_test.cpp
   util/session_mention_test.cpp
   util/session_title_fallback_test.cpp
   util/session_turn_test.cpp
   util/text_boundary_test.cpp
+  util/tracing_test.cpp
   util/uuid_test.cpp
 )
+target_include_directories(util_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(util_tests PRIVATE Catch2::Catch2WithMain lazycode_util)
-target_compile_definitions(util_tests PRIVATE TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+add_library(runtime_import_fixture SHARED util/runtime_import_fixture.cpp)
+set_target_properties(runtime_import_fixture PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
+add_dependencies(util_tests runtime_import_fixture)
+
+target_compile_definitions(util_tests PRIVATE
+  TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures"
+  RUNTIME_IMPORT_FIXTURE="$<TARGET_FILE:runtime_import_fixture>")
 
 add_test(NAME util_tests COMMAND util_tests)
 add_subdirectory(schema)

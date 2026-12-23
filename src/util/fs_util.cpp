@@ -1,0 +1,259 @@
+#include "util/fs_util.hpp"
+
+#include <fcntl.h>
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <sstream>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include "util/path.hpp"
+
+namespace lazycode::util::fs_util {
+namespace {
+
+namespace fs = std::filesystem;
+
+std::string readWholeFile(const std::string &path, const char *method) {
+  std::ifstream input(path, std::ios::binary);
+  if (!input) {
+    std::error_code error(errno, std::generic_category());
+    throw FileSystemError(method, error.message());
+  }
+  std::stringstream buffer;
+  buffer << input.rdbuf();
+  if (input.bad()) throw FileSystemError(method, "failed to read file");
+  return buffer.str();
+}
+
+void writeWholeFile(const std::string &path, const std::string &content, const char *method) {
+  const int fd = ::open(path.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (fd < 0) throw FileSystemError(method, std::error_code(errno, std::generic_category()).message());
+  size_t offset = 0;
+  while (offset < content.size()) {
+    const ssize_t written = ::write(fd, content.data() + offset, content.size() - offset);
+    if (written <= 0) {
+      const int saved = errno;
+      ::close(fd);
+      throw FileSystemError(method, std::error_code(saved, std::generic_category()).message());
+    }
+    offset += static_cast<size_t>(written);
+  }
+  ::close(fd);
+}
+
+void applyMode(const std::string &path, std::optional<int> mode, const char *method) {
+  if (!mode) return;
+  if (::chmod(path.c_str(), static_cast<mode_t>(*mode)) != 0)
+    throw FileSystemError(method, std::error_code(errno, std::generic_category()).message());
+}
+
+bool pathExists(const std::filesystem::path &path) {
+  std::error_code error;
+  const bool result = fs::exists(path, error);
+  return !error && result;
+}
+
+std::string joinPath(const std::string &base, const std::string &target) {
+  return (fs::path(base) / target).string();
+}
+
+std::string extensionOf(const std::string &path) {
+  const size_t slash = path.find_last_of("/\\");
+  const size_t dot = path.find_last_of('.');
+  if (dot == std::string::npos || (slash != std::string::npos && dot < slash)) return {};
+  std::string extension = path.substr(dot + 1);
+  for (char &letter : extension) letter = static_cast<char>(std::tolower(static_cast<unsigned char>(letter)));
+  return extension;
+}
+
+}  // namespace
+
+bool existsSafe(const std::string &path) { return pathExists(path); }
+
+bool isDir(const std::string &path) {
+  std::error_code error;
+  return fs::is_directory(path, error) && !error;
+}
+
+bool isFile(const std::string &path) {
+  std::error_code error;
+  return fs::is_regular_file(path, error) && !error;
+}
+
+bool isAccessDenied(const std::error_code &error) {
+  return error == std::errc::permission_denied || error == std::errc::operation_not_permitted;
+}
+
+std::optional<std::string> readFileStringSafe(const std::string &path) {
+  std::ifstream input(path, std::ios::binary);
+  if (!input) {
+    const std::error_code error(errno, std::generic_category());
+    if (error == std::errc::no_such_file_or_directory || isAccessDenied(error)) return std::nullopt;
+    throw FileSystemError("readFileStringSafe", error.message());
+  }
+  std::stringstream buffer;
+  buffer << input.rdbuf();
+  if (input.bad()) throw FileSystemError("readFileStringSafe", "failed to read file");
+  return buffer.str();
+}
+
+schema::Json readJson(const std::string &path) {
+  const std::string text = readWholeFile(path, "readJson");
+  try {
+    return schema::Json::parse(text);
+  } catch (const std::exception &error) {
+    throw FileSystemError("readJson", error.what());
+  }
+}
+
+void writeJson(const std::string &path, const schema::Json &data, std::optional<int> mode) {
+  writeWholeFile(path, data.dump(2), "writeJson");
+  applyMode(path, mode, "writeJson");
+}
+
+void ensureDir(const std::string &path) {
+  std::error_code error;
+  fs::create_directories(path, error);
+  if (error) {
+    if (isDir(path)) return;
+    throw FileSystemError("ensureDir", error.message());
+  }
+}
+
+void writeFileWithDirsImpl(const std::string &path, const std::string &content, std::optional<int> mode) {
+  try {
+    writeWholeFile(path, content, "writeWithDirs");
+  } catch (const FileSystemError &) {
+    const fs::path parent = fs::path(path).parent_path();
+    if (parent.empty() || !fs::exists(parent)) {
+      if (!parent.empty()) ensureDir(parent.string());
+      writeWholeFile(path, content, "writeWithDirs");
+    } else {
+      throw;
+    }
+  }
+  applyMode(path, mode, "writeWithDirs");
+}
+
+void writeWithDirs(const std::string &path, const std::string &content, std::optional<int> mode) {
+  writeFileWithDirsImpl(path, content, mode);
+}
+
+void writeWithDirs(const std::string &path, const std::vector<uint8_t> &content, std::optional<int> mode) {
+  writeFileWithDirsImpl(path, std::string(reinterpret_cast<const char *>(content.data()), content.size()), mode);
+}
+
+std::string resolve(const std::string &path) { return resolvePath(path); }
+
+std::vector<std::string> up(const UpOptions &options) {
+  std::vector<std::string> result;
+  std::string current = options.start;
+  while (true) {
+    for (const std::string &target : options.targets) {
+      const std::string search = joinPath(current, target);
+      const bool found = options.type == UpType::file ? isFile(search)
+                           : options.type == UpType::directory ? isDir(search)
+                                                                : pathExists(search);
+      if (found) {
+        result.push_back(search);
+        if (options.mode == UpMode::first) return result;
+      }
+    }
+    if (options.stop && sameDirectory(*options.stop, current)) break;
+    const fs::path parent = fs::path(current).parent_path();
+    if (parent.empty() || parent.string() == current) break;
+    current = parent.string();
+  }
+  return result;
+}
+
+std::vector<std::string> findUp(const std::string &target, const std::string &start,
+                                std::optional<std::string> stop) {
+  return up({.targets = {target}, .start = start, .stop = stop});
+}
+
+std::vector<std::string> globUp(const std::string &pattern, const std::string &start,
+                                std::optional<std::string> stop) {
+  std::vector<std::string> result;
+  std::string current = start;
+  while (true) {
+    const auto matches = scan(pattern, {.cwd = current, .absolute = true, .include = glob::Options::Include::file, .dot = true});
+    result.insert(result.end(), matches.begin(), matches.end());
+    if (stop && sameDirectory(*stop, current)) break;
+    const fs::path parent = fs::path(current).parent_path();
+    if (parent.empty() || parent.string() == current) break;
+    current = parent.string();
+  }
+  return result;
+}
+
+std::vector<std::string> scan(const std::string &pattern, const glob::Options &options) {
+  try {
+    return glob::scan(pattern, options);
+  } catch (const std::exception &error) {
+    throw FileSystemError("glob", error.what());
+  }
+}
+
+bool globMatch(const std::string &pattern, const std::string &filepath) { return glob::match(pattern, filepath); }
+
+std::string mimeType(const std::string &path) {
+  static const std::map<std::string, std::string> table = {
+      {"html", "text/html"}, {"htm", "text/html"}, {"css", "text/css"}, {"txt", "text/plain"},
+      {"md", "text/markdown"}, {"markdown", "text/markdown"}, {"js", "application/javascript"},
+      {"mjs", "application/javascript"}, {"json", "application/json"}, {"xml", "application/xml"},
+      {"csv", "text/csv"}, {"ts", "video/mp2t"}, {"mts", "video/mp2t"}, {"png", "image/png"},
+      {"jpg", "image/jpeg"}, {"jpeg", "image/jpeg"}, {"gif", "image/gif"}, {"svg", "image/svg+xml"},
+      {"webp", "image/webp"}, {"ico", "image/x-icon"}, {"bmp", "image/bmp"}, {"pdf", "application/pdf"},
+      {"zip", "application/zip"}, {"gz", "application/gzip"}, {"tar", "application/x-tar"},
+      {"mp3", "audio/mpeg"}, {"mp4", "video/mp4"}, {"wav", "audio/wav"}, {"wasm", "application/wasm"},
+      {"sh", "application/x-sh"}, {"py", "text/x-script.python"}, {"rs", "text/rustscript"},
+      {"go", "text/x-go"}, {"c", "text/x-c"}, {"cpp", "text/x-c++src"}, {"h", "text/x-chdr"},
+  };
+  const auto found = table.find(extensionOf(path));
+  return found == table.end() ? "application/octet-stream" : found->second;
+}
+
+std::string normalizePath(const std::string &path) { return path; }
+
+std::string resolvePath(const std::string &path) {
+  std::error_code error;
+  std::string resolved = fs::absolute(path, error).string();
+  if (error) resolved = path;
+  const std::string canonical = fs::weakly_canonical(resolved, error).string();
+  if (!error) resolved = canonical;
+  return normalizePath(resolved);
+}
+
+std::string windowsPath(const std::string &path) { return path; }
+
+const std::vector<std::string> &ignoredDirectories() {
+  static const std::vector<std::string> directories = {"node_modules", ".git", ".venv", "venv", "__pycache__"};
+  return directories;
+}
+
+std::vector<std::string> ignoreGlobs() {
+  std::string joined;
+  for (size_t index = 0; index < ignoredDirectories().size(); ++index) {
+    if (index > 0) joined += ",";
+    joined += ignoredDirectories()[index];
+  }
+  std::vector<std::string> out = ignoredDirectories();
+  out.push_back("**/{" + joined + "}/**");
+  return out;
+}
+
+bool contains(const std::string &parent, const std::string &child) {
+  std::error_code error;
+  const fs::path relative = fs::relative(child, parent, error);
+  if (error) return false;
+  const std::string text = relative.generic_string();
+  return text.empty() || text == "." ||
+         (!relative.is_absolute() && text != ".." && !text.starts_with("../"));
+}
+
+bool overlaps(const std::string &a, const std::string &b) { return contains(a, b) || contains(b, a); }
+
+}  // namespace lazycode::util::fs_util

@@ -86,6 +86,10 @@ class Result {
 template <class E>
 class Result<void, E> {
  public:
+  // A default void result is a success, so completion handlers that need one
+  // on their exception path can default-construct it.
+  Result() : data_(std::in_place_index<0>) {}
+
   static Result ok() { return Result(std::in_place_index<0>); }
   static Result err(E error) { return Result(std::in_place_index<1>, std::move(error)); }
 

@@ -149,36 +149,36 @@ packages/util/src/binary.test.ts	DONE	tests/util/binary_test.cpp
 packages/util/src/binary.ts	DONE	src/util/binary.hpp	
 packages/util/src/bom.test.ts	DONE	tests/util/bom_test.cpp	
 packages/util/src/bom.ts	DONE	src/util/bom.hpp,src/util/bom.cpp	
-packages/util/src/cross-spawn-spawner.ts	TODO		
+packages/util/src/cross-spawn-spawner.ts	DONE	src/platform/spawner.hpp,src/platform/spawner_linux.cpp	
 packages/util/src/duration.ts	DONE	src/util/duration.hpp,src/util/duration.cpp	
-packages/util/src/effect/app-node-platform.ts	TODO		
-packages/util/src/effect/app-node.ts	TODO		
-packages/util/src/effect/layer-node.ts	TODO		
-packages/util/src/effect-flock.ts	TODO		
+packages/util/src/effect/app-node-platform.ts	TODO		filesystem/path map to std::filesystem; fetch/httpClient need the HTTP client (M2)
+packages/util/src/effect/app-node.ts	TODO		composition-root tags; C++ wires services by constructor injection at the server root
+packages/util/src/effect/layer-node.ts	TODO		Effect Layer graph compiler; no C++ equivalent under constructor injection
+packages/util/src/effect-flock.ts	DONE	src/util/effect_flock.hpp,src/util/effect_flock.cpp	
 packages/util/src/encode.test.ts	DONE	tests/util/encode_test.cpp	
 packages/util/src/encode.ts	DONE	src/util/encode.hpp,src/util/encode.cpp	
 packages/util/src/execute-output.test.ts	DONE	tests/util/execute_output_test.cpp	
 packages/util/src/execute-output.ts	DONE	src/util/execute_output.hpp,src/util/execute_output.cpp	
 packages/util/src/flock.ts	DONE	src/util/flock.hpp,src/util/flock.cpp	
-packages/util/src/fs-util.ts	TODO		
-packages/util/src/glob.ts	TODO		
+packages/util/src/fs-util.ts	DONE	src/util/fs_util.hpp,src/util/fs_util.cpp	
+packages/util/src/glob.ts	DONE	src/util/glob.hpp,src/util/glob.cpp	
 packages/util/src/global-roots.ts	DONE	src/util/global_roots.hpp,src/util/global_roots.cpp	
-packages/util/src/global-roots.workerd.ts	TODO		
+packages/util/src/global-roots.workerd.ts	EXCLUDED		Workerd-only runtime file; no C++ equivalent.
 packages/util/src/global.ts	DONE	src/util/global.hpp,src/util/global.cpp	
 packages/util/src/go-models.test.ts	DONE	tests/util/go_models_test.cpp	
 packages/util/src/go-models.ts	DONE	src/util/go_models.hpp,src/util/go_models.cpp	
 packages/util/src/hash.ts	DONE	src/util/hash.hpp,src/util/hash.cpp	
 packages/util/src/heap-snapshot.ts	DONE	src/util/heap_snapshot.hpp,src/util/heap_snapshot.cpp	
 packages/util/src/media.ts	DONE	src/util/media.hpp,src/util/media.cpp	
-packages/util/src/no-timeout-fetch.test.ts	TODO		
-packages/util/src/no-timeout-fetch.ts	TODO		
-packages/util/src/npm-config.ts	TODO		
-packages/util/src/npm.ts	TODO		
-packages/util/src/observability/logging.ts	TODO		
-packages/util/src/observability/otlp.ts	TODO		
-packages/util/src/observability/shared.ts	TODO		
-packages/util/src/observability/tracing.ts	TODO		
-packages/util/src/observability.ts	TODO		
+packages/util/src/no-timeout-fetch.test.ts	DONE	tests/util/no_timeout_fetch_test.cpp	
+packages/util/src/no-timeout-fetch.ts	DONE	src/util/no_timeout_fetch.hpp,src/util/no_timeout_fetch.cpp	
+packages/util/src/npm-config.ts	DONE	src/util/npm_config.hpp,src/util/npm_config.cpp	
+packages/util/src/npm.ts	DONE	src/util/npm.hpp,src/util/npm.cpp	
+packages/util/src/observability/logging.ts	DONE	src/util/logging.hpp,src/util/logging.cpp	
+packages/util/src/observability/otlp.ts	DONE	src/util/otlp.hpp,src/util/otlp.cpp	
+packages/util/src/observability/shared.ts	DONE	src/util/run_id.hpp,src/util/run_id.cpp	
+packages/util/src/observability/tracing.ts	DONE	src/util/tracing.hpp,src/util/tracing.cpp	
+packages/util/src/observability.ts	DONE	src/util/observability.hpp,src/util/observability.cpp	
 packages/util/src/open.test.ts	DONE	tests/util/open_test.cpp	
 packages/util/src/open.ts	DONE	src/util/open.hpp,src/util/open.cpp,src/platform/opener_linux.cpp	
 packages/util/src/patch.ts	DONE	src/util/patch.hpp,src/util/patch.cpp	
@@ -186,15 +186,15 @@ packages/util/src/path.test.ts	DONE	tests/util/path_test.cpp
 packages/util/src/path.ts	DONE	src/util/path.hpp,src/util/path.cpp	
 packages/util/src/process-signal.test.ts	DONE	tests/util/process_signal_test.cpp	
 packages/util/src/process-signal.ts	DONE	src/util/process_signal.hpp,src/util/process_signal.cpp	
-packages/util/src/process.ts	TODO		
+packages/util/src/process.ts	DONE	src/util/process.hpp,src/util/process.cpp	
 packages/util/src/qr.ts	DONE	src/util/qr.hpp,src/util/qr.cpp	
 packages/util/src/record.ts	DONE	src/util/record.hpp	
 packages/util/src/retry.test.ts	DONE	tests/util/retry_test.cpp	
 packages/util/src/retry.ts	DONE	src/util/retry.hpp,src/util/retry.cpp	
-packages/util/src/runtime/import.bun.ts	TODO		
-packages/util/src/runtime/import.node.ts	TODO		
-packages/util/src/runtime/import.workerd.ts	TODO		
-packages/util/src/runtime-import.ts	TODO		
+packages/util/src/runtime/import.bun.ts	DONE	src/util/runtime_import.hpp,src/util/runtime_import.cpp	
+packages/util/src/runtime/import.node.ts	DONE	src/util/runtime_import.hpp,src/util/runtime_import.cpp	
+packages/util/src/runtime/import.workerd.ts	EXCLUDED		Workerd-only runtime file; no C++ equivalent.
+packages/util/src/runtime-import.ts	DONE	src/util/runtime_import.hpp,src/util/runtime_import.cpp	
 packages/util/src/session-mention.test.ts	DONE	tests/util/session_mention_test.cpp	
 packages/util/src/session-mention.ts	DONE	src/util/session_mention.hpp,src/util/session_mention.cpp	
 packages/util/src/session-title-fallback.ts	DONE	src/util/session_title_fallback.hpp,src/util/session_title_fallback.cpp	
@@ -205,11 +205,11 @@ packages/util/src/text-boundary.test.ts	DONE	tests/util/text_boundary_test.cpp
 packages/util/src/text-boundary.ts	DONE	src/util/text_boundary.hpp,src/util/text_boundary.cpp	
 packages/util/src/uuid.test.ts	DONE	tests/util/uuid_test.cpp	
 packages/util/src/uuid.ts	DONE	src/util/uuid.hpp,src/util/uuid.cpp	
-packages/util/test/glob.test.ts	TODO		
+packages/util/test/glob.test.ts	DONE	tests/util/glob_test.cpp	
 packages/util/test/global-roots.test.ts	DONE	tests/util/global_roots_test.cpp	
 packages/util/test/global.test.ts	DONE	tests/util/global_test.cpp	
 packages/util/test/media.test.ts	DONE	tests/util/media_test.cpp	
-packages/util/test/observability-otlp.test.ts	TODO		
+packages/util/test/observability-otlp.test.ts	DONE	tests/util/otlp_test.cpp	
 packages/util/test/qr.test.ts	DONE	tests/util/qr_test.cpp	
 packages/util/test/session-title-fallback.test.ts	DONE	tests/util/session_title_fallback_test.cpp	
 packages/ai/src/ai-service.ts	TODO		
@@ -1498,8 +1498,8 @@ packages/core/test/model-resolver.test.ts	TODO
 packages/core/test/model.test.ts	TODO		
 packages/core/test/models.test.ts	TODO		
 packages/core/test/network-guard.test.ts	TODO		
-packages/core/test/npm-config.test.ts	TODO		
-packages/core/test/npm.test.ts	TODO		
+packages/core/test/npm-config.test.ts	DONE	tests/util/npm_config_test.cpp	
+packages/core/test/npm.test.ts	DONE	tests/util/npm_test.cpp	
 packages/core/test/oauth-page.test.ts	TODO		
 packages/core/test/opencode-api-skill.test.ts	TODO		
 packages/core/test/patch.test.ts	TODO		
@@ -1597,7 +1597,7 @@ packages/core/test/plugin-failure.test.ts	TODO
 packages/core/test/plugin.test.ts	TODO		
 packages/core/test/preload.test.ts	TODO		
 packages/core/test/private-executable.test.ts	TODO		
-packages/core/test/process/process.test.ts	TODO		
+packages/core/test/process/process.test.ts	DONE	tests/util/process_test.cpp	
 packages/core/test/project-activate.test.ts	TODO		
 packages/core/test/project-icon.test.ts	TODO		
 packages/core/test/project.test.ts	TODO		
@@ -1762,7 +1762,7 @@ packages/core/test/usage-limits.test.ts	TODO
 packages/core/test/util/effect-flock.test.ts	TODO		
 packages/core/test/util/error-summary.test.ts	TODO		
 packages/core/test/util/flock.test.ts	TODO		
-packages/core/test/util/fs-util.test.ts	TODO		
+packages/core/test/util/fs-util.test.ts	DONE	tests/util/fs_util_test.cpp	
 packages/core/test/util/git-executable.test.ts	TODO		
 packages/core/test/util/which.test.ts	TODO		
 packages/core/test/v1-migration.test.ts	TODO		
