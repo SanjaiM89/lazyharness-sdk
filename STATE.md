@@ -5,6 +5,10 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 41/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai image sizing (`protocols/utils/image-sizing.ts`) is complete: `exact`
+  fits the requested aspect/resolution and fails with the route's
+  Unsupported error naming the closest size, over a minimal media route
+  identity (`route/media_protocol.*`, which grows with the media routes).
 - the OpenAI Chat finish-reason and usage mapping: provider error reasons
   fail the call, the normalized reasons cover Z.AI's context and safety
   endings, and usage passes the inclusive totals through while deriving the

@@ -4,6 +4,9 @@
 #include <string>
 #include <vector>
 
+#include "ai/route/media_protocol.hpp"
+#include "util/result.hpp"
+
 namespace lazycode::ai::protocols::utils::image_sizing {
 
 struct Size {
@@ -44,5 +47,11 @@ Size fit(const Shape &shape, const Limits &limits);
 // The listed size closest to the shape: nearest aspect ratio first, then
 // nearest pixel count.
 Size nearest(const Shape &shape, const std::vector<Size> &sizes);
+
+// Free width and height that must honor the shape; a size that misses it
+// fails with the route's unsupported error. nullopt when nothing was
+// requested.
+lazycode::Result<std::optional<Size>, schema::AIError> exact(const route::media_protocol::Identity &route,
+                                                            const Shape &shape, const Limits &limits);
 
 }  // namespace lazycode::ai::protocols::utils::image_sizing

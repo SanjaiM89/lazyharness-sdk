@@ -309,7 +309,7 @@ packages/ai/src/protocols/utils/gemini-embed-content.ts	TODO
 packages/ai/src/protocols/utils/gemini-generate-content.ts	TODO		
 packages/ai/src/protocols/utils/gemini-json-schema.ts	TODO		ported in src/ai/protocols/utils/gemini_json_schema.*; upstream tests are provider integration tests
 packages/ai/src/protocols/utils/google-adc.ts	TODO		
-packages/ai/src/protocols/utils/image-sizing.ts	TODO		fit, nearest and tier ported in src/ai/protocols/utils/image_sizing.*; exact pending the media protocol
+packages/ai/src/protocols/utils/image-sizing.ts	DONE	src/ai/protocols/utils/image_sizing.hpp,src/ai/protocols/utils/image_sizing.cpp	fit, nearest and exact over the media route identity
 packages/ai/src/protocols/utils/interactions-job.ts	TODO		
 packages/ai/src/protocols/utils/lifecycle.ts	TODO		ported in src/ai/protocols/utils/lifecycle.*; upstream coverage is the provider lifecycle tests
 packages/ai/src/protocols/utils/media-input.ts	TODO		

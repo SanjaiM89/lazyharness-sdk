@@ -35,6 +35,46 @@ double fixed6(double value) {
   return std::stod(buffer);
 }
 
+std::string fixed2(double value) {
+  char buffer[64];
+  std::snprintf(buffer, sizeof buffer, "%.2f", value);
+  return buffer;
+}
+
+int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+
+// A size more than 2% off the requested aspect or more than sqrt(2) per edge
+// off the requested tier.
+std::optional<std::string> missed(const Shape &shape, const Size &size) {
+  const bool aspectMissed =
+      shape.aspect &&
+      std::abs(std::log(static_cast<double>(size.width) / size.height / aspectRatio(shape))) > 0.02;
+  const auto requestedTier = shape.resolution ? tier(*shape.resolution) : std::nullopt;
+  const bool resolutionMissed =
+      shape.resolution &&
+      (!requestedTier ||
+       std::abs(std::log2(std::sqrt(static_cast<double>(size.width) * size.height) / (*requestedTier * 1024))) >
+           0.5);
+  if (!aspectMissed && !resolutionMissed) return std::nullopt;
+  std::string out;
+  for (const auto &value : {shape.aspect, shape.resolution}) {
+    if (!value) continue;
+    if (!out.empty()) out += " at ";
+    out += *value;
+  }
+  return out;
+}
+
+std::string describe(const Size &size) {
+  const int divisor = gcd(size.width, size.height);
+  const int width = size.width / divisor;
+  const int height = size.height / divisor;
+  const std::string ratio = width <= 32 && height <= 32
+                               ? std::to_string(width) + ":" + std::to_string(height)
+                               : fixed2(static_cast<double>(size.width) / size.height) + ":1";
+  return std::to_string(size.width) + "x" + std::to_string(size.height) + " (" + ratio + ")";
+}
+
 }  // namespace
 
 bool isRequested(const Shape &shape) { return shape.aspect.has_value() || shape.resolution.has_value(); }
@@ -93,6 +133,19 @@ Size nearest(const Shape &shape, const std::vector<Size> &sizes) {
     if (sizeArea < bestArea) best = size;
   }
   return best;
+}
+
+lazycode::Result<std::optional<Size>, schema::AIError> exact(const route::media_protocol::Identity &route,
+                                                            const Shape &shape, const Limits &limits) {
+  using ExactOutcome = lazycode::Result<std::optional<Size>, schema::AIError>;
+  if (!isRequested(shape)) return ExactOutcome::ok(std::nullopt);
+  const Size size = fit(shape, limits);
+  const auto requested = missed(shape, size);
+  if (!requested) return ExactOutcome::ok(size);
+  return ExactOutcome::err(route.unsupported(
+      shape.resolution ? "media.resolution" : "media.aspect",
+      route.name + " can't render " + *requested + "; the closest size it takes is " + describe(size) +
+          ". Change aspect or resolution, or set the size in native"));
 }
 
 }  // namespace lazycode::ai::protocols::utils::image_sizing
