@@ -15,7 +15,7 @@ namespace ais = lazycode::ai::schema;
 api::LanguageApi languageApi() {
   api::LanguageApi out;
   out.name = "chat-completions";
-  out.host.baseURL = "https://api.test/v1";
+  out.host.baseURL = api::BaseURL(std::string("https://api.test/v1"));
   ais::RequestOptions options;
   options.temperature = 1;
   options.maxTokens = 100;
@@ -73,7 +73,7 @@ TEST_CASE("language API `with` merges host settings and model defaults", "[api]"
   self.query = api::StringRecord{{"keep", "1"}};
   const auto merged = api::withLanguage(self, patch);
 
-  REQUIRE(merged.host.baseURL == std::optional<std::string>("https://other.test/v1"));
+  REQUIRE(api::baseURL(merged.host.baseURL, "m") == std::optional<std::string>("https://other.test/v1"));
   REQUIRE(merged.query == std::optional<api::StringRecord>(api::StringRecord{{"keep", "1"}, {"trace", "1"}}));
   REQUIRE(merged.options->temperature == std::optional<double>(2));
   // Unset fields keep the API's.

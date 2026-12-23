@@ -70,7 +70,7 @@ std::optional<schema::LanguageModelCompatibility> mergeCompatibility(
 }
 
 LanguageApi withLanguage(LanguageApi self, const LanguageSettings &patch) {
-  overlay(self.host.baseURL, patch.baseURL);
+  if (patch.baseURL) self.host.baseURL = BaseURL(*patch.baseURL);
   overlay(self.host.metadataKey, patch.metadataKey);
   self.query = mergeRecord(self.query, patch.query);
   overlay(self.auth, patch.auth);
@@ -81,7 +81,7 @@ LanguageApi withLanguage(LanguageApi self, const LanguageSettings &patch) {
 }
 
 MediaApi withMedia(MediaApi self, const MediaSettings &patch) {
-  overlay(self.host.baseURL, patch.baseURL);
+  if (patch.baseURL) self.host.baseURL = BaseURL(*patch.baseURL);
   overlay(self.host.metadataKey, patch.metadataKey);
   self.query = mergeRecord(self.query, patch.query);
   overlay(self.auth, patch.auth);
@@ -90,7 +90,7 @@ MediaApi withMedia(MediaApi self, const MediaSettings &patch) {
 }
 
 DecisionApi withDecision(DecisionApi self, const DecisionSettings &patch) {
-  overlay(self.host.baseURL, patch.baseURL);
+  if (patch.baseURL) self.host.baseURL = BaseURL(*patch.baseURL);
   overlay(self.host.metadataKey, patch.metadataKey);
   self.query = mergeRecord(self.query, patch.query);
   overlay(self.auth, patch.auth);
@@ -106,7 +106,7 @@ DecisionApi withDecision(DecisionApi self, const DecisionSettings &patch) {
 }
 
 EmbeddingApi withEmbedding(EmbeddingApi self, const EmbeddingSettings &patch) {
-  overlay(self.host.baseURL, patch.baseURL);
+  if (patch.baseURL) self.host.baseURL = BaseURL(*patch.baseURL);
   overlay(self.host.metadataKey, patch.metadataKey);
   self.query = mergeRecord(self.query, patch.query);
   overlay(self.auth, patch.auth);

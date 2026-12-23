@@ -500,7 +500,7 @@ packages/ai/src/schema/errors.ts	TODO		ported in src/ai/schema/errors.*
 packages/ai/src/schema/events.ts	DONE	src/ai/schema/events.hpp,src/ai/schema/events.cpp	certified with test/response.test.ts (ResponseFold)
 packages/ai/src/schema/finish.ts	TODO		ported in src/ai/schema/finish.*
 packages/ai/src/schema/ids.ts	DONE	src/ai/schema/ids.hpp	type-only; brands are string aliases (DIVERGENCES.md)
-packages/ai/src/schema/index.ts	TODO		ported in src/ai/schema/index.hpp
+packages/ai/src/schema/index.ts	DONE	src/ai/schema/index.hpp	barrel of the ported schema modules
 packages/ai/src/schema/messages.ts	TODO		ported in src/ai/schema/messages.*
 packages/ai/src/schema/options.ts	TODO		ported in src/ai/schema/options.*
 packages/ai/src/schema/tools.ts	TODO		ported in src/ai/schema/tools.*

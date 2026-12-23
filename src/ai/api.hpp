@@ -2,6 +2,7 @@
 
 #include <functional>
 #include <map>
+#include <memory>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -70,10 +71,16 @@ struct ByModel {
   [[nodiscard]] bool isFunction() const { return static_cast<bool>(byID); }
 };
 
+// The protocol and transport behind a built-in language API. Defined in
+// route/wire.hpp once the route request type exists; the API holds it by
+// pointer so the model record stays acyclic.
+struct LanguageWire;
+
 // The host facts a model's API shows: read-only, and set once known.
 struct Host {
-  // Where requests go; unset only when the API names no host.
-  std::optional<std::string> baseURL;
+  // Where requests go; unset only when the API names no host. A thunk builds
+  // it for a model ID, and view() resolves it to a plain string.
+  std::optional<BaseURL> baseURL;
   // `native` namespace this API's models emit and read.
   std::optional<std::string> metadataKey;
   // `native` keys the API types; every other key is sent as written. Empty
@@ -94,6 +101,9 @@ struct LanguageApi {
   std::optional<schema::Capabilities> capabilities;
   std::optional<schema::LanguageModelCompatibility> compatibility;
   std::optional<CompactionCapability> compact;
+  // The protocol and transport behind a built-in API; unset for one from a
+  // function.
+  std::shared_ptr<LanguageWire> wire;
 };
 
 // A media API: its name, kind, host facts, what a host set and `with`.

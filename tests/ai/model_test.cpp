@@ -17,7 +17,7 @@ namespace model = lazycode::ai::model;
 api::LanguageApi chatApi(std::optional<std::string> baseURL = std::nullopt) {
   api::LanguageApi out;
   out.name = "chat-completions";
-  out.host.baseURL = std::move(baseURL);
+  if (baseURL) out.host.baseURL = api::BaseURL(std::move(*baseURL));
   out.host.metadataKey = "openai";
   out.host.nativeKeys = {"reasoningEffort"};
   return out;
@@ -80,7 +80,8 @@ TEST_CASE("models are recognized by kind and their kind's fields", "[model]") {
 
   REQUIRE(model::isModel(language, api::Kind::language));
   REQUIRE(!model::isModel(language, api::Kind::image));
-  REQUIRE(language.language->api.host.baseURL == std::optional<std::string>("https://api.openai.test/v1"));
+  REQUIRE(api::baseURL(language.language->api.host.baseURL, "gpt-4o-mini") ==
+          std::optional<std::string>("https://api.openai.test/v1"));
   REQUIRE(language.language->api.host.nativeKeys == std::vector<std::string>{"reasoningEffort"});
   REQUIRE(language.language->capabilities->tools.has_value());
   REQUIRE(language.language->capabilities->tools->supported == std::optional<bool>(true));

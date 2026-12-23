@@ -1,5 +1,6 @@
 add_library(lazycode_ai STATIC
   api.cpp
+  api_internal.cpp
   model.cpp
   protocols/shared.cpp
   protocols/utils/bedrock_cache.cpp
@@ -17,6 +18,7 @@ add_library(lazycode_ai STATIC
   route/executor_service.cpp
   route/framing.cpp
   route/send.cpp
+  route/wire.cpp
   route/transport/websocket_channel.cpp
   headers.cpp
   auth_source.cpp
