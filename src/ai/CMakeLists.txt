@@ -11,6 +11,7 @@ add_library(lazycode_ai STATIC
   route/credential.cpp
   route/auth.cpp
   route/executor.cpp
+  route/executor_http.cpp
   route/executor_service.cpp
   route/framing.cpp
   route/send.cpp

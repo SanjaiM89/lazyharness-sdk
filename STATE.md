@@ -5,62 +5,39 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
-- ai request preparation (`route/send.ts` body overlay and `jsonParts`: endpoint URL,
-  query, authorized headers) with tests; the
-  rest of the transport needs the streaming HTTP client.
-- ai Gemini JSON schema normalization (`protocols/utils/gemini-json-schema.ts`):
-  required-name filtering, boolean exclusive bounds, tuple items, and
-  recursive-ref cutting, with unit tests.
-- ai executor foundation: the request/response contract
-  (`route/executor-service.ts`) with middleware composition and response
-  context, and the executor's pure helpers (`route/executor.ts`): retry
-  hints from milliseconds, seconds or HTTP dates, OpenAI/Anthropic rate
-  limit details, provider messages, and failure classification with HTTP
-  diagnostics. Unit tested in `executor_test.cpp`. The fetch/stream executor
-  itself waits for the streaming HTTP client.
-- ai request-layer foundation: `flattenRequest` in the shared module (namespace
-  lowering, provider-safe call names, forced-choice paths, namespace-removal
-  bookkeeping) and the `Protocol` contract (`route/protocol.ts`) with its
-  make/extend/withNative behaviour, all unit tested in `flatten_test.cpp` and
-  `route_protocol_test.cpp`. No ledger rows flipped: their upstream tests are
-  integration tests that need the route executor.
-- ai cost estimation (`cost.ts` + its test): models.dev v2 pricing with
-  condition-gated overrides, multipliers, per-modality units, cache-read and
-  cache-write (per-lifetime) prices, reasoning pricing, and the request facts
-  (context, service tier, cache TTL, UTC date/day/hour). The `Cost` price
-  records gained their `unit` and `overrides` fields and cache write prices
-  keep provider order.
-- ai provider-error (`provider-error.ts` + its test): failure classification
-  (context overflow, payload and media limits, quota, auth, rate limits,
-  provider trouble), message extraction from every common error envelope, and
-  the retryability guards; all 58 upstream test cases are ported. The port
-  also fixed a null dereference in `providerCodes` for array-wrapped bodies
-  without an `error` member.
-- ai tool-history (`tool-history.ts` + its test): missing local results,
-  empty-result normalization, call identity, and held system/effort updates,
-  with all eight upstream test cases ported.
-- ai route framing (`route/framing.ts`): `sseFraming` with the upstream SSE
-  parser semantics (Effect `encoding/Sse`), `sse`, `sseWithDone`, `sseEvents`,
-  `lines` and `document`, over a new pull-based `util::Stream` async generator
-  (`src/util/stream.hpp`) with UTF-8 `decodeText`, `splitLines` and `mkString`.
-  The five upstream `sseFraming` test cases from `schema.test.ts` are ported.
-- protocol in full: the error model, the route registry and OpenAPI emitter, every
-  group module (all 42 upstream group files), the API aggregation, the client
-  surface, middleware identities, the OpenAPI parameter/component helpers with
-  their upstream tests, and the simulation contract (JSON-RPC envelope,
-  handshake dispatch, frontend/backend models, RPC groups, image/terminal
-  surfaces). `protocol_tests` also verifies the port serves every operation in
-  upstream's `openapi.json`.
-- Earlier: M1's schema and util packages, and the ai foundations (schema data
-  model, shared protocol helpers, media asset contract, route endpoint/auth).
+- ai streaming HTTP client (`src/platform/http_client.*`): `executeStreaming`
+  resolves as soon as the response headers are parsed and the body is pulled
+  incrementally from the still-open connection (content-length, chunked and
+  until-EOF decoded), with a headers deadline, per-read idle timeout, total
+  deadline, stop token and client certificates. Unit tested in
+  `tests/util/http_stream_test.cpp`.
+- ai HTTP executor (`route/executor_http.*`): `httpExecute` sends through the
+  streaming client, applies middleware around the send, maps the execute
+  options' TLS certificate and per-phase timeouts, classifies send/read
+  failures into Network/Timeout AI errors with the response context, and
+  classifies the response by status. Tested in `executor_test.cpp`.
+- ai HTTP transport preparation and execution (`route/transport/http.hpp`).
+- ai request preparation (`route/send.*`): body overlay, `jsonParts`,
+  `prepareJson`.
+- ai executor contract and helpers (`route/executor_service.*`,
+  `route/executor.*`): middleware composition, HTTP context, retry hints,
+  rate-limit details, provider messages, failure classification, TLS/timeout
+  adapters.
+- ai route framing (`route/framing.ts`) over a pull-based `util::Stream`.
+- ai Gemini JSON schema normalization.
+- ai cost estimation, provider-error classification, tool-history.
+- protocol in full (56/57 rows): registry, OpenAPI emitter, groups, client,
+  middleware, simulation.
 
 Next step:
-- Continue ai in milestone order. Remaining core modules (ai-service, ai, api,
-  apis, model, cost, cache-policy, effort-updates, loop, generation, ...), the
-  protocols (openai-chat, anthropic-messages, ...), the route layer
-  (executor, client), then `bin/cassette_replay` over
+- Continue ai in milestone order. The route layer now has a working streaming
+  client and executor, so the next units are the remaining core modules
+  (ai-service, ai, api, apis, model, cache-policy, effort-updates, loop,
+  generation), then the protocols (openai-chat, anthropic-messages, ...), then
+  the transport index/websocket, then `bin/cassette_replay` over
   `upstream/packages/ai/test/fixtures/recordings/` (study the Rust port in
-  `upstream/packages/ai-rs/` for replay matching).
+  `upstream/packages/ai-rs/` for replay matching). Port `executor.test.ts` and
+  `http-timeout.test.ts` as the route stack they need lands.
 
 Open problems:
 - vcpkg is not committed; it must exist at ../vcpkg in the workspace.
@@ -77,5 +54,5 @@ Open problems:
 - Automation.durationMillis parses Effect-style duration strings locally; move
   it to a shared util when config/warming needs the same parser.
 - The layer-node port resolves and validates graphs like upstream, but Effect
-  scopes/memo maps are RAII + memo maps; core's ported layer-node tests
-  (M6) may need the memo semantics tightened.
+  scopes/memo maps are RAII + memo maps; core's ported layer-node tests (M6)
+  may need the memo semantics tightened.

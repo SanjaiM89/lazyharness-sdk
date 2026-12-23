@@ -7,9 +7,12 @@
 #include <vector>
 
 #include "ai/route/executor.hpp"
+#include "ai/route/executor_http.hpp"
 #include "ai/route/send.hpp"
 #include "ai/route/transport/http.hpp"
+#include "platform/http_client.hpp"
 #include "support/awaitable.hpp"
+#include "support/http_test_server.hpp"
 #include "util/js_text.hpp"
 
 namespace {
@@ -19,6 +22,34 @@ namespace rex = lazycode::ai::route::executor;
 
 std::chrono::system_clock::time_point at(std::time_t seconds) {
   return std::chrono::system_clock::from_time_t(seconds);
+}
+
+struct Executed {
+  int status = 0;
+  std::map<std::string, std::string> headers;
+  std::string body;
+  std::optional<ais::AIError> error;
+};
+
+// Runs one executor call and reads the whole response.
+asio::awaitable<std::optional<Executed>> runExecute(rex::Execute execute, rex::HttpRequest request,
+                                                    rex::HttpMiddleware middleware = {},
+                                                    rex::ExecuteOptions options = {}) {
+  Executed out;
+  auto response = co_await execute(request, middleware, options);
+  if (!response) {
+    out.error = std::move(response).error();
+    co_return out;
+  }
+  out.status = response->status;
+  out.headers = response->headers;
+  auto body = co_await response->text();
+  if (!body) {
+    out.error = std::move(body).error();
+    co_return out;
+  }
+  out.body = std::move(body).value();
+  co_return out;
 }
 
 }  // namespace
@@ -382,4 +413,138 @@ TEST_CASE("executes the HTTP transport through the executor", "[executor]") {
   const auto frames = runAwaitable(lazycode::util::runCollect(execution.value().frames));
   REQUIRE(frames);
   REQUIRE(frames.value() == std::vector<std::string>{"{\"x\":1}"});
+}
+
+TEST_CASE("sends a provider request and streams back the response", "[executor][http]") {
+  asio::io_context context;
+  TestServer server(context, [](std::string request) -> asio::awaitable<std::string> {
+    const auto parsed = parseRequest(request);
+    co_return respond(200, parsed.method + " " + parsed.target + " " + parsed.body,
+                      {{"X-Trace", "abc"}});
+  });
+  lazycode::platform::HttpClient client(context.get_executor());
+  rex::HttpRequest request;
+  request.method = "POST";
+  request.url = server.url("/v1/chat");
+  request.body = "{\"a\":1}";
+  auto future = asio::co_spawn(context, runExecute(rex::httpExecute(client), request), asio::use_future);
+  context.run();
+  const auto result = future.get();
+  REQUIRE(result.has_value());
+  REQUIRE(!result->error.has_value());
+  REQUIRE(result->status == 200);
+  REQUIRE(result->headers.at("x-trace") == "abc");
+  REQUIRE(result->body == "POST /v1/chat {\"a\":1}");
+}
+
+TEST_CASE("applies middleware around the HTTP send", "[executor][http]") {
+  asio::io_context context;
+  TestServer server(context, [](std::string request) -> asio::awaitable<std::string> {
+    const auto parsed = parseRequest(request);
+    const auto added = parsed.header("x-added");
+    co_return respond(200, added.value_or("missing"));
+  });
+  lazycode::platform::HttpClient client(context.get_executor());
+  const rex::HttpMiddleware middleware =
+      [](const rex::HttpRequest &request, const rex::HttpHandler &handler) -> asio::awaitable<rex::HandlerResult> {
+    rex::HttpRequest forwarded = request;
+    forwarded.headers["x-added"] = "yes";
+    auto response = co_await handler(forwarded);
+    if (response) response.value().headers["x-seen"] = "1";
+    co_return response;
+  };
+  rex::HttpRequest request;
+  request.url = server.url("/middle");
+  auto future = asio::co_spawn(context, runExecute(rex::httpExecute(client), request, middleware),
+                              asio::use_future);
+  context.run();
+  const auto result = future.get();
+  REQUIRE(result.has_value());
+  REQUIRE(!result->error.has_value());
+  REQUIRE(result->body == "yes");
+  REQUIRE(result->headers.at("x-seen") == "1");
+}
+
+TEST_CASE("classifies a failed status with its HTTP context", "[executor][http]") {
+  asio::io_context context;
+  TestServer server(context, [](std::string) -> asio::awaitable<std::string> {
+    co_return respond(429, R"({"error":{"message":"Rate limit reached"}})",
+                      {{"Retry-After", "2"}, {"X-RateLimit-Limit-requests", "100"}});
+  });
+  lazycode::platform::HttpClient client(context.get_executor());
+  rex::HttpRequest request;
+  request.url = server.url("/limited");
+  const std::string url = request.url;
+  auto future = asio::co_spawn(context, runExecute(rex::httpExecute(client), request), asio::use_future);
+  context.run();
+  const auto result = future.get();
+  REQUIRE(result.has_value());
+  REQUIRE(result->error.has_value());
+  REQUIRE(ais::tag(result->error->reason) == "RateLimit");
+  REQUIRE(ais::retryAfterMs(result->error->reason) == 2000);
+  const auto http = ais::http(result->error->reason);
+  REQUIRE(http.has_value());
+  REQUIRE(http->status == 429);
+  REQUIRE(http->url == url);
+  REQUIRE(http->headers.at("retry-after") == "2");
+}
+
+TEST_CASE("a transport failure is a network error", "[executor][http]") {
+  asio::io_context context;
+  lazycode::platform::HttpClient client(context.get_executor());
+  rex::HttpRequest request;
+  request.url = "not a url";
+  auto future = asio::co_spawn(context, runExecute(rex::httpExecute(client), request), asio::use_future);
+  context.run();
+  const auto result = future.get();
+  REQUIRE(result.has_value());
+  REQUIRE(result->error.has_value());
+  REQUIRE(ais::tag(result->error->reason) == "Network");
+}
+
+TEST_CASE("times out waiting for the response headers", "[executor][http]") {
+  asio::io_context context;
+  TestServer server(context, [](std::string) -> asio::awaitable<std::string> {
+    co_await delay(std::chrono::milliseconds(300));
+    co_return respond(200, "late");
+  });
+  lazycode::platform::HttpClient client(context.get_executor());
+  rex::HttpRequest request;
+  request.url = server.url("/slow");
+  rex::ExecuteOptions options;
+  options.timeouts = ais::Timeouts{std::nullopt, std::chrono::milliseconds(50), std::chrono::milliseconds(60000)};
+  auto future = asio::co_spawn(context, runExecute(rex::httpExecute(client), request, {}, options),
+                              asio::use_future);
+  context.run();
+  const auto result = future.get();
+  REQUIRE(result.has_value());
+  REQUIRE(result->error.has_value());
+  REQUIRE(ais::tag(result->error->reason) == "Timeout");
+  const auto &reason = std::get<ais::Timeout>(result->error->reason);
+  REQUIRE(reason.scope == std::optional<ais::TimeoutScope>(ais::TimeoutScope::headers));
+  REQUIRE(reason.timeoutMs == std::optional<uint32_t>(50));
+}
+
+TEST_CASE("times out waiting for response data between chunks", "[executor][http]") {
+  asio::io_context context;
+  StreamingTestServer server(context,
+                             {"HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\n", "late"},
+                             std::chrono::milliseconds(300));
+  lazycode::platform::HttpClient client(context.get_executor());
+  rex::HttpRequest request;
+  request.url = server.url("/stall");
+  rex::ExecuteOptions options;
+  options.timeouts = ais::Timeouts{std::nullopt, std::chrono::milliseconds(60000), std::chrono::milliseconds(50)};
+  auto future = asio::co_spawn(context, runExecute(rex::httpExecute(client), request, {}, options),
+                              asio::use_future);
+  context.run();
+  const auto result = future.get();
+  REQUIRE(result.has_value());
+  REQUIRE(result->error.has_value());
+  REQUIRE(ais::tag(result->error->reason) == "Timeout");
+  const auto &reason = std::get<ais::Timeout>(result->error->reason);
+  REQUIRE(reason.scope == std::optional<ais::TimeoutScope>(ais::TimeoutScope::chunk));
+  REQUIRE(reason.timeoutMs == std::optional<uint32_t>(50));
+  REQUIRE(reason.http.has_value());
+  REQUIRE(reason.http->status == 200);
 }

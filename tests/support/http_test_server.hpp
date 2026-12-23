@@ -12,6 +12,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 namespace {
 
@@ -106,6 +107,41 @@ inline asio::awaitable<void> delay(std::chrono::milliseconds duration) {
   std::error_code ignored;
   co_await timer.async_wait(asio::redirect_error(asio::use_awaitable, ignored));
 }
+
+// One-shot HTTP server that writes each response part separately, pausing
+// between parts, so a client observes incremental delivery.
+class StreamingTestServer {
+ public:
+  StreamingTestServer(asio::io_context &context, std::vector<std::string> parts,
+                      std::chrono::milliseconds gap = std::chrono::milliseconds(0))
+      : acceptor_(context, asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), 0)),
+        parts_(std::move(parts)),
+        gap_(gap) {
+    asio::co_spawn(context, run(), asio::detached);
+  }
+
+  std::string origin() const { return "http://127.0.0.1:" + std::to_string(acceptor_.local_endpoint().port()); }
+
+  std::string url(const std::string &path = "/") const { return origin() + path; }
+
+ private:
+  asio::awaitable<void> run() {
+    std::error_code error;
+    auto socket = co_await acceptor_.async_accept(asio::redirect_error(asio::use_awaitable, error));
+    if (error) co_return;
+    co_await readRequest(socket);
+    for (const auto &part : parts_) {
+      if (gap_.count() > 0) co_await delay(gap_);
+      co_await asio::async_write(socket, asio::buffer(part), asio::redirect_error(asio::use_awaitable, error));
+      if (error) co_return;
+    }
+    socket.close();
+  }
+
+  asio::ip::tcp::acceptor acceptor_;
+  std::vector<std::string> parts_;
+  std::chrono::milliseconds gap_;
+};
 
 // use_future needs a default-constructible result type for its exception path.
 template <class T>
