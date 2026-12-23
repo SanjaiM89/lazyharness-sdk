@@ -14,6 +14,7 @@ add_executable(ai_tests
   claude_model_test.cpp
   cost_test.cpp
   image_sizing_test.cpp
+  loop_steps_test.cpp
   media_test.cpp
   mistral_tool_id_test.cpp
   model_test.cpp

@@ -553,7 +553,7 @@ packages/ai/test/image.test.ts	TODO
 packages/ai/test/job-outcomes.test.ts	TODO		
 packages/ai/test/keyless-auth.test.ts	TODO		
 packages/ai/test/llm.test.ts	TODO		
-packages/ai/test/loop-steps.test.ts	TODO		
+packages/ai/test/loop-steps.test.ts	DONE	tests/ai/loop_steps_test.cpp	
 packages/ai/test/loop.test.ts	TODO		
 packages/ai/test/media-input.test.ts	TODO		
 packages/ai/test/media-outcomes.test.ts	TODO		

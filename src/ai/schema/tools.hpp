@@ -62,6 +62,8 @@ struct ToolDefinitionInput {
   std::optional<Json> native;
   // The tool may answer after the model moves on.
   std::optional<bool> async;
+
+  bool operator==(const ToolDefinitionInput &) const = default;
 };
 
 struct ToolDefinition : ToolDefinitionInput {

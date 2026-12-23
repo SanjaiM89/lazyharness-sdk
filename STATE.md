@@ -5,6 +5,12 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- the loop's step bookkeeping (`loop.hpp/.cpp`): pending-call selection with
+  invalid-input replays and the output-limit cut-off, step assistant/tool
+  messages, the next request with a reset forced tool choice, and usage
+  summation across steps (counts, meters, cost). All seven upstream
+  `loop-steps.test.ts` cases are ported; driving the loop awaits the service.
+  `tool_runtime.hpp` holds the dispatch shapes.
 - the provider factory (`provider.hpp/.cpp`) with `provider_package.hpp`:
   declarations by kind, duplicate-API and unsupported-kind errors, credential
   selection (authToken, explicit key, `apiKey: false`, environment), base-URL
