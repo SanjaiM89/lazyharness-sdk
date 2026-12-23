@@ -254,7 +254,7 @@ packages/ai/src/protocols/alibaba-chat.ts	TODO
 packages/ai/src/protocols/alibaba-images.ts	TODO		
 packages/ai/src/protocols/alibaba-messages.ts	TODO		
 packages/ai/src/protocols/alibaba-responses.ts	TODO		
-packages/ai/src/protocols/anthropic-messages.ts	TODO		
+packages/ai/src/protocols/anthropic-messages.ts	TODO		body lowering in src/ai/protocols/anthropic_messages.*; the stream parser follows
 packages/ai/src/protocols/assemblyai-transcription.ts	TODO		
 packages/ai/src/protocols/bedrock-converse.ts	TODO		
 packages/ai/src/protocols/bedrock-event-stream.ts	TODO		
@@ -574,7 +574,7 @@ packages/ai/test/provider/alibaba.recorded.test.ts	TODO
 packages/ai/test/provider/alibaba.test.ts	TODO		
 packages/ai/test/provider/anthropic-compaction.test.ts	TODO		
 packages/ai/test/provider/anthropic-messages-cache.recorded.test.ts	TODO		
-packages/ai/test/provider/anthropic-messages.test.ts	TODO		
+packages/ai/test/provider/anthropic-messages.test.ts	TODO		14 body cases in tests/ai/anthropic_messages_test.cpp; the stream and runtime cases wait for the stream parser and AI service
 packages/ai/test/provider/anthropic-thinking-binding.test.ts	TODO		
 packages/ai/test/provider/assemblyai-transcription.recorded.test.ts	TODO		
 packages/ai/test/provider/async-tools.recorded.test.ts	TODO		

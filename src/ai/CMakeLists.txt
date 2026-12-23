@@ -3,6 +3,7 @@ add_library(lazycode_ai STATIC
   async_tools.cpp
   api_internal.cpp
   model.cpp
+  protocols/anthropic_messages.cpp
   protocols/cohere_chat.cpp
   protocols/openai_chat.cpp
   protocols/openai_freeform.cpp
