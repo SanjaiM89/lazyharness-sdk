@@ -34,6 +34,8 @@ add_executable(util_tests
   util/session_mention_test.cpp
   util/session_title_fallback_test.cpp
   util/session_turn_test.cpp
+  util/sse_test.cpp
+  util/stream_test.cpp
   util/text_boundary_test.cpp
   util/tracing_test.cpp
   util/uuid_test.cpp

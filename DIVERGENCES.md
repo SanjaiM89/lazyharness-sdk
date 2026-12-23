@@ -104,3 +104,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   (`$ref: #/components/schemas/<Identifier>`) instead of deriving JSON Schema
   from the codecs, because C++ codecs have no schema reflection. The operation
   surface (method, path, operation id) is complete.
+
+## Async streams (`effect/Stream` -> `src/util/stream.hpp`)
+
+- Effect streams are chunked; the C++ `Stream` emits one item per pull and
+  carries failures in `Result`. Pulling is the backpressure, and `decodeText`
+  emits one string per input chunk (possibly empty), like `TextDecoder`.
+- `lines` framing tests blankness with ASCII whitespace only, while
+  JavaScript's `String.trim` also drops Unicode space characters.

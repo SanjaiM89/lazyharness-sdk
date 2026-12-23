@@ -40,6 +40,8 @@ add_library(lazycode_util STATIC
   util/retry.cpp
   util/run_id.cpp
   util/runtime_import.cpp
+  util/sse.cpp
+  util/stream.cpp
   util/text_boundary.cpp
   util/tracing.cpp
   util/uuid.cpp

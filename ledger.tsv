@@ -486,7 +486,7 @@ packages/ai/src/route/credential.ts	TODO		ported in src/ai/route/credential.*
 packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/endpoint.cpp	
 packages/ai/src/route/executor-service.ts	TODO		
 packages/ai/src/route/executor.ts	TODO		
-packages/ai/src/route/framing.ts	TODO		
+packages/ai/src/route/framing.ts	DONE	src/ai/route/framing.hpp,src/ai/route/framing.cpp	
 packages/ai/src/route/media-protocol.ts	TODO		
 packages/ai/src/route/media.ts	TODO		
 packages/ai/src/route/protocol.ts	TODO		

@@ -1,6 +1,7 @@
 add_executable(ai_tests
   endpoint_test.cpp
   errors_test.cpp
+  framing_test.cpp
   bedrock_cache_test.cpp
   cache_test.cpp
   claude_model_test.cpp
@@ -13,5 +14,6 @@ add_executable(ai_tests
   utils_test.cpp
 )
 target_link_libraries(ai_tests PRIVATE Catch2::Catch2WithMain lazycode_ai)
+target_include_directories(ai_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
 add_test(NAME ai_tests COMMAND ai_tests)

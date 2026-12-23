@@ -2,9 +2,14 @@
 
 Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer).
 
-Progress: schema 139/139 and util 75/75 are complete. ai is 5/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
+Progress: schema 139/139 and util 75/75 are complete. ai is 18/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai route framing (`route/framing.ts`): `sseFraming` with the upstream SSE
+  parser semantics (Effect `encoding/Sse`), `sse`, `sseWithDone`, `sseEvents`,
+  `lines` and `document`, over a new pull-based `util::Stream` async generator
+  (`src/util/stream.hpp`) with UTF-8 `decodeText`, `splitLines` and `mkString`.
+  The five upstream `sseFraming` test cases from `schema.test.ts` are ported.
 - protocol in full: the error model, the route registry and OpenAPI emitter, every
   group module (all 42 upstream group files), the API aggregation, the client
   surface, middleware identities, the OpenAPI parameter/component helpers with
