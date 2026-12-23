@@ -119,7 +119,7 @@ packages/schema/test/agent.test.ts	DONE	tests/schema/agent_test.cpp
 packages/schema/test/automation.test.ts	DONE	tests/schema/automation_test.cpp	
 packages/schema/test/compatibility.test.ts	DONE	tests/schema/compatibility_test.cpp	
 packages/schema/test/config.test.ts	DONE	tests/schema/config_test.cpp	
-packages/schema/test/contract-hygiene.test.ts	TODO		
+packages/schema/test/contract-hygiene.test.ts	DONE	tests/schema/contract_hygiene_test.cpp	
 packages/schema/test/credential-legacy.test.ts	DONE	tests/schema/credential_legacy_test.cpp	
 packages/schema/test/event-manifest.test.ts	DONE	tests/schema/event_manifest_test.cpp	
 packages/schema/test/event.test.ts	DONE	tests/schema/event_test.cpp	

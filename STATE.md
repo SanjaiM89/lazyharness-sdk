@@ -1,6 +1,6 @@
 # State
 
-Current milestone: M1 (schema, util). Schema 137/139, util 46/75 at last gate status.
+Current milestone: M1 (schema, util). Schema 138/139, util 46/75 at last gate status.
 
 Just finished:
 - Util pure-logic modules (46 rows): base64, binary, bom, duration, encode,
@@ -35,8 +35,8 @@ Just finished:
 Next step:
 - Remaining schema src: tool.ts execution contract (stays TODO with a
   note until ported), generate.ts, index.ts.
-- Remaining schema test: contract-hygiene (its identifier-uniqueness
-  and source-scan cases need C++ equivalents).
+- Schema is complete except tool.ts (execution contract, ported with
+  core tools).
 - Then util glue: glob/fs-util (needs minimatch), process/spawner, npm,
   effect/*, runtime/*, observability/* (see session.md section 10).
 
