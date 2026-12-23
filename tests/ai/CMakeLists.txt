@@ -4,6 +4,7 @@ add_executable(ai_tests
   claude_model_test.cpp
   image_sizing_test.cpp
   media_test.cpp
+  mistral_tool_id_test.cpp
   partial_json_test.cpp
   shared_test.cpp
   tool_updates_test.cpp
