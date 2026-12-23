@@ -27,6 +27,7 @@ add_executable(ai_tests
   provider_test.cpp
   route_protocol_test.cpp
   shared_test.cpp
+  text_test.cpp
   tool_history_test.cpp
   tool_schema_projection_test.cpp
   tool_stream_test.cpp

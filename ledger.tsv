@@ -508,7 +508,7 @@ packages/ai/src/secret.ts	DONE	src/ai/secret.hpp,src/ai/secret.cpp
 packages/ai/src/speech.ts	TODO		
 packages/ai/src/test-ai.ts	TODO		
 packages/ai/src/testing.ts	TODO		
-packages/ai/src/text.ts	TODO		
+packages/ai/src/text.ts	TODO		request builder ported in src/ai/text.*; generate/stream/loop/compact wait for the AI service
 packages/ai/src/tool-history.ts	DONE	src/ai/tool_history.hpp,src/ai/tool_history.cpp	
 packages/ai/src/tool-runtime.ts	TODO		
 packages/ai/src/tool-updates.ts	TODO		
@@ -552,7 +552,7 @@ packages/ai/test/image-sizing.test.ts	DONE	tests/ai/image_sizing_test.cpp
 packages/ai/test/image.test.ts	TODO		
 packages/ai/test/job-outcomes.test.ts	TODO		
 packages/ai/test/keyless-auth.test.ts	TODO		
-packages/ai/test/llm.test.ts	TODO		
+packages/ai/test/llm.test.ts	TODO		8 of 10 cases in tests/ai/text_test.cpp; the generation/streaming case waits for the runtime and the field-list case for GenerationOptions.fields
 packages/ai/test/loop-steps.test.ts	DONE	tests/ai/loop_steps_test.cpp	
 packages/ai/test/loop.test.ts	TODO		
 packages/ai/test/media-input.test.ts	TODO		

@@ -21,6 +21,8 @@ schema::ToolDefinition leaf(const std::string &name) {
 struct Request {
   std::vector<schema::Message> messages;
   std::vector<schema::ToolEntry> tools;
+
+  bool operator==(const Request &) const = default;
 };
 
 std::vector<std::string> names(const std::vector<schema::ToolEntry> &tools) {
@@ -125,4 +127,175 @@ TEST_CASE("mapToolUpdates rewrites added tools", "[tool-updates]") {
   REQUIRE(std::get<schema::SystemMessage>(mapped.messages[0]).tools->add.size() == 1);
   REQUIRE(std::get<schema::ToolDefinition>(std::get<schema::SystemMessage>(mapped.messages[0]).tools->add[0]).name ==
           "mapped_one");
+}
+
+namespace {
+
+schema::ToolDefinition leaf(const std::string &name, const std::string &description) {
+  auto out = leaf(name);
+  out.description = description;
+  return out;
+}
+
+schema::ToolEntry namespaceEntry(const std::string &name, std::vector<schema::ToolEntry> tools) {
+  auto space = std::make_shared<schema::ToolNamespace>();
+  space->name = name;
+  space->tools = std::move(tools);
+  return space;
+}
+
+Request requestWith(std::vector<schema::ToolEntry> tools, std::vector<schema::Message> messages) {
+  Request out;
+  out.tools = std::move(tools);
+  out.messages = std::move(messages);
+  return out;
+}
+
+ToolUpdateEncoding allEncoding() {
+  ToolUpdateEncoding encoding;
+  encoding.kinds = {"add", "remove", "replace"};
+  return encoding;
+}
+
+// The `anthropic("claude-opus-5", list)` helper: the model's updates are
+// `list`, and its protocol encoding takes every kind.
+Request plan(const std::vector<ToolUpdate> &supported, const std::vector<schema::Message> &messages) {
+  return planToolUpdates(requestWith({leaf("read"), leaf("edit")}, messages), supported, allEncoding());
+}
+
+struct Marker {
+  std::vector<std::string> add;
+  std::vector<std::string> remove;
+
+  bool operator==(const Marker &) const = default;
+};
+
+std::vector<Marker> markers(const Request &request) {
+  std::vector<Marker> out;
+  for (const auto &message : request.messages) {
+    const auto *system = std::get_if<schema::SystemMessage>(&message);
+    if (!system || !system->tools) continue;
+    Marker marker;
+    for (const auto &tool : system->tools->add) marker.add.push_back(nameOf(tool));
+    marker.remove = system->tools->remove;
+    out.push_back(std::move(marker));
+  }
+  return out;
+}
+
+Marker changes(std::vector<schema::ToolDefinition> add, std::vector<std::string> remove = {}) {
+  Marker out;
+  for (auto &tool : add) out.add.push_back(tool.name);
+  out.remove = std::move(remove);
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("folds every marker in history order on a route without in-place changes", "[tool-updates]") {
+  auto request = requestWith({leaf("read"), leaf("edit"), leaf("lookup")},
+                             {schema::user("One."), schema::tools({{leaf("write"), leaf("edit", "edit v2")}, {}}),
+                              schema::user("Two."), schema::tools({{}, {"lookup", "read"}}),
+                              schema::makeSystem("Tools changed.", std::nullopt,
+                                                 schema::ToolChanges{{leaf("read", "read v2")}, {}})});
+
+  const Request result = planToolUpdates(request, {});
+  REQUIRE(names(result.tools) == std::vector<std::string>{"edit", "write", "read"});
+  REQUIRE(std::get<schema::ToolDefinition>(result.tools[0]).description == "edit v2");
+  REQUIRE(std::get<schema::ToolDefinition>(result.tools[2]).description == "read v2");
+  REQUIRE(result.messages == std::vector<schema::Message>{schema::user("One."), schema::user("Two."),
+                                                          schema::makeSystem("Tools changed.")});
+}
+
+TEST_CASE("keeps the request identity without markers", "[tool-updates]") {
+  const auto plain = requestWith({leaf("read")}, {schema::user("hi")});
+  REQUIRE(planToolUpdates(plain, {"add", "remove", "replace"}) == plain);
+}
+
+TEST_CASE("with updates, folds up to the last marker the model can't take in place", "[tool-updates]") {
+  const std::vector<schema::Message> history = {
+      schema::user("One."),   schema::tools({{leaf("jira")}, {}}),
+      schema::user("Two."),   schema::tools({{}, {"edit"}}),
+      schema::user("Three."), schema::tools({{leaf("write")}, {}}),
+      schema::user("Four."),  schema::tools({{leaf("read", "read v2")}, {}}),
+  };
+  const std::vector<ToolUpdate> all = {"add", "remove", "replace"};
+  struct Case {
+    std::vector<ToolUpdate> supported;
+    std::vector<std::string> tools;
+    std::vector<Marker> kept;
+  };
+  const std::vector<Case> cases = {
+      {{}, {"read", "jira", "write"}, {}},
+      {{}, {"read", "jira", "write"}, {}},
+      {{"add"}, {"read", "jira", "write"}, {}},
+      {{"add", "remove"}, {"read", "jira", "write"}, {}},
+      {{"add", "replace"}, {"read", "jira"}, {changes({leaf("write")}), changes({leaf("read", "read v2")})}},
+      {{"remove", "replace"}, {"read", "jira", "write"}, {changes({leaf("read", "read v2")})}},
+      {all, {"read", "edit"},
+       {changes({leaf("jira")}), changes({}, {"edit"}), changes({leaf("write")}),
+        changes({leaf("read", "read v2")})}},
+  };
+  for (const auto &test : cases) {
+    const Request result = plan(test.supported, history);
+    REQUIRE(names(result.tools) == test.tools);
+    REQUIRE(markers(result) == test.kept);
+  }
+}
+
+TEST_CASE("keeps additions after the last removal in place when only additions are supported",
+          "[tool-updates]") {
+  const std::vector<schema::Message> history = {
+      schema::user("One."),   schema::tools({{leaf("jira")}, {}}),
+      schema::user("Two."),   schema::tools({{}, {"edit"}}),
+      schema::user("Three."), schema::tools({{leaf("write")}, {}}),
+  };
+  const Request result = plan({"add"}, history);
+  REQUIRE(names(result.tools) == std::vector<std::string>{"read", "jira"});
+  REQUIRE(markers(result) == std::vector<Marker>{changes({leaf("write")})});
+}
+
+TEST_CASE("counts adding a tool removed earlier as a replacement", "[tool-updates]") {
+  const Request result = plan({"add", "remove"}, {schema::user("One."), schema::tools({{}, {"edit"}}),
+                                                 schema::user("Two."), schema::tools({{leaf("edit")}, {}})});
+  REQUIRE(names(result.tools) == std::vector<std::string>{"read", "edit"});
+  REQUIRE(markers(result).empty());
+}
+
+TEST_CASE("treats removing and adding the same name in one marker as a replacement", "[tool-updates]") {
+  const auto v2 = leaf("edit", "edit v2");
+  const std::vector<schema::Message> messages = {schema::user("One."), schema::tools({{v2}, {"edit"}})};
+  REQUIRE(markers(plan({"replace"}, messages)) == std::vector<Marker>{changes({v2})});
+  REQUIRE(markers(plan({"remove"}, messages)).empty());
+}
+
+TEST_CASE("drops removals of unknown names and markers that change nothing", "[tool-updates]") {
+  const Request result =
+      plan({"add", "remove", "replace"},
+           {schema::user("One."), schema::tools({{}, {"ghost", "edit"}}), schema::tools({{}, {"ghost"}}),
+            schema::tools({{}, {}})});
+  REQUIRE(names(result.tools) == std::vector<std::string>{"read", "edit"});
+  REQUIRE(result.messages.size() == 2);
+  REQUIRE(schema::role(result.messages[0]) == "user");
+  REQUIRE(schema::role(result.messages[1]) == "system");
+  REQUIRE(markers(result) == std::vector<Marker>{changes({}, {"edit"})});
+}
+
+TEST_CASE("folds markers before the conversation starts into the leading declaration", "[tool-updates]") {
+  const Request result =
+      plan({"add", "remove", "replace"},
+           {schema::tools({{leaf("jira")}, {"read"}}), schema::user("One.")});
+  REQUIRE(names(result.tools) == std::vector<std::string>{"edit", "jira"});
+  REQUIRE(result.messages == std::vector<schema::Message>{schema::user("One.")});
+}
+
+TEST_CASE("counts redefining a namespace without some of its tools as a removal", "[tool-updates]") {
+  const auto request = [](const std::vector<ToolUpdate> &supported) {
+    return planToolUpdates(
+        requestWith({namespaceEntry("jira", {leaf("read"), leaf("edit")})},
+                    {schema::user("One."), schema::tools({{namespaceEntry("jira", {leaf("read")})}, {}})}),
+        supported, allEncoding());
+  };
+  REQUIRE(markers(request({"add", "replace"})).empty());
+  REQUIRE(markers(request({"add", "remove", "replace"})).size() == 1);
 }
