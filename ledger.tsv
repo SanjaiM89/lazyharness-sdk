@@ -320,7 +320,7 @@ packages/ai/src/protocols/utils/partial-json.ts	DONE	src/ai/protocols/utils/part
 packages/ai/src/protocols/utils/responses-checkpoint.ts	TODO		
 packages/ai/src/protocols/utils/responses-compaction.ts	TODO		
 packages/ai/src/protocols/utils/responses-hosted-tools.ts	TODO		
-packages/ai/src/protocols/utils/speaker-turns.ts	TODO		
+packages/ai/src/protocols/utils/speaker-turns.ts	DONE	src/ai/protocols/utils/speaker_turns.hpp	
 packages/ai/src/protocols/utils/speech-stream.ts	TODO		
 packages/ai/src/protocols/utils/tool-schema.ts	TODO		
 packages/ai/src/protocols/utils/tool-stream.ts	TODO		
