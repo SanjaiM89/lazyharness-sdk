@@ -496,10 +496,10 @@ packages/ai/src/route/transport/index.ts	TODO
 packages/ai/src/route/transport/websocket-channel.ts	TODO		
 packages/ai/src/route/transport/websocket-pool.ts	TODO		
 packages/ai/src/route/transport/websocket.ts	TODO		
-packages/ai/src/schema/errors.ts	TODO		
+packages/ai/src/schema/errors.ts	TODO		ported in src/ai/schema/errors.*; upstream test files pending
 packages/ai/src/schema/events.ts	TODO		
-packages/ai/src/schema/finish.ts	TODO		
-packages/ai/src/schema/ids.ts	TODO		
+packages/ai/src/schema/finish.ts	TODO		ported in src/ai/schema/finish.*; upstream test files pending
+packages/ai/src/schema/ids.ts	TODO		ported in src/ai/schema/ids.hpp; upstream test files pending
 packages/ai/src/schema/index.ts	TODO		
 packages/ai/src/schema/messages.ts	TODO		
 packages/ai/src/schema/options.ts	TODO		
@@ -517,8 +517,8 @@ packages/ai/src/transcription.ts	TODO
 packages/ai/src/utils/bytes.ts	TODO		
 packages/ai/src/utils/json.ts	DONE	src/ai/utils/json.hpp,src/ai/utils/json.cpp	
 packages/ai/src/utils/media-type.ts	TODO		
-packages/ai/src/utils/provider-codes.ts	TODO		
-packages/ai/src/utils/record.ts	TODO		
+packages/ai/src/utils/provider-codes.ts	TODO		ported in src/ai/utils/provider_codes.*; upstream test files pending
+packages/ai/src/utils/record.ts	TODO		ported in src/ai/utils/record.hpp; upstream test files pending
 packages/ai/src/utils/sanitize.ts	TODO		
 packages/ai/src/utils/tool-result.ts	TODO		
 packages/ai/src/video.ts	TODO		
