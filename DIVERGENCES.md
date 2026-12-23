@@ -92,3 +92,15 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - `Asset.inline()` is `inline_()` because `inline` is a C++ keyword.
 - `AssetEncoded` is not a separate type: `Codec<Asset>` is the encoded form and
   `Asset::toJSON()` matches it.
+
+## Protocol API surface (`packages/protocol/src/`)
+
+- Route definitions are plain `Route`/`Group` tables in `src/protocol/` instead
+  of Effect `HttpApi` values: the C++ port has no type-level middleware or
+  schema reflection. Middleware (authorization, location resolution) and the
+  error responses it injects are not modeled yet; they arrive with the server
+  port.
+- The OpenAPI document names request/response schemas by identifier
+  (`$ref: #/components/schemas/<Identifier>`) instead of deriving JSON Schema
+  from the codecs, because C++ codecs have no schema reflection. The operation
+  surface (method, path, operation id) is complete.

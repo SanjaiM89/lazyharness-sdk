@@ -336,6 +336,9 @@ std::string_view tag(const ApiErrorReason &reason);
 // The HTTP status the server answers with for this error.
 int httpStatus(const ApiErrorReason &reason);
 
+// The HTTP status for an error tag, when it is a known one.
+std::optional<int> httpStatusOf(std::string_view tag);
+
 }  // namespace lazycode::protocol
 
 namespace lazycode::schema {

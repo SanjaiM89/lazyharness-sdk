@@ -107,6 +107,53 @@ int httpStatus(const ApiErrorReason &reason) {
       reason);
 }
 
+std::optional<int> httpStatusOf(std::string_view tag) {
+  if (tag == "LocationNotFoundError") return 404;
+  if (tag == "InvalidRequestError") return 400;
+  if (tag == "RpcError") return 400;
+  if (tag == "RpcInternalError") return 500;
+  if (tag == "UnauthorizedError") return 401;
+  if (tag == "ConflictError") return 409;
+  if (tag == "SessionBusyError") return 409;
+  if (tag == "ServiceUnavailableError") return 503;
+  if (tag == "UnknownError") return 500;
+  if (tag == "ProviderNotFoundError") return 404;
+  if (tag == "IntegrationNotFoundError") return 404;
+  if (tag == "IntegrationAttemptNotFoundError") return 404;
+  if (tag == "IntegrationMethodNotFoundError") return 404;
+  if (tag == "ProjectNotFoundError") return 404;
+  if (tag == "FileNotFoundError") return 404;
+  if (tag == "PluginNotFoundError") return 404;
+  if (tag == "AgentNotFoundError") return 404;
+  if (tag == "SessionNotFoundError") return 404;
+  if (tag == "MessageNotFoundError") return 404;
+  if (tag == "SkillNotFoundError") return 404;
+  if (tag == "SkillLoadError") return 502;
+  if (tag == "McpServerNotFoundError") return 404;
+  if (tag == "CommandNotFoundError") return 404;
+  if (tag == "CommandExecutionError") return 500;
+  if (tag == "InvalidCursorError") return 400;
+  if (tag == "PermissionNotFoundError") return 404;
+  if (tag == "PermissionSavedNotFoundError") return 404;
+  if (tag == "FormNotFoundError") return 404;
+  if (tag == "FormAlreadySettledError") return 409;
+  if (tag == "FormInvalidAnswerError") return 400;
+  if (tag == "ForbiddenError") return 403;
+  if (tag == "PtyNotFoundError") return 404;
+  if (tag == "PtyFeatureUnsupportedError") return 501;
+  if (tag == "ShellNotFoundError") return 404;
+  if (tag == "ModelNotFoundError") return 404;
+  if (tag == "UnsupportedModelError") return 422;
+  if (tag == "ProviderRequestError") return 502;
+  if (tag == "AutomationNotFoundError") return 404;
+  if (tag == "VideoNotFoundError") return 404;
+  if (tag == "BlobNotFoundError") return 404;
+  if (tag == "ArtifactNotFoundError") return 404;
+  if (tag == "MachineNotFoundError") return 404;
+  if (tag == "PushDeviceNotFoundError") return 404;
+  return std::nullopt;
+}
+
 }  // namespace lazycode::protocol
 
 namespace lazycode::schema {

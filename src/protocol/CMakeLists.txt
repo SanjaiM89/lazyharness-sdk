@@ -1,5 +1,9 @@
 add_library(lazycode_protocol STATIC
+  api.cpp
   errors.cpp
+  groups/flag.cpp
+  groups/location.cpp
+  groups/usage.cpp
 )
 
 target_include_directories(lazycode_protocol PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)

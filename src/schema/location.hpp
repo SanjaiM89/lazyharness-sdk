@@ -46,6 +46,15 @@ struct PublicInfo {
   bool operator==(const PublicInfo &) const = default;
 };
 
+// Every location-scoped success wraps its data: { location, data }.
+template <class T>
+struct Response {
+  PublicRef location;
+  T data;
+
+  bool operator==(const Response &) const = default;
+};
+
 PublicRef publicRef(const Ref &ref);
 PublicInfo publicInfo(const Info &info);
 Ref refFromInfo(const Info &info);
@@ -82,6 +91,20 @@ template <>
 struct Codec<location::PublicInfo> {
   static location::PublicInfo decode(const Json &value);
   static Json encode(const location::PublicInfo &value);
+};
+
+template <class T>
+struct Codec<location::Response<T>> {
+  static location::Response<T> decode(const Json &value) {
+    ObjectDecoder fields(value);
+    return location::Response<T>{fields.required<location::PublicRef>("location"), fields.required<T>("data")};
+  }
+  static Json encode(const location::Response<T> &value) {
+    Json out = Json::object();
+    out["location"] = encodeValue(value.location);
+    out["data"] = encodeValue(value.data);
+    return out;
+  }
 };
 
 }  // namespace lazycode::schema

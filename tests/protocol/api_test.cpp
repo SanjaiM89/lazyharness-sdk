@@ -1,0 +1,45 @@
+#include <catch2/catch_test_macros.hpp>
+
+#include <map>
+#include <string>
+
+#include "protocol/api.hpp"
+#include "protocol/groups/flag.hpp"
+#include "protocol/groups/location.hpp"
+#include "protocol/groups/usage.hpp"
+
+using namespace lazycode::protocol;
+using namespace lazycode::protocol::groups;
+using lazycode::schema::decode;
+using lazycode::schema::encode;
+
+TEST_CASE("the API document lists every registered operation", "[protocol-api]") {
+  Api api;
+  api.add(makeLocationGroup());
+  api.add(makeFlagGroup());
+  api.add(makeUsageGroup());
+
+  const lazycode::schema::Json document = api.toOpenApi();
+  const auto &paths = document.at("paths");
+  REQUIRE(paths.contains("/api/location"));
+  REQUIRE(paths.at("/api/location").at("get").at("operationId") == "location.get");
+  REQUIRE(paths.at("/api/location/reload").at("post").at("operationId") == "location.reload");
+  REQUIRE(paths.at("/api/experimental/flag").at("get").at("operationId") == "experimental.flag.get");
+  REQUIRE(paths.at("/api/experimental/usage/limits").at("get").at("operationId") == "experimental.usage.limits");
+  REQUIRE(paths.at("/api/experimental/flag").at("get").at("tags") == lazycode::schema::Json::array({"flag"}));
+  REQUIRE(paths.at("/api/location").at("get").at("parameters").at(0).at("style") == "deepObject");
+  REQUIRE(paths.at("/api/location").at("get").at("responses").contains("200"));
+  REQUIRE(paths.at("/api/location/reload").at("post").at("responses").contains("204"));
+  REQUIRE(paths.at("/api/location/reload").at("post").at("responses").contains("503"));
+}
+
+TEST_CASE("location queries parse the deep-object form", "[protocol-api]") {
+  REQUIRE(locationQueryFrom({}) == LocationQuery{});
+  const LocationQuery query = locationQueryFrom({{"location[directory]", "/tmp/x"}});
+  REQUIRE(query.location);
+  REQUIRE(query.location->directory == "/tmp/x");
+
+  const LocationQuery decoded = decode<LocationQuery>(encode<LocationQuery>(query)).value();
+  REQUIRE(decoded == query);
+  REQUIRE(decode<LocationQuery>(lazycode::schema::Json{{"location", nullptr}}).value() == LocationQuery{});
+}
