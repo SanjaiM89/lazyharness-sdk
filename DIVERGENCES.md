@@ -120,3 +120,12 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   way, but `response.test.ts`'s "completes a step without reading the partial
   input of its tool-input deltas" cannot count reads; it checks instead that
   folding a delta adds no content and leaves the delta event unchanged.
+
+## JSON object key order (`nlohmann::json`)
+
+- Upstream builds plain JavaScript objects, whose key order follows insertion.
+  The port's `Json` is backed by `std::map`, so keys come out sorted. Provider
+  bodies and generated text (for example `openai-freeform.ts` option lines and
+  grammars) therefore list object keys in sorted order instead of the upstream
+  insertion order. Semantics are unchanged; exact-string comparisons against
+  upstream order are adapted in the tests.
