@@ -97,16 +97,22 @@ Just finished:
   middleware, simulation.
 
 Next step:
-- Continue ai in milestone order. The route layer now has a working streaming
-  client and executor, so the next units are the remaining core modules
-  (ai-service, ai, api, apis, model, cache-policy, effort-updates, loop,
-  generation), then the protocols (openai-chat, anthropic-messages, ...), then
-  the transport index/websocket, then `bin/cassette_replay` over
-  `upstream/packages/ai/test/fixtures/recordings/` (study the Rust port in
-  `upstream/packages/ai-rs/` for replay matching). Port `executor.test.ts` and
-  `http-timeout.test.ts` as the route stack they need lands.
+- Continue ai in milestone order. The pure request pipeline is now in place
+  (text request builder, async tools, cache policy, effort updates, tool
+  updates, tool schema projection), so the next units are the request
+  preparation pipeline in `route/client.ts` (`resolveRequestOptions`,
+  `prepareRequest`, `compile`) and then the protocols (openai-chat,
+  anthropic-messages, ...), the transport index/websocket, and
+  `bin/cassette_replay` over `upstream/packages/ai/test/fixtures/recordings/`
+  (study the Rust port in `upstream/packages/ai-rs/` for replay matching).
+  `text.ts`'s generate/stream/loop and the AI service wait for that runtime.
+  Port `executor.test.ts` and `http-timeout.test.ts` as the route stack they
+  need lands.
 
 Open problems:
+- `schema::LLMRequest` has no field-wise equality of its own; `a == b`
+  resolves to the inherited `GenerationOptionsFields` comparison and ignores
+  everything else. Tests use `tests/ai/request_eq.hpp` instead.
 - vcpkg is not committed; it must exist at ../vcpkg in the workspace.
 - A second agent session ran in this workspace earlier and committed ai work
   without ledger updates; its commits are on master. Do not run two sessions in
