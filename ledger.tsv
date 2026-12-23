@@ -300,7 +300,7 @@ packages/ai/src/protocols/seedance-video.ts	TODO
 packages/ai/src/protocols/shared.ts	TODO		portable subset in src/ai/protocols/shared.*; stream/schema-combinator helpers wait for the Stream design
 packages/ai/src/protocols/system-one.ts	TODO		
 packages/ai/src/protocols/utils/bedrock-auth.ts	TODO		
-packages/ai/src/protocols/utils/bedrock-cache.ts	TODO		
+packages/ai/src/protocols/utils/bedrock-cache.ts	DONE	src/ai/protocols/utils/bedrock_cache.hpp,src/ai/protocols/utils/bedrock_cache.cpp	
 packages/ai/src/protocols/utils/bedrock-media.ts	TODO		
 packages/ai/src/protocols/utils/cache.ts	DONE	src/ai/protocols/utils/cache.hpp,src/ai/protocols/utils/cache.cpp	
 packages/ai/src/protocols/utils/claude-model.ts	DONE	src/ai/protocols/utils/claude_model.hpp,src/ai/protocols/utils/claude_model.cpp	

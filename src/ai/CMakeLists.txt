@@ -1,5 +1,6 @@
 add_library(lazycode_ai STATIC
   protocols/shared.cpp
+  protocols/utils/bedrock_cache.cpp
   protocols/utils/cache.cpp
   protocols/utils/claude_model.cpp
   protocols/utils/image_sizing.cpp

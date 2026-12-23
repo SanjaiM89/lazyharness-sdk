@@ -1,6 +1,7 @@
 add_executable(ai_tests
   endpoint_test.cpp
   errors_test.cpp
+  bedrock_cache_test.cpp
   cache_test.cpp
   claude_model_test.cpp
   image_sizing_test.cpp
