@@ -1,9 +1,15 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
+#include <cctype>
+#include <fstream>
 #include <map>
+#include <set>
 #include <string>
+#include <vector>
 
 #include "protocol/api.hpp"
+#include "protocol/api_registry.hpp"
 #include "protocol/groups/experimental/browser_tunnel.hpp"
 #include "protocol/groups/flag.hpp"
 #include "protocol/groups/location.hpp"
@@ -83,4 +89,35 @@ TEST_CASE("location queries parse the deep-object form", "[protocol-api]") {
   const LocationQuery decoded = decode<LocationQuery>(encode<LocationQuery>(query)).value();
   REQUIRE(decoded == query);
   REQUIRE(decode<LocationQuery>(lazycode::schema::Json{{"location", nullptr}}).value() == LocationQuery{});
+}
+
+TEST_CASE("the API serves every upstream operation", "[protocol-api]") {
+  std::ifstream file(std::string(TEST_DATA_DIR) + "/protocol/openapi.json");
+  REQUIRE(file.good());
+  const lazycode::schema::Json spec = lazycode::schema::Json::parse(file);
+
+  const auto operationsOf = [](const lazycode::schema::Json &document) {
+    std::set<std::string> operations;
+    for (const auto &[path, item] : document.at("paths").items()) {
+      for (const auto &[method, operation] : item.items()) {
+        if (method != "get" && method != "post" && method != "put" && method != "patch" && method != "delete" &&
+            method != "head" && method != "options")
+          continue;
+        std::string upper = method;
+        std::transform(upper.begin(), upper.end(), upper.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+        operations.insert(upper + " " + path);
+      }
+    }
+    return operations;
+  };
+
+  const std::set<std::string> expected = operationsOf(spec);
+  const std::set<std::string> served = operationsOf(makeDefaultApi().toOpenApi());
+  std::vector<std::string> missing;
+  for (const std::string &operation : expected) {
+    if (!served.contains(operation)) missing.push_back(operation);
+  }
+  for (const std::string &operation : missing) WARN("missing: " + operation);
+  REQUIRE(missing.empty());
 }

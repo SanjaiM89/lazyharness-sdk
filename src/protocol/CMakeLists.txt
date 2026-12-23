@@ -1,5 +1,7 @@
 add_library(lazycode_protocol STATIC
   api.cpp
+  groups/experimental.cpp
+  api_registry.cpp
   errors.cpp
   groups/agent.cpp
   groups/artifact.cpp
@@ -38,6 +40,7 @@ add_library(lazycode_protocol STATIC
   groups/rpc.cpp
   groups/server.cpp
   groups/shell.cpp
+  groups/session.cpp
   groups/skill.cpp
   groups/usage.cpp
   groups/worktree.cpp

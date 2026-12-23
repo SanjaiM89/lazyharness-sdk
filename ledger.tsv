@@ -1776,7 +1776,7 @@ packages/core/test/wellknown.test.ts	TODO
 packages/core/test/worker-client.test.ts	TODO		
 packages/core/test/workspace.test.ts	TODO		
 packages/core/test/worktree.test.ts	TODO		
-packages/protocol/src/api.ts	TODO		
+packages/protocol/src/api.ts	DONE	src/protocol/api.hpp,src/protocol/api.cpp,src/protocol/api_registry.hpp,src/protocol/api_registry.cpp	
 packages/protocol/src/client.ts	TODO		
 packages/protocol/src/errors.ts	DONE	src/protocol/errors.hpp,src/protocol/errors.cpp	
 packages/protocol/src/groups/agent.ts	DONE	src/protocol/groups/agent.hpp,src/protocol/groups/agent.cpp	
@@ -1789,7 +1789,7 @@ packages/protocol/src/groups/credential.ts	DONE	src/protocol/groups/credential.h
 packages/protocol/src/groups/debug.ts	DONE	src/protocol/groups/debug.hpp,src/protocol/groups/debug.cpp	
 packages/protocol/src/groups/event.ts	DONE	src/protocol/groups/event.hpp,src/protocol/groups/event.cpp	
 packages/protocol/src/groups/experimental/browser-tunnel.ts	DONE	src/protocol/groups/experimental/browser_tunnel.hpp,src/protocol/groups/experimental/browser_tunnel.cpp	
-packages/protocol/src/groups/experimental.ts	TODO		partial aggregation in src/protocol/groups; remaining endpoint modules pending
+packages/protocol/src/groups/experimental.ts	DONE	src/protocol/groups/experimental.hpp,src/protocol/groups/experimental.cpp	
 packages/protocol/src/groups/flag.ts	DONE	src/protocol/groups/flag.hpp,src/protocol/groups/flag.cpp	
 packages/protocol/src/groups/form.ts	DONE	src/protocol/groups/form.hpp,src/protocol/groups/form.cpp	
 packages/protocol/src/groups/fs.ts	DONE	src/protocol/groups/fs.hpp,src/protocol/groups/fs.cpp	
@@ -1797,7 +1797,7 @@ packages/protocol/src/groups/generate.ts	DONE	src/protocol/groups/generate.hpp,s
 packages/protocol/src/groups/integration.ts	DONE	src/protocol/groups/integration.hpp,src/protocol/groups/integration.cpp	
 packages/protocol/src/groups/job.ts	DONE	src/protocol/groups/job.hpp,src/protocol/groups/job.cpp	
 packages/protocol/src/groups/location.ts	DONE	src/protocol/groups/location.hpp,src/protocol/groups/location.cpp	
-packages/protocol/src/groups/machine.ts	TODO		upgrade helpers ported in src/protocol/groups/machine.*; routes pending
+packages/protocol/src/groups/machine.ts	DONE	src/protocol/groups/machine.hpp,src/protocol/groups/machine.cpp	
 packages/protocol/src/groups/mcp.ts	DONE	src/protocol/groups/mcp.hpp,src/protocol/groups/mcp.cpp	
 packages/protocol/src/groups/media.ts	DONE	src/protocol/groups/media.hpp,src/protocol/groups/media.cpp	
 packages/protocol/src/groups/message.ts	DONE	src/protocol/groups/message.hpp,src/protocol/groups/message.cpp	
@@ -1813,7 +1813,7 @@ packages/protocol/src/groups/push.ts	DONE	src/protocol/groups/push.hpp,src/proto
 packages/protocol/src/groups/reference.ts	DONE	src/protocol/groups/reference.hpp,src/protocol/groups/reference.cpp	
 packages/protocol/src/groups/rpc.ts	DONE	src/protocol/groups/rpc.hpp,src/protocol/groups/rpc.cpp	
 packages/protocol/src/groups/server.ts	DONE	src/protocol/groups/server.hpp,src/protocol/groups/server.cpp	
-packages/protocol/src/groups/session.ts	TODO		
+packages/protocol/src/groups/session.ts	DONE	src/protocol/groups/session.hpp,src/protocol/groups/session.cpp	
 packages/protocol/src/groups/shell.ts	DONE	src/protocol/groups/shell.hpp,src/protocol/groups/shell.cpp	
 packages/protocol/src/groups/skill.ts	DONE	src/protocol/groups/skill.hpp,src/protocol/groups/skill.cpp	
 packages/protocol/src/groups/space.ts	DONE	src/protocol/groups/space.hpp,src/protocol/groups/space.cpp	
@@ -1832,7 +1832,7 @@ packages/protocol/test/experimental-identifiers.test.ts	TODO
 packages/protocol/test/openapi-parameters.test.ts	TODO		
 packages/protocol/test/openapi-patterns.test.ts	TODO		
 packages/protocol/test/openapi-stabilize.test.ts	TODO		
-packages/protocol/test/session-cursor.test.ts	TODO		
+packages/protocol/test/session-cursor.test.ts	DONE	tests/protocol/session_test.cpp	
 packages/server/src/api.ts	TODO		
 packages/server/src/auth.ts	TODO		
 packages/server/src/content-headers.ts	TODO		
