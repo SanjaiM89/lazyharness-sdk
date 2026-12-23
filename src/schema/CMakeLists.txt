@@ -81,6 +81,7 @@ add_library(lazycode_schema STATIC
   session_asset.cpp
   session.cpp
   session_context_usage.cpp
+  session_legacy.cpp
   session_transfer.cpp
   shell.cpp
   shell_persistent.cpp
@@ -88,6 +89,8 @@ add_library(lazycode_schema STATIC
   space.cpp
   token_usage.cpp
   tool.cpp
+  v1/filesystem.cpp
+  v1/permission.cpp
   tui_event.cpp
   usage_limits.cpp
   vcs.cpp

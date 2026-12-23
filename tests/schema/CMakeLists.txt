@@ -6,15 +6,18 @@ add_executable(schema_tests
   config_test.cpp
   credential_legacy_test.cpp
   event_test.cpp
+  filesystem_v1_test.cpp
   form_test.cpp
   go_refusal_test.cpp
   identifier_test.cpp
   mcp_test.cpp
+  permission_v1_test.cpp
   model_test.cpp
   session_asset_test.cpp
   session_error_test.cpp
   session_event_test.cpp
   session_inbox_test.cpp
+  session_legacy_test.cpp
   persistent_pty_test.cpp
   session_context_usage_test.cpp
   session_message_test.cpp

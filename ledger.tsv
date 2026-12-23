@@ -34,7 +34,7 @@ packages/schema/src/event-log.ts	DONE	src/schema/event_log.hpp,src/schema/event_
 packages/schema/src/event-manifest.ts	TODO		
 packages/schema/src/event.ts	DONE	src/schema/event.hpp,src/schema/event.cpp	
 packages/schema/src/file-diff.ts	DONE	src/schema/file_diff.hpp,src/schema/file_diff.cpp	
-packages/schema/src/filesystem-v1.ts	TODO		
+packages/schema/src/filesystem-v1.ts	DONE	src/schema/filesystem_v1.hpp	
 packages/schema/src/filesystem.ts	DONE	src/schema/filesystem.hpp,src/schema/filesystem.cpp	
 packages/schema/src/form.ts	DONE	src/schema/form.hpp,src/schema/form.cpp	
 packages/schema/src/generate.ts	TODO		
@@ -61,7 +61,7 @@ packages/schema/src/model.ts	DONE	src/schema/model.hpp,src/schema/model.cpp
 packages/schema/src/models-dev.ts	DONE	src/schema/models_dev.hpp,src/schema/models_dev.cpp	
 packages/schema/src/money.ts	DONE	src/schema/money.hpp	
 packages/schema/src/permission-saved.ts	DONE	src/schema/permission_saved.hpp,src/schema/permission_saved.cpp	
-packages/schema/src/permission-v1.ts	TODO		
+packages/schema/src/permission-v1.ts	DONE	src/schema/permission_v1.hpp	
 packages/schema/src/permission.ts	DONE	src/schema/permission.hpp,src/schema/permission.cpp	
 packages/schema/src/persistent-pty.ts	DONE	src/schema/persistent_pty.hpp,src/schema/persistent_pty.cpp	
 packages/schema/src/plugin.ts	DONE	src/schema/plugin.hpp,src/schema/plugin.cpp	
@@ -85,7 +85,7 @@ packages/schema/src/session-event.ts	DONE	src/schema/session_event.hpp,src/schem
 packages/schema/src/session-fork.ts	DONE	src/schema/session_fork.hpp,src/schema/session_fork.cpp	
 packages/schema/src/session-id.ts	DONE	src/schema/session_id.hpp,src/schema/session_id.cpp	
 packages/schema/src/session-inbox.ts	DONE	src/schema/session_inbox.hpp,src/schema/session_inbox.cpp	
-packages/schema/src/session-legacy.ts	TODO		
+packages/schema/src/session-legacy.ts	DONE	src/schema/session_legacy.hpp,src/schema/session_legacy.cpp	
 packages/schema/src/session-message.ts	DONE	src/schema/session_message.hpp,src/schema/session_message.cpp	
 packages/schema/src/session-metadata.ts	DONE	src/schema/session_metadata.hpp	
 packages/schema/src/session-revert.ts	DONE	src/schema/session_revert.hpp,src/schema/session_revert.cpp	
@@ -103,9 +103,9 @@ packages/schema/src/token-usage.ts	DONE	src/schema/token_usage.hpp,src/schema/to
 packages/schema/src/tool.ts	TODO		partial: src/schema/tool.hpp,src/schema/tool.cpp (freeform/content contracts only)
 packages/schema/src/tui-event.ts	DONE	src/schema/tui_event.hpp,src/schema/tui_event.cpp	
 packages/schema/src/usage-limits.ts	DONE	src/schema/usage_limits.hpp,src/schema/usage_limits.cpp	
-packages/schema/src/v1/filesystem.ts	TODO		
+packages/schema/src/v1/filesystem.ts	DONE	src/schema/v1/filesystem.hpp,src/schema/v1/filesystem.cpp	
 packages/schema/src/v1/legacy-event.ts	TODO		
-packages/schema/src/v1/permission.ts	TODO		
+packages/schema/src/v1/permission.ts	DONE	src/schema/v1/permission.hpp,src/schema/v1/permission.cpp	
 packages/schema/src/v1/session.ts	TODO		
 packages/schema/src/vcs-event.ts	DONE	src/schema/vcs_event.hpp,src/schema/vcs_event.cpp	
 packages/schema/src/vcs.ts	DONE	src/schema/vcs.hpp,src/schema/vcs.cpp	
@@ -130,7 +130,7 @@ packages/schema/test/mcp.test.ts	DONE	tests/schema/mcp_test.cpp
 packages/schema/test/model.test.ts	DONE	tests/schema/model_test.cpp	
 packages/schema/test/session-cursor.test.ts	DONE	tests/schema/session_test.cpp	
 packages/schema/test/session-error.test.ts	DONE	tests/schema/session_error_test.cpp	
-packages/schema/test/session-legacy.test.ts	TODO		
+packages/schema/test/session-legacy.test.ts	DONE	tests/schema/session_legacy_test.cpp	
 packages/schema/test/session-terminal.test.ts	DONE	tests/schema/session_event_test.cpp	
 packages/schema/test/token-usage.test.ts	DONE	tests/schema/token_usage_test.cpp	
 packages/schema/test/v1-isolation.test.ts	TODO		
