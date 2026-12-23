@@ -332,7 +332,7 @@ packages/ai/src/protocols/xai-video.ts	TODO
 packages/ai/src/protocols/zai-chat.ts	TODO		
 packages/ai/src/protocols/zai-images.ts	TODO		
 packages/ai/src/protocols/zai-messages.ts	TODO		
-packages/ai/src/provider-error.ts	TODO		
+packages/ai/src/provider-error.ts	DONE	src/ai/provider_error.hpp,src/ai/provider_error.cpp	
 packages/ai/src/provider-package.ts	TODO		
 packages/ai/src/provider.ts	TODO		
 packages/ai/src/providers/alibaba/chat.ts	TODO		
@@ -688,7 +688,7 @@ packages/ai/test/provider/zai-images.recorded.test.ts	TODO
 packages/ai/test/provider/zai-images.test.ts	TODO		
 packages/ai/test/provider/zai.recorded.test.ts	TODO		
 packages/ai/test/provider/zai.test.ts	TODO		
-packages/ai/test/provider-error.test.ts	TODO		
+packages/ai/test/provider-error.test.ts	DONE	tests/ai/provider_error_test.cpp,tests/ai/provider_error_body_test.cpp	
 packages/ai/test/provider-package.test.ts	TODO		
 packages/ai/test/provider.test.ts	TODO		
 packages/ai/test/raw-events.test.ts	TODO		

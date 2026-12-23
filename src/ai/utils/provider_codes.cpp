@@ -52,7 +52,8 @@ std::vector<std::string> providerCodes(const Json &value) {
     root = *decoded;
   } else if (decoded->is_array() && decoded->size() == 1) {
     const Json &item = (*decoded)[0];
-    if (record::isRecord(item) && record::isRecord(*member(item, "error"))) root = item;
+    const Json *error = member(item, "error");
+    if (record::isRecord(item) && error != nullptr && record::isRecord(*error)) root = item;
   }
   if (!root) return {};
 

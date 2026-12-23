@@ -9,6 +9,8 @@ add_executable(ai_tests
   media_test.cpp
   mistral_tool_id_test.cpp
   partial_json_test.cpp
+  provider_error_body_test.cpp
+  provider_error_test.cpp
   shared_test.cpp
   tool_history_test.cpp
   tool_updates_test.cpp

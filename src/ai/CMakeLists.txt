@@ -22,6 +22,7 @@ add_library(lazycode_ai STATIC
   utils/provider_codes.cpp
   media.cpp
   media_state.cpp
+  provider_error.cpp
   secret.cpp
   tool_history.cpp
   utils/bytes.cpp
