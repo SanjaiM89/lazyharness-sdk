@@ -29,6 +29,7 @@ add_library(lazycode_schema STATIC
   config/worktree.cpp
   connection.cpp
   credential.cpp
+  credential_legacy.cpp
   environment.cpp
   event.cpp
   event_log.cpp
@@ -55,6 +56,7 @@ add_library(lazycode_schema STATIC
   models_dev.cpp
   permission.cpp
   permission_saved.cpp
+  persistent_pty.cpp
   plugin.cpp
   project.cpp
   prompt.cpp
@@ -78,6 +80,8 @@ add_library(lazycode_schema STATIC
   session_status_event.cpp
   session_asset.cpp
   session.cpp
+  session_context_usage.cpp
+  session_transfer.cpp
   shell.cpp
   shell_persistent.cpp
   skill.cpp

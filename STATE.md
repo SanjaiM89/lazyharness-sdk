@@ -1,6 +1,6 @@
 # State
 
-Current milestone: M1 (schema, util). Schema 112/139, util 46/75 at last gate status.
+Current milestone: M1 (schema, util). Schema 119/139, util 46/75 at last gate status.
 
 Just finished:
 - Util pure-logic modules (46 rows): base64, binary, bom, duration, encode,
@@ -18,23 +18,25 @@ Just finished:
   session stats, skill, rpc, mcp, prompt, shell, session-message,
   session-error, config/* (all sections + aggregate), session-asset,
   session-inbox, tui-event, session-event, session (Info, ListAnchor,
-  ListFilter with string transforms, base64url ListCursor).
+  ListFilter with string transforms, base64url ListCursor),
+  credential-legacy, persistent-pty, session-transfer,
+  session-context-usage.
 - Schema tests ported: agent, automation, event, form, go-refusal,
   identifier, model, workspace-id, session-message, session-error,
   token-usage, vcs, worktree, mcp, config, session-event (+ terminal),
-  session (+ cursor), session-inbox, session-asset, tui-event.
+  session (+ cursor), session-inbox, session-asset, tui-event,
+  credential-legacy, persistent-pty, session-transfer,
+  session-context-usage.
 
 Next step:
-- Remaining schema src: credential-legacy, persistent-pty,
-  session-context-usage, session-transfer, session-legacy, v1/session,
+- Remaining schema src: session-legacy, v1/session,
   v1/permission, v1/filesystem, v1/legacy-event, the 1-line shims
   (filesystem-v1, permission-v1, session-v1, legacy-event), tool.ts
   execution contract (stays TODO with a note until ported), then
   event-manifest + durable-event-manifest, generate.ts, index.ts.
 - Remaining schema tests: compatibility, contract-hygiene (its
   identifier-uniqueness and source-scan cases need C++ equivalents),
-  credential-legacy, event-manifest, legacy-event, session-legacy,
-  v1-isolation.
+  event-manifest, legacy-event, session-legacy, v1-isolation.
 - Then util glue: glob/fs-util (needs minimatch), process/spawner, npm,
   effect/*, runtime/*, observability/* (see session.md section 10).
 

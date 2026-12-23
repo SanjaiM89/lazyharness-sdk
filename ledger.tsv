@@ -26,7 +26,7 @@ packages/schema/src/config/websearch.ts	DONE	src/schema/config/websearch.hpp,src
 packages/schema/src/config/worktree.ts	DONE	src/schema/config/worktree.hpp,src/schema/config/worktree.cpp	
 packages/schema/src/config.ts	DONE	src/schema/config.hpp,src/schema/config.cpp	
 packages/schema/src/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	
-packages/schema/src/credential-legacy.ts	TODO		
+packages/schema/src/credential-legacy.ts	DONE	src/schema/credential_legacy.hpp,src/schema/credential_legacy.cpp	
 packages/schema/src/credential.ts	DONE	src/schema/credential.hpp,src/schema/credential.cpp	
 packages/schema/src/durable-event-manifest.ts	TODO		
 packages/schema/src/environment.ts	DONE	src/schema/environment.hpp,src/schema/environment.cpp	
@@ -63,7 +63,7 @@ packages/schema/src/money.ts	DONE	src/schema/money.hpp
 packages/schema/src/permission-saved.ts	DONE	src/schema/permission_saved.hpp,src/schema/permission_saved.cpp	
 packages/schema/src/permission-v1.ts	TODO		
 packages/schema/src/permission.ts	DONE	src/schema/permission.hpp,src/schema/permission.cpp	
-packages/schema/src/persistent-pty.ts	TODO		
+packages/schema/src/persistent-pty.ts	DONE	src/schema/persistent_pty.hpp,src/schema/persistent_pty.cpp	
 packages/schema/src/plugin.ts	DONE	src/schema/plugin.hpp,src/schema/plugin.cpp	
 packages/schema/src/project-id.ts	DONE	src/schema/workspace_id.hpp	
 packages/schema/src/project.ts	DONE	src/schema/project.hpp,src/schema/project.cpp	
@@ -79,7 +79,7 @@ packages/schema/src/rpc.ts	DONE	src/schema/rpc.hpp,src/schema/rpc.cpp
 packages/schema/src/schema.ts	DONE	src/schema/helpers.hpp,src/schema/helpers.cpp	
 packages/schema/src/server-event.ts	DONE	src/schema/server_event.hpp,src/schema/server_event.cpp	
 packages/schema/src/session-asset.ts	DONE	src/schema/session_asset.hpp,src/schema/session_asset.cpp	
-packages/schema/src/session-context-usage.ts	TODO		
+packages/schema/src/session-context-usage.ts	DONE	src/schema/session_context_usage.hpp,src/schema/session_context_usage.cpp	
 packages/schema/src/session-error.ts	DONE	src/schema/session_error.hpp,src/schema/session_error.cpp	
 packages/schema/src/session-event.ts	DONE	src/schema/session_event.hpp,src/schema/session_event.cpp	
 packages/schema/src/session-fork.ts	DONE	src/schema/session_fork.hpp,src/schema/session_fork.cpp	
@@ -91,7 +91,7 @@ packages/schema/src/session-metadata.ts	DONE	src/schema/session_metadata.hpp
 packages/schema/src/session-revert.ts	DONE	src/schema/session_revert.hpp,src/schema/session_revert.cpp	
 packages/schema/src/session-stats.ts	DONE	src/schema/session_stats.hpp,src/schema/session_stats.cpp	
 packages/schema/src/session-status-event.ts	DONE	src/schema/session_status_event.hpp,src/schema/session_status_event.cpp	
-packages/schema/src/session-transfer.ts	TODO		
+packages/schema/src/session-transfer.ts	DONE	src/schema/session_transfer.hpp,src/schema/session_transfer.cpp	
 packages/schema/src/session-v1.ts	TODO		
 packages/schema/src/session.ts	DONE	src/schema/session.hpp,src/schema/session.cpp	
 packages/schema/src/shell-persistent.ts	DONE	src/schema/shell_persistent.hpp,src/schema/shell_persistent.cpp	
@@ -120,7 +120,7 @@ packages/schema/test/automation.test.ts	DONE	tests/schema/automation_test.cpp
 packages/schema/test/compatibility.test.ts	TODO		
 packages/schema/test/config.test.ts	DONE	tests/schema/config_test.cpp	
 packages/schema/test/contract-hygiene.test.ts	TODO		
-packages/schema/test/credential-legacy.test.ts	TODO		
+packages/schema/test/credential-legacy.test.ts	DONE	tests/schema/credential_legacy_test.cpp	
 packages/schema/test/event-manifest.test.ts	TODO		
 packages/schema/test/event.test.ts	DONE	tests/schema/event_test.cpp	
 packages/schema/test/go-refusal.test.ts	DONE	tests/schema/go_refusal_test.cpp	
