@@ -1,30 +1,36 @@
 # State
 
-Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer). M1 is complete: schema 139/139, util 75/75.
+Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer).
 
-Just finished (M2 foundations in `port/src/ai`, tests in `port/tests/ai`):
-- The AI schema data model: ids, finish/partial details, options, messages,
-  tools, events (Usage, StreamEvent, ResponseFold), errors (the reason union
-  and its codecs), media assets with their JSON codec, and the schema barrel.
-- Provider helpers: partial-JSON parsing, magic-byte media type detection,
-  shared token math/media references/error constructors/billing readers.
-- Route foundations: endpoint URL construction (URL parsing, query editing,
-  deferred base URLs) and the auth chain (redacted secrets, headers, auth
-  sources, credential/definition composition, request key resolution).
+Progress: schema 139/139 and util 75/75 are complete. ai is 5/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
+
+Just finished:
+- protocol in full: the error model, the route registry and OpenAPI emitter, every
+  group module (all 42 upstream group files), the API aggregation, the client
+  surface, middleware identities, the OpenAPI parameter/component helpers with
+  their upstream tests, and the simulation contract (JSON-RPC envelope,
+  handshake dispatch, frontend/backend models, RPC groups, image/terminal
+  surfaces). `protocol_tests` also verifies the port serves every operation in
+  upstream's `openapi.json`.
+- Earlier: M1's schema and util packages, and the ai foundations (schema data
+  model, shared protocol helpers, media asset contract, route endpoint/auth).
 
 Next step:
-- M2 continues with `src/api.ts` and `src/provider.ts` (the API/model records
-  over these pieces), `src/route/protocol.ts`, then the route executor and the
-  first protocols. `route/framing.ts` needs the port's async `Stream`
-  abstraction, which is not designed yet: decide it (bounded channel or
-  pull-based async generator over asio) before porting framing and the HTTP
-  route client. Then port OpenAI Chat and Anthropic Messages, and add
-  `bin/cassette_replay` (study `upstream/packages/ai-rs/` for replay matching).
+- Continue ai in milestone order. Remaining core modules (ai-service, ai, api,
+  apis, model, cost, cache-policy, effort-updates, loop, generation, ...), the
+  protocols (openai-chat, anthropic-messages, ...), the route layer
+  (executor, client), then `bin/cassette_replay` over
+  `upstream/packages/ai/test/fixtures/recordings/` (study the Rust port in
+  `upstream/packages/ai-rs/` for replay matching).
 
 Open problems:
 - vcpkg is not committed; it must exist at ../vcpkg in the workspace.
-- Do not run two agent sessions in one workspace: they share build-gate/,
-  ledger.tsv and CMakeLists.
+- A second agent session ran in this workspace earlier and committed ai work
+  without ledger updates; its commits are on master. Do not run two sessions in
+  one workspace: they share build-gate/, ledger.tsv and CMakeLists.
+- JSON Schema is not derived from C++ codecs: the OpenAPI document names
+  schemas by identifier. This blocks `openapi-patterns.test.ts` and full
+  `opencode_server --dump-openapi` schema fidelity (operations match already).
 - SessionEvent Durable/All payload unions are not ported as types yet; the
   manifest unit should build them from Definitions()/DurableDefinitions().
 - Branded upstream strings are std::string aliases; validation lives in
@@ -34,6 +40,3 @@ Open problems:
 - The layer-node port resolves and validates graphs like upstream, but Effect
   scopes/memo maps are RAII + memo maps; core's ported layer-node tests
   (M6) may need the memo semantics tightened.
-- AI ledger rows stay TODO until their upstream test files are ported even
-  where the source is done; `packages/ai/test/schema.test.ts` alone covers
-  the schema rows, framing and tool-result helpers.
