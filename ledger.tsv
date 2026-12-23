@@ -1828,10 +1828,10 @@ packages/protocol/src/simulation/image.ts	TODO
 packages/protocol/src/simulation/terminal.ts	TODO		
 packages/protocol/src/simulation.ts	TODO		
 packages/protocol/test/event.test.ts	DONE	tests/protocol/event_test.cpp	
-packages/protocol/test/experimental-identifiers.test.ts	TODO		
-packages/protocol/test/openapi-parameters.test.ts	TODO		
-packages/protocol/test/openapi-patterns.test.ts	TODO		
-packages/protocol/test/openapi-stabilize.test.ts	TODO		
+packages/protocol/test/experimental-identifiers.test.ts	DONE	tests/protocol/api_test.cpp	
+packages/protocol/test/openapi-parameters.test.ts	DONE	tests/protocol/openapi_test.cpp	
+packages/protocol/test/openapi-patterns.test.ts	TODO		needs JSON Schema derivation from codecs (documented divergence)
+packages/protocol/test/openapi-stabilize.test.ts	DONE	tests/protocol/openapi_test.cpp	
 packages/protocol/test/session-cursor.test.ts	DONE	tests/protocol/session_test.cpp	
 packages/server/src/api.ts	TODO		
 packages/server/src/auth.ts	TODO		

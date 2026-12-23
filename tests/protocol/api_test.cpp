@@ -121,3 +121,18 @@ TEST_CASE("the API serves every upstream operation", "[protocol-api]") {
   for (const std::string &operation : missing) WARN("missing: " + operation);
   REQUIRE(missing.empty());
 }
+
+TEST_CASE("routes under /api/experimental, and only those, have experimental.* identifiers", "[protocol-api]") {
+  const Api api = makeDefaultApi();
+  std::vector<std::string> offenders;
+  size_t operations = 0;
+  for (const Route &route : api.routes()) {
+    operations++;
+    const bool experimentalPath = route.path == "/api/experimental" || route.path.starts_with("/api/experimental/");
+    const bool experimentalId = route.operationId.starts_with("experimental.");
+    if (experimentalPath != experimentalId) offenders.push_back(route.operationId + " " + route.path);
+  }
+  REQUIRE(operations > 100);
+  for (const std::string &offender : offenders) WARN(offender);
+  REQUIRE(offenders.empty());
+}

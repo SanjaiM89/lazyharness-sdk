@@ -1,6 +1,7 @@
 add_executable(protocol_tests
   api_test.cpp
   errors_test.cpp
+  openapi_test.cpp
   session_test.cpp
   event_test.cpp
 )
