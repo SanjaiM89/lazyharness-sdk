@@ -5,6 +5,14 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 39/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai async tools (`async-tools.ts`): whether a route sends async tools, and
+  folding running results into ordinary history otherwise (final result in
+  place, later results dropped, assistant messages joined). Request-level
+  upstream cases in `async_tools_test.cpp`.
+- ai text request builder (`text.ts`): `ai.request` normalization - prompt or
+  messages, system parts, tool entries with duplicate-name checks, tool choice
+  modes, generation fields and request options - in `src/ai/text.*`, with 8
+  upstream `llm.test.ts` cases in `text_test.cpp`.
 - ai tool schema projection (`protocols/utils/tool-schema.ts`): the
   Gemini/Moonshot schema normalizers, the object-root rule, and the
   compatibility precedence (explicit sanitizer, protocol default, model-name

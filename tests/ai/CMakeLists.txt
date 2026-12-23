@@ -1,6 +1,7 @@
 add_executable(ai_tests
   api_internal_test.cpp
   api_test.cpp
+  async_tools_test.cpp
   auth_test.cpp
   endpoint_test.cpp
   errors_test.cpp

@@ -15,6 +15,9 @@
 #include "ai/route/wire.hpp"
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
+#include "request_eq.hpp"
+
+using lazycode::test::sameRequest;
 
 namespace {
 
@@ -65,24 +68,24 @@ std::vector<schema::Message> conversation() {
 TEST_CASE("keeps the request identity without markers and for protocols that lower them", "[effort-updates]") {
   const auto supported = languageModel([](const route::Request &) { return true; });
   const auto plain = makeRequest(supported, {schema::user("hi")});
-  REQUIRE(effort_updates::applyEffortUpdates(plain) == plain);
+  REQUIRE(sameRequest(effort_updates::applyEffortUpdates(plain), plain));
 
   auto marked = makeRequest(supported, conversation());
   marked.native = schema::NativeOptions{{"effort", "low"}};
-  REQUIRE(effort_updates::applyEffortUpdates(marked) == marked);
+  REQUIRE(sameRequest(effort_updates::applyEffortUpdates(marked), marked));
 }
 
 TEST_CASE("compiles markers away for protocols without per-message effort", "[effort-updates]") {
   const auto unsupported = languageModel();
   const auto withMarkers = makeRequest(unsupported, conversation());
   const auto withoutMarkers = makeRequest(unsupported, {schema::user("Before."), schema::user("After.")});
-  REQUIRE(effort_updates::applyEffortUpdates(withMarkers) == withoutMarkers);
+  REQUIRE(sameRequest(effort_updates::applyEffortUpdates(withMarkers), withoutMarkers));
 }
 
 TEST_CASE("resolves the first marker's previous effort when the last matches", "[effort-updates]") {
   const auto request = makeRequest(languageModel(), conversation());
   const auto resolved = effort_updates::resolveEffortUpdates(request, std::string("low"));
-  REQUIRE(resolved.request == request);
+  REQUIRE(sameRequest(resolved.request, request));
   REQUIRE(resolved.effort == std::optional<std::string>("high"));
 }
 

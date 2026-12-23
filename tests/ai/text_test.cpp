@@ -15,6 +15,9 @@
 #include "ai/schema/tools.hpp"
 #include "ai/text.hpp"
 #include "schema/codec.hpp"
+#include "request_eq.hpp"
+
+using lazycode::test::sameRequest;
 
 namespace {
 
@@ -106,7 +109,7 @@ TEST_CASE("edits requests with a spread or by passing them back to ai.request", 
   REQUIRE(updated.maxTokens == std::optional<double>(20));
   REQUIRE(schema::role(updated.messages[0]) == "user");
   REQUIRE(schema::role(updated.messages[1]) == "assistant");
-  REQUIRE(text::request(updated) == updated);
+  REQUIRE(sameRequest(text::request(updated), updated));
   REQUIRE(text::request(updated).messages[1] == updated.messages[1]);
 
   auto prompted = updated;

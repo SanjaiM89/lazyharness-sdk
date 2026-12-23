@@ -1,5 +1,6 @@
 add_library(lazycode_ai STATIC
   api.cpp
+  async_tools.cpp
   api_internal.cpp
   model.cpp
   protocols/shared.cpp

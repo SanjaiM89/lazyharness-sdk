@@ -14,6 +14,9 @@
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
 #include "ai/schema/tools.hpp"
+#include "request_eq.hpp"
+
+using lazycode::test::sameRequest;
 
 namespace {
 
@@ -225,7 +228,7 @@ TEST_CASE("Alibaba chat does not assume non-Qwen models support cache markers", 
     request.system = {systemPart("You are concise.")};
     request.messages = {schema::user("hi")};
     const auto applied = cache_policy::applyCachePolicy(request);
-    REQUIRE(applied == request);
+    REQUIRE(sameRequest(applied, request));
   }
 }
 
@@ -262,7 +265,7 @@ TEST_CASE("'auto' is a no-op on OpenAI (implicit caching protocol)", "[cache-pol
   request.system = {systemPart("Sys")};
   request.messages = {schema::user("hi")};
   request.cache = std::string("auto");
-  REQUIRE(cache_policy::applyCachePolicy(request) == request);
+  REQUIRE(sameRequest(cache_policy::applyCachePolicy(request), request));
 }
 
 TEST_CASE("'auto' is a no-op on Gemini (out-of-band caching protocol)", "[cache-policy]") {
@@ -270,7 +273,7 @@ TEST_CASE("'auto' is a no-op on Gemini (out-of-band caching protocol)", "[cache-
   request.system = {systemPart("Sys")};
   request.messages = {schema::user("hi")};
   request.cache = std::string("auto");
-  REQUIRE(cache_policy::applyCachePolicy(request) == request);
+  REQUIRE(sameRequest(cache_policy::applyCachePolicy(request), request));
 }
 
 TEST_CASE("'auto' on Bedrock emits cachePoint markers in the right places", "[cache-policy]") {
@@ -291,7 +294,7 @@ TEST_CASE("'none' disables auto placement even when manual hints exist", "[cache
   request.tools = {toolDefinition("t1")};
   request.messages = {schema::user("hi")};
   request.cache = std::string("none");
-  REQUIRE(cache_policy::applyCachePolicy(request) == request);
+  REQUIRE(sameRequest(cache_policy::applyCachePolicy(request), request));
 }
 
 TEST_CASE("granular object form: tools-only marks just tools", "[cache-policy]") {
@@ -392,7 +395,7 @@ TEST_CASE("auto policy stays within the four-breakpoint cap when preserving manu
   REQUIRE(toolMarked(applied.tools));
   REQUIRE(systemMarked(applied.system) == 3);
   REQUIRE(messageMarked(applied.messages).empty());
-  REQUIRE(cache_policy::applyCachePolicy(applied) == applied);
+  REQUIRE(sameRequest(cache_policy::applyCachePolicy(applied), applied));
 }
 
 TEST_CASE("marks the final leaf inside a tool namespace", "[cache-policy]") {
@@ -476,5 +479,5 @@ TEST_CASE("returns the same request reference when policy is a no-op (pure funct
   auto request = makeRequest(explicitModel());
   request.messages = {schema::user("hi")};
   request.cache = std::string("none");
-  REQUIRE(cache_policy::applyCachePolicy(request) == request);
+  REQUIRE(sameRequest(cache_policy::applyCachePolicy(request), request));
 }
