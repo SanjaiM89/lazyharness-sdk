@@ -39,6 +39,7 @@ add_library(lazycode_schema STATIC
   filesystem.cpp
   form.cpp
   go_refusal.cpp
+  generate.cpp
   goal.cpp
   helpers.cpp
   identifier.cpp

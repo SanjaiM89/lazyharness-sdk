@@ -37,11 +37,11 @@ packages/schema/src/file-diff.ts	DONE	src/schema/file_diff.hpp,src/schema/file_d
 packages/schema/src/filesystem-v1.ts	DONE	src/schema/filesystem_v1.hpp	
 packages/schema/src/filesystem.ts	DONE	src/schema/filesystem.hpp,src/schema/filesystem.cpp	
 packages/schema/src/form.ts	DONE	src/schema/form.hpp,src/schema/form.cpp	
-packages/schema/src/generate.ts	TODO		
+packages/schema/src/generate.ts	DONE	src/schema/generate.hpp,src/schema/generate.cpp	
 packages/schema/src/go-refusal.ts	DONE	src/schema/go_refusal.hpp,src/schema/go_refusal.cpp	
 packages/schema/src/goal.ts	DONE	src/schema/goal.hpp,src/schema/goal.cpp	
 packages/schema/src/identifier.ts	DONE	src/schema/identifier.hpp,src/schema/identifier.cpp	
-packages/schema/src/index.ts	TODO		
+packages/schema/src/index.ts	DONE	src/schema/index.hpp	
 packages/schema/src/installation-event.ts	DONE	src/schema/installation_event.hpp,src/schema/installation_event.cpp	
 packages/schema/src/instruction-entry.ts	DONE	src/schema/instruction_entry.hpp,src/schema/instruction_entry.cpp	
 packages/schema/src/instruction.ts	DONE	src/schema/instruction.hpp,src/schema/instruction.cpp	
@@ -117,7 +117,7 @@ packages/schema/src/worktree-event.ts	DONE	src/schema/worktree_event.hpp,src/sch
 packages/schema/src/worktree.ts	DONE	src/schema/worktree.hpp,src/schema/worktree.cpp	
 packages/schema/test/agent.test.ts	DONE	tests/schema/agent_test.cpp	
 packages/schema/test/automation.test.ts	DONE	tests/schema/automation_test.cpp	
-packages/schema/test/compatibility.test.ts	TODO		
+packages/schema/test/compatibility.test.ts	DONE	tests/schema/compatibility_test.cpp	
 packages/schema/test/config.test.ts	DONE	tests/schema/config_test.cpp	
 packages/schema/test/contract-hygiene.test.ts	TODO		
 packages/schema/test/credential-legacy.test.ts	DONE	tests/schema/credential_legacy_test.cpp	

@@ -3,12 +3,14 @@ add_executable(schema_tests
   artifact_test.cpp
   automation_test.cpp
   blob_store_test.cpp
+  compatibility_test.cpp
   config_test.cpp
   credential_legacy_test.cpp
   event_manifest_test.cpp
   event_test.cpp
   filesystem_v1_test.cpp
   form_test.cpp
+  generate_test.cpp
   go_refusal_test.cpp
   identifier_test.cpp
   legacy_event_test.cpp
