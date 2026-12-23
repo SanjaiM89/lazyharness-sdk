@@ -5,6 +5,7 @@ add_executable(ai_tests
   bedrock_cache_test.cpp
   cache_test.cpp
   claude_model_test.cpp
+  cost_test.cpp
   image_sizing_test.cpp
   media_test.cpp
   mistral_tool_id_test.cpp

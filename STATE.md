@@ -2,9 +2,15 @@
 
 Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer).
 
-Progress: schema 139/139 and util 75/75 are complete. ai is 22/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
+Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai cost estimation (`cost.ts` + its test): models.dev v2 pricing with
+  condition-gated overrides, multipliers, per-modality units, cache-read and
+  cache-write (per-lifetime) prices, reasoning pricing, and the request facts
+  (context, service tier, cache TTL, UTC date/day/hour). The `Cost` price
+  records gained their `unit` and `overrides` fields and cache write prices
+  keep provider order.
 - ai provider-error (`provider-error.ts` + its test): failure classification
   (context overflow, payload and media limits, quota, auth, rate limits,
   provider trouble), message extraction from every common error envelope, and

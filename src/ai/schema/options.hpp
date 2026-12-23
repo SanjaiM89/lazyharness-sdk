@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -305,8 +306,9 @@ using CostFactor = Json;
 
 struct CachePrices {
   std::optional<double> read;
-  // A cache write price, or one per cache lifetime.
-  std::optional<std::variant<double, std::map<std::string, double>>> write;
+  // A cache write price, or one per cache lifetime in provider order: the
+  // first listed lifetime is the fallback.
+  std::optional<std::variant<double, std::vector<std::pair<std::string, double>>>> write;
   std::optional<double> storage;
 
   bool operator==(const CachePrices &) const = default;
@@ -315,7 +317,12 @@ struct CachePrices {
 struct InputPrices {
   double price = 0;
   std::optional<CachePrices> cache;
+  // The `explicit` cache prices, nested under `cache` upstream.
   std::optional<CachePrices> explicit_;
+  // "token" when unset.
+  std::optional<std::string> unit;
+  // CostWhen-gated partial price records, merged over the price in order.
+  std::optional<Json> overrides;
 
   bool operator==(const InputPrices &) const = default;
 };
@@ -323,6 +330,8 @@ struct InputPrices {
 struct OutputPrices {
   double price = 0;
   std::optional<double> reasoning;
+  std::optional<std::string> unit;
+  std::optional<Json> overrides;
 
   bool operator==(const OutputPrices &) const = default;
 };
