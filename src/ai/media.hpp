@@ -19,6 +19,8 @@
 namespace lazycode::ai::media {
 
 using Json = lazycode::schema::Json;
+// Re-exported like upstream media.ts.
+using utils::media_type::detectMediaType;
 
 // The serializable wire/persistence form of a media asset.
 struct BytesSource {

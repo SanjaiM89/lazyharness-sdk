@@ -1,0 +1,309 @@
+#include "ai/protocols/shared.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <type_traits>
+
+#include "ai/utils/provider_codes.hpp"
+
+namespace lazycode::ai::protocols::shared {
+
+namespace {
+
+std::string lowercase(std::string value) {
+  std::transform(value.begin(), value.end(), value.begin(),
+                 [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+  return value;
+}
+
+std::string escapeSystemUpdateText(std::string text) {
+  const auto replaceAll = [](std::string &target, const std::string &from, const std::string &to) {
+    size_t position = 0;
+    while ((position = target.find(from, position)) != std::string::npos) {
+      target.replace(position, from.size(), to);
+      position += to.size();
+    }
+  };
+  replaceAll(text, "&", "&amp;");
+  replaceAll(text, "<", "&lt;");
+  replaceAll(text, ">", "&gt;");
+  return text;
+}
+
+std::string contentType(const schema::ContentPart &part) {
+  return std::visit(
+      [](const auto &item) -> std::string {
+        using T = std::decay_t<decltype(item)>;
+        if constexpr (std::is_same_v<T, schema::TextPart>) return "text";
+        else if constexpr (std::is_same_v<T, schema::MediaPart>) return "media";
+        else if constexpr (std::is_same_v<T, schema::ToolCallPart>) return "tool-call";
+        else if constexpr (std::is_same_v<T, schema::ToolResultPart>) return "tool-result";
+        else if constexpr (std::is_same_v<T, schema::ReasoningPart>) return "reasoning";
+        else if constexpr (std::is_same_v<T, schema::CompactionPart>) return "compaction";
+        else return "effort";
+      },
+      part);
+}
+
+std::optional<double> finiteNonNegative(const Json &value) {
+  if (!value.is_number()) return std::nullopt;
+  const double number = value.get<double>();
+  if (!std::isfinite(number) || number < 0) return std::nullopt;
+  return number;
+}
+
+}  // namespace
+
+std::optional<double> totalTokens(std::optional<double> inputTokens, std::optional<double> outputTokens,
+                                  std::optional<double> total) {
+  if (total) return total;
+  if (!inputTokens && !outputTokens) return std::nullopt;
+  return inputTokens.value_or(0) + outputTokens.value_or(0);
+}
+
+std::optional<double> subtractTokens(std::optional<double> total, std::optional<double> subtrahend) {
+  if (!total) return std::nullopt;
+  if (!subtrahend) return total;
+  return std::max(0.0, *total - *subtrahend);
+}
+
+std::optional<double> sumTokens(const std::vector<std::optional<double>> &values) {
+  const bool any = std::any_of(values.begin(), values.end(), [](const auto &value) { return value.has_value(); });
+  if (!any) return std::nullopt;
+  double sum = 0;
+  for (const auto &value : values) sum += value.value_or(0);
+  return sum;
+}
+
+double fitThinkingBudget(double budget, std::optional<double> maxTokens, double minimum) {
+  if (!maxTokens || budget <= *maxTokens / 2) return budget;
+  return std::max(minimum, std::floor(*maxTokens / 2));
+}
+
+std::optional<TokenFlow> tokenFlow(std::optional<double> input, std::optional<double> output) {
+  const auto meter = [](std::optional<double> tokens) -> std::optional<TokenMeter> {
+    if (!tokens || *tokens <= 0) return std::nullopt;
+    return TokenMeter{tokens};
+  };
+  const auto inputMeter = meter(input);
+  const auto outputMeter = meter(output);
+  if (!inputMeter && !outputMeter) return std::nullopt;
+  return TokenFlow{inputMeter, outputMeter};
+}
+
+ModalityUsage modalityUsage(const std::vector<ModalityTokens> &input, const std::vector<ModalityTokens> &output) {
+  const auto count = [](const std::vector<ModalityTokens> &counts, const std::string &modality) {
+    double sum = 0;
+    for (const auto &item : counts) {
+      if (lowercase(item.modality) == modality) sum += item.tokens.value_or(0);
+    }
+    return sum;
+  };
+  const auto flow = [&](const std::string &modality) {
+    return tokenFlow(count(input, modality), count(output, modality));
+  };
+  return ModalityUsage{flow("image"), flow("audio"), flow("video")};
+}
+
+std::string joinText(const std::vector<std::string> &texts) {
+  std::string out;
+  for (size_t index = 0; index < texts.size(); ++index) {
+    if (index > 0) out += '\n';
+    out += texts[index];
+  }
+  return out;
+}
+
+std::string wrapSystemUpdate(const std::vector<std::string> &texts) {
+  return "<system-update>\n" + escapeSystemUpdateText(joinText(texts)) + "\n</system-update>";
+}
+
+std::optional<std::string> mediaUrl(const media::Asset &asset) {
+  if (const auto *urlSource = std::get_if<media::UrlSource>(&asset.source)) return urlSource->url;
+  return std::nullopt;
+}
+
+lazycode::Result<MediaReference, schema::AIError> mediaReference(const media::Asset &asset,
+                                                                 const std::optional<schema::ProviderID> &provider,
+                                                                 const std::string &label) {
+  using Outcome = lazycode::Result<MediaReference, schema::AIError>;
+  if (const auto inlineValue = asset.inline_()) return Outcome::ok(MediaReference{"dataUrl", inlineValue->dataUrl});
+  if (const auto remote = mediaUrl(asset)) return Outcome::ok(MediaReference{"url", *remote});
+  if (const auto *refSource = std::get_if<media::RefSource>(&asset.source)) {
+    if (provider && refSource->provider == *provider) return Outcome::ok(MediaReference{"ref", refSource->id});
+  }
+  std::string accepted;
+  if (provider) accepted = ", and " + *provider + " references";
+  std::string got;
+  if (const auto *refSource = std::get_if<media::RefSource>(&asset.source)) {
+    got = "; got " + refSource->provider + ":" + refSource->id;
+  }
+  return Outcome::err(invalidRequest(label + " accepts inline bytes, data URLs, http(s) URLs" + accepted + got));
+}
+
+schema::AIError inlineRequired(const std::string &route, const media::Asset &asset) {
+  return invalidRequest(route + " requires inline media (bytes or base64); " + std::string(media::tag(asset.source)) +
+                        " sources must be materialized first");
+}
+
+lazycode::Result<media::Inline, schema::AIError> requireInlineMedia(const std::string &route,
+                                                                    const media::Asset &asset) {
+  using Outcome = lazycode::Result<media::Inline, schema::AIError>;
+  const auto inlineValue = asset.inline_();
+  if (inlineValue) return Outcome::ok(*inlineValue);
+  return Outcome::err(inlineRequired(route, asset));
+}
+
+schema::MediaPart toolFileMedia(const lazycode::schema::tool::FileContent &item) {
+  return schema::MediaPart{media::fromToolFile(item.uri, item.mime), item.name, std::nullopt, std::nullopt};
+}
+
+std::string toolResultText(const schema::ToolResultPart &part) {
+  return std::visit(
+      [](const auto &item) -> std::string {
+        using T = std::decay_t<decltype(item)>;
+        if constexpr (std::is_same_v<T, schema::ToolResultContent>) {
+          Json out = Json::array();
+          for (const auto &entry : item.value) out.push_back(lazycode::schema::encode<lazycode::schema::tool::Content>(entry));
+          return out.dump();
+        } else if constexpr (std::is_same_v<T, schema::ToolResultText> ||
+                             std::is_same_v<T, schema::ToolResultError>) {
+          if (item.value.is_string()) return item.value.template get<std::string>();
+          return item.value.dump();
+        } else {
+          return item.value.dump();
+        }
+      },
+      part.result);
+}
+
+std::string errorText(const std::exception_ptr &error) {
+  if (!error) return "undefined";
+  try {
+    std::rethrow_exception(error);
+  } catch (const std::exception &exception) {
+    return exception.what();
+  } catch (...) {
+    return "Unknown stream error";
+  }
+}
+
+std::string errorText(const Json &error) {
+  if (error.is_string()) return error.get<std::string>();
+  if (error.is_number() || error.is_boolean()) return error.dump();
+  if (error.is_null()) return "null";
+  if (error.is_object() && error.contains("message") && error["message"].is_string()) {
+    return error["message"].get<std::string>();
+  }
+  return "Unknown stream error";
+}
+
+schema::AIError invalidRequest(const std::string &message) {
+  schema::InvalidRequest reason;
+  reason.message = message;
+  return schema::AIError{reason, std::nullopt};
+}
+
+schema::AIError unsupportedOperation(const std::string &operation, const std::string &message,
+                                     std::optional<schema::ProviderID> provider,
+                                     std::optional<std::string> route) {
+  schema::Unsupported reason;
+  reason.message = message;
+  reason.operation = operation;
+  reason.provider = std::move(provider);
+  reason.route = std::move(route);
+  return schema::AIError{reason, std::nullopt};
+}
+
+schema::AIError eventError(const std::string &route, const std::string &message,
+                           std::optional<std::string> body) {
+  schema::InvalidOutput reason;
+  reason.message = message;
+  reason.route = route;
+  reason.body = body;
+  reason.code = lazycode::ai::utils::provider_codes::reportedCode(body, std::nullopt);
+  return schema::AIError{reason, std::nullopt};
+}
+
+lazycode::Result<Json, schema::AIError> parseJson(const std::string &route, const std::string &input,
+                                                  const std::string &message) {
+  try {
+    return lazycode::Result<Json, schema::AIError>::ok(lazycode::ai::utils::json::decodeJson(input));
+  } catch (...) {
+    return lazycode::Result<Json, schema::AIError>::err(eventError(route, message, input));
+  }
+}
+
+lazycode::Result<Json, schema::AIError> parseToolInput(const std::string &route, const std::string &name,
+                                                       const std::string &raw) {
+  return parseJson(route, raw.empty() ? "{}" : raw, "Invalid JSON input for " + route + " tool call " + name);
+}
+
+bool supportsContent(const schema::ContentPart &part, const std::vector<std::string> &types) {
+  const std::string type = contentType(part);
+  return std::find(types.begin(), types.end(), type) != types.end();
+}
+
+std::string formatContentTypes(const std::vector<std::string> &types) {
+  if (types.size() <= 1) return types.empty() ? "" : types[0];
+  if (types.size() == 2) return types[0] + " and " + types[1];
+  std::string out;
+  for (size_t index = 0; index + 1 < types.size(); ++index) {
+    if (index > 0) out += ", ";
+    out += types[index];
+  }
+  return out + ", and " + types.back();
+}
+
+schema::AIError unsupportedContent(const std::string &route, const std::string &role,
+                                   const std::vector<std::string> &types) {
+  return invalidRequest(route + " " + role + " messages only support " + formatContentTypes(types) +
+                        " content for now");
+}
+
+schema::Usage::Cost charged(double usd) { return schema::Usage::Cost{usd, schema::Usage::Cost::Source::provider}; }
+
+std::optional<schema::Usage::Cost> reportedBilling(const Json &usage, const std::vector<Json> &frames) {
+  if (usage.is_object() && usage.contains("cost")) {
+    if (const auto cost = finiteNonNegative(usage["cost"])) return charged(*cost);
+  }
+  for (const auto &frame : frames) {
+    if (!frame.is_object() || !frame.contains("copilot_usage") || !frame["copilot_usage"].is_object()) continue;
+    const Json &copilot = frame["copilot_usage"];
+    if (!copilot.contains("total_nano_aiu")) continue;
+    if (const auto nanoAiu = finiteNonNegative(copilot["total_nano_aiu"])) {
+      return charged(*nanoAiu / 100'000'000'000.0);
+    }
+  }
+  return std::nullopt;
+}
+
+std::optional<schema::Usage> xaiUsage(const Json &usage) {
+  if (!usage.is_object() || !usage.contains("cost_in_usd_ticks")) return std::nullopt;
+  const auto ticks = finiteNonNegative(usage["cost_in_usd_ticks"]);
+  if (!ticks) return std::nullopt;
+  schema::Usage out;
+  out.cost = charged(*ticks / 10'000'000'000.0);
+  return out;
+}
+
+std::optional<std::string> contentFilterCategory(const std::vector<Json> &sources) {
+  for (const auto &source : sources) {
+    if (!source.is_object()) continue;
+    for (const auto &[name, value] : source.items()) {
+      if (value.is_object() && value.contains("filtered")) {
+        if (value["filtered"].is_boolean() && value["filtered"].get<bool>()) return name;
+        continue;
+      }
+      if (value.is_boolean()) {
+        if (value.get<bool>()) return name;
+        continue;
+      }
+      if (!value.is_null()) return name;
+    }
+  }
+  return std::nullopt;
+}
+
+}  // namespace lazycode::ai::protocols::shared
