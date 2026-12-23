@@ -50,4 +50,19 @@ struct HttpFailureInput {
 // The classified failure of a response, with its HTTP diagnostics.
 schema::AIError httpFailure(const HttpFailureInput &input);
 
+// The response body stream; its failures are already AI errors.
+ByteStream responseStream(const HttpResponse &response);
+
+// The response body as one byte string.
+asio::awaitable<lazycode::Result<std::string, schema::AIError>> responseBytes(HttpResponse &response);
+
+// The failure a failed response reports, classified from its status, headers and body.
+asio::awaitable<schema::AIError> failedResponse(HttpResponse &response);
+
+// The response when its status is not a failure, else the classified failure.
+asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>> statusError(HttpResponse response);
+
+// A provider response that ended without completing.
+schema::AIError incompleteStreamError(const std::string &message = "The provider response ended unexpectedly.");
+
 }  // namespace lazycode::ai::route::executor

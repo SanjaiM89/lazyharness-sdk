@@ -142,6 +142,42 @@ TEST_CASE("composes middleware outside in", "[executor]") {
   REQUIRE(!rex::composeMiddleware(std::nullopt, std::nullopt).has_value());
 }
 
+TEST_CASE("classifies a failed response from its body", "[executor]") {
+  rex::HttpResponse response;
+  response.request.url = "https://provider.test/v1/chat";
+  response.status = 400;
+  response.stream = lazycode::util::fromArray<std::string, ais::AIError>(
+      {std::string(R"({"error":{"code":"context_length_exceeded","message":"too long"}})")});
+  const auto error = runAwaitable(rex::failedResponse(response));
+  REQUIRE(ais::tag(error.reason) == "ContextOverflow");
+  REQUIRE(ais::message(error.reason) == "too long");
+  REQUIRE(ais::fields(error.reason).body.has_value());
+  REQUIRE(ais::http(error.reason).has_value());
+  REQUIRE(ais::http(error.reason)->status == 400);
+}
+
+TEST_CASE("passes a successful response through and fails a bad one", "[executor]") {
+  rex::HttpResponse good;
+  good.status = 200;
+  const auto passed = runAwaitable(rex::statusError(good));
+  REQUIRE(passed);
+  REQUIRE(passed.value().status == 200);
+
+  rex::HttpResponse bad;
+  bad.request.url = "https://provider.test/v1/chat";
+  bad.status = 500;
+  bad.stream = lazycode::util::fromArray<std::string, ais::AIError>({std::string("upstream exploded")});
+  const auto failed = runAwaitable(rex::statusError(bad));
+  REQUIRE(!failed);
+  REQUIRE(ais::tag(failed.error().reason) == "Provider");
+}
+
+TEST_CASE("names an incomplete provider stream", "[executor]") {
+  const auto error = rex::incompleteStreamError();
+  REQUIRE(ais::tag(error.reason) == "Provider");
+  REQUIRE(std::get<ais::Provider>(error.reason).problem == ais::ProviderProblem::incomplete_stream);
+}
+
 TEST_CASE("reads a response body as text", "[executor]") {
   rex::HttpResponse response;
   response.stream = lazycode::util::fromArray<std::string, ais::AIError>({"he", "llo"});

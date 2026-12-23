@@ -191,4 +191,35 @@ schema::AIError httpFailure(const HttpFailureInput &input) {
   return schema::AIError{provider_error::classifyProviderFailure(failure), std::nullopt};
 }
 
+ByteStream responseStream(const HttpResponse &response) { return response.stream; }
+
+asio::awaitable<lazycode::Result<std::string, schema::AIError>> responseBytes(HttpResponse &response) {
+  co_return co_await response.text();
+}
+
+asio::awaitable<schema::AIError> failedResponse(HttpResponse &response) {
+  auto body = co_await response.text();
+  const auto text = body ? std::optional<std::string>(body.value()) : std::nullopt;
+  HttpFailureInput input;
+  input.message = providerMessage(response.request, response.status, text);
+  input.url = response.request.url;
+  input.status = response.status;
+  input.responseHeaders = response.headers;
+  input.responseBody = text;
+  if (!body) input.cause = schema::Defect{"AIError", body.error().message(), std::nullopt};
+  co_return httpFailure(input);
+}
+
+asio::awaitable<lazycode::Result<HttpResponse, schema::AIError>> statusError(HttpResponse response) {
+  if (response.status < 400) co_return lazycode::Result<HttpResponse, schema::AIError>::ok(std::move(response));
+  co_return lazycode::Result<HttpResponse, schema::AIError>::err(co_await failedResponse(response));
+}
+
+schema::AIError incompleteStreamError(const std::string &message) {
+  schema::Provider reason;
+  reason.message = message;
+  reason.problem = schema::ProviderProblem::incomplete_stream;
+  return schema::AIError{schema::AIErrorReason{reason}, std::nullopt};
+}
+
 }  // namespace lazycode::ai::route::executor
