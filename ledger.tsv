@@ -309,7 +309,7 @@ packages/ai/src/protocols/utils/gemini-embed-content.ts	TODO
 packages/ai/src/protocols/utils/gemini-generate-content.ts	TODO		
 packages/ai/src/protocols/utils/gemini-json-schema.ts	TODO		
 packages/ai/src/protocols/utils/google-adc.ts	TODO		
-packages/ai/src/protocols/utils/image-sizing.ts	TODO		
+packages/ai/src/protocols/utils/image-sizing.ts	TODO		fit, nearest and tier ported in src/ai/protocols/utils/image_sizing.*; exact pending the media protocol
 packages/ai/src/protocols/utils/interactions-job.ts	TODO		
 packages/ai/src/protocols/utils/lifecycle.ts	TODO		
 packages/ai/src/protocols/utils/media-input.ts	TODO		
@@ -548,7 +548,7 @@ packages/ai/test/google-interactions-video.test.ts	TODO
 packages/ai/test/http-hooks.test.ts	TODO		
 packages/ai/test/http-timeout.test.ts	TODO		
 packages/ai/test/image-job.test.ts	TODO		
-packages/ai/test/image-sizing.test.ts	TODO		
+packages/ai/test/image-sizing.test.ts	DONE	tests/ai/image_sizing_test.cpp	
 packages/ai/test/image.test.ts	TODO		
 packages/ai/test/job-outcomes.test.ts	TODO		
 packages/ai/test/keyless-auth.test.ts	TODO		
