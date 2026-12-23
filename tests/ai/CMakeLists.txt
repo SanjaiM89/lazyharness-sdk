@@ -21,6 +21,7 @@ add_executable(ai_tests
   provider_error_body_test.cpp
   response_test.cpp
   provider_error_test.cpp
+  provider_test.cpp
   route_protocol_test.cpp
   shared_test.cpp
   tool_history_test.cpp

@@ -156,6 +156,14 @@ struct EmbeddingApi {
   std::optional<ByModel<std::size_t>> maxValues;
 };
 
+// Any API, as providers list them.
+using AnyApi = std::variant<LanguageApi, MediaApi, DecisionApi, EmbeddingApi>;
+
+// The kind of any API.
+Kind kindOf(const AnyApi &value);
+// The name of any API.
+const std::string &nameOf(const AnyApi &value);
+
 // A per-API default for a model with this ID.
 template <class A>
 std::optional<A> byModel(const ByModel<A> &value, const std::string &modelID) {

@@ -23,6 +23,7 @@ add_library(lazycode_ai STATIC
   headers.cpp
   auth_source.cpp
   generation.cpp
+  provider.cpp
   cost.cpp
   schema/errors.cpp
   schema/events.cpp

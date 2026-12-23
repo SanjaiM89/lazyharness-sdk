@@ -5,6 +5,13 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- the provider factory (`provider.hpp/.cpp`) with `provider_package.hpp`:
+  declarations by kind, duplicate-API and unsupported-kind errors, credential
+  selection (authToken, explicit key, `apiKey: false`, environment), base-URL
+  precedence and required hosts, per-model binding of the API view, options,
+  capabilities, limits, cost and modalities, plus bundled model listing.
+  Tested in `provider_test.cpp`. Catalog per-model facts wait for their schema
+  codecs.
 - the language API wire (`route/wire.hpp/.cpp`) and API view layer
   (`api_internal.hpp/.cpp`): a built-in API holds its protocol and transport
   behind a shared record, `view` resolves a base URL for a model, and

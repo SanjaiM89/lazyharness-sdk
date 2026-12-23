@@ -42,6 +42,14 @@ std::optional<Kind> kindFromString(std::string_view value) {
   return std::nullopt;
 }
 
+Kind kindOf(const AnyApi &value) {
+  return std::visit([](const auto &item) { return item.kind; }, value);
+}
+
+const std::string &nameOf(const AnyApi &value) {
+  return std::visit([](const auto &item) -> const std::string & { return item.name; }, value);
+}
+
 std::optional<StringRecord> mergeRecord(const std::optional<StringRecord> &base,
                                         const std::optional<StringRecord> &next) {
   if (!next) return base;
