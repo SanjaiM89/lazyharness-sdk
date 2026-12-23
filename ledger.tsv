@@ -560,7 +560,7 @@ packages/ai/test/media-outcomes.test.ts	TODO
 packages/ai/test/media.test.ts	TODO		
 packages/ai/test/meta-video.test.ts	TODO		
 packages/ai/test/minimax-video.test.ts	TODO		
-packages/ai/test/openai-freeform.test.ts	TODO		
+packages/ai/test/openai-freeform.test.ts	DONE	tests/ai/openai_freeform_test.cpp	all 16 cases
 packages/ai/test/openrouter-video.test.ts	TODO		
 packages/ai/test/package-paths.test.ts	TODO		
 packages/ai/test/partial-json.test.ts	DONE	tests/ai/partial_json_test.cpp	
