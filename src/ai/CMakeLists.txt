@@ -12,6 +12,7 @@ add_library(lazycode_ai STATIC
   protocols/utils/image_sizing.cpp
   protocols/utils/lifecycle.cpp
   protocols/utils/mistral_tool_id.cpp
+  protocols/utils/open_responses_options.cpp
   protocols/utils/partial_json.cpp
   protocols/utils/tool_schema.cpp
   route/endpoint.cpp

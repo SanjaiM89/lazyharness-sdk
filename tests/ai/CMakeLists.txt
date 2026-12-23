@@ -23,6 +23,7 @@ add_executable(ai_tests
   loop_steps_test.cpp
   media_test.cpp
   mistral_tool_id_test.cpp
+  open_responses_options_test.cpp
   model_test.cpp
   partial_json_test.cpp
   provider_error_body_test.cpp

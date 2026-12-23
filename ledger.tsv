@@ -314,7 +314,7 @@ packages/ai/src/protocols/utils/interactions-job.ts	TODO
 packages/ai/src/protocols/utils/lifecycle.ts	TODO		ported in src/ai/protocols/utils/lifecycle.*; upstream coverage is the provider lifecycle tests
 packages/ai/src/protocols/utils/media-input.ts	TODO		
 packages/ai/src/protocols/utils/mistral-tool-id.ts	DONE	src/ai/protocols/utils/mistral_tool_id.hpp,src/ai/protocols/utils/mistral_tool_id.cpp	
-packages/ai/src/protocols/utils/open-responses-options.ts	TODO		
+packages/ai/src/protocols/utils/open-responses-options.ts	TODO		ported in src/ai/protocols/utils/open_responses_options.*; upstream coverage is the Open Responses provider tests
 packages/ai/src/protocols/utils/partial-json-options.ts	DONE	src/ai/protocols/utils/partial_json_options.hpp	
 packages/ai/src/protocols/utils/partial-json.ts	DONE	src/ai/protocols/utils/partial_json.hpp,src/ai/protocols/utils/partial_json.cpp	
 packages/ai/src/protocols/utils/responses-checkpoint.ts	TODO		
