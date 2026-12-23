@@ -5,6 +5,11 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai API merging (`api.hpp/.cpp`): host/language/media settings, the `with`
+  merge for every API kind (records, request options, capabilities,
+  compatibility, by-model defaults) with its test, plus the transport contract
+  (`transport/index.hpp`, `websocket-channel.hpp`) and a concrete route
+  `Request` over the model record.
 - ai model foundation (`api.hpp`, `model.hpp/.cpp`): API kinds, host facts,
   compaction capability, by-model defaults, base URL and max-value resolution,
   and the plain `Model` record with per-kind fields and `isModel`, tested in

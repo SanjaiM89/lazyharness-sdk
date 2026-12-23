@@ -1,4 +1,5 @@
 add_executable(ai_tests
+  api_test.cpp
   auth_test.cpp
   endpoint_test.cpp
   errors_test.cpp

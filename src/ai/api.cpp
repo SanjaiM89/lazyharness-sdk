@@ -1,6 +1,7 @@
 #include "ai/api.hpp"
 
 #include <array>
+#include <utility>
 
 namespace lazycode::ai::api {
 namespace {
@@ -20,6 +21,11 @@ constexpr std::array<KindName, 7> KINDS{{
     {Kind::embedding, "embedding"},
 }};
 
+template <class T>
+void overlay(std::optional<T> &base, const std::optional<T> &next) {
+  if (next) base = next;
+}
+
 }  // namespace
 
 std::string_view toString(Kind kind) {
@@ -34,6 +40,85 @@ std::optional<Kind> kindFromString(std::string_view value) {
     if (entry.name == value) return entry.kind;
   }
   return std::nullopt;
+}
+
+std::optional<StringRecord> mergeRecord(const std::optional<StringRecord> &base,
+                                        const std::optional<StringRecord> &next) {
+  if (!next) return base;
+  if (!base) return next;
+  StringRecord out = *base;
+  for (const auto &[key, value] : *next) out[key] = value;
+  return out;
+}
+
+std::optional<schema::LanguageModelCompatibility> mergeCompatibility(
+    const std::optional<schema::LanguageModelCompatibility> &base,
+    const std::optional<schema::LanguageModelCompatibility> &next) {
+  if (!base) return next;
+  if (!next) return base;
+  schema::LanguageModelCompatibility out = *base;
+  overlay(out.sanitizer, next->sanitizer);
+  overlay(out.reasoningField, next->reasoningField);
+  overlay(out.requireReasoning, next->requireReasoning);
+  overlay(out.maxTokensField, next->maxTokensField);
+  overlay(out.requireFinishReason, next->requireFinishReason);
+  overlay(out.requireAssistantAfterTool, next->requireAssistantAfterTool);
+  overlay(out.requireAssistantContent, next->requireAssistantContent);
+  overlay(out.zaiToolStream, next->zaiToolStream);
+  overlay(out.requireSignature, next->requireSignature);
+  return out;
+}
+
+LanguageApi withLanguage(LanguageApi self, const LanguageSettings &patch) {
+  overlay(self.host.baseURL, patch.baseURL);
+  overlay(self.host.metadataKey, patch.metadataKey);
+  self.query = mergeRecord(self.query, patch.query);
+  overlay(self.auth, patch.auth);
+  self.options = schema::mergeRequestOptions({self.options, patch.options});
+  self.capabilities = schema::mergeCapabilities({self.capabilities, patch.capabilities});
+  self.compatibility = mergeCompatibility(self.compatibility, patch.compatibility);
+  return self;
+}
+
+MediaApi withMedia(MediaApi self, const MediaSettings &patch) {
+  overlay(self.host.baseURL, patch.baseURL);
+  overlay(self.host.metadataKey, patch.metadataKey);
+  self.query = mergeRecord(self.query, patch.query);
+  overlay(self.auth, patch.auth);
+  self.headers = mergeRecord(self.headers, patch.headers);
+  return self;
+}
+
+DecisionApi withDecision(DecisionApi self, const DecisionSettings &patch) {
+  overlay(self.host.baseURL, patch.baseURL);
+  overlay(self.host.metadataKey, patch.metadataKey);
+  self.query = mergeRecord(self.query, patch.query);
+  overlay(self.auth, patch.auth);
+  self.headers = mergeRecord(self.headers, patch.headers);
+  if (patch.compatibility) {
+    if (!self.compatibility) {
+      self.compatibility = patch.compatibility;
+    } else {
+      overlay(self.compatibility->mediaInput, patch.compatibility->mediaInput);
+    }
+  }
+  return self;
+}
+
+EmbeddingApi withEmbedding(EmbeddingApi self, const EmbeddingSettings &patch) {
+  overlay(self.host.baseURL, patch.baseURL);
+  overlay(self.host.metadataKey, patch.metadataKey);
+  self.query = mergeRecord(self.query, patch.query);
+  overlay(self.auth, patch.auth);
+  self.headers = mergeRecord(self.headers, patch.headers);
+  if (patch.maxValues) {
+    ByModel<std::size_t> next;
+    next.fixed = patch.maxValues;
+    const auto keepNext = [](const std::optional<std::size_t> &base,
+                             const std::optional<std::size_t> &later) { return later ? later : base; };
+    self.maxValues = self.maxValues ? mergeByModel(*self.maxValues, next, keepNext) : next;
+  }
+  return self;
 }
 
 }  // namespace lazycode::ai::api
