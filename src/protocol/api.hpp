@@ -21,6 +21,9 @@ std::string_view toString(Method method);
 // The lowercase key of a verb in an OpenAPI path item ("get", "delete", ...).
 std::string_view openApiName(Method method);
 
+// A source path with `:name` segments as the OpenAPI `{name}` template.
+std::string openApiPath(const std::string &path);
+
 // One query parameter of a route.
 struct QueryParameter {
   std::string name;
@@ -34,6 +37,14 @@ struct QueryParameter {
   bool operator==(const QueryParameter &) const = default;
 };
 
+// One `:name` segment of a route's path.
+struct PathParameter {
+  std::string name;
+  std::string schema;
+
+  bool operator==(const PathParameter &) const = default;
+};
+
 // One endpoint of the API: where it lives and how it is documented. The typed
 // request and response codecs belong to the schema package; this records
 // their identifiers for the OpenAPI document and the server's route table.
@@ -44,11 +55,15 @@ struct Route {
   std::string summary;
   std::string description;
   std::vector<std::string> tags;
+  std::vector<PathParameter> params;
   std::vector<QueryParameter> query;
   // Schema identifiers of the request body, the success payload and every
   // error the route declares.
   std::optional<std::string> requestBody;
   std::optional<std::string> success;
+  // The content type of the success payload; JSON unless a route serves
+  // binary data.
+  std::string successContentType = "application/json";
   std::vector<std::string> errors;
 };
 

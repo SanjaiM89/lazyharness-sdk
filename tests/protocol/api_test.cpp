@@ -6,6 +6,7 @@
 #include "protocol/api.hpp"
 #include "protocol/groups/flag.hpp"
 #include "protocol/groups/location.hpp"
+#include "protocol/groups/media.hpp"
 #include "protocol/groups/usage.hpp"
 
 using namespace lazycode::protocol;
@@ -31,6 +32,28 @@ TEST_CASE("the API document lists every registered operation", "[protocol-api]")
   REQUIRE(paths.at("/api/location").at("get").at("responses").contains("200"));
   REQUIRE(paths.at("/api/location/reload").at("post").at("responses").contains("204"));
   REQUIRE(paths.at("/api/location/reload").at("post").at("responses").contains("503"));
+}
+
+TEST_CASE("path parameters are templated in the document", "[protocol-api]") {
+  REQUIRE(openApiPath("/api/rpc/:rpcID/:method") == "/api/rpc/{rpcID}/{method}");
+  REQUIRE(openApiPath("/api/location") == "/api/location");
+
+  Api api;
+  Group experimental{"server.experimental", "experimental", "", {}};
+  experimental.routes.push_back(mediaGetEndpoint());
+  api.add(std::move(experimental));
+  const lazycode::schema::Json document = api.toOpenApi();
+  const auto &paths = document.at("paths");
+  REQUIRE(paths.contains("/api/experimental/media/{hash}"));
+  const auto &operation = paths.at("/api/experimental/media/{hash}").at("get");
+  REQUIRE(operation.at("parameters").at(0).at("in") == "path");
+  REQUIRE(operation.at("parameters").at(0).at("required") == true);
+  REQUIRE(operation.at("responses").at("200").at("content").contains("application/octet-stream"));
+  REQUIRE(operation.at("responses").contains("404"));
+
+  REQUIRE(isMediaHash(std::string(64, 'a')));
+  REQUIRE(!isMediaHash(std::string(63, 'a')));
+  REQUIRE(!isMediaHash(std::string(64, 'A')));
 }
 
 TEST_CASE("location queries parse the deep-object form", "[protocol-api]") {

@@ -20,45 +20,42 @@ QueryParameter locationQueryParameter() {
 }
 
 Route scratchEndpoint() {
-  return Route{Method::post,
-               "/api/experimental/location/scratch",
-               "experimental.location.scratch",
-               "Create a scratch location",
-               "Experimental: may change without compatibility guarantees. Create a persistent working "
-               "directory for a session without a project.",
-               {"experimental"},
-               {},
-               std::nullopt,
-               "Location.PublicRef",
-               {"ForbiddenError", "LocationNotFoundError", "ServiceUnavailableError"}};
+  return Route{
+      .method = Method::post,
+      .path = "/api/experimental/location/scratch",
+      .operationId = "experimental.location.scratch",
+      .summary = "Create a scratch location",
+      .description = "Experimental: may change without compatibility guarantees. Create a persistent working "
+                     "directory for a session without a project.",
+      .tags = {"experimental"},
+      .success = "Location.PublicRef",
+      .errors = {"ForbiddenError", "LocationNotFoundError", "ServiceUnavailableError"},
+  };
 }
 
 Group makeLocationGroup() {
   Group group{"server.location", "location", "", {}};
   group.routes.push_back(Route{
-      Method::get,
-      "/api/location",
-      "location.get",
-      "Get location",
-      "Resolve the requested location or the server default location.",
-      {"location"},
-      {locationQueryParameter()},
-      std::nullopt,
-      "Location.PublicInfo",
-      {}});
+      .method = Method::get,
+      .path = "/api/location",
+      .operationId = "location.get",
+      .summary = "Get location",
+      .description = "Resolve the requested location or the server default location.",
+      .tags = {"location"},
+      .query = {locationQueryParameter()},
+      .success = "Location.PublicInfo",
+  });
   group.routes.push_back(Route{
-      Method::post,
-      "/api/location/reload",
-      "location.reload",
-      "Reload configuration",
-      "Shut down and rebuild every loaded location. Pending permissions and forms are cancelled; running "
-      "sessions continue with fresh services at the next step boundary. Emits location.shutdown for client "
-      "recovery and responds once all replacement builds settle.",
-      {"location"},
-      {},
-      std::nullopt,
-      std::nullopt,
-      {"ServiceUnavailableError"}});
+      .method = Method::post,
+      .path = "/api/location/reload",
+      .operationId = "location.reload",
+      .summary = "Reload configuration",
+      .description = "Shut down and rebuild every loaded location. Pending permissions and forms are cancelled; "
+                     "running sessions continue with fresh services at the next step boundary. Emits "
+                     "location.shutdown for client recovery and responds once all replacement builds settle.",
+      .tags = {"location"},
+      .errors = {"ServiceUnavailableError"},
+  });
   return group;
 }
 

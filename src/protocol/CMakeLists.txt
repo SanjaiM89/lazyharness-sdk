@@ -1,8 +1,13 @@
 add_library(lazycode_protocol STATIC
   api.cpp
   errors.cpp
+  groups/command.cpp
   groups/flag.cpp
+  groups/form.cpp
   groups/location.cpp
+  groups/media.cpp
+  groups/migration.cpp
+  groups/rpc.cpp
   groups/usage.cpp
 )
 

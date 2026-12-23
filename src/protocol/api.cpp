@@ -47,6 +47,22 @@ std::string_view openApiName(Method method) {
   return "get";
 }
 
+std::string openApiPath(const std::string &path) {
+  std::string out;
+  out.reserve(path.size() + 8);
+  for (size_t index = 0; index < path.size(); index++) {
+    if (path[index] != ':') {
+      out.push_back(path[index]);
+      continue;
+    }
+    size_t end = index + 1;
+    while (end < path.size() && path[end] != '/') end++;
+    out += "{" + path.substr(index + 1, end - index - 1) + "}";
+    index = end - 1;
+  }
+  return out;
+}
+
 void Api::add(Group group) { groups_.push_back(std::move(group)); }
 
 std::vector<Route> Api::routes() const {
@@ -67,6 +83,12 @@ Json Api::toOpenApi() const {
       if (!route.description.empty()) operation["description"] = route.description;
       operation["tags"] = route.tags;
       Json parameters = Json::array();
+      for (const PathParameter &param : route.params) {
+        parameters.push_back(Json{{"name", param.name},
+                                  {"in", "path"},
+                                  {"required", true},
+                                  {"schema", Json{{"$ref", responseSchema(param.schema)}}}});
+      }
       for (const QueryParameter &query : route.query) {
         Json parameter = Json{{"name", query.name}, {"in", "query"}, {"schema", Json{{"$ref", responseSchema(query.schema)}}}};
         if (query.style) parameter["style"] = *query.style;
@@ -82,8 +104,8 @@ Json Api::toOpenApi() const {
       }
       Json responses = Json::object();
       if (route.success) {
-        Json content =
-            Json{{"application/json", Json{{"schema", Json{{"$ref", responseSchema(*route.success)}}}}}};
+        Json content = Json{
+            {route.successContentType, Json{{"schema", Json{{"$ref", responseSchema(*route.success)}}}}}};
         responses["200"] = Json{{"description", "Success"}, {"content", std::move(content)}};
       } else {
         responses["204"] = Json{{"description", "No content"}};
@@ -96,7 +118,7 @@ Json Api::toOpenApi() const {
         responses[key] = errorResponse(error);
       }
       operation["responses"] = std::move(responses);
-      paths[route.path][std::string(openApiName(route.method))] = std::move(operation);
+      paths[openApiPath(route.path)][std::string(openApiName(route.method))] = std::move(operation);
     }
   }
   return Json{
