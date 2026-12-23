@@ -1778,7 +1778,7 @@ packages/core/test/workspace.test.ts	TODO
 packages/core/test/worktree.test.ts	TODO		
 packages/protocol/src/api.ts	TODO		
 packages/protocol/src/client.ts	TODO		
-packages/protocol/src/errors.ts	TODO		
+packages/protocol/src/errors.ts	DONE	src/protocol/errors.hpp,src/protocol/errors.cpp	
 packages/protocol/src/groups/agent.ts	TODO		
 packages/protocol/src/groups/artifact.ts	TODO		
 packages/protocol/src/groups/automation.ts	TODO		

@@ -50,4 +50,5 @@ target_compile_definitions(util_tests PRIVATE
 
 add_test(NAME util_tests COMMAND util_tests)
 add_subdirectory(ai)
+add_subdirectory(protocol)
 add_subdirectory(schema)

@@ -1,0 +1,6 @@
+add_executable(protocol_tests
+  errors_test.cpp
+)
+target_link_libraries(protocol_tests PRIVATE Catch2::Catch2WithMain lazycode_protocol)
+
+add_test(NAME protocol_tests COMMAND protocol_tests)

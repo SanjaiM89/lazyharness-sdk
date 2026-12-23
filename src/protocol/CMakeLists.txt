@@ -1,0 +1,6 @@
+add_library(lazycode_protocol STATIC
+  errors.cpp
+)
+
+target_include_directories(lazycode_protocol PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_link_libraries(lazycode_protocol PUBLIC lazycode_schema)
