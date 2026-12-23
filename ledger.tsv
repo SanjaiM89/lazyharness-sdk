@@ -168,7 +168,7 @@ packages/util/src/global.ts	DONE	src/util/global.hpp,src/util/global.cpp
 packages/util/src/go-models.test.ts	DONE	tests/util/go_models_test.cpp	
 packages/util/src/go-models.ts	DONE	src/util/go_models.hpp,src/util/go_models.cpp	
 packages/util/src/hash.ts	DONE	src/util/hash.hpp,src/util/hash.cpp	
-packages/util/src/heap-snapshot.ts	TODO		
+packages/util/src/heap-snapshot.ts	DONE	src/util/heap_snapshot.hpp,src/util/heap_snapshot.cpp	
 packages/util/src/media.ts	DONE	src/util/media.hpp,src/util/media.cpp	
 packages/util/src/no-timeout-fetch.test.ts	TODO		
 packages/util/src/no-timeout-fetch.ts	TODO		
@@ -184,13 +184,13 @@ packages/util/src/open.ts	DONE	src/util/open.hpp,src/util/open.cpp,src/platform/
 packages/util/src/patch.ts	DONE	src/util/patch.hpp,src/util/patch.cpp	
 packages/util/src/path.test.ts	DONE	tests/util/path_test.cpp	
 packages/util/src/path.ts	DONE	src/util/path.hpp,src/util/path.cpp	
-packages/util/src/process-signal.test.ts	TODO		
-packages/util/src/process-signal.ts	TODO		
+packages/util/src/process-signal.test.ts	DONE	tests/util/process_signal_test.cpp	
+packages/util/src/process-signal.ts	DONE	src/util/process_signal.hpp,src/util/process_signal.cpp	
 packages/util/src/process.ts	TODO		
 packages/util/src/qr.ts	DONE	src/util/qr.hpp,src/util/qr.cpp	
 packages/util/src/record.ts	DONE	src/util/record.hpp	
-packages/util/src/retry.test.ts	TODO		
-packages/util/src/retry.ts	TODO		
+packages/util/src/retry.test.ts	DONE	tests/util/retry_test.cpp	
+packages/util/src/retry.ts	DONE	src/util/retry.hpp,src/util/retry.cpp	
 packages/util/src/runtime/import.bun.ts	TODO		
 packages/util/src/runtime/import.node.ts	TODO		
 packages/util/src/runtime/import.workerd.ts	TODO		

@@ -22,6 +22,9 @@ add_library(lazycode_util STATIC
   util/patch.cpp
   util/path.cpp
   util/qr.cpp
+  util/heap_snapshot.cpp
+  util/process_signal.cpp
+  util/retry.cpp
   util/text_boundary.cpp
   util/uuid.cpp
   platform/opener_linux.cpp
@@ -29,5 +32,6 @@ add_library(lazycode_util STATIC
 
 target_include_directories(lazycode_util PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 find_package(utf8proc CONFIG REQUIRED)
-target_link_libraries(lazycode_util PUBLIC nlohmann_json::nlohmann_json OpenSSL::Crypto utf8proc::utf8proc)
+find_package(asio CONFIG REQUIRED)
+target_link_libraries(lazycode_util PUBLIC nlohmann_json::nlohmann_json OpenSSL::Crypto utf8proc::utf8proc asio::asio)
 add_subdirectory(schema)

@@ -9,13 +9,16 @@ add_executable(util_tests
   util/execute_output_test.cpp
   util/global_roots_test.cpp
   util/global_test.cpp
+  util/heap_snapshot_test.cpp
   util/flock_test.cpp
   util/go_models_test.cpp
   util/media_test.cpp
   util/open_test.cpp
   util/patch_test.cpp
   util/path_test.cpp
+  util/process_signal_test.cpp
   util/qr_test.cpp
+  util/retry_test.cpp
   util/session_mention_test.cpp
   util/session_title_fallback_test.cpp
   util/session_turn_test.cpp

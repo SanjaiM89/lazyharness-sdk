@@ -1,12 +1,13 @@
 # State
 
-Current milestone: M1 (schema, util). Schema 138/139, util 46/75 at last gate status.
+Current milestone: M1 (schema, util). Schema 138/139, util 51/75 at last gate status.
 
 Just finished:
 - Util pure-logic modules (46 rows): base64, binary, bom, duration, encode,
   hash, path, record, text-boundary, uuid, abort, activity-calendar, artifact,
   execute-output, go-models, open, session-mention, session-title-fallback,
-  session-turn, teardown, patch, flock, global-roots, global, media, qr.
+  session-turn, teardown, patch, flock, global-roots, global, media, qr,
+  retry (asio coroutine), process-signal, heap-snapshot.
 - Schema (~66 src rows): codec framework, identifier, go-refusal, llm, money,
   model-compatibility, integration-id, session-metadata, instruction,
   instruction-entry, workspace-id, project-id, location, event runtime,
@@ -39,6 +40,7 @@ Next step:
   core tools).
 - Then util glue: glob/fs-util (needs minimatch), process/spawner, npm,
   effect/*, runtime/*, observability/* (see session.md section 10).
+  no-timeout-fetch stays TODO until the HTTP client lands (M2/M5).
 
 Open problems:
 - vcpkg is not committed; it must exist at ../vcpkg in the workspace.
