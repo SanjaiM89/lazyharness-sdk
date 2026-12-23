@@ -297,7 +297,7 @@ packages/ai/src/protocols/openai-speech.ts	TODO
 packages/ai/src/protocols/openai-transcription.ts	TODO		
 packages/ai/src/protocols/openrouter-video.ts	TODO		
 packages/ai/src/protocols/seedance-video.ts	TODO		
-packages/ai/src/protocols/shared.ts	TODO		portable subset in src/ai/protocols/shared.*; stream/schema-combinator helpers wait for the Stream design
+packages/ai/src/protocols/shared.ts	TODO		portable subset in src/ai/protocols/shared.* (request flattening included); stream/schema-combinator helpers wait for the Stream design
 packages/ai/src/protocols/system-one.ts	TODO		
 packages/ai/src/protocols/utils/bedrock-auth.ts	TODO		
 packages/ai/src/protocols/utils/bedrock-cache.ts	DONE	src/ai/protocols/utils/bedrock_cache.hpp,src/ai/protocols/utils/bedrock_cache.cpp	
@@ -489,7 +489,7 @@ packages/ai/src/route/executor.ts	TODO
 packages/ai/src/route/framing.ts	DONE	src/ai/route/framing.hpp,src/ai/route/framing.cpp	
 packages/ai/src/route/media-protocol.ts	TODO		
 packages/ai/src/route/media.ts	TODO		
-packages/ai/src/route/protocol.ts	TODO		
+packages/ai/src/route/protocol.ts	TODO		ported in src/ai/route/protocol.hpp; upstream tests are integration tests pending the route layer
 packages/ai/src/route/send.ts	TODO		
 packages/ai/src/route/transport/http.ts	TODO		
 packages/ai/src/route/transport/index.ts	TODO		

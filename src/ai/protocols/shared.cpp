@@ -3,8 +3,11 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <map>
+#include <set>
 #include <type_traits>
 
+#include "ai/tool_updates.hpp"
 #include "ai/utils/provider_codes.hpp"
 
 namespace lazycode::ai::protocols::shared {
@@ -304,6 +307,174 @@ std::optional<std::string> contentFilterCategory(const std::vector<Json> &source
     }
   }
   return std::nullopt;
+}
+
+// --- request flattening -----------------------------------------------------
+
+namespace {
+
+std::vector<schema::ToolEntry> allTools(const std::vector<schema::ToolEntry> &tools,
+                                        const std::vector<schema::Message> &messages) {
+  std::vector<schema::ToolEntry> all = tools;
+  for (const auto &message : messages) {
+    if (const auto update = toolsUpdate(message)) all.insert(all.end(), update->add.begin(), update->add.end());
+  }
+  return all;
+}
+
+std::set<std::string> declaredToolNames(const std::vector<schema::ToolEntry> &tools) {
+  std::set<std::string> declared;
+  for (const auto &tool : flattenTools(tools)) declared.insert(tool.name);
+  return declared;
+}
+
+std::vector<schema::ToolEntry> asEntries(std::vector<schema::ToolDefinition> definitions) {
+  std::vector<schema::ToolEntry> entries;
+  entries.reserve(definitions.size());
+  for (auto &definition : definitions) entries.push_back(std::move(definition));
+  return entries;
+}
+
+// Tool calls and results both carry a name and an optional namespace.
+template <class Part>
+Part flattenToolName(const Part &part, const std::set<std::string> &declared) {
+  const std::string flat = part.nameSpace.has_value() ? *part.nameSpace + "_" + part.name : part.name;
+  std::string name;
+  if (declared.count(flat) != 0) {
+    name = flat;
+  } else {
+    // Providers reject characters such as Code Mode's dots when a call is
+    // replayed, so undeclared names become provider-safe.
+    for (const char character : flat) {
+      const bool safe = (character >= 'a' && character <= 'z') || (character >= 'A' && character <= 'Z') ||
+                        (character >= '0' && character <= '9') || character == '_' || character == '-';
+      name.push_back(safe ? character : '_');
+    }
+    if (name.empty()) name = "_";
+  }
+  if (name == part.name && !part.nameSpace.has_value()) return part;
+  Part out = part;
+  out.name = name;
+  out.nameSpace.reset();
+  return out;
+}
+
+void namespacedPaths(const std::vector<schema::ToolEntry> &tools, const std::vector<std::string> &path,
+                     std::map<std::string, std::string> &out) {
+  for (const auto &tool : tools) {
+    const auto *toolNamespace = std::get_if<std::shared_ptr<schema::ToolNamespace>>(&tool);
+    if (toolNamespace != nullptr && *toolNamespace) {
+      std::vector<std::string> next = path;
+      next.push_back((*toolNamespace)->name);
+      namespacedPaths((*toolNamespace)->tools, next, out);
+      continue;
+    }
+    if (path.empty()) continue;
+    std::string dotted;
+    std::string flat;
+    for (const auto &item : path) {
+      dotted += item + ".";
+      flat += item + "_";
+    }
+    dotted += nameOf(tool);
+    flat += nameOf(tool);
+    out[dotted] = flat;
+  }
+}
+
+// A forced choice names a namespaced tool by its path; point it at the flat name.
+std::optional<schema::ToolChoice> flattenToolChoice(const std::optional<schema::ToolChoice> &choice,
+                                                    const std::vector<schema::ToolEntry> &tools,
+                                                    const std::set<std::string> &declared) {
+  if (!choice.has_value() || choice->type != "tool" || !choice->name.has_value()) return choice;
+  if (declared.count(*choice->name) != 0) return choice;
+  std::map<std::string, std::string> paths;
+  namespacedPaths(tools, {}, paths);
+  const auto found = paths.find(*choice->name);
+  if (found == paths.end()) return choice;
+  schema::ToolChoice next = *choice;
+  next.name = found->second;
+  return next;
+}
+
+template <class Part>
+bool flattenParts(std::vector<Part> &parts, const std::set<std::string> &declared) {
+  bool changed = false;
+  for (auto &part : parts) {
+    std::visit(
+        [&](auto &item) {
+          using T = std::decay_t<decltype(item)>;
+          if constexpr (std::is_same_v<T, schema::ToolCallPart> || std::is_same_v<T, schema::ToolResultPart>) {
+            auto next = flattenToolName(item, declared);
+            if (!(next == item)) {
+              item = std::move(next);
+              changed = true;
+            }
+          }
+        },
+        part);
+  }
+  return changed;
+}
+
+bool flattenParts(std::vector<schema::ToolResultPart> &parts, const std::set<std::string> &declared) {
+  bool changed = false;
+  for (auto &part : parts) {
+    auto next = flattenToolName(part, declared);
+    if (!(next == part)) {
+      part = std::move(next);
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+}  // namespace
+
+FlattenedRequest flattenRequestFields(const std::vector<schema::ToolEntry> &tools,
+                                      const std::vector<schema::Message> &messages,
+                                      const std::optional<schema::ToolChoice> &toolChoice) {
+  const auto all = allTools(tools, messages);
+  const auto declared = declaredToolNames(all);
+
+  FlattenedRequest out;
+  out.tools = asEntries(flattenTools(tools));
+  out.toolChoice = flattenToolChoice(toolChoice, all, declared);
+
+  std::vector<schema::ToolEntry> folded = tools;
+  for (const auto &message : messages) {
+    if (const auto *system = std::get_if<schema::SystemMessage>(&message); system != nullptr && system->tools) {
+      const auto next = foldTools(folded, system->tools->add, system->tools->remove);
+      // A redefined namespace drops tools only the namespace shows, so name
+      // them as explicit removals.
+      const auto remove = withdrawnTools(folded, next);
+      folded = next;
+      schema::SystemMessage flattened = *system;
+      flattened.tools = schema::ToolChanges{asEntries(flattenTools(system->tools->add)), remove};
+      out.messages.push_back(std::move(flattened));
+      continue;
+    }
+    if (const auto *assistant = std::get_if<schema::AssistantMessage>(&message)) {
+      schema::AssistantMessage flattened = *assistant;
+      if (flattenParts(flattened.content, declared)) {
+        out.messages.push_back(std::move(flattened));
+      } else {
+        out.messages.push_back(message);
+      }
+      continue;
+    }
+    if (const auto *tool = std::get_if<schema::ToolMessage>(&message)) {
+      schema::ToolMessage flattened = *tool;
+      if (flattenParts(flattened.content, declared)) {
+        out.messages.push_back(std::move(flattened));
+      } else {
+        out.messages.push_back(message);
+      }
+      continue;
+    }
+    out.messages.push_back(message);
+  }
+  return out;
 }
 
 }  // namespace lazycode::ai::protocols::shared

@@ -5,6 +5,12 @@ Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Mes
 Progress: schema 139/139 and util 75/75 are complete. ai is 24/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- ai request-layer foundation: `flattenRequest` in the shared module (namespace
+  lowering, provider-safe call names, forced-choice paths, namespace-removal
+  bookkeeping) and the `Protocol` contract (`route/protocol.ts`) with its
+  make/extend/withNative behaviour, all unit tested in `flatten_test.cpp` and
+  `route_protocol_test.cpp`. No ledger rows flipped: their upstream tests are
+  integration tests that need the route executor.
 - ai cost estimation (`cost.ts` + its test): models.dev v2 pricing with
   condition-gated overrides, multipliers, per-modality units, cache-read and
   cache-write (per-lifetime) prices, reasoning pricing, and the request facts

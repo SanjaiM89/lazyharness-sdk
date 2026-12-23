@@ -148,6 +148,28 @@ T matchToolChoice(const schema::ToolChoice &choice, const std::function<T()> &au
   return toolCase(choice.name.value_or(""));
 }
 
+// The request fields flattening changes.
+struct FlattenedRequest {
+  std::vector<schema::ToolEntry> tools;
+  std::vector<schema::Message> messages;
+  std::optional<schema::ToolChoice> toolChoice;
+};
+
+// The request as a protocol without native namespaces sees it: tools, tool
+// updates, past calls and a forced choice all use flattened names.
+FlattenedRequest flattenRequestFields(const std::vector<schema::ToolEntry> &tools,
+                                      const std::vector<schema::Message> &messages,
+                                      const std::optional<schema::ToolChoice> &toolChoice);
+
+template <class Model>
+schema::LLMRequest<Model> flattenRequest(schema::LLMRequest<Model> request) {
+  FlattenedRequest flattened = flattenRequestFields(request.tools, request.messages, request.toolChoice);
+  request.tools = std::move(flattened.tools);
+  request.messages = std::move(flattened.messages);
+  request.toolChoice = std::move(flattened.toolChoice);
+  return request;
+}
+
 // Whether a content part's type is one of `types`.
 bool supportsContent(const schema::ContentPart &part, const std::vector<std::string> &types);
 

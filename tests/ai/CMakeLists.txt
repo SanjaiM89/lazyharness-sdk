@@ -1,6 +1,7 @@
 add_executable(ai_tests
   endpoint_test.cpp
   errors_test.cpp
+  flatten_test.cpp
   framing_test.cpp
   bedrock_cache_test.cpp
   cache_test.cpp
@@ -12,6 +13,7 @@ add_executable(ai_tests
   partial_json_test.cpp
   provider_error_body_test.cpp
   provider_error_test.cpp
+  route_protocol_test.cpp
   shared_test.cpp
   tool_history_test.cpp
   tool_updates_test.cpp
