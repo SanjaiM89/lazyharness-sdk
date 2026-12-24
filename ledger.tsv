@@ -290,7 +290,7 @@ packages/ai/src/protocols/open-responses.ts	TODO
 packages/ai/src/protocols/openai-chat.ts	DONE	src/ai/protocols/openai_chat.hpp,src/ai/protocols/openai_chat.cpp	body lowering, SSE event decode, parser state machine, finish/usage mapping, protocol/api in src/ai/protocols/openai_chat.*
 packages/ai/src/protocols/openai-decisions.ts	TODO		
 packages/ai/src/protocols/openai-embeddings.ts	TODO		
-packages/ai/src/protocols/openai-freeform.ts	TODO		
+packages/ai/src/protocols/openai-freeform.ts	DONE	src/ai/protocols/openai_freeform.hpp,src/ai/protocols/openai_freeform.cpp	freeform resolve/tools/grammar/description/toRaw/parse/streaming/metadata with all 16 upstream test cases
 packages/ai/src/protocols/openai-images.ts	TODO		
 packages/ai/src/protocols/openai-responses.ts	TODO		
 packages/ai/src/protocols/openai-speech.ts	TODO		
