@@ -218,7 +218,7 @@ packages/ai/src/api-internal.ts	TODO
 packages/ai/src/api.ts	TODO		
 packages/ai/src/apis.ts	TODO		
 packages/ai/src/async-tools.ts	TODO		ported in src/ai/async_tools.*
-packages/ai/src/auth-source.ts	TODO		ported in src/ai/auth_source.*
+packages/ai/src/auth-source.ts	DONE	src/ai/auth_source.hpp,src/ai/auth_source.cpp	ported as src/ai/auth_source.*
 packages/ai/src/cache-policy.ts	DONE	src/ai/cache_policy.hpp,src/ai/cache_policy.cpp	ported as src/ai/cache_policy.*
 packages/ai/src/cost.ts	DONE	src/ai/cost.hpp,src/ai/cost.cpp	
 packages/ai/src/decision-client.ts	TODO		
