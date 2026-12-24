@@ -39,6 +39,7 @@ add_library(lazycode_ai STATIC
   generation.cpp
   loop.cpp
   provider.cpp
+  providers/open_responses_options.cpp
   cost.cpp
   schema/errors.cpp
   schema/events.cpp

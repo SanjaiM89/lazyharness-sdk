@@ -426,7 +426,7 @@ packages/ai/src/providers/moonshot/chat.ts	TODO
 packages/ai/src/providers/moonshot/messages.ts	TODO		
 packages/ai/src/providers/moonshot/responses.ts	TODO		
 packages/ai/src/providers/moonshot.ts	TODO		
-packages/ai/src/providers/open-responses-options.ts	TODO		
+packages/ai/src/providers/open-responses-options.ts	DONE	src/ai/providers/open_responses_options.hpp,src/ai/providers/open_responses_options.cpp	stateless Responses request defaults
 packages/ai/src/providers/openai/chat.ts	TODO		
 packages/ai/src/providers/openai/decisions.ts	TODO		
 packages/ai/src/providers/openai/embeddings.ts	TODO		
