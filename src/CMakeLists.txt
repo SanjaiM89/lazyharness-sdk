@@ -24,6 +24,7 @@ add_library(lazycode_util STATIC
   util/layer_node.cpp
   util/logging.cpp
   util/media.cpp
+  util/mime.cpp
   util/no_timeout_fetch.cpp
   util/npm.cpp
   util/npm_config.cpp
@@ -54,6 +55,7 @@ add_library(lazycode_util STATIC
   util/uuid.cpp
   util/which.cpp
   util/wildcard.cpp
+  ai/utils/media_type.cpp
   platform/http_client.cpp
   platform/opener_linux.cpp
   platform/spawner_linux.cpp

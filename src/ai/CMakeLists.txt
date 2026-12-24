@@ -78,7 +78,6 @@ add_library(lazycode_ai STATIC
   tool_history.cpp
   tool_updates.cpp
   utils/bytes.cpp
-  utils/media_type.cpp
   utils/sanitize.cpp
   utils/tool_result.cpp
   embedding.cpp

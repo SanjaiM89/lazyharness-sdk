@@ -1003,7 +1003,7 @@ packages/core/src/mcp/resilience.ts	TODO
 packages/core/src/mcp/socket-client.ts	TODO		
 packages/core/src/mcp/stdio.ts	TODO		
 packages/core/src/mcp/target.ts	TODO		
-packages/core/src/mime.ts	TODO		
+packages/core/src/mime.ts	DONE	src/util/mime.hpp,src/util/mime.cpp	magic-byte detection, UTF-8 text fallback, base64 validation/sniffing, essence and audio/video types; relies on ai/utils/media_type compiled into lazycode_util
 packages/core/src/modal/models.ts	TODO		
 packages/core/src/model/inherit.ts	TODO		
 packages/core/src/model-resolver.ts	TODO		
@@ -1490,7 +1490,7 @@ packages/core/test/mcp/socket-client.test.ts	TODO
 packages/core/test/mcp/stdio.test.ts	TODO		
 packages/core/test/mcp/tool.test.ts	TODO		
 packages/core/test/media-limit.test.ts	TODO		
-packages/core/test/mime.test.ts	TODO		
+packages/core/test/mime.test.ts	DONE	tests/util/mime_test.cpp	all 6 literal cases plus 13 parameterized cases
 packages/core/test/modal/models.test.ts	TODO		
 packages/core/test/model-free.test.ts	TODO		
 packages/core/test/model-plugins.test.ts	TODO		

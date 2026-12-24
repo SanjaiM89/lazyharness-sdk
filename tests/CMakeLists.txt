@@ -22,6 +22,7 @@ add_executable(util_tests
   util/layer_node_test.cpp
   util/logging_test.cpp
   util/media_test.cpp
+  util/mime_test.cpp
   util/no_timeout_fetch_test.cpp
   util/npm_config_test.cpp
   util/npm_test.cpp

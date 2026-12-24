@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 401 DONE, 1799 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 403 DONE, 1797 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- Core MIME detection (`src/util/mime.{hpp,cpp}`, `tests/util/mime_test.cpp`):
+  `mime.ts` and `mime.test.ts` DONE (all 6 literal cases plus 13
+  parameterized cases); `ai/utils/media_type.cpp` now compiles into
+  `lazycode_util` so core utilities can sniff audio/video/ISO-BMFF containers.
 - Core utilities (`src/util/{canonical_json,gateway_url,lazy,token,wildcard,
   error_summary,git_executable,private_executable,which}.*`,
   `tests/util/{core_util,error_summary,git_executable,private_executable,
