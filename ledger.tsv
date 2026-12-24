@@ -1893,7 +1893,7 @@ packages/server/src/middleware/etag.ts	TODO
 packages/server/src/middleware/form-location.ts	TODO		
 packages/server/src/middleware/schema-error.ts	TODO		
 packages/server/src/middleware/session-location.ts	TODO		
-packages/server/src/options.ts	TODO		
+packages/server/src/options.ts	DONE	src/server/options.hpp,src/server/options.cpp	AppOptions/ServerOptions validation mirroring the Effect schema; embedder fetch is supplied as a C++ callable
 packages/server/src/pairing.ts	TODO		
 packages/server/src/process.ts	TODO		
 packages/server/src/range.ts	TODO		
@@ -1936,7 +1936,7 @@ packages/server/test/mcp-route.test.ts	TODO
 packages/server/test/media.test.ts	TODO		
 packages/server/test/message.test.ts	TODO		
 packages/server/test/model.test.ts	TODO		
-packages/server/test/options.test.ts	TODO		
+packages/server/test/options.test.ts	DONE	tests/server/options_test.cpp	all 6 cases
 packages/server/test/permission-duplicate-id.test.ts	TODO		
 packages/server/test/permission-saved.test.ts	TODO		
 packages/server/test/persistent-pty-handoff.test.ts	TODO		
