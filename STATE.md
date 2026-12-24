@@ -2,10 +2,12 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 358 DONE, 1842 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (3828 assertions in 616 cases).
+Ledger: 2202 rows — 359 DONE, 1841 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (3890 assertions in 622 cases).
 
 ## Just finished
+- `provider/groq.test.ts` (6 cases in `tests/ai/groq_test.cpp`): Groq options,
+  reasoning format/exclusion, parallel tool calls, validation.
 - `llm.test.ts` (10 cases in `tests/ai/text_test.cpp`), `raw-events.test.ts`
   (2 cases in `tests/ai/raw_events_test.cpp`), `error-partial.test.ts`
   (6 cases in `tests/ai/error_partial_test.cpp`): portable generation knob
@@ -61,4 +63,4 @@ passes; `ai_tests` passes (3828 assertions in 616 cases).
 - `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
   execution unsupported.
 - fs-util injectable realPath/read failure tests not ported (row TODO).
-- 1842 TODO rows remain; continue unit-by-unit.
+- 1841 TODO rows remain; continue unit-by-unit.

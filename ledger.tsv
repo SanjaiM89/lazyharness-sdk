@@ -628,7 +628,7 @@ packages/ai/test/provider/google-vertex-interactions.test.ts	TODO
 packages/ai/test/provider/google-vertex.recorded.test.ts	TODO		
 packages/ai/test/provider/google-vertex.test.ts	TODO		
 packages/ai/test/provider/groq.recorded.test.ts	TODO		
-packages/ai/test/provider/groq.test.ts	TODO		
+packages/ai/test/provider/groq.test.ts	DONE	tests/ai/groq_test.cpp	all 6 cases
 packages/ai/test/provider/image-detail.test.ts	TODO		
 packages/ai/test/provider/media-entrypoints.test.ts	TODO		
 packages/ai/test/provider/meta-capabilities.test.ts	TODO		
