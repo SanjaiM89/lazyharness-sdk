@@ -45,6 +45,9 @@ struct RequestInput : schema::GenerationOptionsFields {
 
   std::optional<Json> prompt;
   std::vector<MessageInput> messages;
+  // True when `tools` was supplied even if empty; `ai.text` rejects any input
+  // that declares tools.
+  bool toolsProvided = false;
 };
 
 // Normalize request input. Throws schema::AIError for invalid input, like

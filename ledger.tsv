@@ -236,7 +236,7 @@ packages/ai/src/fetch-middleware.ts	TODO
 packages/ai/src/generation.ts	DONE	src/ai/generation.hpp,src/ai/generation.cpp	polling, wait and resultEvents over an injected util::Clock
 packages/ai/src/image.ts	TODO		
 packages/ai/src/index.ts	TODO		
-packages/ai/src/loop.ts	TODO		
+packages/ai/src/loop.ts	DONE	src/ai/loop.hpp,src/ai/loop.cpp,src/ai/text_runtime.hpp,src/ai/text_runtime.cpp	
 packages/ai/src/media-client.ts	TODO		
 packages/ai/src/media-io.ts	TODO		
 packages/ai/src/media-model.ts	TODO		
@@ -507,8 +507,8 @@ packages/ai/src/schema/tools.ts	DONE	src/ai/schema/tools.hpp,src/ai/schema/tools
 packages/ai/src/secret.ts	DONE	src/ai/secret.hpp,src/ai/secret.cpp	covered by the auth and provider tests
 packages/ai/src/speech.ts	TODO		
 packages/ai/src/test-ai.ts	TODO		
-packages/ai/src/testing.ts	TODO		
-packages/ai/src/text.ts	TODO		request builder ported in src/ai/text.*; generate/stream/loop/compact wait for the AI service
+packages/ai/src/testing.ts	TODO		src/ai/testing.* TestLLM harness (requests/push/always/serve/wait/gate/stream/generate) ported; compaction responses and TestAI/layer are pending
+packages/ai/src/text.ts	TODO		src/ai/text.* request builder; src/ai/text_runtime.* generate/stream/text/loop/collect/stepStream ported; compact, canCompact and compaction request remain
 packages/ai/src/tool-history.ts	DONE	src/ai/tool_history.hpp,src/ai/tool_history.cpp	
 packages/ai/src/tool-runtime.ts	DONE	src/ai/tool_runtime.hpp,src/ai/tool_runtime.cpp	dispatch/runTools ported; async tools only (no Promise execute); interruption signal not yet wired
 packages/ai/src/tool-updates.ts	DONE	src/ai/tool_updates.hpp,src/ai/tool_updates.cpp	request-aware tool update planning/encoding, flattening, folding and mapping
@@ -554,7 +554,7 @@ packages/ai/test/job-outcomes.test.ts	TODO
 packages/ai/test/keyless-auth.test.ts	TODO		
 packages/ai/test/llm.test.ts	TODO		8 of 10 cases in tests/ai/text_test.cpp; the generation/streaming case waits for the runtime and the field-list case for GenerationOptions.fields
 packages/ai/test/loop-steps.test.ts	DONE	tests/ai/loop_steps_test.cpp	
-packages/ai/test/loop.test.ts	TODO		
+packages/ai/test/loop.test.ts	DONE	tests/ai/loop_test.cpp	
 packages/ai/test/media-input.test.ts	TODO		
 packages/ai/test/media-outcomes.test.ts	TODO		
 packages/ai/test/media.test.ts	TODO		

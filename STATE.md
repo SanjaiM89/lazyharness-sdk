@@ -2,41 +2,37 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 351 DONE, 1849 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes (DONE files exist, no stub markers, DONE upstream tests have matching
-`TEST_CASE`s, upstream source/tests are tracked in the ledger).
+Ledger: 2202 rows — 353 DONE, 1847 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (3688 assertions in 599 cases).
 
 ## Just finished
-- `Api.make` custom API (`src/ai/api_make.*`): normalization (flattened tool
-  namespaces, chronological system messages as `<system-update>` user text),
-  API-key resolution from request/provider/env/authToken, `context.send`
-  through executor with caller middleware, terminal-stream enforcement, and
-  custom request compilation body; 9 cases in `tests/ai/api_make_test.cpp`.
-- Tool model/runtime (`src/ai/tool.*`, `src/ai/tool_runtime.*`): typed/raw
-  schemas, codecs, tool result canonicalisation, schema-validated execution and
-  concurrency; 17 cases in `tests/ai/tool_runtime_test.cpp`.
-- Streaming runtime: `LanguageApi::run` `CustomRun` hook, `streamRequestWith`,
-  error mapping, raw frame inclusion, terminal enforcement, halt/complete,
-  pricing fold; `generateWith` folding with partial on failure.
-- Cohere Chat, OpenAI freeform, tool updates, providers (Anthropic,
-  Anthropic-compatible, DeepSeek, Cerebras, TogetherAI, Groq) certified DONE.
+- Text runtime (`src/ai/text_runtime.*`, `src/ai/text.hpp`): request prepare,
+  `stepStream`, `stream`, `generate`, `text`, `loop`, `collect`,
+  `incompleteAnswer`, usage summing; tools/built-request validation and tool
+  input error replay; 20 cases in `tests/ai/loop_test.cpp` (upstream
+  `loop.test.ts`).
+- C++ `TestLLM` harness (`src/ai/testing.*`): queued/fallback responses,
+  request snapshots, arrival waits, gates, request transforms, stream/generate
+  operations.
+- Loop helpers now certified DONE (`src/ai/loop.*` + loop tests).
 
 ## Earlier completed
-- schema 139/139 and util complete.
-- protocol 56/57 (openapi-patterns blocked on JSON Schema derivation).
-- OpenAI Chat parser/body/stream, route client preparation, async tools, cache
-  policy, effort updates, auth, executor, transport preparation, generation,
-  tool streaming, provider factory, API merging, model foundation, server
-  OpenAPI dump.
+- `Api.make` custom API (`src/ai/api_make.*`), tool model/runtime
+  (`src/ai/tool.*`, `src/ai/tool_runtime.*`), streaming runtime
+  (`streamRequestWith`, terminal enforcement, raw frames, pricing),
+  Cohere Chat, OpenAI freeform, tool updates, providers (Anthropic,
+  Anthropic-compatible, DeepSeek, Cerebras, TogetherAI, Groq).
+- schema 139/139 and util complete; protocol 56/57; OpenAI Chat
+  parser/body/stream, route client preparation, async tools, cache policy,
+  effort updates, auth, executor, transport preparation, generation, provider
+  factory, API merging, model foundation, server OpenAPI dump.
 
 ## Next steps
-1. Text runtime: `stepStream`/`stream`/`generate`/`text`/`loop`/`collect`/
-   `incompleteAnswer` accepting executable tools; port `text.test.ts` and
-   `loop.test.ts` cases; ledger/STATE/commit.
-2. C++ `TestLLM` harness (`testing.ts` equivalent) and runtime cases in
-   `loop.test.ts`, `tool-runtime.test.ts`, remaining `api.test.ts`.
-3. Complete `openai-responses`, Gemini and Meta providers/protocols so
-   remaining tool-updates integration cases compile.
+1. Finish `text.ts` compaction: `compact`, `canCompact`, compaction/checkpoint
+   request validation; extend TestLLM with compaction responses and `TestAI`.
+2. Port remaining `api.test.ts` runtime cases and `testing.test.ts`,
+   `tool-runtime.test.ts` runtime cases; remaining tool-updates integration.
+3. Complete OpenAI Responses, Gemini and Meta providers/protocols.
 4. Replace `opencode_server --dump-openapi` with the real HTTP/SSE/WS runtime
    matching upstream OpenAPI.
 5. Continue ledger TODO rows across ai, core, server, plugin, client, sdk,
@@ -53,4 +49,4 @@ passes (DONE files exist, no stub markers, DONE upstream tests have matching
 - `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
   execution unsupported.
 - fs-util injectable realPath/read failure tests not ported (row TODO).
-- Full completion impossible in this context: 1849 TODO rows remain.
+- 1847 TODO rows remain; continue unit-by-unit.

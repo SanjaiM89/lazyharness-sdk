@@ -36,6 +36,8 @@ add_library(lazycode_ai STATIC
   tool.cpp
   tool_runtime.cpp
   api_make.cpp
+  text_runtime.cpp
+  testing.cpp
   auth_source.cpp
   cache_policy.cpp
   effort_updates.cpp
