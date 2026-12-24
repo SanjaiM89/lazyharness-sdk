@@ -15,21 +15,26 @@ namespace lazycode::ai::schema {
 // A tool result on the wire: JSON, text, an error, or rich content.
 struct ToolResultJson {
   Json value;
+  // Unknown fields carried by a dynamically produced canonical result.
+  std::optional<Json> extra;
 
   bool operator==(const ToolResultJson &) const = default;
 };
 struct ToolResultText {
   Json value;
+  std::optional<Json> extra;
 
   bool operator==(const ToolResultText &) const = default;
 };
 struct ToolResultError {
   Json value;
+  std::optional<Json> extra;
 
   bool operator==(const ToolResultError &) const = default;
 };
 struct ToolResultContent {
   std::vector<lazycode::schema::tool::Content> value;
+  std::optional<Json> extra;
 
   bool operator==(const ToolResultContent &) const = default;
 };

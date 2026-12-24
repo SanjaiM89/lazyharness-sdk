@@ -53,11 +53,14 @@ schema::ToolEntry toolEntry(const Json &value) {
 std::vector<schema::ToolEntry> toolEntries(const std::vector<ToolInput> &input) {
   std::vector<schema::ToolEntry> out;
   out.reserve(input.size());
-  for (const auto &tool : input) {
-    if (const auto *entry = std::get_if<schema::ToolEntry>(&tool))
+  for (const auto &item : input) {
+    if (const auto *entry = std::get_if<schema::ToolEntry>(&item)) {
       out.push_back(*entry);
-    else
-      out.push_back(toolEntry(std::get<Json>(tool)));
+    } else if (const auto *built = std::get_if<tool::Tool>(&item)) {
+      out.push_back(tool::definition(*built));
+    } else {
+      out.push_back(toolEntry(std::get<Json>(item)));
+    }
   }
   return out;
 }

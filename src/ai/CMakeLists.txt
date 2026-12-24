@@ -33,6 +33,8 @@ add_library(lazycode_ai STATIC
   route/transport/websocket_channel.cpp
   headers.cpp
   text.cpp
+  tool.cpp
+  tool_runtime.cpp
   auth_source.cpp
   cache_policy.cpp
   effort_updates.cpp

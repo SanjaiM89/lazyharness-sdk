@@ -510,9 +510,9 @@ packages/ai/src/test-ai.ts	TODO
 packages/ai/src/testing.ts	TODO		
 packages/ai/src/text.ts	TODO		request builder ported in src/ai/text.*; generate/stream/loop/compact wait for the AI service
 packages/ai/src/tool-history.ts	DONE	src/ai/tool_history.hpp,src/ai/tool_history.cpp	
-packages/ai/src/tool-runtime.ts	TODO		
+packages/ai/src/tool-runtime.ts	DONE	src/ai/tool_runtime.hpp,src/ai/tool_runtime.cpp	dispatch/runTools ported; async tools only (no Promise execute); interruption signal not yet wired
 packages/ai/src/tool-updates.ts	DONE	src/ai/tool_updates.hpp,src/ai/tool_updates.cpp	request-aware tool update planning/encoding, flattening, folding and mapping
-packages/ai/src/tool.ts	TODO		
+packages/ai/src/tool.ts	DONE	src/ai/tool.hpp,src/ai/tool.cpp	explicit JSON-schema input/output with optional custom codecs; automatic schema derivation from C++ types not applicable; execute is awaitable-only
 packages/ai/src/transcription.ts	TODO		
 packages/ai/src/utils/bytes.ts	DONE	src/ai/utils/bytes.hpp,src/ai/utils/bytes.cpp	
 packages/ai/src/utils/json.ts	DONE	src/ai/utils/json.hpp,src/ai/utils/json.cpp	
@@ -704,7 +704,7 @@ packages/ai/test/stream-diagnostics.test.ts	TODO
 packages/ai/test/stream-sequence.test.ts	TODO		
 packages/ai/test/testing.test.ts	TODO		
 packages/ai/test/tool-history.test.ts	DONE	tests/ai/tool_history_test.cpp	
-packages/ai/test/tool-runtime.test.ts	TODO		
+packages/ai/test/tool-runtime.test.ts	TODO		17 pure dispatch/projection/concurrency cases in tests/ai/tool_runtime_test.cpp (114 assertions); TestToolRuntime runtime cases remain
 packages/ai/test/tool-schema-projection.test.ts	TODO		5 of 8 cases in tests/ai/tool_schema_projection_test.cpp; the typed empty-struct cases wait for tool.ts
 packages/ai/test/tool-standard-schema.test.ts	TODO		
 packages/ai/test/tool-stream.test.ts	DONE	tests/ai/tool_stream_test.cpp	

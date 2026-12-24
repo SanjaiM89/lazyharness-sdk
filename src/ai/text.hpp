@@ -10,6 +10,7 @@
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
 #include "ai/schema/tools.hpp"
+#include "ai/tool.hpp"
 #include "schema/codec.hpp"
 
 // The request builder behind `ai.request`: ergonomic input normalized into a
@@ -20,8 +21,9 @@ namespace lazycode::ai::text {
 using Json = lazycode::schema::Json;
 using Request = schema::LLMRequest<model::Model>;
 
-// One tool: a built entry, or a wire definition decoded like ToolEntryInput.
-using ToolInput = std::variant<schema::ToolEntry, Json>;
+// One tool: a built entry, an executable Tool, or a wire definition decoded
+// like ToolEntryInput.
+using ToolInput = std::variant<schema::ToolEntry, Json, tool::Tool>;
 // One message: a built message, or loose input normalized by Message.make.
 using MessageInput = std::variant<schema::Message, Json>;
 

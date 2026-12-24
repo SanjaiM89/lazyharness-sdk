@@ -87,14 +87,38 @@ using lazycode::ai::schema::ToolResultJson;
 using lazycode::ai::schema::ToolResultText;
 using lazycode::ai::schema::ToolResultValue;
 
+namespace {
+
+std::optional<Json> extraFields(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  Json extra = Json::object();
+  for (const auto &[key, item] : value.items()) {
+    if (key == "type" || key == "value") continue;
+    extra[key] = item;
+  }
+  if (extra.empty()) return std::nullopt;
+  return extra;
+}
+
+void putExtra(Json &out, const std::optional<Json> &extra) {
+  if (!extra || !extra->is_object()) return;
+  for (const auto &[key, item] : extra->items()) {
+    if (!out.contains(key)) out[key] = item;
+  }
+}
+
+}  // namespace
+
 ToolResultValue Codec<ToolResultValue>::decode(const Json &value) {
   ObjectDecoder fields(value);
   const std::string type = fields.required<std::string>("type");
-  if (type == "json") return ToolResultJson{fields.required<Json>("value")};
-  if (type == "text") return ToolResultText{fields.required<Json>("value")};
-  if (type == "error") return ToolResultError{fields.required<Json>("value")};
+  auto extra = extraFields(value);
+  if (type == "json") return ToolResultJson{fields.required<Json>("value"), std::move(extra)};
+  if (type == "text") return ToolResultText{fields.required<Json>("value"), std::move(extra)};
+  if (type == "error") return ToolResultError{fields.required<Json>("value"), std::move(extra)};
   if (type == "content") {
-    return ToolResultContent{fields.required<std::vector<lazycode::schema::tool::Content>>("value")};
+    return ToolResultContent{fields.required<std::vector<lazycode::schema::tool::Content>>("value"),
+                             std::move(extra)};
   }
   fields.fail("type", "expected json, text, error or content");
 }
@@ -117,6 +141,7 @@ Json Codec<ToolResultValue>::encode(const ToolResultValue &value) {
           out["type"] = "content";
           out["value"] = encodeValue(item.value);
         }
+        putExtra(out, item.extra);
         return out;
       },
       value);
