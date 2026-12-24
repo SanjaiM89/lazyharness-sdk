@@ -522,12 +522,25 @@ asio::awaitable<Result<std::string, std::string>> Npm::git(const std::vector<std
   co_return Result<std::string, std::string>::ok(trim(result->stdoutText));
 }
 
+namespace {
+struct ReleaseOnExit {
+  flock::Lease &lease;
+  ~ReleaseOnExit() {
+    try {
+      lease.release();
+    } catch (...) {
+    }
+  }
+};
+}  // namespace
+
 asio::awaitable<Result<Package, InstallFailedError>> Npm::install(const std::string &pkg,
                                                                   const std::optional<Target> &target,
                                                                   const std::string &dir, bool update) {
   using Installed = Result<Package, InstallFailedError>;
   try {
     auto lock = flock::acquire("npm-install:" + dir, {.dir = join(global_.state, "locks")});
+    ReleaseOnExit release{lock};
     const auto active = current(dir);
     const std::string activeRoot = active.value_or(dir);
     const std::string name = installedName(pkg, activeRoot, target);
@@ -767,6 +780,7 @@ asio::awaitable<Result<bool, InstallFailedError>> Npm::reject(const std::string 
   const std::string dir = directory(pkg);
   try {
     auto lock = flock::acquire("npm-install:" + dir, {.dir = join(global_.state, "locks")});
+    ReleaseOnExit release{lock};
     const std::vector<std::string> completed = generations(dir);
     if (completed.size() < 2) co_return Rejected::ok(false);
     const std::string newest = completed.back();
