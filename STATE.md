@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 360 DONE, 1840 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (4005 assertions in 640 cases).
+Ledger: 2202 rows — 361 DONE, 1839 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (4176 assertions in 653 cases).
 
 ## Just finished
+- `provider/anthropic-compaction.test.ts` (13 cases in
+  `tests/ai/anthropic_compaction_test.cpp`): iteration/fallback usage mapping,
+  streaming usage merge, compaction lowering/replay headers and body, and
+  malformed compaction lifecycle rejection. Null-summary compaction replay now
+  emits `"content": null` for the originating provider.
 - `provider/anthropic-thinking-binding.test.ts` (18 cases in
   `tests/ai/anthropic_thinking_binding_test.cpp`): Anthropic transport prepare
   now merges required beta headers from the lowered body with caller betas,
@@ -67,4 +72,4 @@ passes; `ai_tests` passes (4005 assertions in 640 cases).
 - `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
   execution unsupported.
 - fs-util injectable realPath/read failure tests not ported (row TODO).
-- 1840 TODO rows remain; continue unit-by-unit.
+- 1839 TODO rows remain; continue unit-by-unit.

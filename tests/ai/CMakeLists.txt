@@ -1,4 +1,5 @@
 add_executable(ai_tests
+  anthropic_compaction_test.cpp
   anthropic_messages_test.cpp
   anthropic_thinking_binding_test.cpp
   api_internal_test.cpp

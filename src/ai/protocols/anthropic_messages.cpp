@@ -550,12 +550,13 @@ lazycode::Result<std::vector<Json>, schema::AIError> lowerMessages(const route::
                 using T = std::decay_t<decltype(item)>;
                 std::optional<std::string> text;
                 if constexpr (std::is_same_v<T, schema::SummaryCompactionPart>) text = item.text;
-                if (item.provider != request.model.provider || !text) {
+                if (item.provider != request.model.provider) {
                   failure = shared::invalidRequest(
                       "Compaction state must be replayed to its originating provider and API");
                   return;
                 }
-                content.push_back(Json{{"type", "compaction"}, {"content", *text}});
+                content.push_back(Json{{"type", "compaction"},
+                                       {"content", text ? Json(*text) : Json(nullptr)}});
               },
               *compaction);
           continue;

@@ -572,7 +572,7 @@ packages/ai/test/provider/alibaba-images.recorded.test.ts	TODO
 packages/ai/test/provider/alibaba-images.test.ts	TODO		
 packages/ai/test/provider/alibaba.recorded.test.ts	TODO		
 packages/ai/test/provider/alibaba.test.ts	TODO		
-packages/ai/test/provider/anthropic-compaction.test.ts	TODO		
+packages/ai/test/provider/anthropic-compaction.test.ts	DONE	tests/ai/anthropic_compaction_test.cpp	all 13 cases
 packages/ai/test/provider/anthropic-messages-cache.recorded.test.ts	TODO		
 packages/ai/test/provider/anthropic-messages.test.ts	DONE	tests/ai/anthropic_messages_test.cpp	86 Catch2 cases including all 85 upstream names; HTTP error path exercised through route executor
 packages/ai/test/provider/anthropic-thinking-binding.test.ts	DONE	tests/ai/anthropic_thinking_binding_test.cpp	all 18 cases
