@@ -37,6 +37,7 @@ add_library(lazycode_util STATIC
   util/teardown.cpp
   util/patch.cpp
   util/private_executable.cpp
+  util/pty_protocol.cpp
   util/path.cpp
   util/qr.cpp
   util/fs_util.cpp

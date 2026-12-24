@@ -9,6 +9,7 @@
 #include <sstream>
 #include <string>
 
+#include "util/global.hpp"
 #include "util/logging.hpp"
 
 namespace {
@@ -96,4 +97,14 @@ TEST_CASE("minimum log level reads the environment", "[logging]") {
   REQUIRE(lazycode::util::logging::minimumLogLevel() == "INFO");
 
   if (!saved.empty()) ::setenv("OPENCODE_LOG_LEVEL", saved.c_str(), 1);
+}
+
+TEST_CASE("uses a local-specific log file for local installs", "[logging]") {
+  const auto expected = std::filesystem::path(lazycode::util::globalPaths().log) / "opencode-local.log";
+  REQUIRE(lazycode::util::logging::file(true, "local") == expected.string());
+}
+
+TEST_CASE("keeps non-local installs on the default log file", "[logging]") {
+  const auto expected = std::filesystem::path(lazycode::util::globalPaths().log) / "opencode.log";
+  REQUIRE(lazycode::util::logging::file(false, "next") == expected.string());
 }

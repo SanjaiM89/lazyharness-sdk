@@ -30,6 +30,7 @@ add_executable(util_tests
   util/open_test.cpp
   util/otlp_test.cpp
   util/private_executable_test.cpp
+  util/pty_protocol_test.cpp
   util/patch_test.cpp
   util/path_test.cpp
   util/process_test.cpp

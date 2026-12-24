@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 403 DONE, 1797 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 408 DONE, 1792 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- Core PTY protocol (`src/util/pty_protocol.{hpp,cpp}`), plus test rows for
+  PTY protocol, PTY info schema, config model selection and logging: 5 ledger
+  rows DONE. Fixed `isValidShort` to accept slashes in model ids.
 - Core MIME detection (`src/util/mime.{hpp,cpp}`, `tests/util/mime_test.cpp`):
   `mime.ts` and `mime.test.ts` DONE (all 6 literal cases plus 13
   parameterized cases); `ai/utils/media_type.cpp` now compiles into

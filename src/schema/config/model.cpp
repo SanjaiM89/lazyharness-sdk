@@ -7,7 +7,7 @@ namespace lazycode::schema::config::model {
 bool isValidShort(std::string_view value) {
   const size_t slash = value.find('/');
   if (slash == std::string_view::npos || slash == 0) return false;
-  if (value.find('/', slash + 1) != std::string_view::npos) return false;
+  if (value.find('#') != std::string_view::npos && value.find('#') < slash) return false;
   const size_t hash = value.find('#', slash + 1);
   if (hash == std::string_view::npos) return slash + 1 < value.size();
   if (hash == slash + 1 || hash + 1 >= value.size()) return false;

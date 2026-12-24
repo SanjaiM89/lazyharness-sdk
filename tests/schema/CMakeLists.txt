@@ -4,6 +4,7 @@ add_executable(schema_tests
   automation_test.cpp
   blob_store_test.cpp
   compatibility_test.cpp
+  config_model_test.cpp
   config_test.cpp
   contract_hygiene_test.cpp
   credential_legacy_test.cpp
@@ -24,6 +25,7 @@ add_executable(schema_tests
   session_inbox_test.cpp
   session_legacy_test.cpp
   persistent_pty_test.cpp
+  pty_info_schema_test.cpp
   session_context_usage_test.cpp
   session_message_test.cpp
   session_test.cpp

@@ -1157,7 +1157,7 @@ packages/core/src/project.ts	TODO
 packages/core/src/provider-packages.generated.ts	TODO		
 packages/core/src/provider-packages.ts	TODO		
 packages/core/src/provider.ts	TODO		
-packages/core/src/pty/protocol.ts	TODO		
+packages/core/src/pty/protocol.ts	DONE	src/util/pty_protocol.hpp,src/util/pty_protocol.cpp	control frame, UTF-8 frame decoding and chunked replay
 packages/core/src/pty/pty.bun.ts	TODO		
 packages/core/src/pty/pty.node.ts	TODO		
 packages/core/src/pty/pty.ts	TODO		
@@ -1387,7 +1387,7 @@ packages/core/test/config/discovery.test.ts	TODO
 packages/core/test/config/entry-observer.test.ts	TODO		
 packages/core/test/config/image.test.ts	TODO		
 packages/core/test/config/markdown.test.ts	TODO		
-packages/core/test/config/model.test.ts	TODO		
+packages/core/test/config/model.test.ts	DONE	tests/schema/config_model_test.cpp	both cases; fixed isValidShort to allow slashes in model ids
 packages/core/test/config/normalization.test.ts	TODO		
 packages/core/test/config/overlay.test.ts	TODO		
 packages/core/test/config/policy.test.ts	TODO		
@@ -1457,7 +1457,7 @@ packages/core/test/location-missing-project.test.ts	TODO
 packages/core/test/location-retain.test.ts	TODO		
 packages/core/test/location-services.test.ts	TODO		
 packages/core/test/location.test.ts	TODO		
-packages/core/test/logging.test.ts	TODO		
+packages/core/test/logging.test.ts	DONE	tests/util/logging_test.cpp	both cases added to existing logging test file
 packages/core/test/machine-frames.test.ts	TODO		
 packages/core/test/machine-instructions.test.ts	TODO		
 packages/core/test/machine-join.test.ts	TODO		
@@ -1602,8 +1602,8 @@ packages/core/test/project-activate.test.ts	TODO
 packages/core/test/project-icon.test.ts	TODO		
 packages/core/test/project.test.ts	TODO		
 packages/core/test/provider.test.ts	TODO		
-packages/core/test/pty/info-schema.test.ts	TODO		
-packages/core/test/pty/protocol.test.ts	TODO		
+packages/core/test/pty/info-schema.test.ts	DONE	tests/schema/pty_info_schema_test.cpp	both cases; validates existing schema/pty codec
+packages/core/test/pty/protocol.test.ts	DONE	tests/util/pty_protocol_test.cpp	all 3 cases
 packages/core/test/pty/pty-session.test.ts	TODO		
 packages/core/test/pty/pty-windows.test.ts	TODO		
 packages/core/test/pty/ticket.test.ts	TODO		
