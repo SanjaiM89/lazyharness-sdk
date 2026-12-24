@@ -1,5 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
+#include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -8,21 +11,36 @@
 
 #include "ai/api.hpp"
 #include "ai/model.hpp"
+#include "ai/provider.hpp"
+#include "ai/protocols/openai_chat.hpp"
+#include "ai/route/auth.hpp"
+#include "ai/route/client.hpp"
+#include "ai/route/executor.hpp"
+#include "ai/route/transport/index.hpp"
 #include "ai/route/wire.hpp"
 #include "ai/schema/errors.hpp"
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
 #include "ai/schema/tools.hpp"
 #include "ai/text.hpp"
+#include "ai/text_runtime.hpp"
 #include "schema/codec.hpp"
 #include "request_eq.hpp"
+#include "support/awaitable.hpp"
+#include "util/stream.hpp"
 
 using lazycode::test::sameRequest;
 
 namespace {
 
 namespace api = lazycode::ai::api;
+namespace client = lazycode::ai::route::client;
+namespace executor = lazycode::ai::route::executor;
 namespace model = lazycode::ai::model;
+namespace openai_chat = lazycode::ai::protocols::openai_chat;
+namespace provider = lazycode::ai::provider;
+namespace route = lazycode::ai::route;
+namespace runtime = lazycode::ai::text_runtime;
 namespace schema = lazycode::ai::schema;
 namespace text = lazycode::ai::text;
 
@@ -119,6 +137,16 @@ TEST_CASE("edits requests with a spread or by passing them back to ai.request", 
   REQUIRE(normalized.system == std::vector<schema::SystemPart>{schema::SystemPart{.text = "Be brief."}});
   REQUIRE(normalized.messages.size() == 3);
   REQUIRE(schema::role(normalized.messages[2]) == "user");
+}
+
+TEST_CASE("lists the portable knobs", "[text]") {
+  const std::vector<std::string_view> expected = {
+      "maxTokens",      "temperature", "topP",     "topK",
+      "frequencyPenalty", "presencePenalty", "seed", "stop",
+  };
+  const std::vector<std::string_view> actual(schema::GenerationOptions::fields.begin(),
+                                             schema::GenerationOptions::fields.end());
+  REQUIRE(actual == expected);
 }
 
 TEST_CASE("keeps request options separate from route defaults", "[text]") {
@@ -256,4 +284,62 @@ TEST_CASE("builds chronological text-only system updates separately from the ini
   REQUIRE(request.messages.size() == 2);
   REQUIRE(schema::role(request.messages[0]) == "user");
   REQUIRE(schema::role(request.messages[1]) == "system");
+}
+
+TEST_CASE("generates and streams from input or a prebuilt request", "[text]") {
+  provider::Input declared;
+  declared.id = "openai";
+  declared.baseURL = api::BaseURL(std::string("https://api.openai.com/v1"));
+  declared.auth = route::auth::apiKey({"OPENAI_API_KEY"});
+  declared.apis.byKind[api::Kind::language] = {openai_chat::api()};
+  auto factory = provider::make(declared);
+  REQUIRE(factory);
+  provider::Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("test")};
+  settings.baseURL = "https://openai.test/v1";
+  auto built = factory.value()(settings);
+  REQUIRE(built);
+  auto selected = built.value().language("gpt-4o-mini");
+  REQUIRE(selected);
+  const auto model = selected.value();
+
+  const std::string sse =
+      "data: {\"id\":\"chatcmpl_fixture\",\"choices\":[{\"delta\":{\"content\":\"Hello\"}}]}\n\n"
+      "data: {\"id\":\"chatcmpl_fixture\",\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\n";
+  executor::Execute execute =
+      [sse](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+            const executor::ExecuteOptions &)
+      -> asio::awaitable<lazycode::Result<executor::HttpResponse, schema::AIError>> {
+    executor::HttpResponse response;
+    response.request = request;
+    response.status = 200;
+    response.headers["content-type"] = "text/event-stream";
+    response.stream = lazycode::util::fromArray<std::string, schema::AIError>({sse});
+    co_return lazycode::Result<executor::HttpResponse, schema::AIError>::ok(std::move(response));
+  };
+  const auto service = client::textOperations(executor::Interface{execute});
+
+  text::RequestInput request_input;
+  request_input.model = model;
+  request_input.prompt = Json("Say hello.");
+  const auto request = text::request(request_input);
+
+  const auto generated = runAwaitable(runtime::generate(service, request_input));
+  REQUIRE(generated.hasValue());
+  const auto generated_from_request = runAwaitable(runtime::generate(service, request));
+  REQUIRE(generated_from_request.hasValue());
+  REQUIRE(schema::text(schema::Message(generated.value().message)) == "Hello");
+  REQUIRE(schema::text(schema::Message(generated_from_request.value().message)) ==
+          schema::text(schema::Message(generated.value().message)));
+
+  const auto streamed = runAwaitable(lazycode::util::runCollect(runtime::stream(service, request_input)));
+  REQUIRE(streamed.hasValue());
+  const auto streamed_from_request = runAwaitable(lazycode::util::runCollect(runtime::stream(service, request)));
+  REQUIRE(streamed_from_request.hasValue());
+  const bool has_delta = std::any_of(streamed.value().begin(), streamed.value().end(),
+                                     [](const schema::StreamEvent &event) {
+                                       return std::holds_alternative<schema::TextDelta>(event);
+                                     });
+  REQUIRE(has_delta);
+  REQUIRE(streamed_from_request.value() == streamed.value());
 }

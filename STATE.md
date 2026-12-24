@@ -2,18 +2,23 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 355 DONE, 1845 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (3779 assertions in 606 cases).
+Ledger: 2202 rows — 358 DONE, 1842 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (3828 assertions in 616 cases).
 
 ## Just finished
+- `llm.test.ts` (10 cases in `tests/ai/text_test.cpp`), `raw-events.test.ts`
+  (2 cases in `tests/ai/raw_events_test.cpp`), `error-partial.test.ts`
+  (6 cases in `tests/ai/error_partial_test.cpp`): portable generation knob
+  list, text generate/stream over inputs and built requests, raw frame
+  ordering and `AIError.partial` propagation. All three test rows DONE.
+
+## Earlier completed
 - `Api.with` and per-model language defaults (`src/ai/api.*`,
   `src/ai/route/wire.cpp`, `src/ai/provider.cpp`, providers): fixed/function
   `ByModel` options/capabilities/compatibility merged through `withLanguage`;
   provider model build resolves by model ID. All 16 upstream `api.test.ts`
   cases ported in `tests/ai/api_make_test.cpp` and
   `tests/ai/api_with_test.cpp`. `api.ts` + `api.test.ts` certified DONE.
-
-## Earlier completed
 - Text runtime (`src/ai/text_runtime.*`, `src/ai/text.hpp`): request prepare,
   `stepStream`, `stream`, `generate`, `text`, `loop`, `collect`,
   `incompleteAnswer`, usage summing; tools/built-request validation and tool
@@ -37,8 +42,8 @@ passes; `ai_tests` passes (3779 assertions in 606 cases).
 ## Next steps
 1. Finish `text.ts` compaction: `compact`, `canCompact`, compaction/checkpoint
    request validation; extend TestLLM with compaction responses and `TestAI`.
-2. Remaining `llm.test.ts` cases, `testing.test.ts`, `tool-runtime.test.ts`
-   runtime cases, and remaining tool-updates integration.
+2. `testing.test.ts`, `tool-runtime.test.ts` runtime cases, and remaining
+   tool-updates integration.
 3. Complete OpenAI Responses, Gemini and Meta providers/protocols.
 4. Replace `opencode_server --dump-openapi` with the real HTTP/SSE/WS runtime
    matching upstream OpenAPI.
@@ -56,4 +61,4 @@ passes; `ai_tests` passes (3779 assertions in 606 cases).
 - `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
   execution unsupported.
 - fs-util injectable realPath/read failure tests not ported (row TODO).
-- 1847 TODO rows remain; continue unit-by-unit.
+- 1842 TODO rows remain; continue unit-by-unit.

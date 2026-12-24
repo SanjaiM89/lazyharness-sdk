@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <map>
@@ -130,7 +131,15 @@ struct BaseRequest {
   std::optional<std::string> apiKey;
 };
 
-// Portable sampling knobs.
+// Portable sampling knobs. `fields` is the ordered key list upstream's
+// `GenerationOptions.fields` exposes.
+struct GenerationOptions {
+  static constexpr std::array<std::string_view, 8> fields = {
+      "maxTokens",      "temperature", "topP",     "topK",
+      "frequencyPenalty", "presencePenalty", "seed", "stop",
+  };
+};
+
 struct GenerationOptionsFields {
   std::optional<double> maxTokens;
   std::optional<double> temperature;

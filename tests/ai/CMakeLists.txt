@@ -44,6 +44,8 @@ add_executable(ai_tests
   tool_runtime_test.cpp
   api_make_test.cpp
   api_with_test.cpp
+  raw_events_test.cpp
+  error_partial_test.cpp
   loop_test.cpp
   tool_schema_projection_test.cpp
   tool_stream_test.cpp

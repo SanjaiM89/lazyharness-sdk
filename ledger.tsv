@@ -537,7 +537,7 @@ packages/ai/test/decision.test.ts	TODO
 packages/ai/test/effort-updates.test.ts	TODO		5 pure cases in tests/ai/effort_updates_test.cpp; the Anthropic Messages lowering cases wait for that protocol
 packages/ai/test/embedding.test.ts	TODO		
 packages/ai/test/endpoint.test.ts	DONE	tests/ai/endpoint_test.cpp	
-packages/ai/test/error-partial.test.ts	TODO		
+packages/ai/test/error-partial.test.ts	DONE	tests/ai/error_partial_test.cpp	all 6 cases
 packages/ai/test/examples.test.ts	TODO		
 packages/ai/test/executor.test.ts	TODO		
 packages/ai/test/exports.test.ts	TODO		
@@ -552,7 +552,7 @@ packages/ai/test/image-sizing.test.ts	DONE	tests/ai/image_sizing_test.cpp
 packages/ai/test/image.test.ts	TODO		
 packages/ai/test/job-outcomes.test.ts	TODO		
 packages/ai/test/keyless-auth.test.ts	TODO		
-packages/ai/test/llm.test.ts	TODO		8 of 10 cases in tests/ai/text_test.cpp; the generation/streaming case waits for the runtime and the field-list case for GenerationOptions.fields
+packages/ai/test/llm.test.ts	DONE	tests/ai/text_test.cpp	all 10 cases
 packages/ai/test/loop-steps.test.ts	DONE	tests/ai/loop_steps_test.cpp	
 packages/ai/test/loop.test.ts	DONE	tests/ai/loop_test.cpp	
 packages/ai/test/media-input.test.ts	TODO		
@@ -691,7 +691,7 @@ packages/ai/test/provider/zai.test.ts	TODO
 packages/ai/test/provider-error.test.ts	DONE	tests/ai/provider_error_test.cpp,tests/ai/provider_error_body_test.cpp	
 packages/ai/test/provider-package.test.ts	TODO		
 packages/ai/test/provider.test.ts	TODO		
-packages/ai/test/raw-events.test.ts	TODO		
+packages/ai/test/raw-events.test.ts	DONE	tests/ai/raw_events_test.cpp	all 2 cases
 packages/ai/test/realtime.test.ts	TODO		
 packages/ai/test/request-encoding.test.ts	TODO		
 packages/ai/test/request-transport.test.ts	TODO		
