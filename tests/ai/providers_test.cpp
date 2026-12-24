@@ -11,6 +11,10 @@
 #include "ai/providers/cerebras.hpp"
 #include "ai/providers/deepseek.hpp"
 #include "ai/providers/togetherai.hpp"
+#include "ai/providers/groq.hpp"
+#include "ai/route/client.hpp"
+#include "ai/text.hpp"
+#include "support/awaitable.hpp"
 #include "ai/providers/open_responses_options.hpp"
 #include "ai/providers/openai_options.hpp"
 #include "ai/route/auth.hpp"
@@ -284,4 +288,57 @@ TEST_CASE("native Chat Completions providers keep their identity and API presets
   REQUIRE(customDeep);
   REQUIRE(api::baseURL(customDeep.value().language->api.host.baseURL, "deepseek-chat") ==
           std::optional<std::string>("https://gateway.example/v1"));
+}
+
+
+TEST_CASE("Groq extends Chat Completions with parsed reasoning and its own options", "[providers][groq]") {
+  namespace groq = lazycode::ai::providers::groq;
+  Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("fixture")};
+  const auto built = groq::model("llama-3.3-70b-versatile", settings);
+  REQUIRE(built);
+  REQUIRE(built.value().provider == "groq");
+  REQUIRE(built.value().language->api.name == "chat-completions");
+  REQUIRE(built.value().language->api.wire->protocol.id == "groq-chat");
+  REQUIRE(api::baseURL(built.value().language->api.host.baseURL, "llama-3.3-70b-versatile") ==
+          std::optional<std::string>("https://api.groq.com/openai/v1"));
+  REQUIRE(built.value().language->compatibility->maxTokensField ==
+          std::optional<lazycode::schema::model_compatibility::MaxTokensField>(
+              lazycode::schema::model_compatibility::MaxTokensField::max_completion_tokens));
+  REQUIRE(built.value().language->compatibility->reasoningField == std::optional<std::string>("reasoning"));
+  REQUIRE(built.value().language->compatibility->requireReasoning == std::optional<bool>(false));
+  REQUIRE(built.value().language->capabilities->tools->strict == std::optional<bool>(false));
+
+  lazycode::ai::text::RequestInput input;
+  input.model = built.value();
+  input.prompt = Json("Hello");
+  input.native = Json{{"user", "test-user"}, {"includeReasoning", true}};
+  const auto result =
+      runAwaitable(lazycode::ai::route::client::compileRequest(lazycode::ai::text::request(input)));
+  REQUIRE(result);
+  REQUIRE(result.value().body.has_value());
+  REQUIRE((*result.value().body)["reasoning_format"] == "parsed");
+  REQUIRE((*result.value().body)["user"] == "test-user");
+  REQUIRE_FALSE(result.value().body->contains("include_reasoning"));
+
+  const auto gpt = groq::model("openai/gpt-oss-20b", settings);
+  REQUIRE(gpt);
+  lazycode::ai::text::RequestInput ossInput;
+  ossInput.model = gpt.value();
+  ossInput.prompt = Json("Hello");
+  ossInput.native = Json{{"includeReasoning", false}};
+  const auto ossCompiled = runAwaitable(
+      lazycode::ai::route::client::compileRequest(lazycode::ai::text::request(ossInput)));
+  REQUIRE(ossCompiled);
+  REQUIRE_FALSE(ossCompiled.value().body->contains("reasoning_format"));
+  REQUIRE((*ossCompiled.value().body)["include_reasoning"] == false);
+
+  lazycode::ai::text::RequestInput badInput;
+  badInput.model = built.value();
+  badInput.prompt = Json("Hello");
+  badInput.native = Json{{"includeReasoning", "false"}};
+  const auto bad = runAwaitable(
+      lazycode::ai::route::client::compileRequest(lazycode::ai::text::request(badInput)));
+  REQUIRE_FALSE(bad.hasValue());
+  REQUIRE(ais::tag(bad.error().reason) == "InvalidRequest");
 }

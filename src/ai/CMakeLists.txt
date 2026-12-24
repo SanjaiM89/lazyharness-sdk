@@ -42,6 +42,7 @@ add_library(lazycode_ai STATIC
   providers/anthropic.cpp
   providers/cerebras.cpp
   providers/deepseek.cpp
+  providers/groq.cpp
   providers/togetherai.cpp
   providers/anthropic_compatible.cpp
   providers/catalog/anthropic.cpp

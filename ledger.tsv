@@ -408,7 +408,7 @@ packages/ai/src/providers/google-vertex/transcriptions.ts	TODO
 packages/ai/src/providers/google-vertex-messages.ts	TODO		
 packages/ai/src/providers/google-vertex.ts	TODO		
 packages/ai/src/providers/google.ts	TODO		
-packages/ai/src/providers/groq.ts	TODO		
+packages/ai/src/providers/groq.ts	DONE	src/ai/providers/groq.hpp,src/ai/providers/groq.cpp	extends openai-chat protocol with Groq options and GPT-OSS reasoning handling
 packages/ai/src/providers/meta/chat.ts	TODO		
 packages/ai/src/providers/meta/images.ts	TODO		
 packages/ai/src/providers/meta/messages.ts	TODO		
