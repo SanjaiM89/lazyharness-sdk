@@ -461,6 +461,42 @@ std::set<std::string> forceableNames(const Request &request) {
   return std::set<std::string>(names.begin(), names.end());
 }
 
+Json encodeCustomRequest(const Request &request) {
+  Json body = Json::object();
+  Json modelRecord = Json::object();
+  modelRecord["id"] = request.model.id;
+  modelRecord["provider"] = request.model.provider;
+  if (request.model.language) modelRecord["api"] = request.model.language->api.name;
+  body["model"] = std::move(modelRecord);
+  if (!request.system.empty()) {
+    Json system = Json::array();
+    for (const auto &part : request.system) system.push_back(lazycode::schema::encodeValue(part));
+    body["system"] = std::move(system);
+  }
+  Json messages = Json::array();
+  for (const auto &message : request.messages) messages.push_back(lazycode::schema::encodeValue(message));
+  body["messages"] = std::move(messages);
+  if (!request.tools.empty()) {
+    Json tools = Json::array();
+    for (const auto &entry : request.tools) tools.push_back(lazycode::schema::encodeValue(entry));
+    body["tools"] = std::move(tools);
+  }
+  if (request.toolChoice) body["toolChoice"] = lazycode::schema::encodeValue(*request.toolChoice);
+  if (request.maxTokens) body["maxTokens"] = *request.maxTokens;
+  if (request.temperature) body["temperature"] = *request.temperature;
+  if (request.topP) body["topP"] = *request.topP;
+  if (request.topK) body["topK"] = *request.topK;
+  if (request.frequencyPenalty) body["frequencyPenalty"] = *request.frequencyPenalty;
+  if (request.presencePenalty) body["presencePenalty"] = *request.presencePenalty;
+  if (request.seed) body["seed"] = *request.seed;
+  if (request.stop) body["stop"] = *request.stop;
+  if (request.native) body["native"] = *request.native;
+  if (request.affinity) body["affinity"] = *request.affinity;
+  if (request.includeRaw) body["includeRaw"] = true;
+  if (request.apiKey) body["apiKey"] = *request.apiKey;
+  return body;
+}
+
 }  // namespace
 
 std::string label(const model::Model &model) {
@@ -572,7 +608,8 @@ asio::awaitable<lazycode::Result<CompiledRequest, schema::AIError>> compileReque
   out.api = compiled.value().api.name;
   out.protocol = custom ? compiled.value().api.name : compiled.value().api.wire->protocol.id;
   out.model = compiled.value().request.model;
-  out.body = compiled.value().body;
+  out.body = custom ? std::optional<Json>(encodeCustomRequest(compiled.value().request))
+                    : compiled.value().body;
   out.transport = custom ? compiled.value().api.name : compiled.value().api.wire->transport.id;
   co_return Outcome::ok(std::move(out));
 }

@@ -215,7 +215,7 @@ packages/util/test/session-title-fallback.test.ts	DONE	tests/util/session_title_
 packages/ai/src/ai-service.ts	TODO		
 packages/ai/src/ai.ts	TODO		
 packages/ai/src/api-internal.ts	TODO		
-packages/ai/src/api.ts	TODO		
+packages/ai/src/api.ts	TODO	src/ai/api.cpp,src/ai/api_make.cpp	Api.make, with/home/API record merging, custom API normalization and API-key context ported; remaining media/decision/embedding API records and helpers still in progress
 packages/ai/src/apis.ts	TODO		
 packages/ai/src/async-tools.ts	DONE	src/ai/async_tools.hpp,src/ai/async_tools.cpp	
 packages/ai/src/auth-source.ts	DONE	src/ai/auth_source.hpp,src/ai/auth_source.cpp	ported as src/ai/auth_source.*
@@ -481,7 +481,7 @@ packages/ai/src/providers/zai.ts	TODO
 packages/ai/src/providers.ts	TODO		
 packages/ai/src/public.ts	TODO		
 packages/ai/src/route/auth.ts	DONE	src/ai/route/auth.hpp,src/ai/route/auth.cpp	
-packages/ai/src/route/client.ts	TODO		request preparation and compile in src/ai/route/client.*; the streaming runtime, compaction, custom run and fetch middleware remain
+packages/ai/src/route/client.ts	TODO	src/ai/route/client.cpp,src/ai/route/wire.cpp,src/ai/route/endpoint.cpp,src/ai/route/send.cpp	request preparation, compile, streaming runtime, pricing and generate ported; compaction and fetch middleware remain
 packages/ai/src/route/credential.ts	DONE	src/ai/route/credential.hpp,src/ai/route/credential.cpp	
 packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/endpoint.cpp	
 packages/ai/src/route/executor-service.ts	TODO		contract, helpers and response stream in src/ai/route/executor_service.*; upstream executor/http-timeout suites still pending the rest of the route stack
@@ -525,7 +525,7 @@ packages/ai/src/video.ts	TODO
 packages/ai/src/websocket.ts	TODO		
 packages/ai/test/adapter.test.ts	TODO		
 packages/ai/test/api-media.test.ts	TODO		
-packages/ai/test/api.test.ts	TODO		
+packages/ai/test/api.test.ts	TODO		9 Api.make/custom cases in tests/ai/api_make_test.cpp; Api.with/variants/custom context cases remain
 packages/ai/test/async-tools.test.ts	TODO		4 request-level cases in tests/ai/async_tools_test.cpp; the provider-body, catalog and streamed-replay cases wait for the protocols
 packages/ai/test/auth.test.ts	DONE	tests/ai/auth_test.cpp	
 packages/ai/test/cache-policy.test.ts	DONE	tests/ai/cache_policy_test.cpp	request-level coverage in tests/ai/cache_policy_test.cpp

@@ -236,7 +236,7 @@ TEST_CASE("projects tool schemas and places cache markers before the body", "[cl
   REQUIRE(body["messages"][0]["content"][0]["cache"] == Json::parse(R"({"type": "ephemeral"})"));
 }
 
-TEST_CASE("keeps a custom API without a body", "[client]") {
+TEST_CASE("compileRequest exposes a custom API's request as its body", "[client]") {
   api::LanguageApi api;
   api.name = "custom";
   api.kind = api::Kind::language;
@@ -245,5 +245,6 @@ TEST_CASE("keeps a custom API without a body", "[client]") {
   REQUIRE(compiled.value().api == "custom");
   REQUIRE(compiled.value().protocol == "custom");
   REQUIRE(compiled.value().transport == "custom");
-  REQUIRE(!compiled.value().body.has_value());
+  REQUIRE(compiled.value().body.has_value());
+  REQUIRE((*compiled.value().body)["messages"][0]["role"] == Json("user"));
 }
