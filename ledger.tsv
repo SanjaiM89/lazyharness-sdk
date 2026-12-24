@@ -238,10 +238,10 @@ packages/ai/src/image.ts	TODO
 packages/ai/src/index.ts	TODO		
 packages/ai/src/loop.ts	DONE	src/ai/loop.hpp,src/ai/loop.cpp,src/ai/text_runtime.hpp,src/ai/text_runtime.cpp	
 packages/ai/src/media-client.ts	TODO		
-packages/ai/src/media-io.ts	TODO		
+packages/ai/src/media-io.ts	DONE	src/ai/media_io.hpp,src/ai/media_io.cpp	explicit request executor argument; redirects followed manually with cross-origin header stripping; per-asset middleware omitted (DIVERGENCES.md)
 packages/ai/src/media-model.ts	TODO		
 packages/ai/src/media-state.ts	DONE	src/ai/media_state.hpp,src/ai/media_state.cpp	shared handle instead of the WeakMap; the download middleware is omitted (DIVERGENCES.md)
-packages/ai/src/media.ts	TODO		ported in src/ai/media.*; url download middleware waits for the executor; tests pending
+packages/ai/src/media.ts	DONE	src/ai/media.hpp,src/ai/media.cpp,src/ai/media_state.hpp,src/ai/media_state.cpp	assets, sources, codecs and constructors; url download middleware omitted (DIVERGENCES.md)
 packages/ai/src/model.ts	DONE	src/ai/model.hpp,src/ai/model.cpp	the plain model record and isModel, tested in model_test.cpp
 packages/ai/src/promise-api.ts	TODO		
 packages/ai/src/promise-error.ts	TODO		
@@ -555,9 +555,9 @@ packages/ai/test/keyless-auth.test.ts	TODO
 packages/ai/test/llm.test.ts	DONE	tests/ai/text_test.cpp	all 10 cases
 packages/ai/test/loop-steps.test.ts	DONE	tests/ai/loop_steps_test.cpp	
 packages/ai/test/loop.test.ts	DONE	tests/ai/loop_test.cpp	
-packages/ai/test/media-input.test.ts	TODO		
+packages/ai/test/media-input.test.ts	TODO		9/11 cases ported in tests/ai/media_test.cpp (Media.make + request plain media input); image edit and decision plain-input cases wait for ai.image.request/ai.decision.request
 packages/ai/test/media-outcomes.test.ts	TODO		
-packages/ai/test/media.test.ts	TODO		
+packages/ai/test/media.test.ts	DONE	tests/ai/media_test.cpp	13 upstream cases plus plain media input; download/redirect/error/temp-file paths exercised through a fake request executor
 packages/ai/test/meta-video.test.ts	TODO		
 packages/ai/test/minimax-video.test.ts	TODO		
 packages/ai/test/openai-freeform.test.ts	DONE	tests/ai/openai_freeform_test.cpp	all 16 cases

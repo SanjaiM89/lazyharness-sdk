@@ -96,6 +96,10 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - `Asset.inline()` is `inline_()` because `inline` is a C++ keyword.
 - `AssetEncoded` is not a separate type: `Codec<Asset>` is the encoded form and
   `Asset::toJSON()` matches it.
+- `MediaIO` functions take the request executor (`route::executor::Execute`)
+  explicitly instead of reading `RequestExecutor.Http` from Effect context.
+  URL downloads follow redirects by hand and drop download headers on
+  cross-origin hops; per-asset middleware remains omitted.
 
 ## Protocol API surface (`packages/protocol/src/`)
 

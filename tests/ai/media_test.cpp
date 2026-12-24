@@ -1,14 +1,38 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <asio.hpp>
+
+#include <algorithm>
+#include <atomic>
+#include <chrono>
 #include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <iterator>
+#include <map>
+#include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <variant>
 #include <vector>
 
 #include "ai/media.hpp"
+#include "ai/media_io.hpp"
+#include "ai/model.hpp"
+#include "ai/provider.hpp"
+#include "ai/providers/anthropic.hpp"
+#include "ai/route/client.hpp"
+#include "ai/route/executor.hpp"
+#include "ai/schema/errors.hpp"
+#include "ai/schema/messages.hpp"
+#include "ai/schema/tools.hpp"
+#include "ai/text.hpp"
 #include "ai/utils/media_type.hpp"
+#include "support/awaitable.hpp"
 #include "util/base64.hpp"
+#include "util/stream.hpp"
 
 using namespace lazycode::ai::media;
 using lazycode::ai::utils::media_type::detectMediaType;
@@ -33,6 +57,73 @@ const std::vector<uint8_t> WEBP = {0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x4
 const std::vector<uint8_t> PDF = {0x25, 0x50, 0x44, 0x46, 0x2d, 0x31};
 
 const std::string PNG_BASE64 = lazycode::util::bytesToBase64(PNG);
+
+namespace mio = lazycode::ai::media_io;
+namespace client = lazycode::ai::route::client;
+namespace executor = lazycode::ai::route::executor;
+namespace model = lazycode::ai::model;
+namespace provider = lazycode::ai::provider;
+namespace providers = lazycode::ai::providers;
+namespace schema = lazycode::ai::schema;
+namespace text = lazycode::ai::text;
+
+using ResponseResult = lazycode::Result<executor::HttpResponse, schema::AIError>;
+
+template <class T>
+asio::awaitable<std::optional<T>> optionalResult(asio::awaitable<T> work) {
+  co_return std::optional<T>(co_await std::move(work));
+}
+
+executor::HttpResponse makeResponse(const executor::HttpRequest &request, int status,
+                                    std::map<std::string, std::string> headers, std::string body) {
+  executor::HttpResponse response;
+  response.request = request;
+  response.status = status;
+  response.headers = std::move(headers);
+  response.stream = lazycode::util::fromArray<std::string, schema::AIError>({std::move(body)});
+  return response;
+}
+
+std::string pathOf(const std::string &url) {
+  const std::size_t scheme = url.find("://");
+  const std::size_t slash = url.find('/', scheme == std::string::npos ? 0 : scheme + 3);
+  return slash == std::string::npos ? "/" : url.substr(slash);
+}
+
+executor::Execute unusedExecutor(int *calls = nullptr) {
+  return [calls](const executor::HttpRequest &, const executor::HttpMiddleware &,
+                 const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    if (calls != nullptr) *calls += 1;
+    schema::InvalidRequest reason;
+    reason.message = "unexpected network request";
+    co_return ResponseResult::err(schema::AIError{reason, std::nullopt});
+  };
+}
+
+struct TempDir {
+  std::filesystem::path path;
+  TempDir() {
+    static std::atomic<unsigned long long> counter{0};
+    const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+    path = std::filesystem::temp_directory_path() /
+           ("lazycode-media-test-" + std::to_string(stamp) + "-" + std::to_string(counter.fetch_add(1)));
+    std::filesystem::create_directories(path);
+  }
+  ~TempDir() {
+    std::error_code ignored;
+    std::filesystem::remove_all(path, ignored);
+  }
+};
+
+void writeBytes(const std::filesystem::path &path, const std::vector<uint8_t> &data) {
+  std::ofstream output(path, std::ios::binary | std::ios::trunc);
+  output.write(reinterpret_cast<const char *>(data.data()), static_cast<std::streamsize>(data.size()));
+}
+
+std::vector<uint8_t> readBytes(const std::filesystem::path &path) {
+  std::ifstream input(path, std::ios::binary);
+  return std::vector<uint8_t>((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
+}
 
 }  // namespace
 
@@ -168,6 +259,313 @@ TEST_CASE("serializes bytes sources as base64 and caches inline payloads", "[ai-
   REQUIRE(!ref("openai", "file_1").inline_());
 }
 
+TEST_CASE("rejects local file references as request errors without breaking construction or decoding", "[ai-media]") {
+  provider::Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("test")};
+  auto built = providers::anthropic::model("claude-sonnet-4-6", settings);
+  REQUIRE(built.hasValue());
+  const model::Model value = std::move(built).value();
+
+  const auto restoredResult = decode<Asset>(Json::parse(R"({
+    "source": {"type": "url", "url": " FILE:/C:/clips/video.mp4", "mediaType": "video/mp4"}
+  })"));
+  REQUIRE(restoredResult);
+  const Asset restored = restoredResult.value();
+
+  const std::vector<Asset> assets = {
+      url("file:///Users/example/clip.mp4", "video/mp4"),
+      ref("openai", "file:///Users/example/clip.mp4", "video/mp4"),
+      restored,
+  };
+  for (const Asset &asset : assets) {
+    text::RequestInput input;
+    input.model = value;
+    input.prompt = encode(schema::MediaPart{asset});
+    const auto compiled = runAwaitable(client::compileRequest(text::request(input)));
+    REQUIRE(!compiled);
+    REQUIRE(schema::tag(compiled.error().reason) == "InvalidRequest");
+    REQUIRE(compiled.error().message().find("ai.file(path)") != std::string::npos);
+  }
+
+  schema::ToolCallPart call;
+  call.id = "read";
+  call.name = "read";
+  call.input = Json::object();
+  const Json fileResult = Json::array({Json{{"type", "file"},
+                                            {"uri", "file:///Users/example/clip.mp4"},
+                                            {"mime", "video/mp4"}}});
+  schema::ToolResultPart result;
+  result.id = "read";
+  result.name = "read";
+  result.result = schema::makeToolResultValue(fileResult, "content");
+  text::RequestInput input;
+  input.model = value;
+  input.messages = {schema::makeAssistant(Json::array({encode(call)})), schema::makeTool({result})};
+  const auto compiled = runAwaitable(client::compileRequest(text::request(input)));
+  REQUIRE(!compiled);
+  REQUIRE(schema::tag(compiled.error().reason) == "InvalidRequest");
+  REQUIRE(compiled.error().message().find("ai.file(path)") != std::string::npos);
+
+  const auto refAsset = ref("google", "gs://bucket/clip.mp4");
+  REQUIRE(std::get<RefSource>(refAsset.source).id == "gs://bucket/clip.mp4");
+  const auto urlAsset = url("https://example.test/clip.mp4");
+  REQUIRE(std::get<UrlSource>(urlAsset.source).url == "https://example.test/clip.mp4");
+}
+
+TEST_CASE("materializes url assets through the request executor once", "[ai-media]") {
+  std::vector<executor::HttpRequest> requests;
+  executor::Execute execute = [&](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+                                  const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    requests.push_back(request);
+    co_return ResponseResult::ok(makeResponse(request, 200, {{"content-type", "image/png"}},
+                                              std::string(PNG.begin(), PNG.end())));
+  };
+
+  const Json native = Json{{"example", {{"id", "gen_1"}}}};
+  AssetOptions options;
+  options.native = native;
+  options.headers = std::map<std::string, std::string>{{"authorization", "Bearer media"}};
+  const Asset asset = url("https://cdn.example.test/generated", std::nullopt, 42, options);
+
+  auto first = runAwaitable(mio::bytes(asset, execute));
+  REQUIRE(first);
+  auto second = runAwaitable(mio::bytes(asset, execute));
+  REQUIRE(second);
+  REQUIRE(second.value() == first.value());
+  REQUIRE(first.value() == PNG);
+  REQUIRE(asset.state().bytes.has_value());
+
+  auto encoded = runAwaitable(mio::base64(asset, execute));
+  REQUIRE(encoded);
+  REQUIRE(encoded.value() == PNG_BASE64);
+  auto dataUrl = runAwaitable(mio::dataUrl(asset, execute));
+  REQUIRE(dataUrl);
+  REQUIRE(dataUrl.value() == "data:application/octet-stream;base64," + PNG_BASE64);
+
+  auto ownedResult = runAwaitable(optionalResult(mio::materialize(asset, execute)));
+  REQUIRE(ownedResult);
+  REQUIRE(*ownedResult);
+  const Asset owned = ownedResult->value();
+  REQUIRE(owned.source == Source{BytesSource{PNG, "image/png"}});
+  REQUIRE(owned.mediaType == "image/png");
+  REQUIRE(owned.kind() == Kind::image);
+  REQUIRE(!owned.expiresAt().has_value());
+  REQUIRE(owned.native == std::optional<Json>(native));
+
+  auto againResult = runAwaitable(optionalResult(mio::materialize(owned, execute)));
+  REQUIRE(againResult);
+  REQUIRE(*againResult);
+  REQUIRE(againResult->value() == owned);
+
+  REQUIRE(requests.size() == 1);
+  REQUIRE(requests[0].url == "https://cdn.example.test/generated");
+  REQUIRE(requests[0].headers.at("authorization") == "Bearer media");
+}
+
+TEST_CASE("caches decoded base64 bytes and encodes owned bytes lazily", "[ai-media]") {
+  int calls = 0;
+  executor::Execute execute = unusedExecutor(&calls);
+
+  const Asset fromBase64 = base64("AQID", "image/png");
+  auto decoded = runAwaitable(mio::bytes(fromBase64, execute));
+  REQUIRE(decoded);
+  REQUIRE(decoded.value() == std::vector<uint8_t>{1, 2, 3});
+  auto decodedAgain = runAwaitable(mio::bytes(fromBase64, execute));
+  REQUIRE(decodedAgain);
+  REQUIRE(decodedAgain.value() == decoded.value());
+  REQUIRE(fromBase64.state().bytes.has_value());
+  auto encodedFromBase64 = runAwaitable(mio::base64(fromBase64, execute));
+  REQUIRE(encodedFromBase64);
+  REQUIRE(encodedFromBase64.value() == "AQID");
+
+  const Asset fromBytes = bytes({1, 2, 3}, "image/png");
+  REQUIRE(!fromBytes.state().base64.has_value());
+  auto encoded = runAwaitable(mio::base64(fromBytes, execute));
+  REQUIRE(encoded);
+  REQUIRE(encoded.value() == "AQID");
+  auto encodedAgain = runAwaitable(mio::base64(fromBytes, execute));
+  REQUIRE(encodedAgain);
+  REQUIRE(encodedAgain.value() == encoded.value());
+  REQUIRE(fromBytes.state().base64.has_value());
+  auto dataUrl = runAwaitable(mio::dataUrl(fromBytes, execute));
+  REQUIRE(dataUrl);
+  REQUIRE(dataUrl.value() == "data:image/png;base64,AQID");
+
+  auto invalid = runAwaitable(mio::bytes(base64("not base64!", "image/png"), execute));
+  REQUIRE(!invalid);
+  REQUIRE(schema::tag(invalid.error().reason) == "InvalidRequest");
+  auto providerRef = runAwaitable(mio::bytes(ref("openai", "file_1"), execute));
+  REQUIRE(!providerRef);
+  REQUIRE(schema::tag(providerRef.error().reason) == "InvalidRequest");
+  REQUIRE(calls == 0);
+}
+
+TEST_CASE("serializes assets inside messages and restores them as Media.Asset", "[ai-media]") {
+  Info info;
+  info.width = 1;
+  info.height = 1;
+  AssetOptions base64Options;
+  base64Options.info = info;
+  schema::UserMessage user;
+  user.content.push_back(
+      schema::MediaPart{base64("AQID", "image/png", base64Options), "a.png", std::nullopt, std::nullopt});
+  user.content.push_back(schema::MediaPart{url("https://example.test/b.pdf", "application/pdf", 7), std::nullopt,
+                                           std::nullopt, std::nullopt});
+
+  const std::string json = encode(schema::Message(user)).dump();
+  REQUIRE(json.find("null") == std::string::npos);
+  auto decoded = decode<schema::Message>(Json::parse(json));
+  REQUIRE(decoded);
+  const schema::Message &restored = decoded.value();
+  REQUIRE(schema::role(restored) == "user");
+  const auto *message = std::get_if<schema::UserMessage>(&restored);
+  REQUIRE(message != nullptr);
+
+  std::vector<schema::MediaPart> parts;
+  for (const auto &part : message->content) {
+    if (const auto *mediaPart = std::get_if<schema::MediaPart>(&part)) parts.push_back(*mediaPart);
+  }
+  REQUIRE(parts.size() == 2);
+  REQUIRE(parts[0].media.source == Source{Base64Source{"AQID", "image/png"}});
+  REQUIRE(parts[0].media.info.has_value());
+  REQUIRE(parts[0].media.info->width == 1);
+  REQUIRE(parts[0].media.info->height == 1);
+  REQUIRE(parts[0].filename == std::optional<std::string>("a.png"));
+  REQUIRE(parts[1].media.kind() == Kind::document);
+  REQUIRE(parts[1].media.expiresAt() == 7);
+}
+
+TEST_CASE("keeps url download headers off cross-origin redirects", "[ai-media]") {
+  struct Seen {
+    std::string url;
+    std::optional<std::string> key;
+  };
+  std::vector<Seen> seen;
+  executor::Execute execute = [&](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+                                  const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    const auto it = request.headers.find("x-goog-api-key");
+    seen.push_back(Seen{request.url, it == request.headers.end() ? std::nullopt : std::optional<std::string>(it->second)});
+    const std::string path = pathOf(request.url);
+    if (path == "/file") {
+      co_return ResponseResult::ok(makeResponse(request, 302, {{"location", "/moved"}}, ""));
+    }
+    if (path == "/moved") {
+      co_return ResponseResult::ok(
+          makeResponse(request, 307, {{"location", "https://cdn.test/video.mp4"}}, ""));
+    }
+    co_return ResponseResult::ok(makeResponse(request, 200, {{"content-type", "image/png"}},
+                                              std::string(PNG.begin(), PNG.end())));
+  };
+  AssetOptions options;
+  options.headers = std::map<std::string, std::string>{{"x-goog-api-key", "media-secret"}};
+  const Asset asset = url("https://issuer.test/file", std::nullopt, std::nullopt, options);
+  auto downloaded = runAwaitable(mio::bytes(asset, execute));
+  REQUIRE(downloaded);
+  REQUIRE(downloaded.value() == PNG);
+  REQUIRE(seen.size() == 3);
+  REQUIRE(seen[0].url == "https://issuer.test/file");
+  REQUIRE(seen[0].key == std::string("media-secret"));
+  REQUIRE(seen[1].url == "https://issuer.test/moved");
+  REQUIRE(seen[1].key == std::string("media-secret"));
+  REQUIRE(seen[2].url == "https://cdn.test/video.mp4");
+  REQUIRE(!seen[2].key.has_value());
+}
+
+TEST_CASE("fails url downloads with non-2xx status as a typed AIError keeping http and body", "[ai-media]") {
+  const std::string body = Json{{"error", {{"message", "file expired"}}}}.dump();
+  executor::Execute execute = [&](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+                                  const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    co_return ResponseResult::ok(makeResponse(request, 404, {{"content-type", "application/json"}}, body));
+  };
+  auto failed = runAwaitable(mio::bytes(url("https://cdn.example.test/expired.png"), execute));
+  REQUIRE(!failed);
+  const schema::AIError &error = failed.error();
+  REQUIRE(error.message().find("file expired") != std::string::npos);
+  const auto http = schema::http(error.reason);
+  REQUIRE(http.has_value());
+  REQUIRE(http->status == 404);
+  REQUIRE(http->url == "https://cdn.example.test/expired.png");
+  REQUIRE(schema::fields(error.reason).body == std::optional<std::string>(body));
+}
+
+TEST_CASE("reads files with sniffed media types and writes materialized assets", "[ai-media]") {
+  int calls = 0;
+  executor::Execute execute = unusedExecutor(&calls);
+  TempDir dir;
+
+  const std::filesystem::path source = dir.path / "source.bin";
+  writeBytes(source, PNG);
+  auto loaded = runAwaitable(optionalResult(mio::file(source.string())));
+  REQUIRE(loaded);
+  REQUIRE(*loaded);
+  REQUIRE(loaded->value().mediaType == "image/png");
+  REQUIRE(loaded->value().source == Source{BytesSource{PNG, "image/png"}});
+
+  const std::filesystem::path plain = dir.path / "notes.md";
+  writeBytes(plain, fromText("# hi"));
+  auto notes = runAwaitable(optionalResult(mio::file(plain.string())));
+  REQUIRE(notes);
+  REQUIRE(*notes);
+  REQUIRE(notes->value().mediaType == "text/markdown");
+
+  const std::vector<std::pair<std::string, std::string>> extensions = {
+      {"photo.avif", "image/avif"},
+      {"photo.HEIC", "image/heic"},
+      {"photo.heif", "image/heif"},
+      {"clip.mov", "video/quicktime"},
+  };
+  for (const auto &[name, mediaType] : extensions) {
+    const std::filesystem::path path = dir.path / name;
+    writeBytes(path, {1, 2, 3});
+    auto asset = runAwaitable(optionalResult(mio::file(path.string())));
+    REQUIRE(asset);
+    REQUIRE(*asset);
+    REQUIRE(asset->value().mediaType == mediaType);
+  }
+
+  const std::filesystem::path target = dir.path / "copy.png";
+  auto written = runAwaitable(mio::write(base64("AQID", "image/png"), target.string(), execute));
+  REQUIRE(written);
+  REQUIRE(readBytes(target) == std::vector<uint8_t>{1, 2, 3});
+
+  auto missing = runAwaitable(optionalResult(mio::file((dir.path / "missing.png").string())));
+  REQUIRE(missing);
+  REQUIRE(!*missing);
+  REQUIRE(schema::tag(missing->error().reason) == "InvalidRequest");
+  REQUIRE(calls == 0);
+}
+
+TEST_CASE("streams a URL download into place and leaves an existing file alone when the download fails",
+          "[ai-media]") {
+  TempDir dir;
+  const std::filesystem::path target = dir.path / "clip.mp4";
+  executor::Execute execute = [&](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+                                  const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    if (request.url.ends_with("/ok.mp4")) {
+      const std::string body{static_cast<char>(7), static_cast<char>(8), static_cast<char>(9)};
+      co_return ResponseResult::ok(makeResponse(request, 200, {{"content-type", "video/mp4"}}, body));
+    }
+    co_return ResponseResult::ok(makeResponse(request, 404, {}, "file expired"));
+  };
+
+  auto ok = runAwaitable(mio::write(url("https://cdn.example.test/ok.mp4"), target.string(), execute));
+  REQUIRE(ok);
+  REQUIRE(readBytes(target) == std::vector<uint8_t>{7, 8, 9});
+
+  auto expired = runAwaitable(mio::write(url("https://cdn.example.test/expired.mp4"), target.string(), execute));
+  REQUIRE(!expired);
+  const auto http = schema::http(expired.error().reason);
+  REQUIRE(http.has_value());
+  REQUIRE(http->status == 404);
+  REQUIRE(readBytes(target) == std::vector<uint8_t>{7, 8, 9});
+
+  std::vector<std::string> entries;
+  for (const auto &entry : std::filesystem::directory_iterator(dir.path)) {
+    entries.push_back(entry.path().filename().string());
+  }
+  REQUIRE(entries == std::vector<std::string>{"clip.mp4"});
+}
+
 // ---------------------------------------------------------------------------
 // media-input.test.ts (Media.make cases)
 // ---------------------------------------------------------------------------
@@ -214,6 +612,38 @@ TEST_CASE("rejects strings that are not base64", "[ai-media]") {
 
 TEST_CASE("matches the data URL scheme in any case", "[ai-media]") {
   REQUIRE(make(Input{"DATA:image/png;base64," + PNG_BASE64})->mediaType == "image/png");
+}
+
+TEST_CASE("request media parts accept plain data", "[ai-media]") {
+  provider::Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("test")};
+  auto built = providers::anthropic::model("claude-sonnet-4-6", settings);
+  REQUIRE(built.hasValue());
+  text::RequestInput input;
+  input.model = std::move(built).value();
+  input.prompt = Json::array({
+      Json{{"type", "text"}, {"text", "Describe these"}},
+      Json{{"type", "media"}, {"media", PNG}, {"filename", "a.png"}},
+      Json{{"type", "media"}, {"media", "AQID"}, {"mediaType", "application/pdf"}},
+      encode(schema::MediaPart{url("https://example.test/a.png")}),
+  });
+
+  const auto request = text::request(input);
+  REQUIRE(request.messages.size() == 1);
+  const auto *user = std::get_if<schema::UserMessage>(&request.messages[0]);
+  REQUIRE(user != nullptr);
+  REQUIRE(user->content.size() == 4);
+  std::vector<schema::MediaPart> parts;
+  for (const auto &part : user->content) {
+    if (const auto *mediaPart = std::get_if<schema::MediaPart>(&part)) parts.push_back(*mediaPart);
+  }
+  REQUIRE(parts.size() == 3);
+  REQUIRE(parts[0].media.source == Source{BytesSource{PNG, "image/png"}});
+  REQUIRE(parts[0].media.mediaType == "image/png");
+  REQUIRE(parts[0].filename == std::optional<std::string>("a.png"));
+  REQUIRE(parts[1].media.source == Source{Base64Source{"AQID", "application/pdf"}});
+  REQUIRE(!parts[1].filename.has_value());
+  REQUIRE(parts[2].media.source == Source{UrlSource{"https://example.test/a.png", std::nullopt, std::nullopt}});
 }
 
 // ---------------------------------------------------------------------------

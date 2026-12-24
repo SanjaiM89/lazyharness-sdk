@@ -2,10 +2,18 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 361 DONE, 1839 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (4176 assertions in 653 cases).
+Ledger: 2202 rows — 364 DONE, 1836 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (4304 assertions in 662 cases).
 
 ## Just finished
+- `media.test.ts` (13 cases) and `media-input.test.ts` `Media.make` +
+  request plain-media-input cases in `tests/ai/media_test.cpp`: new
+  `src/ai/media_io.*` (`bytes`, `base64`, `dataUrl`, `chunks`,
+  `materialize`, `file`, `write`) over the request executor with manual
+  redirects, cross-origin download-header stripping, typed HTTP errors and
+  temp-file atomic writes. Plain media parts now normalize through
+  `Media.make` with optional `mediaType`, including sniffed bytes.
+  `media.ts`, `media-io.ts` and `media.test.ts` rows DONE.
 - `provider/anthropic-compaction.test.ts` (13 cases in
   `tests/ai/anthropic_compaction_test.cpp`): iteration/fallback usage mapping,
   streaming usage merge, compaction lowering/replay headers and body, and
@@ -51,14 +59,17 @@ passes; `ai_tests` passes (4176 assertions in 653 cases).
   factory, API merging, model foundation, server OpenAPI dump.
 
 ## Next steps
-1. Finish `text.ts` compaction: `compact`, `canCompact`, compaction/checkpoint
+1. OpenAI provider + OpenAI-compatible provider and protocol rows (Chat,
+   Embeddings, Images, Speech, Transcriptions, Decisions), then Cohere
+   provider / OpenAIEmbeddings and request-transport tests.
+2. Finish `text.ts` compaction: `compact`, `canCompact`, compaction/checkpoint
    request validation; extend TestLLM with compaction responses and `TestAI`.
-2. `testing.test.ts`, `tool-runtime.test.ts` runtime cases, and remaining
+3. `testing.test.ts`, `tool-runtime.test.ts` runtime cases, and remaining
    tool-updates integration.
-3. Complete OpenAI Responses, Gemini and Meta providers/protocols.
-4. Replace `opencode_server --dump-openapi` with the real HTTP/SSE/WS runtime
+4. Complete OpenAI Responses, Gemini and Meta providers/protocols.
+5. Replace `opencode_server --dump-openapi` with the real HTTP/SSE/WS runtime
    matching upstream OpenAPI.
-5. Continue ledger TODO rows across ai, core, server, plugin, client, sdk,
+6. Continue ledger TODO rows across ai, core, server, plugin, client, sdk,
    codemode and simulation; update this file and the ledger every few units.
 
 ## Known gaps / blocked
@@ -72,4 +83,4 @@ passes; `ai_tests` passes (4176 assertions in 653 cases).
 - `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
   execution unsupported.
 - fs-util injectable realPath/read failure tests not ported (row TODO).
-- 1839 TODO rows remain; continue unit-by-unit.
+- 1836 TODO rows remain; continue unit-by-unit.

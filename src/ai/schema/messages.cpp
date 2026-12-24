@@ -35,9 +35,17 @@ Json contentArray(const Json &input) {
 
 Json normalizeMediaPart(const Json &part) {
   Json out = withNative(part);
-  if (!out.is_object() || !out.contains("type") || out["type"] != "media" || !out.contains("mediaType")) return out;
-  const std::string mediaType = out["mediaType"].get<std::string>();
+  if (!out.is_object() || !out.contains("type") || out["type"] != "media" || !out.contains("media")) return out;
+  const std::optional<std::string> mediaType =
+      out.contains("mediaType") && out["mediaType"].is_string()
+          ? std::optional<std::string>(out["mediaType"].get<std::string>())
+          : std::nullopt;
   const Json &raw = out["media"];
+  // An Asset encoded as `{source: ...}` passes through Media.make unchanged.
+  if (raw.is_object() && raw.contains("source")) {
+    out.erase("mediaType");
+    return out;
+  }
   std::optional<media::Input> input;
   if (raw.is_string()) {
     input = raw.get<std::string>();
@@ -45,8 +53,10 @@ Json normalizeMediaPart(const Json &part) {
     std::vector<uint8_t> bytes;
     for (const auto &item : raw) bytes.push_back(static_cast<uint8_t>(item.get<int>()));
     input = std::move(bytes);
-  } else {
+  } else if (raw.is_object()) {
     input = decodeValue<media::Asset>(raw);
+  } else {
+    return out;
   }
   auto made = media::make(*input, mediaType);
   if (!made) throw std::runtime_error("invalid media part: " + made.error().message());
