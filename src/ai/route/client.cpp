@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <deque>
 #include <map>
 #include <memory>
 #include <optional>
@@ -15,12 +16,16 @@
 #include "ai/api_internal.hpp"
 #include "ai/async_tools.hpp"
 #include "ai/cache_policy.hpp"
+#include "ai/cost.hpp"
 #include "ai/effort_updates.hpp"
 #include "ai/protocols/shared.hpp"
 #include "ai/protocols/utils/tool_schema.hpp"
 #include "ai/route/credential.hpp"
 #include "ai/route/endpoint.hpp"
+#include "ai/route/executor.hpp"
 #include "ai/route/wire.hpp"
+#include "ai/schema/errors.hpp"
+#include "ai/schema/events.hpp"
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
 #include "ai/tool_history.hpp"
@@ -570,6 +575,291 @@ asio::awaitable<lazycode::Result<CompiledRequest, schema::AIError>> compileReque
   out.body = compiled.value().body;
   out.transport = custom ? compiled.value().api.name : compiled.value().api.wire->transport.id;
   co_return Outcome::ok(std::move(out));
+}
+
+namespace {
+
+schema::AIError attachHttp(schema::AIError error, const std::optional<schema::HttpContext> &http) {
+  if (!http || schema::http(error.reason)) return error;
+  error.reason = schema::withContext(error.reason, std::nullopt, http);
+  return error;
+}
+
+// JSON text frames are parsed; non-JSON sentinels such as `[DONE]` stay strings.
+Json rawFrame(const std::string &frame) {
+  try {
+    return utils::json::decodeJson(frame);
+  } catch (...) {
+    return Json(frame);
+  }
+}
+
+schema::AIError applyFrameError(const schema::AIError &error, const std::string &frame, const Json &event,
+                                const transport::TransportExecution<std::string> &execution) {
+  const std::optional<std::string> current = schema::fields(error.reason).body;
+  const std::string encoded = utils::json::encodeJson(event);
+  std::string body;
+  if (current && *current != encoded) {
+    body = *current;
+  } else if (execution.body) {
+    if (auto mapped = execution.body(frame)) body = std::move(*mapped);
+    else body = frame;
+  } else {
+    body = frame;
+  }
+  schema::AIError out = error;
+  out.reason = schema::withContext(error.reason, std::move(body), std::nullopt);
+  return out;
+}
+
+EventStream requireTerminalEventStream(const std::string &route, EventStream source,
+                                       std::optional<schema::HttpContext> http) {
+  struct State {
+    std::string route;
+    EventStream source;
+    std::optional<schema::HttpContext> http;
+    bool finishSeen = false;
+  };
+  auto state = std::make_shared<State>(State{route, std::move(source), std::move(http)});
+  return EventStream([state]() -> asio::awaitable<EventStream::Item> {
+    auto item = co_await state->source.next();
+    if (!item) co_return EventStream::Item::err(attachHttp(std::move(item).error(), state->http));
+    if (!item->has_value()) {
+      if (state->finishSeen) co_return EventStream::Item::ok(std::nullopt);
+      co_return EventStream::Item::err(attachHttp(executor::incompleteStreamError(), state->http));
+    }
+    schema::StreamEvent event = std::move(**item);
+    const std::string_view type = schema::tag(event);
+    if (state->finishSeen && type != "raw") {
+      auto error = protocols::shared::eventError(
+          state->route, "Provider emitted " + std::string(type) + " after the terminal event");
+      co_return EventStream::Item::err(attachHttp(std::move(error), state->http));
+    }
+    if (type == "finish") state->finishSeen = true;
+    co_return EventStream::Item::ok(std::move(event));
+  });
+}
+
+schema::StreamEvent priceEvent(schema::StreamEvent event, const schema::Cost &cost, const Json &body,
+                               const std::optional<schema::CacheTTL> &cacheTTL) {
+  const auto priceUsage = [&](std::optional<schema::Usage> &usage) {
+    if (!usage || usage->cost) return;
+    const auto facts = ai::cost::costFacts(*usage, body, std::chrono::system_clock::now(), cacheTTL);
+    const double usd = ai::cost::estimateCost(cost, *usage, facts);
+    usage->cost = schema::Usage::Cost{usd, schema::Usage::Cost::Source::estimate};
+  };
+  if (auto *step = std::get_if<schema::StepFinish>(&event)) {
+    priceUsage(step->usage);
+  } else if (auto *finish = std::get_if<schema::Finish>(&event)) {
+    priceUsage(finish->usage);
+  }
+  return event;
+}
+
+}  // namespace
+
+EventStream streamPrepared(const api::LanguageApi &api,
+                           const std::optional<transport::HttpPrepared<std::string>> &prepared,
+                           const Request &request, const transport::TransportRuntime &runtime,
+                           const ExecuteOptions &options) {
+  struct Run {
+    api::LanguageApi api;
+    std::optional<transport::HttpPrepared<std::string>> prepared;
+    Request request;
+    transport::TransportRuntime runtime;
+    ExecuteOptions options;
+    bool started = false;
+    bool done = false;
+    std::optional<transport::TransportExecution<std::string>> execution;
+    Json protocolState = Json::object();
+    bool finishSeen = false;
+    bool framesEnded = false;
+    bool haltDone = false;
+    bool completeDone = false;
+    std::deque<schema::StreamEvent> pending;
+  };
+  auto run = std::make_shared<Run>(Run{api, prepared, request, runtime, options});
+  return EventStream([run]() -> asio::awaitable<EventStream::Item> {
+    using Item = EventStream::Item;
+    if (run->done) co_return Item::ok(std::nullopt);
+    if (!run->started) {
+      run->started = true;
+      if (!run->api.wire || !run->prepared) {
+        co_return Item::err(protocols::shared::invalidRequest(label(run->request.model) + " has no prepared request"));
+      }
+      transport::TransportExecuteOptions executeOptions;
+      executeOptions.webSocket = run->options.webSocket;
+      auto executed = co_await run->api.wire->transport.execute(*run->prepared, run->request, run->runtime,
+                                                                executeOptions);
+      if (!executed) co_return Item::err(std::move(executed).error());
+      run->execution = std::move(executed).value();
+      const auto &protocol = run->api.wire->protocol;
+      run->protocolState = protocol.stream.initial ? protocol.stream.initial(run->request) : Json::object();
+    }
+
+    const auto &protocol = run->api.wire->protocol;
+    auto &execution = *run->execution;
+    const std::string route = label(run->request.model);
+    while (true) {
+      if (!run->pending.empty()) {
+        schema::StreamEvent event = std::move(run->pending.front());
+        run->pending.pop_front();
+        const std::string_view type = schema::tag(event);
+        if (run->finishSeen && type != "raw") {
+          // Raw events carry provider frames that may trail the terminal event.
+          auto error = protocols::shared::eventError(
+              route, "Provider emitted " + std::string(type) + " after the terminal event");
+          co_return Item::err(attachHttp(std::move(error), execution.http));
+        }
+        if (type == "finish") run->finishSeen = true;
+        co_return Item::ok(std::move(event));
+      }
+
+      if (run->framesEnded) {
+        if (!run->haltDone) {
+          run->haltDone = true;
+          if (protocol.stream.onHalt) {
+            auto halted = co_await protocol.stream.onHalt(run->protocolState);
+            if (!halted) co_return Item::err(attachHttp(std::move(halted).error(), execution.http));
+            for (auto &event : halted.value()) run->pending.push_back(std::move(event));
+            continue;
+          }
+          continue;
+        }
+        if (!run->finishSeen) {
+          co_return Item::err(attachHttp(executor::incompleteStreamError(), execution.http));
+        }
+        if (execution.complete && !run->completeDone) {
+          run->completeDone = true;
+          co_await (*execution.complete)();
+        }
+        run->done = true;
+        co_return Item::ok(std::nullopt);
+      }
+
+      auto item = co_await execution.frames.next();
+      if (!item) co_return Item::err(attachHttp(std::move(item).error(), execution.http));
+      if (!item->has_value()) {
+        run->framesEnded = true;
+        continue;
+      }
+      std::string frame = std::move(**item);
+      if (!protocol.stream.event) {
+        co_return Item::err(attachHttp(
+            protocols::shared::eventError(run->api.name, "Invalid " + route + " stream event", frame),
+            execution.http));
+      }
+      auto decoded = protocol.stream.event(frame);
+      if (!decoded) {
+        auto error = protocols::shared::eventError(run->api.name, "Invalid " + route + " stream event", frame);
+        error = applyFrameError(error, frame, Json(frame), execution);
+        co_return Item::err(attachHttp(std::move(error), execution.http));
+      }
+      Json event = std::move(decoded).value();
+      const bool terminal = protocol.stream.terminal && protocol.stream.terminal(event);
+      auto stepped = co_await protocol.stream.step(run->protocolState, event);
+      if (!stepped) {
+        auto error = applyFrameError(stepped.error(), frame, event, execution);
+        co_return Item::err(attachHttp(std::move(error), execution.http));
+      }
+      auto &stepResult = stepped.value();
+      run->protocolState = std::move(stepResult.first);
+      if (run->request.includeRaw) {
+        Json raw = execution.raw ? execution.raw(frame) : rawFrame(frame);
+        run->pending.push_back(schema::stream_event::raw(schema::RawEvent{std::move(raw)}));
+      }
+      for (auto &eventOut : stepResult.second) run->pending.push_back(std::move(eventOut));
+      if (terminal) run->framesEnded = true;
+    }
+  });
+}
+
+EventStream streamRequestWith(const transport::TransportRuntime &runtime, const Request &request,
+                              const StreamOptions &options) {
+  struct Run {
+    Request request;
+    StreamOptions options;
+    transport::TransportRuntime runtime;
+    bool started = false;
+    bool done = false;
+    EventStream inner;
+    std::optional<schema::Cost> cost;
+    Json body;
+    std::optional<schema::CacheTTL> cacheTTL;
+  };
+  auto run = std::make_shared<Run>(Run{request, options, runtime});
+  return EventStream([run]() -> asio::awaitable<EventStream::Item> {
+    using Item = EventStream::Item;
+    if (run->done) co_return Item::ok(std::nullopt);
+    if (!run->started) {
+      run->started = true;
+      ExecuteOptions executeOptions;
+      executeOptions.http = run->options.http;
+      auto compiledResult = co_await compile(run->request, executeOptions);
+      if (!compiledResult) co_return Item::err(std::move(compiledResult).error());
+      Compiled compiled = std::move(compiledResult).value();
+      const std::string route = label(compiled.request.model);
+      EventStream stream;
+      if (api_internal::isCustom(compiled.api)) {
+        if (!compiled.api.run) {
+          co_return Item::err(protocols::shared::invalidRequest(
+              "Custom API " + compiled.api.name + " has no stream function"));
+        }
+        stream = requireTerminalEventStream(
+            route, compiled.api.run->run(compiled.request, run->runtime, executeOptions), std::nullopt);
+      } else {
+        stream = streamPrepared(compiled.api, compiled.prepared, compiled.request, run->runtime, executeOptions);
+      }
+      if (compiled.request.model.language && compiled.request.model.language->cost) {
+        run->cost = compiled.request.model.language->cost;
+        run->body = compiled.body.value_or(Json());
+        run->cacheTTL = cache_policy::requestTTL(compiled.request);
+      }
+      run->inner = std::move(stream);
+    }
+    auto item = co_await run->inner.next();
+    if (!item) co_return Item::err(std::move(item).error());
+    if (!item->has_value()) {
+      run->done = true;
+      co_return Item::ok(std::nullopt);
+    }
+    schema::StreamEvent event = std::move(**item);
+    if (run->cost) event = priceEvent(std::move(event), *run->cost, run->body, run->cacheTTL);
+    co_return Item::ok(std::move(event));
+  });
+}
+
+asio::awaitable<lazycode::Result<schema::TextResponse, schema::AIError>> generateWith(
+    std::function<EventStream(const Request &, const StreamOptions &)> stream, Request request,
+    StreamOptions options) {
+  using Outcome = lazycode::Result<schema::TextResponse, schema::AIError>;
+  schema::ResponseState state = schema::ResponseFold::empty();
+  EventStream source = stream(request, options);
+  while (true) {
+    auto item = co_await source.next();
+    if (!item) {
+      co_return Outcome::err(
+          schema::withPartial(std::move(item).error(), schema::ResponseFold::partial(state)));
+    }
+    if (!item->has_value()) break;
+    schema::ResponseFold::reduce(state, **item);
+  }
+  if (auto response = schema::ResponseFold::complete(state)) {
+    co_return Outcome::ok(std::move(*response));
+  }
+  co_return Outcome::err(
+      schema::withPartial(executor::incompleteStreamError(), schema::ResponseFold::partial(state)));
+}
+
+TextOperations textOperations(const executor::Interface &executor) {
+  TextOperations ops;
+  ops.stream = [executor](const Request &request, const StreamOptions &options) {
+    return streamRequestWith(transport::TransportRuntime{executor}, request, options);
+  };
+  ops.generate = [stream = ops.stream](const Request &request, const StreamOptions &options) {
+    return generateWith(stream, request, options);
+  };
+  return ops;
 }
 
 }  // namespace lazycode::ai::route::client

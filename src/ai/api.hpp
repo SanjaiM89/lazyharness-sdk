@@ -76,6 +76,10 @@ struct ByModel {
 // pointer so the model record stays acyclic.
 struct LanguageWire;
 
+// The function behind a language API built by `Api.make`. Defined in
+// route/client.hpp, where the request and transport types are known.
+struct CustomRun;
+
 // The host facts a model's API shows: read-only, and set once known.
 struct Host {
   // Where requests go; unset only when the API names no host. A thunk builds
@@ -104,6 +108,8 @@ struct LanguageApi {
   // The protocol and transport behind a built-in API; unset for one from a
   // function.
   std::shared_ptr<LanguageWire> wire;
+  // The stream function of an API built by `Api.make`; unset for a built-in.
+  std::shared_ptr<CustomRun> run;
 };
 
 // A media API: its name, kind, host facts, what a host set and `with`.

@@ -17,6 +17,7 @@ add_executable(ai_tests
   cache_policy_test.cpp
   cache_test.cpp
   client_test.cpp
+  client_runtime_test.cpp
   cohere_chat_test.cpp
   claude_model_test.cpp
   cost_test.cpp
