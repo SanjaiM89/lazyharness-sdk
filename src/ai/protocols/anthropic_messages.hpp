@@ -96,4 +96,28 @@ inline const std::vector<std::string> nativeKeys = {
 
 asio::awaitable<lazycode::Result<Json, schema::AIError>> fromRequest(const route::Request &request);
 
+// One decoded SSE event; a frame without `type` becomes an "ignored" event,
+// or an "error" event when it carries an error envelope.
+lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame);
+
+// The JSON-encoded parser state for one response.
+Json initialState(const route::Request &request);
+
+// One event into emitted StreamEvents plus the next state.
+asio::awaitable<lazycode::Result<std::pair<Json, std::vector<schema::StreamEvent>>, schema::AIError>> step(
+    const Json &state, const Json &event);
+
+route::LanguageProtocol protocol();
+
+// The Anthropic Messages API, with the beta-header transport, the version
+// header and the `?beta=true` path Anthropic itself uses.
+api::LanguageApi api();
+
+// Messages over plain HTTP+SSE (no beta-header transport), for compatible
+// hosts. `headers` defaults to the Anthropic version header; pass a function
+// returning an empty record to send none.
+api::LanguageApi compatibleApi(
+    std::optional<route::LanguageProtocol> protocol = std::nullopt,
+    std::optional<std::function<std::map<std::string, std::string>()>> headers = std::nullopt);
+
 }  // namespace lazycode::ai::protocols::anthropic_messages

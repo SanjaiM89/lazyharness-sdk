@@ -15,8 +15,11 @@
 #include "ai/effort_updates.hpp"
 #include "ai/media.hpp"
 #include "ai/protocols/shared.hpp"
+#include "ai/provider_error.hpp"
 #include "ai/protocols/utils/cache.hpp"
 #include "ai/protocols/utils/claude_model.hpp"
+#include "ai/protocols/utils/lifecycle.hpp"
+#include "ai/protocols/utils/tool_stream.hpp"
 #include "ai/schema/messages.hpp"
 #include "ai/tool_updates.hpp"
 #include "ai/utils/json.hpp"
@@ -946,6 +949,942 @@ asio::awaitable<lazycode::Result<Json, schema::AIError>> fromRequest(const route
     body["context_management"] = Json{{"edits", std::move(edits)}};
   }
   co_return Outcome::ok(std::move(body));
+}
+
+// --- the stream -------------------------------------------------------------
+
+namespace lifecycle = utils::lifecycle;
+namespace tool_stream = utils::tool_stream;
+
+namespace {
+
+constexpr const char *ADAPTER = "anthropic-messages";
+
+const std::set<std::string> SSE_EVENTS = {
+    "message",        "message_start",       "message_delta", "message_stop",
+    "content_block_start", "content_block_delta", "content_block_stop", "ping", "error"};
+
+const std::set<std::string> STREAM_BLOCK_TYPES = {
+    "compaction", "text", "thinking", "redacted_thinking", "tool_use", "server_tool_use"};
+
+const std::set<std::string> STREAM_DELTA_TYPES = {
+    "compaction_delta", "text_delta", "thinking_delta", "signature_delta", "input_json_delta"};
+
+const std::map<std::string, std::string> SERVER_TOOL_RESULT_NAMES = {
+    {"web_search_tool_result", "web_search"},
+    {"code_execution_tool_result", "code_execution"},
+    {"web_fetch_tool_result", "web_fetch"}};
+
+std::optional<std::string> streamStringAt(const Json &object, const char *key) {
+  const Json *value = member(object, key);
+  if (value == nullptr || !value->is_string()) return std::nullopt;
+  return value->get<std::string>();
+}
+
+std::optional<double> streamNumberAt(const Json &object, const char *key) {
+  const Json *value = member(object, key);
+  if (value == nullptr || !value->is_number()) return std::nullopt;
+  return value->get<double>();
+}
+
+// JavaScript's `${number}` for the integer indexes these protocols use.
+std::string indexString(double index) { return std::to_string(static_cast<long long>(index)); }
+
+Json nativeMetadata(const std::string &key, Json metadata) { return Json{{key, std::move(metadata)}}; }
+
+bool validUsage(const Json &usage) {
+  if (!usage.is_object()) return false;
+  const auto optionalNumber = [&](const char *key) {
+    const Json *value = member(usage, key);
+    return value == nullptr || value->is_null() || value->is_number();
+  };
+  for (const char *key : {"input_tokens", "output_tokens", "cache_creation_input_tokens",
+                          "cache_read_input_tokens"})
+    if (!optionalNumber(key)) return false;
+  if (const Json *server = member(usage, "server_tool_use"); server != nullptr && !server->is_null()) {
+    if (!server->is_object()) return false;
+    if (const Json *searches = member(*server, "web_search_requests");
+        searches != nullptr && !searches->is_null() && !searches->is_number())
+      return false;
+  }
+  if (const Json *details = member(usage, "output_tokens_details"); details != nullptr && !details->is_null()) {
+    if (!details->is_object()) return false;
+    if (const Json *thinking = member(*details, "thinking_tokens");
+        thinking != nullptr && !thinking->is_null() && !thinking->is_number())
+      return false;
+  }
+  if (const Json *iterations = member(usage, "iterations")) {
+    if (!iterations->is_array()) return false;
+    for (const auto &item : *iterations)
+      if (!validUsage(item)) return false;
+  }
+  return true;
+}
+
+bool validBlock(const Json &block) {
+  if (!block.is_object()) return false;
+  const Json *type = member(block, "type");
+  if (type == nullptr || !type->is_string()) return false;
+  for (const char *key : {"id", "name", "text", "thinking", "signature", "data", "tool_use_id"})
+    if (const Json *value = member(block, key); value != nullptr && !value->is_string()) return false;
+  return true;
+}
+
+bool validDelta(const Json &delta) {
+  if (!delta.is_object()) return false;
+  const auto optionalString = [&](const char *key, bool nullable) {
+    const Json *value = member(delta, key);
+    if (value == nullptr || value->is_string()) return true;
+    return nullable && value->is_null();
+  };
+  if (!optionalString("content", true)) return false;
+  for (const char *key : {"type", "text", "thinking", "partial_json", "signature"})
+    if (!optionalString(key, false)) return false;
+  if (!optionalString("stop_reason", true) || !optionalString("stop_sequence", true)) return false;
+  if (const Json *stop = member(delta, "stop_details"); stop != nullptr && !stop->is_null()) {
+    if (!stop->is_object()) return false;
+    for (const char *key : {"category", "explanation"})
+      if (const Json *value = member(*stop, key); value != nullptr && !value->is_null() && !value->is_string())
+        return false;
+  }
+  return true;
+}
+
+bool isServerToolResultType(const std::string &type) {
+  return SERVER_TOOL_RESULT_NAMES.count(type) != 0;
+}
+
+// Server tool result blocks arrive whole in content_block_start; the payload
+// round-trips as native replay state.
+std::optional<schema::StreamEvent> serverToolResultEvent(const Json &block, const std::string &metadataKey) {
+  const auto type = streamStringAt(block, "type");
+  if (!type || !isServerToolResultType(*type)) return std::nullopt;
+  const Json *content = member(block, "content");
+  std::string errorPayload;
+  if (content != nullptr && content->is_object()) {
+    const Json *contentType = member(*content, "type");
+    if (contentType != nullptr && contentType->is_string()) errorPayload = contentType->get<std::string>();
+  }
+  const bool isError = errorPayload.size() >= 16 &&
+                       errorPayload.compare(errorPayload.size() - 16, 16, "_tool_result_error") == 0;
+  schema::ToolResult result;
+  result.id = streamStringAt(block, "tool_use_id").value_or("");
+  result.name = SERVER_TOOL_RESULT_NAMES.at(*type);
+  result.result = isError ? schema::ToolResultValue(schema::ToolResultError{content != nullptr ? *content : Json()})
+                          : schema::ToolResultValue(schema::ToolResultJson{content != nullptr ? *content : Json()});
+  result.providerExecuted = true;
+  result.native = nativeMetadata(metadataKey, Json{{"blockType", *type}, {"result", content != nullptr ? *content : Json()}});
+  return schema::stream_event::toolResult(std::move(result));
+}
+
+// --- parser state -----------------------------------------------------------
+
+struct SignatureState {
+  std::string signature;
+  bool streamed = false;
+
+  bool operator==(const SignatureState &) const = default;
+};
+
+struct PendingFinish {
+  schema::FinishDetails details;
+  std::optional<schema::NativeMetadata> native;
+
+  bool operator==(const PendingFinish &) const = default;
+};
+
+struct StreamParserState {
+  std::string provider;
+  // A compaction block's summary so far; null means the provider failed to
+  // produce one.
+  std::map<double, std::optional<std::string>> compactions;
+  std::string metadataKey;
+  tool_stream::State<double> tools;
+  // `streamed` once a signature_delta arrived: the first replaces the
+  // content_block_start signature, later ones append.
+  std::map<double, SignatureState> reasoningSignatures;
+  std::optional<schema::Usage> usage;
+  std::optional<PendingFinish> pendingFinish;
+  lifecycle::State lifecycle;
+};
+
+Json encodeStreamLifecycle(const lifecycle::State &state) {
+  Json text = Json::array();
+  for (const auto &id : state.text) text.push_back(id);
+  Json reasoning = Json::array();
+  for (const auto &id : state.reasoning) reasoning.push_back(id);
+  return Json{{"started", state.started},
+              {"text", std::move(text)},
+              {"reasoning", std::move(reasoning)},
+              {"refused", state.refused}};
+}
+
+lifecycle::State decodeStreamLifecycle(const Json &input) {
+  lifecycle::State state;
+  if (!input.is_object()) return state;
+  state.started = input.value("started", false);
+  state.refused = input.value("refused", false);
+  if (const Json *text = member(input, "text"); text != nullptr && text->is_array())
+    for (const auto &id : *text)
+      if (id.is_string()) state.text.insert(id.get<std::string>());
+  if (const Json *reasoning = member(input, "reasoning"); reasoning != nullptr && reasoning->is_array())
+    for (const auto &id : *reasoning)
+      if (id.is_string()) state.reasoning.insert(id.get<std::string>());
+  return state;
+}
+
+Json encodeStreamTool(const tool_stream::PendingTool &tool) {
+  Json out{{"id", tool.id}, {"name", tool.name}, {"input", tool.input}};
+  if (tool.nameSpace) out["nameSpace"] = *tool.nameSpace;
+  if (tool.providerExecuted) out["providerExecuted"] = *tool.providerExecuted;
+  if (tool.native) out["native"] = *tool.native;
+  return out;
+}
+
+tool_stream::PendingTool decodeStreamTool(const Json &input) {
+  tool_stream::PendingTool tool;
+  if (!input.is_object()) return tool;
+  tool.id = input.value("id", std::string());
+  tool.name = input.value("name", std::string());
+  tool.input = input.value("input", std::string());
+  if (const Json *nameSpace = member(input, "nameSpace"); nameSpace != nullptr && nameSpace->is_string())
+    tool.nameSpace = nameSpace->get<std::string>();
+  if (const Json *providerExecuted = member(input, "providerExecuted");
+      providerExecuted != nullptr && providerExecuted->is_boolean())
+    tool.providerExecuted = providerExecuted->get<bool>();
+  if (const Json *native = member(input, "native"); native != nullptr && !native->is_null())
+    tool.native = *native;
+  return tool;
+}
+
+Json encodeStreamState(const StreamParserState &state) {
+  Json compactions = Json::object();
+  for (const auto &[index, content] : state.compactions)
+    compactions[std::to_string(index)] = content ? Json(*content) : Json();
+  Json signatures = Json::object();
+  for (const auto &[index, value] : state.reasoningSignatures)
+    signatures[std::to_string(index)] = Json{{"signature", value.signature}, {"streamed", value.streamed}};
+  Json tools = Json::object();
+  for (const auto &[index, tool] : state.tools) tools[std::to_string(index)] = encodeStreamTool(tool);
+  Json out{
+      {"provider", state.provider},
+      {"compactions", std::move(compactions)},
+      {"metadataKey", state.metadataKey},
+      {"tools", std::move(tools)},
+      {"reasoningSignatures", std::move(signatures)},
+      {"lifecycle", encodeStreamLifecycle(state.lifecycle)},
+  };
+  if (state.usage) out["usage"] = lazycode::schema::encode(*state.usage);
+  if (state.pendingFinish) {
+    Json pending = lazycode::schema::encode(state.pendingFinish->details);
+    if (state.pendingFinish->native) pending["native"] = *state.pendingFinish->native;
+    out["pendingFinish"] = std::move(pending);
+  }
+  return out;
+}
+
+StreamParserState decodeStreamState(const Json &input) {
+  StreamParserState state;
+  if (!input.is_object()) return state;
+  state.provider = input.value("provider", std::string());
+  state.metadataKey = input.value("metadataKey", std::string());
+  if (const Json *compactions = member(input, "compactions"); compactions != nullptr && compactions->is_object())
+    for (const auto &[key, value] : compactions->items())
+      state.compactions[std::stod(key)] =
+          value.is_string() ? std::optional<std::string>(value.get<std::string>()) : std::nullopt;
+  if (const Json *tools = member(input, "tools"); tools != nullptr && tools->is_object())
+    for (const auto &[key, value] : tools->items()) state.tools[std::stod(key)] = decodeStreamTool(value);
+  if (const Json *signatures = member(input, "reasoningSignatures");
+      signatures != nullptr && signatures->is_object())
+    for (const auto &[key, value] : signatures->items())
+      state.reasoningSignatures[std::stod(key)] =
+          SignatureState{value.value("signature", std::string()), value.value("streamed", false)};
+  if (const Json *lifecycleState = member(input, "lifecycle"))
+    state.lifecycle = decodeStreamLifecycle(*lifecycleState);
+  if (const Json *usage = member(input, "usage"); usage != nullptr && !usage->is_null())
+    state.usage = lazycode::schema::decodeSync<schema::Usage>(*usage);
+  if (const Json *pending = member(input, "pendingFinish"); pending != nullptr && !pending->is_null()) {
+    PendingFinish finish;
+    finish.details = lazycode::schema::decodeSync<schema::FinishDetails>(*pending);
+    if (const Json *native = member(*pending, "native"); native != nullptr && !native->is_null())
+      finish.native = *native;
+    state.pendingFinish = std::move(finish);
+  }
+  return state;
+}
+
+// --- usage ------------------------------------------------------------------
+
+std::optional<schema::Usage> mapStreamUsage(const Json *usage, const std::string &metadataKey,
+                                            const Json *frame = nullptr) {
+  if (usage == nullptr || !usage->is_object()) return std::nullopt;
+  std::vector<Json> iterations;
+  const Json *listed = member(*usage, "iterations");
+  if (listed != nullptr && listed->is_array() && !listed->empty()) {
+    for (const auto &item : *listed) iterations.push_back(item);
+  } else {
+    iterations.push_back(*usage);
+  }
+  const Json *last = nullptr;
+  if (listed != nullptr && listed->is_array() && !listed->empty()) last = &listed->back();
+  const auto sum = [&iterations](const std::function<std::optional<double>(const Json &)> &getter) {
+    std::vector<std::optional<double>> values;
+    values.reserve(iterations.size());
+    for (const auto &item : iterations) values.push_back(getter(item));
+    return shared::sumTokens(values);
+  };
+  const auto count = [](const Json &item, const char *key) { return streamNumberAt(item, key); };
+
+  const auto nonCached = sum([&](const Json &item) { return count(item, "input_tokens"); });
+  const auto cacheRead = sum([&](const Json &item) { return count(item, "cache_read_input_tokens"); });
+  const auto cacheWrite = sum([&](const Json &item) { return count(item, "cache_creation_input_tokens"); });
+  const auto inputTokens = shared::sumTokens({nonCached, cacheRead, cacheWrite});
+  const auto outputTokens = sum([&](const Json &item) { return count(item, "output_tokens"); });
+
+  schema::Usage out;
+  out.inputTokens = inputTokens;
+  out.outputTokens = outputTokens;
+  if (last != nullptr) {
+    const std::string type = last->value("type", std::string());
+    if (type == "message" || type == "fallback_message")
+      out.contextTokens = shared::sumTokens({count(*last, "input_tokens"), count(*last, "cache_read_input_tokens"),
+                                             count(*last, "cache_creation_input_tokens")});
+  }
+  out.nonCachedInputTokens = nonCached;
+  out.cacheReadInputTokens = cacheRead;
+  out.cacheWriteInputTokens = cacheWrite;
+  out.reasoningTokens = sum([&](const Json &item) {
+    const Json *details = member(item, "output_tokens_details");
+    return details != nullptr && details->is_object() ? streamNumberAt(*details, "thinking_tokens")
+                                                      : std::nullopt;
+  });
+  out.totalTokens = shared::totalTokens(inputTokens, outputTokens, std::nullopt);
+  if (frame != nullptr)
+    if (const auto billing = shared::reportedBilling(*usage, {*frame})) out.cost = billing;
+  out.native = Json{{metadataKey, *usage}};
+  return out;
+}
+
+// Anthropic emits usage on message_start and again on message_delta; the
+// final delta carries the authoritative totals. Right-biased merge, with the
+// inclusive input total recomputed from the merged breakdown.
+std::optional<schema::Usage> mergeStreamUsage(const std::optional<schema::Usage> &left,
+                                              const std::optional<schema::Usage> &right,
+                                              const std::string &metadataKey) {
+  if (!left) return right;
+  if (!right) return left;
+  const auto pick = [](const std::optional<double> &rightValue, const std::optional<double> &leftValue) {
+    return rightValue ? rightValue : leftValue;
+  };
+  const auto nonCached = pick(right->nonCachedInputTokens, left->nonCachedInputTokens);
+  const auto cacheRead = pick(right->cacheReadInputTokens, left->cacheReadInputTokens);
+  const auto cacheWrite = pick(right->cacheWriteInputTokens, left->cacheWriteInputTokens);
+  const auto inputTokens = shared::sumTokens({nonCached, cacheRead, cacheWrite});
+  const auto outputTokens = pick(right->outputTokens, left->outputTokens);
+  const auto reasoning = pick(right->reasoningTokens, left->reasoningTokens);
+  schema::Usage out;
+  out.inputTokens = inputTokens;
+  out.outputTokens = outputTokens;
+  out.contextTokens = pick(right->contextTokens, left->contextTokens);
+  out.nonCachedInputTokens = nonCached;
+  out.cacheReadInputTokens = cacheRead;
+  out.cacheWriteInputTokens = cacheWrite;
+  out.reasoningTokens = reasoning;
+  out.totalTokens = shared::totalTokens(inputTokens, outputTokens, std::nullopt);
+  out.cost = right->cost ? right->cost : left->cost;
+  const auto leftNative = left->native ? member(*left->native, metadataKey.c_str()) : nullptr;
+  const auto rightNative = right->native ? member(*right->native, metadataKey.c_str()) : nullptr;
+  const auto merged = lazycode::ai::schema::mergeJsonRecords(
+      {leftNative != nullptr ? std::optional<Json>(*leftNative) : std::nullopt,
+       rightNative != nullptr ? std::optional<Json>(*rightNative) : std::nullopt});
+  out.native = Json{{metadataKey, merged.value_or(Json::object())}};
+  return out;
+}
+
+schema::FinishReason mapStreamFinishReason(const std::string &reason) {
+  if (reason == "end_turn" || reason == "stop_sequence" || reason == "pause_turn")
+    return schema::FinishReason::stop;
+  if (reason == "max_tokens" || reason == "model_context_window_exceeded")
+    return schema::FinishReason::length;
+  if (reason == "tool_use") return schema::FinishReason::tool_calls;
+  if (reason == "refusal") return schema::FinishReason::content_filter;
+  if (reason == "schema_enforcement_failed") return schema::FinishReason::error;
+  return schema::FinishReason::unknown;
+}
+
+schema::AIError invalidStreamEvent(const Json &event) {
+  return shared::eventError(ADAPTER, "Invalid anthropic/messages stream event",
+                            lazycode::ai::utils::json::encodeJson(event));
+}
+
+std::string providerErrorMessage(const Json &event) {
+  std::optional<std::string> type;
+  std::optional<std::string> message;
+  if (const Json *error = member(event, "error"); error != nullptr && error->is_object()) {
+    if (const Json *value = member(*error, "type"); value != nullptr && value->is_string())
+      type = value->get<std::string>();
+    if (const Json *value = member(*error, "message"); value != nullptr && value->is_string())
+      message = value->get<std::string>();
+  }
+  const bool hasType = type && !type->empty();
+  const bool hasMessage = message && !message->empty();
+  if (hasType && hasMessage) return *type + ": " + *message;
+  if (hasMessage) return *message;
+  if (hasType) return *type;
+  return "Anthropic Messages stream error";
+}
+
+}  // namespace
+namespace {
+
+using StepResult = std::pair<StreamParserState, std::vector<schema::StreamEvent>>;
+
+StepResult onMessageStart(StreamParserState state, const Json &event) {
+  const Json *message = member(event, "message");
+  const Json *usage = message != nullptr ? member(*message, "usage") : nullptr;
+  if (auto mapped = mapStreamUsage(usage, state.metadataKey))
+    state.usage = mergeStreamUsage(state.usage, mapped, state.metadataKey);
+  return {std::move(state), {}};
+}
+
+StepResult onContentBlockStart(StreamParserState state, const Json &event) {
+  const Json &block = event.at("content_block");
+  const std::string type = block.value("type", std::string());
+  std::vector<schema::StreamEvent> events;
+
+  if (type == "tool_use" || type == "server_tool_use") {
+    const auto index = streamNumberAt(event, "index");
+    const auto id = streamStringAt(block, "id");
+    if (!index || !id) return {std::move(state), {}};
+    StreamParserState next = state;
+    next.lifecycle = lifecycle::start(state.lifecycle);
+    tool_stream::PendingTool tool;
+    tool.id = *id;
+    tool.name = streamStringAt(block, "name").value_or("");
+    if (const Json *input = member(block, "input"); input != nullptr && (!input->is_object() || !input->empty()))
+      tool.input = lazycode::ai::utils::json::encodeJson(*input);
+    if (type == "server_tool_use") tool.providerExecuted = true;
+    next.tools = tool_stream::start(state.tools, *index, std::move(tool));
+    schema::ToolInputStart start;
+    start.id = *id;
+    start.name = block.value("name", std::string());
+    if (type == "server_tool_use") start.providerExecuted = true;
+    events.push_back(schema::stream_event::toolInputStart(std::move(start)));
+    return {std::move(next), std::move(events)};
+  }
+
+  if (type == "text" && block.contains("text") && block["text"].is_string()) {
+    const std::string id = "text-" + indexString(streamNumberAt(event, "index").value_or(0));
+    StreamParserState next = state;
+    next.lifecycle = lifecycle::textStart(state.lifecycle, events, id);
+    const std::string text = block["text"].get<std::string>();
+    if (!text.empty()) next.lifecycle = lifecycle::textDelta(next.lifecycle, events, id, text);
+    return {std::move(next), std::move(events)};
+  }
+
+  if (type == "thinking" && block.contains("thinking") && block["thinking"].is_string()) {
+    const std::string id = "reasoning-" + indexString(streamNumberAt(event, "index").value_or(0));
+    const auto signature = streamStringAt(block, "signature");
+    std::optional<schema::NativeMetadata> metadata;
+    if (signature) metadata = nativeMetadata(state.metadataKey, Json{{"signature", *signature}});
+    StreamParserState next = state;
+    next.lifecycle = lifecycle::reasoningStart(state.lifecycle, events, id, metadata);
+    const std::string thinking = block["thinking"].get<std::string>();
+    if (!thinking.empty())
+      next.lifecycle = lifecycle::reasoningDelta(next.lifecycle, events, id, thinking, metadata);
+    const auto index = streamNumberAt(event, "index");
+    if (index && signature) next.reasoningSignatures[*index] = SignatureState{*signature, false};
+    return {std::move(next), std::move(events)};
+  }
+
+  // Redacted thinking surfaces as an empty reasoning part carrying the
+  // opaque payload as `redactedData` metadata; content_block_stop closes it.
+  if (type == "redacted_thinking" && block.contains("data") && block["data"].is_string()) {
+    StreamParserState next = state;
+    next.lifecycle = lifecycle::reasoningStart(
+        state.lifecycle, events,
+        "reasoning-" + indexString(streamNumberAt(event, "index").value_or(0)),
+        nativeMetadata(state.metadataKey, Json{{"redactedData", block["data"]}}));
+    return {std::move(next), std::move(events)};
+  }
+
+  if (auto result = serverToolResultEvent(block, state.metadataKey)) {
+    StreamParserState next = state;
+    next.lifecycle = lifecycle::start(state.lifecycle);
+    events.push_back(std::move(*result));
+    return {std::move(next), std::move(events)};
+  }
+  return {std::move(state), {}};
+}
+
+lazycode::Result<StepResult, schema::AIError> onContentBlockDelta(StreamParserState state,
+                                                                  const Json &event) {
+  using Outcome = lazycode::Result<StepResult, schema::AIError>;
+  const Json &delta = event.at("delta");
+  const auto type = streamStringAt(delta, "type");
+
+  if (type && *type == "compaction_delta") {
+    const auto index = streamNumberAt(event, "index");
+    if (!index || state.compactions.count(*index) == 0 || !delta.contains("content"))
+      return Outcome::err(shared::eventError(ADAPTER, "Compaction delta is missing its block or content"));
+    state.compactions[*index] = delta["content"].is_null()
+                                    ? std::optional<std::string>()
+                                    : std::optional<std::string>(delta["content"].get<std::string>());
+    return Outcome::ok(StepResult{std::move(state), {}});
+  }
+
+  const double index = streamNumberAt(event, "index").value_or(0);
+  std::vector<schema::StreamEvent> events;
+
+  if (type && *type == "text_delta") {
+    const auto text = streamStringAt(delta, "text");
+    if (text && !text->empty()) {
+      const std::string id = "text-" + indexString(index);
+      if (state.lifecycle.text.count(id) != 0)
+        state.lifecycle = lifecycle::textDelta(state.lifecycle, events, id, *text);
+    }
+    return Outcome::ok(StepResult{std::move(state), std::move(events)});
+  }
+
+  if (type && *type == "thinking_delta") {
+    const auto thinking = streamStringAt(delta, "thinking");
+    if (thinking && !thinking->empty()) {
+      const std::string id = "reasoning-" + indexString(index);
+      if (state.lifecycle.reasoning.count(id) != 0)
+        state.lifecycle = lifecycle::reasoningDelta(state.lifecycle, events, id, *thinking);
+    }
+    return Outcome::ok(StepResult{std::move(state), std::move(events)});
+  }
+
+  if (type && *type == "signature_delta") {
+    const auto signature = streamStringAt(delta, "signature");
+    if (signature) {
+      const std::string id = "reasoning-" + indexString(index);
+      if (state.lifecycle.reasoning.count(id) != 0) {
+        SignatureState &current = state.reasoningSignatures[index];
+        current.signature = current.streamed ? current.signature + *signature : *signature;
+        current.streamed = true;
+      }
+    }
+    return Outcome::ok(StepResult{std::move(state), {}});
+  }
+
+  if (type && *type == "input_json_delta") {
+    const auto eventIndex = streamNumberAt(event, "index");
+    if (!eventIndex) return Outcome::ok(StepResult{std::move(state), {}});
+    const auto partial = streamStringAt(delta, "partial_json");
+    if (!partial || partial->empty()) return Outcome::ok(StepResult{std::move(state), {}});
+    if (state.tools.count(*eventIndex) == 0) return Outcome::ok(StepResult{std::move(state), {}});
+    auto appended = tool_stream::appendExisting(ADAPTER, state.tools, *eventIndex, *partial,
+                                                "Anthropic Messages tool argument delta is missing its tool call");
+    if (!appended) return Outcome::err(appended.error());
+    auto outcome = std::move(appended).value();
+    if (!outcome.events.empty()) state.lifecycle = lifecycle::start(state.lifecycle);
+    for (auto &produced : outcome.events) events.push_back(std::move(produced));
+    state.tools = std::move(outcome.tools);
+    return Outcome::ok(StepResult{std::move(state), std::move(events)});
+  }
+
+  return Outcome::ok(StepResult{std::move(state), {}});
+}
+
+lazycode::Result<StepResult, schema::AIError> onContentBlockStop(StreamParserState state,
+                                                                const Json &event) {
+  using Outcome = lazycode::Result<StepResult, schema::AIError>;
+  const auto index = streamNumberAt(event, "index");
+  if (!index) return Outcome::ok(StepResult{std::move(state), {}});
+  std::vector<schema::StreamEvent> events;
+
+  if (state.compactions.count(*index) != 0) {
+    const auto content = state.compactions[*index];
+    state.compactions.erase(*index);
+    state.lifecycle = lifecycle::start(state.lifecycle);
+    schema::SummaryCompactionPart part;
+    part.provider = state.provider;
+    part.text = content;
+    events.push_back(schema::stream_event::compaction(schema::CompactionPart(std::move(part))));
+    return Outcome::ok(StepResult{std::move(state), std::move(events)});
+  }
+
+  auto finished = tool_stream::finish(ADAPTER, state.tools, *index);
+  if (!finished) return Outcome::err(finished.error());
+  auto outcome = std::move(finished).value();
+  const auto signature = state.reasoningSignatures.count(*index) != 0
+                             ? std::optional<std::string>(state.reasoningSignatures.at(*index).signature)
+                             : std::nullopt;
+  if (!outcome.events.empty()) {
+    state.lifecycle = lifecycle::start(state.lifecycle);
+  } else {
+    state.lifecycle = lifecycle::textEnd(state.lifecycle, events, "text-" + indexString(*index));
+    std::optional<schema::NativeMetadata> metadata;
+    if (signature) metadata = nativeMetadata(state.metadataKey, Json{{"signature", *signature}});
+    state.lifecycle =
+        lifecycle::reasoningEnd(state.lifecycle, events, "reasoning-" + indexString(*index), metadata);
+  }
+  for (auto &produced : outcome.events) events.push_back(std::move(produced));
+  state.tools = std::move(outcome.tools);
+  state.reasoningSignatures.erase(*index);
+  return Outcome::ok(StepResult{std::move(state), std::move(events)});
+}
+
+StepResult onMessageDelta(StreamParserState state, const Json &event) {
+  const Json *delta = member(event, "delta");
+  state.usage = mergeStreamUsage(state.usage, mapStreamUsage(member(event, "usage"), state.metadataKey, &event),
+                                 state.metadataKey);
+  const auto stopReason = delta != nullptr ? streamStringAt(*delta, "stop_reason") : std::nullopt;
+  if (!stopReason) return {std::move(state), {}};
+
+  std::optional<schema::NativeMetadata> finishMetadata;
+  const auto stopSequence = delta != nullptr ? streamStringAt(*delta, "stop_sequence") : std::nullopt;
+  if (stopSequence) finishMetadata = nativeMetadata(state.metadataKey, Json{{"stopSequence", *stopSequence}});
+  else if (state.pendingFinish) finishMetadata = state.pendingFinish->native;
+
+  std::optional<std::string> category;
+  std::optional<std::string> explanation;
+  if (delta != nullptr) {
+    if (const Json *details = member(*delta, "stop_details"); details != nullptr && details->is_object()) {
+      if (const Json *value = member(*details, "category"); value != nullptr && value->is_string())
+        category = value->get<std::string>();
+      if (const Json *value = member(*details, "explanation"); value != nullptr && value->is_string())
+        explanation = value->get<std::string>();
+    }
+  }
+  const bool hasCategory = category && !category->empty();
+  const bool hasExplanation = explanation && !explanation->empty();
+  std::optional<std::string> detail;
+  if (hasExplanation && hasCategory) detail = *explanation + " (" + *category + ")";
+  else if (hasExplanation) detail = explanation;
+  else detail = category;
+
+  PendingFinish pending;
+  pending.details.reason = mapStreamFinishReason(*stopReason);
+  pending.details.raw = *stopReason;
+  pending.details.detail = detail;
+  pending.native = finishMetadata;
+  state.pendingFinish = std::move(pending);
+  return {std::move(state), {}};
+}
+
+lazycode::Result<StepResult, schema::AIError> onMessageStop(StreamParserState state) {
+  using Outcome = lazycode::Result<StepResult, schema::AIError>;
+  if (!state.compactions.empty())
+    return Outcome::err(shared::eventError(ADAPTER, "Response ended with an incomplete compaction block"));
+  auto finished = tool_stream::finishAll(ADAPTER, state.tools);
+  if (!finished) return Outcome::err(finished.error());
+  auto outcome = std::move(finished).value();
+  std::vector<schema::StreamEvent> events;
+  if (!outcome.events.empty()) state.lifecycle = lifecycle::start(state.lifecycle);
+  for (auto &produced : outcome.events) events.push_back(std::move(produced));
+  for (const auto &[index, reasoning] : state.reasoningSignatures)
+    state.lifecycle = lifecycle::reasoningEnd(state.lifecycle, events, "reasoning-" + indexString(index),
+                                              nativeMetadata(state.metadataKey,
+                                                             Json{{"signature", reasoning.signature}}));
+  schema::Finish input;
+  if (state.pendingFinish) {
+    input.reason = state.pendingFinish->details.reason;
+    input.raw = state.pendingFinish->details.raw;
+    input.detail = state.pendingFinish->details.detail;
+    input.native = state.pendingFinish->native;
+  } else {
+    input.reason = schema::FinishReason::unknown;
+  }
+  input.usage = state.usage;
+  state.lifecycle = lifecycle::finish(state.lifecycle, events, std::move(input));
+  state.tools = std::move(outcome.tools);
+  return Outcome::ok(StepResult{std::move(state), std::move(events)});
+}
+
+// The raw `native.thinking` before decoding, for capability inference.
+bool rawThinkingOff(const std::optional<schema::NativeOptions> &native) {
+  if (!native || !native->is_object()) return false;
+  const Json *thinking = member(*native, "thinking");
+  if (thinking == nullptr || !thinking->is_object()) return false;
+  const auto type = streamStringAt(*thinking, "type");
+  return type && (*type == "disabled" || *type == "between_tools");
+}
+
+// Per-turn effort started with Claude Opus 5 and every Claude 5.1 model;
+// later versions of any family inherit it.
+bool supportsEffortUpdates(const route::Request &request) {
+  if (rawThinkingOff(request.native)) return false;
+  if (request.model.language && request.model.language->capabilities &&
+      request.model.language->capabilities->reasoning &&
+      request.model.language->capabilities->reasoning->updates)
+    return *request.model.language->capabilities->reasoning->updates;
+  const auto version = utils::claude_model::claudeVersion(request.model.id);
+  if (!version) return false;
+  if (version->family == "opus" && version->major >= 5) return true;
+  return version->major > 5 || (version->major == 5 && version->minor >= 1);
+}
+
+}  // namespace
+
+lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame) {
+  using Outcome = lazycode::Result<Json, schema::AIError>;
+  auto parsed = shared::parseJson(ADAPTER, frame, "Invalid JSON");
+  if (!parsed) return Outcome::err(parsed.error());
+  Json event = std::move(parsed).value();
+  if (!event.is_object()) return Outcome::err(invalidStreamEvent(event));
+  if (!event.contains("type")) {
+    event["type"] = event.contains("error") && !event["error"].is_null() ? "error" : "ignored";
+    return Outcome::ok(std::move(event));
+  }
+  if (!event["type"].is_string()) return Outcome::err(invalidStreamEvent(event));
+  if (event.contains("index") && !event["index"].is_number())
+    return Outcome::err(invalidStreamEvent(event));
+  if (event.contains("message")) {
+    if (!event["message"].is_object()) return Outcome::err(invalidStreamEvent(event));
+    if (event["message"].contains("usage") && !validUsage(event["message"]["usage"]))
+      return Outcome::err(invalidStreamEvent(event));
+  }
+  if (event.contains("usage") && !validUsage(event["usage"])) return Outcome::err(invalidStreamEvent(event));
+  if (event.contains("error")) {
+    if (!event["error"].is_object()) return Outcome::err(invalidStreamEvent(event));
+    for (const char *key : {"type", "message"})
+      if (const Json *value = member(event["error"], key); value != nullptr && !value->is_string())
+        return Outcome::err(invalidStreamEvent(event));
+  }
+  return Outcome::ok(std::move(event));
+}
+
+Json initialState(const route::Request &request) {
+  StreamParserState state;
+  state.provider = request.model.provider;
+  state.metadataKey = metadataKeyOf(request);
+  state.lifecycle = lifecycle::initial();
+  return encodeStreamState(state);
+}
+
+asio::awaitable<lazycode::Result<std::pair<Json, std::vector<schema::StreamEvent>>, schema::AIError>> step(
+    const Json &stateJson, const Json &event) {
+  using Outcome = lazycode::Result<std::pair<Json, std::vector<schema::StreamEvent>>, schema::AIError>;
+  const auto done = [](const StreamParserState &state, std::vector<schema::StreamEvent> events) {
+    return Outcome::ok(std::make_pair(encodeStreamState(state), std::move(events)));
+  };
+  StreamParserState state = decodeStreamState(stateJson);
+  const std::string type = event.is_object() ? event.value("type", std::string()) : std::string();
+  if (SSE_EVENTS.count(type) == 0) co_return done(state, {});
+
+  if (type != "content_block_start") {
+    const Json *block = member(event, "content_block");
+    if (block != nullptr && !validBlock(*block)) co_return Outcome::err(invalidStreamEvent(event));
+  }
+  if (type != "content_block_delta") {
+    const Json *delta = member(event, "delta");
+    if (delta != nullptr && !validDelta(*delta)) co_return Outcome::err(invalidStreamEvent(event));
+  }
+
+  if (type == "message_start") {
+    auto result = onMessageStart(std::move(state), event);
+    co_return done(result.first, std::move(result.second));
+  }
+  if (type == "content_block_start") {
+    const Json *block = member(event, "content_block");
+    if (block == nullptr || !block->is_object()) co_return Outcome::err(invalidStreamEvent(event));
+    const auto blockType = streamStringAt(*block, "type");
+    if (!blockType) co_return Outcome::err(invalidStreamEvent(event));
+    if (*blockType == "compaction") {
+      const auto index = streamNumberAt(event, "index");
+      if (!index || !block->contains("content") ||
+          !((*block)["content"].is_string() || (*block)["content"].is_null()))
+        co_return Outcome::err(invalidStreamEvent(event));
+      state.compactions[*index] =
+          (*block)["content"].is_null() ? std::optional<std::string>()
+                                       : std::optional<std::string>((*block)["content"].get<std::string>());
+      co_return done(state, {});
+    }
+    if (STREAM_BLOCK_TYPES.count(*blockType) == 0 && !isServerToolResultType(*blockType))
+      co_return done(state, {});
+    if (!validBlock(*block)) co_return Outcome::err(invalidStreamEvent(event));
+    if (*blockType == "tool_use" || *blockType == "server_tool_use") {
+      const auto index = streamNumberAt(event, "index");
+      if (!index)
+        co_return Outcome::err(shared::eventError(ADAPTER, "Anthropic " + *blockType + " missing index"));
+      const auto id = streamStringAt(*block, "id");
+      if (!id || id->empty())
+        co_return Outcome::err(shared::eventError(
+            ADAPTER, "Anthropic tool_use missing id at index " + indexString(*index)));
+    }
+    auto result = onContentBlockStart(std::move(state), event);
+    co_return done(result.first, std::move(result.second));
+  }
+  if (type == "content_block_delta") {
+    const Json *delta = member(event, "delta");
+    if (delta == nullptr || !delta->is_object()) co_return Outcome::err(invalidStreamEvent(event));
+    const auto deltaType = streamStringAt(*delta, "type");
+    if (deltaType && STREAM_DELTA_TYPES.count(*deltaType) == 0) co_return done(state, {});
+    if (!validDelta(*delta)) co_return Outcome::err(invalidStreamEvent(event));
+    auto result = onContentBlockDelta(std::move(state), event);
+    if (!result) co_return Outcome::err(result.error());
+    auto value = std::move(result).value();
+    co_return done(value.first, std::move(value.second));
+  }
+  if (type == "content_block_stop") {
+    auto result = onContentBlockStop(std::move(state), event);
+    if (!result) co_return Outcome::err(result.error());
+    auto value = std::move(result).value();
+    co_return done(value.first, std::move(value.second));
+  }
+  if (type == "message_delta") {
+    const Json *delta = member(event, "delta");
+    if (delta == nullptr || !validDelta(*delta)) co_return Outcome::err(invalidStreamEvent(event));
+    const auto stopReason = streamStringAt(*delta, "stop_reason");
+    if (stopReason && *stopReason == "schema_enforcement_failed") {
+      schema::Provider failure;
+      failure.message = "Anthropic Messages stopped with schema_enforcement_failed";
+      failure.body = lazycode::ai::utils::json::encodeJson(event);
+      failure.code = "schema_enforcement_failed";
+      failure.problem = schema::ProviderProblem::incomplete_stream;
+      co_return Outcome::err(schema::AIError{failure, std::nullopt});
+    }
+    auto result = onMessageDelta(std::move(state), event);
+    co_return done(result.first, std::move(result.second));
+  }
+  if (type == "message_stop") {
+    auto result = onMessageStop(std::move(state));
+    if (!result) co_return Outcome::err(result.error());
+    auto value = std::move(result).value();
+    co_return done(value.first, std::move(value.second));
+  }
+  if (type == "error") {
+    provider_error::ProviderFailure failure;
+    failure.message = providerErrorMessage(event);
+    failure.rawBody = lazycode::ai::utils::json::encodeJson(event);
+    co_return Outcome::err(schema::AIError{provider_error::classifyProviderFailure(failure), std::nullopt});
+  }
+  co_return done(state, {});
+}
+
+route::LanguageProtocol protocol() {
+  route::LanguageProtocol out;
+  out.id = ADAPTER;
+  out.nativeKeys = nativeKeys;
+  out.body.from = [](const route::Request &request) { return fromRequest(request); };
+  out.stream.event = [](const std::string &frame) { return decodeEvent(frame); };
+  out.stream.initial = [](const route::Request &request) { return initialState(request); };
+  out.stream.step = [](const Json &state, const Json &event) { return step(state, event); };
+  out.supportsEffortUpdates = supportsEffortUpdates;
+  return route::protocol::make(out);
+}
+
+namespace {
+
+
+std::vector<std::string> requiredBetaHeaders(const route::Request &request) {
+  // Always request interleaved thinking: the API accepts the header on any
+  // model and ignores it where unsupported, while manual-thinking models need
+  // it for thinking between tool calls.
+  std::vector<std::string> betas{"interleaved-thinking-2025-05-14"};
+  auto decoded = decodeOptions(request.native.value_or(Json::object()));
+  const Options *options = decoded ? &decoded.value() : nullptr;
+
+  const bool requestsCompaction =
+      options && options->contextManagement && !options->contextManagement->edits.empty();
+  bool replaysCompaction = false;
+  for (const auto &message : request.messages) {
+    const auto *assistant = std::get_if<schema::AssistantMessage>(&message);
+    if (assistant == nullptr) continue;
+    for (const auto &part : assistant->content)
+      if (std::holds_alternative<schema::CompactionPart>(part)) replaysCompaction = true;
+  }
+  if (requestsCompaction || replaysCompaction) betas.push_back("compact-2026-01-12");
+
+  for (const auto &message : request.messages)
+    if (lazycode::ai::effort_updates::effortUpdate(message)) {
+      betas.push_back("mid-conversation-output-config-2026-07-01");
+      break;
+    }
+  for (const auto &message : request.messages)
+    if (const auto update = lazycode::ai::toolsUpdate(message);
+        update && (!update->add.empty() || !update->remove.empty())) {
+      betas.push_back("inline-tools-2026-09-15");
+      break;
+    }
+
+  if (options && options->speed) betas.push_back("fast-mode-2026-02-01");
+
+  const double maxTokens = request.maxTokens.value_or(DEFAULT_MAX_TOKENS);
+  const auto thinking =
+      applyThinkingBindingDefault(request, fitThinking(options ? options->thinking : std::nullopt, maxTokens));
+  if (thinking && !isThinkingOff(thinking)) {
+    if (thinking->blockBinding) betas.push_back(std::string(utils::claude_model::THINKING_BINDING_BETA));
+    if (thinking->display == "titles") betas.push_back(std::string(utils::claude_model::THINKING_TITLES_BETA));
+  }
+  return betas;
+}
+
+std::map<std::string, std::string> anthropicHeaders(const route::Request &request) {
+  std::vector<std::string> existing;
+  if (request.http && request.http->headers) {
+    for (const auto &[key, value] : *request.http->headers) {
+      std::string lowered = lowercased(key);
+      if (lowered != "anthropic-beta") continue;
+      size_t start = 0;
+      while (start <= value.size()) {
+        const size_t comma = value.find(',', start);
+        std::string item = value.substr(start, comma == std::string::npos ? std::string::npos : comma - start);
+        const size_t begin = item.find_first_not_of(" \t");
+        const size_t end = item.find_last_not_of(" \t");
+        if (begin != std::string::npos) existing.push_back(item.substr(begin, end - begin + 1));
+        if (comma == std::string::npos) break;
+        start = comma + 1;
+      }
+    }
+  }
+  std::vector<std::string> betas = existing;
+  for (const auto &required : requiredBetaHeaders(request))
+    if (std::find(betas.begin(), betas.end(), required) == betas.end()) betas.push_back(required);
+  std::string joined;
+  for (const auto &beta : betas) {
+    if (!joined.empty()) joined += ",";
+    joined += beta;
+  }
+  return {{"anthropic-version", "2023-06-01"}, {"anthropic-beta", joined}};
+}
+
+
+}  // namespace
+
+api::LanguageApi api() {
+  route::HttpInput input;
+  input.name = "messages";
+  input.protocol = protocol();
+  input.path = route::endpoint::path<route::WireJson, route::Request>(
+      route::endpoint::EndpointPart<route::WireJson, route::Request>(
+          [](const route::endpoint::EndpointInput<route::WireJson, route::Request> &endpointInput) {
+            return endpointInput.request.model.provider == "anthropic"
+                       ? std::string(PATH) + "?beta=true"
+                       : std::string(PATH);
+          }));
+  input.framing = route::framing::sseEvents(SSE_EVENTS);
+  input.headers = [](const route::Request &request) { return anthropicHeaders(request); };
+  auto out = route::http(std::move(input));
+  out.host.baseURL = api::BaseURL(std::string(DEFAULT_BASE_URL));
+  out.capabilities = schema::Capabilities{.cache = schema::Capabilities::Cache{.explicit_ = true}};
+  return out;
+}
+
+// Messages over plain HTTP+SSE (no beta-header transport), for compatible
+// hosts. `headers` defaults to the Anthropic version header; pass a function
+// returning an empty record to send none.
+api::LanguageApi compatibleApi(std::optional<route::LanguageProtocol> override,
+                               std::optional<std::function<std::map<std::string, std::string>()>> headers) {
+  route::HttpInput input;
+  input.name = "messages";
+  input.protocol = override ? *override : protocol();
+  input.path = route::endpoint::path<route::WireJson, route::Request>(std::string(PATH));
+  input.framing = route::framing::sseEvents(SSE_EVENTS);
+  if (headers) {
+    const auto header = *headers;
+    input.headers = [header](const route::Request &) { return header(); };
+  } else {
+    input.headers = [](const route::Request &) {
+      return std::map<std::string, std::string>{{"anthropic-version", "2023-06-01"}};
+    };
+  }
+  auto out = route::http(std::move(input));
+  out.capabilities = schema::Capabilities{.cache = schema::Capabilities::Cache{.explicit_ = true}};
+  return out;
 }
 
 }  // namespace lazycode::ai::protocols::anthropic_messages
