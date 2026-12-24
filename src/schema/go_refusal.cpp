@@ -175,7 +175,7 @@ std::string_view toString(FundingSource source) {
 }
 
 std::optional<int64_t> parseDate(std::string_view value) {
-  // ISO 8601: YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS[.sss][Z|±HH:MM]
+  // ISO 8601: YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS with optional fractional seconds and Z or +HH:MM offset
   int year = 0, month = 0, day = 0, hour = 0, minute = 0, second = 0, millis = 0;
   int offsetMinutes = 0;
   const std::string text(value);

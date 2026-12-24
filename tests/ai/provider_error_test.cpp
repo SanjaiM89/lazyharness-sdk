@@ -440,7 +440,7 @@ TEST_CASE("keeps invalid_prompt schema validation failures as invalid requests",
   const std::string message =
       std::string("SubmitRequestFailure: code=-32602, msg=219 validation errors for ResponsesRequest\n") +
       "input.list[union[EasyInputMessageParam,ResponseComputerToolCallParam]].2.ResponseComputerToolCallParam.pending_safety_checks\n"
-      "  Field required [type=missing, input_value={'content': [...], 'role': 'assistant', 'type': 'message'}, input_type=dict]";
+      "  Field required [type=missing, input_value={'content': [" "...], 'role': 'assistant', 'type': 'message'}, input_type=dict]";
   const auto reason = pe::classifyProviderFailure(
       {.message = message,
        .status = 200,
