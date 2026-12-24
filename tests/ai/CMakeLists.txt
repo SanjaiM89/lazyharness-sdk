@@ -43,6 +43,7 @@ add_executable(ai_tests
   tool_history_test.cpp
   tool_runtime_test.cpp
   api_make_test.cpp
+  api_with_test.cpp
   loop_test.cpp
   tool_schema_projection_test.cpp
   tool_stream_test.cpp

@@ -51,14 +51,17 @@ api::LanguageApi languageApi() {
   out.wire = std::make_shared<api::LanguageWire>(*out.wire);
   out.wire->protocol = protocol();
   api::LanguageSettings settings;
-  settings.compatibility = schema::LanguageModelCompatibility{};
-  settings.compatibility->maxTokensField =
+  schema::LanguageModelCompatibility compatibility;
+  compatibility.maxTokensField =
       lazycode::schema::model_compatibility::MaxTokensField::max_completion_tokens;
-  settings.compatibility->reasoningField = "reasoning";
-  settings.compatibility->requireReasoning = false;
-  settings.capabilities = schema::Capabilities{};
-  settings.capabilities->tools = schema::Capabilities::Tools{};
-  settings.capabilities->tools->strict = false;
+  compatibility.reasoningField = "reasoning";
+  compatibility.requireReasoning = false;
+  settings.compatibility = compatibility;
+  schema::Capabilities capabilities;
+  schema::Capabilities::Tools tools;
+  tools.strict = false;
+  capabilities.tools = tools;
+  settings.capabilities = capabilities;
   return api::withLanguage(std::move(out), settings);
 }
 

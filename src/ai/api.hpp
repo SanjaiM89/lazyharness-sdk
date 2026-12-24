@@ -27,6 +27,20 @@ std::optional<Kind> kindFromString(std::string_view value);
 
 using StringRecord = std::map<std::string, std::string>;
 
+// A default every model on an API starts from, fixed or by model ID.
+template <class A>
+struct ByModel {
+  std::optional<A> fixed;
+  std::function<std::optional<A>(const std::string &)> byID;
+
+  ByModel() = default;
+  ByModel(A value) : fixed(std::move(value)) {}
+  ByModel(std::function<std::optional<A>(const std::string &)> function) : byID(std::move(function)) {}
+
+  std::optional<A> at(const std::string &modelID) const { return byID ? byID(modelID) : fixed; }
+  [[nodiscard]] bool isFunction() const { return static_cast<bool>(byID); }
+};
+
 // What `with` sets on any API: where one host serves it and how it
 // authenticates.
 struct HostSettings {
@@ -39,9 +53,9 @@ struct HostSettings {
 // What `with` sets on a language API. Options, capabilities and compatibility
 // merge over the API's.
 struct LanguageSettings : HostSettings {
-  std::optional<schema::RequestOptions> options;
-  std::optional<schema::Capabilities> capabilities;
-  std::optional<schema::LanguageModelCompatibility> compatibility;
+  std::optional<ByModel<schema::RequestOptions>> options;
+  std::optional<ByModel<schema::Capabilities>> capabilities;
+  std::optional<ByModel<schema::LanguageModelCompatibility>> compatibility;
 };
 
 // What `with` sets on a media, decision or embedding API. Headers merge over
@@ -60,16 +74,6 @@ struct CompactionCapability {
 
 // A base URL, or a thunk that builds one when a model is made.
 using BaseURL = std::variant<std::string, std::function<std::optional<std::string>(const std::string &modelID)>>;
-
-// A default every model on an API starts from, fixed or by model ID.
-template <class A>
-struct ByModel {
-  std::optional<A> fixed;
-  std::function<std::optional<A>(const std::string &)> byID;
-
-  std::optional<A> at(const std::string &modelID) const { return byID ? byID(modelID) : fixed; }
-  [[nodiscard]] bool isFunction() const { return static_cast<bool>(byID); }
-};
 
 // The protocol and transport behind a built-in language API. Defined in
 // route/wire.hpp once the route request type exists; the API holds it by
@@ -101,9 +105,9 @@ struct LanguageApi {
   Host host;
   std::optional<StringRecord> query;
   std::optional<route::auth::Authentication> auth;
-  std::optional<schema::RequestOptions> options;
-  std::optional<schema::Capabilities> capabilities;
-  std::optional<schema::LanguageModelCompatibility> compatibility;
+  std::optional<ByModel<schema::RequestOptions>> options;
+  std::optional<ByModel<schema::Capabilities>> capabilities;
+  std::optional<ByModel<schema::LanguageModelCompatibility>> compatibility;
   std::optional<CompactionCapability> compact;
   // The protocol and transport behind a built-in API; unset for one from a
   // function.

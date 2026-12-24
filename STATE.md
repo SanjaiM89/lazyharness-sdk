@@ -2,10 +2,18 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 353 DONE, 1847 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (3688 assertions in 599 cases).
+Ledger: 2202 rows — 355 DONE, 1845 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (3779 assertions in 606 cases).
 
 ## Just finished
+- `Api.with` and per-model language defaults (`src/ai/api.*`,
+  `src/ai/route/wire.cpp`, `src/ai/provider.cpp`, providers): fixed/function
+  `ByModel` options/capabilities/compatibility merged through `withLanguage`;
+  provider model build resolves by model ID. All 16 upstream `api.test.ts`
+  cases ported in `tests/ai/api_make_test.cpp` and
+  `tests/ai/api_with_test.cpp`. `api.ts` + `api.test.ts` certified DONE.
+
+## Earlier completed
 - Text runtime (`src/ai/text_runtime.*`, `src/ai/text.hpp`): request prepare,
   `stepStream`, `stream`, `generate`, `text`, `loop`, `collect`,
   `incompleteAnswer`, usage summing; tools/built-request validation and tool
@@ -14,9 +22,8 @@ passes; `ai_tests` passes (3688 assertions in 599 cases).
 - C++ `TestLLM` harness (`src/ai/testing.*`): queued/fallback responses,
   request snapshots, arrival waits, gates, request transforms, stream/generate
   operations.
-- Loop helpers now certified DONE (`src/ai/loop.*` + loop tests).
+- Loop helpers certified DONE (`src/ai/loop.*` + loop tests).
 
-## Earlier completed
 - `Api.make` custom API (`src/ai/api_make.*`), tool model/runtime
   (`src/ai/tool.*`, `src/ai/tool_runtime.*`), streaming runtime
   (`streamRequestWith`, terminal enforcement, raw frames, pricing),
@@ -30,8 +37,8 @@ passes; `ai_tests` passes (3688 assertions in 599 cases).
 ## Next steps
 1. Finish `text.ts` compaction: `compact`, `canCompact`, compaction/checkpoint
    request validation; extend TestLLM with compaction responses and `TestAI`.
-2. Port remaining `api.test.ts` runtime cases and `testing.test.ts`,
-   `tool-runtime.test.ts` runtime cases; remaining tool-updates integration.
+2. Remaining `llm.test.ts` cases, `testing.test.ts`, `tool-runtime.test.ts`
+   runtime cases, and remaining tool-updates integration.
 3. Complete OpenAI Responses, Gemini and Meta providers/protocols.
 4. Replace `opencode_server --dump-openapi` with the real HTTP/SSE/WS runtime
    matching upstream OpenAPI.

@@ -557,11 +557,14 @@ Result<Factory, schema::AIError> make(Input declared) {
         const api::LanguageApi bound = api::withLanguage(api, patch);
         model::LanguageFields fields;
         fields.api = api_internal::view(bound, modelID);
-        fields.options = schema::mergeRequestOptions({bound.options, options});
+        const auto apiOptions = bound.options ? api::byModel(*bound.options, modelID) : std::nullopt;
+        const auto apiCapabilities = bound.capabilities ? api::byModel(*bound.capabilities, modelID) : std::nullopt;
+        const auto apiCompatibility = bound.compatibility ? api::byModel(*bound.compatibility, modelID) : std::nullopt;
+        fields.options = schema::mergeRequestOptions({apiOptions, options});
         fields.capabilities = schema::mergeCapabilities(
-            {bound.capabilities, definition ? definition->capabilities : std::nullopt});
-        if (bound.compatibility || (definition && definition->compatibility)) {
-          schema::LanguageModelCompatibility compatibility = bound.compatibility.value_or(
+            {apiCapabilities, definition ? definition->capabilities : std::nullopt});
+        if (apiCompatibility || (definition && definition->compatibility)) {
+          schema::LanguageModelCompatibility compatibility = apiCompatibility.value_or(
               schema::LanguageModelCompatibility{});
           if (definition && definition->compatibility) {
             const auto merged =

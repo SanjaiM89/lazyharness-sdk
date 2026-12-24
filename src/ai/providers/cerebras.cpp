@@ -10,14 +10,16 @@ namespace {
 api::LanguageApi languageApi() {
   api::LanguageApi out = protocols::openai_chat::api();
   api::LanguageSettings patch;
-  patch.compatibility = schema::LanguageModelCompatibility{};
-  patch.compatibility->maxTokensField =
+  schema::LanguageModelCompatibility compatibility;
+  compatibility.maxTokensField =
       lazycode::schema::model_compatibility::MaxTokensField::max_tokens;
-  patch.compatibility->reasoningField = "reasoning";
-  patch.capabilities = schema::Capabilities{};
+  compatibility.reasoningField = "reasoning";
+  patch.compatibility = compatibility;
+  schema::Capabilities capabilities;
   schema::Capabilities::Cache cache;
   cache.affinity = true;
-  patch.capabilities->cache = cache;
+  capabilities.cache = cache;
+  patch.capabilities = capabilities;
   return api::withLanguage(std::move(out), patch);
 }
 

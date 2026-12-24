@@ -457,7 +457,7 @@ TEST_CASE("fails with Authentication on an empty or redacted explicit key", "[ap
   REQUIRE(std::holds_alternative<schema::Authentication>(redactedResult.error().reason));
 }
 
-TEST_CASE("passes undefined for a custom auth source", "[api-make]") {
+TEST_CASE("leaves keyless and non-key auth undefined", "[api-make]") {
   const auto capture = api_make::make(
       "capture", [](const route::Request &, const api_make::Context &context) {
         std::vector<schema::StreamEvent> events;
@@ -465,8 +465,78 @@ TEST_CASE("passes undefined for a custom auth source", "[api-make]") {
         events.push_back(finishStop());
         return lazycode::util::fromArray<schema::StreamEvent, schema::AIError>(std::move(events));
       });
-  auto value = customModel(capture, "local", "m");
-  value.auth = lazycode::ai::auth_source::custom(route::auth::none());
+  provider::Input bareInput;
+  bareInput.id = "bare";
+  bareInput.apis.byKind[api::Kind::language] = {capture};
+  auto bare = provider::make(bareInput);
+  REQUIRE(bare.hasValue());
+  auto bareBuilt = bare.value()(provider::Settings{});
+  REQUIRE(bareBuilt.hasValue());
+  auto bareModel = bareBuilt.value().language("m");
+  REQUIRE(bareModel.hasValue());
   REQUIRE(schema::text(schema::Message(runAwaitable(generateCustom(
-              makeRequest(value))).message)).empty());
+              makeRequest(bareModel.value()))).message)).empty());
+
+  provider::Input keyedInput;
+  keyedInput.id = "keyed";
+  keyedInput.auth = route::auth::apiKey({"CUSTOM_PRIMARY_KEY", "CUSTOM_FALLBACK_KEY"}, std::nullopt,
+                                        std::nullopt, true);
+  keyedInput.apis.byKind[api::Kind::language] = {capture};
+  auto keyed = provider::make(keyedInput);
+  REQUIRE(keyed.hasValue());
+  provider::Settings falseSettings;
+  falseSettings.apiKey = provider::ApiKeySetting(false);
+  auto falseBuilt = keyed.value()(falseSettings);
+  REQUIRE(falseBuilt.hasValue());
+  auto falseModel = falseBuilt.value().language("m");
+  REQUIRE(falseModel.hasValue());
+  REQUIRE(schema::text(schema::Message(runAwaitable(generateCustom(
+              makeRequest(falseModel.value()))).message)).empty());
+
+  provider::Settings tokenSettings;
+  tokenSettings.authToken = lazycode::ai::ApiKeyInput(std::string("bearer-token"));
+  auto tokenBuilt = keyed.value()(tokenSettings);
+  REQUIRE(tokenBuilt.hasValue());
+  auto tokenModel = tokenBuilt.value().language("m");
+  REQUIRE(tokenModel.hasValue());
+  REQUIRE(schema::text(schema::Message(runAwaitable(generateCustom(
+              makeRequest(tokenModel.value()))).message)).empty());
+
+  api::LanguageSettings signedPatch;
+  signedPatch.auth = route::auth::custom([](const route::auth::AuthInput &input) {
+    route::auth::AuthResult headers = input.headers;
+    headers.value().set("authorization", "AWS4-HMAC-SHA256 fixture");
+    return headers;
+  });
+  provider::Input signedInput;
+  signedInput.id = "sigv4";
+  signedInput.apis.byKind[api::Kind::language] = {api::withLanguage(capture, signedPatch)};
+  auto signedProvider = provider::make(signedInput);
+  REQUIRE(signedProvider.hasValue());
+  auto signedBuilt = signedProvider.value()(provider::Settings{
+      provider::ApiKeySetting{std::string("sk-ignored")}});
+  REQUIRE(signedBuilt.hasValue());
+  auto signedModel = signedBuilt.value().language("m");
+  REQUIRE(signedModel.hasValue());
+  REQUIRE(schema::text(schema::Message(runAwaitable(generateCustom(
+              makeRequest(signedModel.value()))).message)).empty());
+
+  api::LanguageSettings oauthPatch;
+  oauthPatch.auth = route::auth::custom([](const route::auth::AuthInput &input) {
+    route::auth::AuthResult headers = input.headers;
+    headers.value().set("authorization", "Bearer tok");
+    return headers;
+  });
+  provider::Input oauthInput;
+  oauthInput.id = "oauth";
+  oauthInput.apis.byKind[api::Kind::language] = {api::withLanguage(capture, oauthPatch)};
+  auto oauthProvider = provider::make(oauthInput);
+  REQUIRE(oauthProvider.hasValue());
+  auto oauthBuilt = oauthProvider.value()(provider::Settings{
+      provider::ApiKeySetting{std::string("sk-ignored")}});
+  REQUIRE(oauthBuilt.hasValue());
+  auto oauthModel = oauthBuilt.value().language("m");
+  REQUIRE(oauthModel.hasValue());
+  REQUIRE(schema::text(schema::Message(runAwaitable(generateCustom(
+              makeRequest(oauthModel.value()))).message)).empty());
 }

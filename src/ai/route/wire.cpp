@@ -22,7 +22,7 @@ api::LanguageApi http(HttpInput input) {
   out.name = std::move(input.name);
   out.host.nativeKeys = wire->protocol.nativeKeys;
   out.compact = input.compact;
-  out.capabilities = input.capabilities ? input.capabilities->fixed : std::nullopt;
+  out.capabilities = input.capabilities;
   out.wire = std::move(wire);
   return out;
 }

@@ -82,9 +82,27 @@ LanguageApi withLanguage(LanguageApi self, const LanguageSettings &patch) {
   overlay(self.host.metadataKey, patch.metadataKey);
   self.query = mergeRecord(self.query, patch.query);
   overlay(self.auth, patch.auth);
-  self.options = schema::mergeRequestOptions({self.options, patch.options});
-  self.capabilities = schema::mergeCapabilities({self.capabilities, patch.capabilities});
-  self.compatibility = mergeCompatibility(self.compatibility, patch.compatibility);
+  const auto mergeOptions = [](const std::optional<schema::RequestOptions> &base,
+                               const std::optional<schema::RequestOptions> &next) {
+    return schema::mergeRequestOptions({base, next});
+  };
+  const auto mergeCaps = [](const std::optional<schema::Capabilities> &base,
+                            const std::optional<schema::Capabilities> &next) {
+    return schema::mergeCapabilities({base, next});
+  };
+  const auto mergeCompat = [](const std::optional<schema::LanguageModelCompatibility> &base,
+                              const std::optional<schema::LanguageModelCompatibility> &next) {
+    return mergeCompatibility(base, next);
+  };
+  if (patch.options)
+    self.options = self.options ? mergeByModel(*self.options, *patch.options, mergeOptions) : patch.options;
+  if (patch.capabilities)
+    self.capabilities =
+        self.capabilities ? mergeByModel(*self.capabilities, *patch.capabilities, mergeCaps) : patch.capabilities;
+  if (patch.compatibility)
+    self.compatibility = self.compatibility
+                             ? mergeByModel(*self.compatibility, *patch.compatibility, mergeCompat)
+                             : patch.compatibility;
   return self;
 }
 

@@ -75,14 +75,17 @@ TEST_CASE("language API `with` merges host settings and model defaults", "[api]"
 
   REQUIRE(api::baseURL(merged.host.baseURL, "m") == std::optional<std::string>("https://other.test/v1"));
   REQUIRE(merged.query == std::optional<api::StringRecord>(api::StringRecord{{"keep", "1"}, {"trace", "1"}}));
-  REQUIRE(merged.options->temperature == std::optional<double>(2));
+  const auto options = api::byModel(*merged.options, "m");
+  const auto capabilities = api::byModel(*merged.capabilities, "m");
+  const auto compatibility = api::byModel(*merged.compatibility, "m");
+  REQUIRE(options->temperature == std::optional<double>(2));
   // Unset fields keep the API's.
-  REQUIRE(merged.options->maxTokens == std::optional<double>(100));
-  REQUIRE(merged.capabilities->tools->supported == std::optional<bool>(true));
-  REQUIRE(merged.capabilities->tools->strict == std::optional<bool>(true));
-  REQUIRE(merged.compatibility->reasoningField == std::optional<std::string>("reasoning_content"));
-  REQUIRE(merged.compatibility->requireReasoning == std::optional<bool>(true));
-  REQUIRE(merged.compatibility->requireSignature == std::optional<bool>(true));
+  REQUIRE(options->maxTokens == std::optional<double>(100));
+  REQUIRE(capabilities->tools->supported == std::optional<bool>(true));
+  REQUIRE(capabilities->tools->strict == std::optional<bool>(true));
+  REQUIRE(compatibility->reasoningField == std::optional<std::string>("reasoning_content"));
+  REQUIRE(compatibility->requireReasoning == std::optional<bool>(true));
+  REQUIRE(compatibility->requireSignature == std::optional<bool>(true));
 }
 
 TEST_CASE("media API `with` merges headers and host settings", "[api]") {
