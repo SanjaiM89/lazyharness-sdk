@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 373 DONE, 1827 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 379 DONE, 1821 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests` passes (5211 assertions in 789 cases).
 
 ## Just finished
+- Server foundation (`src/server/{auth,cors,server_info}.{hpp,cpp}`, new
+  `server_tests` binary): auth HMAC sessions/file tickets, CORS origin
+  allowlists and server-info connection URLs; `auth.test.ts`,
+  `cors.test.ts`, `server-info.test.ts` DONE (8 cases).
 - `provider/openai-chat.test.ts` (all 99 cases in
   `tests/ai/openai_chat_provider_test.cpp` plus earlier
   `tests/ai/openai_chat_test.cpp`): provider-level OpenAI Chat suite with

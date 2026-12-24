@@ -1834,9 +1834,9 @@ packages/protocol/test/openapi-patterns.test.ts	TODO		needs JSON Schema derivati
 packages/protocol/test/openapi-stabilize.test.ts	DONE	tests/protocol/openapi_test.cpp	
 packages/protocol/test/session-cursor.test.ts	DONE	tests/protocol/session_test.cpp	
 packages/server/src/api.ts	TODO		
-packages/server/src/auth.ts	TODO		
+packages/server/src/auth.ts	DONE	src/server/auth.hpp,src/server/auth.cpp	HMAC session/file-ticket signing, constant-time credential checks and empty-password handling
 packages/server/src/content-headers.ts	TODO		
-packages/server/src/cors.ts	TODO		
+packages/server/src/cors.ts	DONE	src/server/cors.hpp,src/server/cors.cpp	default origins, custom allowlist and same-host request origin checks
 packages/server/src/event-feed.ts	TODO		
 packages/server/src/fetch.ts	TODO		
 packages/server/src/handlers/agent.ts	TODO		
@@ -1901,19 +1901,19 @@ packages/server/src/remote-access.ts	TODO
 packages/server/src/request-site.ts	TODO		
 packages/server/src/request-tracing.ts	TODO		
 packages/server/src/routes.ts	TODO		
-packages/server/src/server-info.ts	TODO		
+packages/server/src/server-info.ts	DONE	src/server/server_info.hpp,src/server/server_info.cpp	connectionURLs with loopback/interfaces and getifaddrs default
 packages/server/src/service-status.ts	TODO		
 packages/server/src/space-store.ts	TODO		
 packages/server/src/workerd-machine-link.ts	TODO		
 packages/server/src/workerd.ts	TODO		
 packages/server/test/artifact.test.ts	TODO		
-packages/server/test/auth.test.ts	TODO		
+packages/server/test/auth.test.ts	DONE	tests/server/auth_test.cpp	all 4 cases
 packages/server/test/automation.test.ts	TODO		
 packages/server/test/browser-tunnel.test.ts	TODO		
 packages/server/test/client-mcp.test.ts	TODO		
 packages/server/test/codemode-api.test.ts	TODO		
 packages/server/test/config.test.ts	TODO		
-packages/server/test/cors.test.ts	TODO		
+packages/server/test/cors.test.ts	DONE	tests/server/cors_test.cpp	all 2 cases
 packages/server/test/defect-response.test.ts	TODO		
 packages/server/test/etag.test.ts	TODO		
 packages/server/test/event-feed.test.ts	TODO		
@@ -1953,7 +1953,7 @@ packages/server/test/request-tracing.test.ts	TODO
 packages/server/test/rpc-handler-errors.test.ts	TODO		
 packages/server/test/schema-error.test.ts	TODO		
 packages/server/test/scratch.test.ts	TODO		
-packages/server/test/server-info.test.ts	TODO		
+packages/server/test/server-info.test.ts	DONE	tests/server/server_info_test.cpp	all 2 cases
 packages/server/test/service-status.test.ts	TODO		
 packages/server/test/session-admit-location.test.ts	TODO		
 packages/server/test/session-asset.test.ts	TODO		
