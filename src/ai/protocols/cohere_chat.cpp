@@ -67,7 +67,7 @@ lazycode::Result<Options, schema::AIError> decodeOptions(const Json &input) {
   using OptionsOutcome = lazycode::Result<Options, schema::AIError>;
   if (!input.is_object()) return OptionsOutcome::err(invalidRequest("Invalid request: expected an object"));
   Options out;
-  if (!input.contains("thinking") || input["thinking"].is_null()) return OptionsOutcome::ok(out);
+  if (!input.contains("thinking")) return OptionsOutcome::ok(out);
   const Json &thinking = input["thinking"];
   if (!thinking.is_object())
     return OptionsOutcome::err(invalidRequest("Invalid request: thinking must be an object"));
@@ -80,7 +80,7 @@ lazycode::Result<Options, schema::AIError> decodeOptions(const Json &input) {
       return OptionsOutcome::err(invalidRequest("Invalid request: thinking type must be enabled or disabled"));
     parsed.type = std::move(type);
   }
-  if (thinking.contains("tokenBudget") && !thinking["tokenBudget"].is_null()) {
+  if (thinking.contains("tokenBudget")) {
     const Json &budget = thinking["tokenBudget"];
     const double value = budget.is_number() ? budget.get<double>() : 0;
     if (!budget.is_number() || std::floor(value) != value || value <= 0)
@@ -243,9 +243,7 @@ api::LanguageApi api() {
   input.protocol = protocol();
   input.path = route::endpoint::path<route::WireJson, route::Request>(std::string("/chat"));
   input.framing = route::framing::sse;
-  auto out = route::http(std::move(input));
-  out.host.baseURL = api::BaseURL(std::string(DEFAULT_BASE_URL));
-  return out;
+  return route::http(std::move(input));
 }
 
 }  // namespace lazycode::ai::protocols::cohere_chat
@@ -368,6 +366,23 @@ bool optionalStringAt(const Json &object, const char *key) {
   return value == nullptr || value->is_string();
 }
 
+bool optionalNumberAt(const Json &object, const char *key) {
+  const Json *value = member(object, key);
+  return value == nullptr || value->is_number();
+}
+
+bool validTokenCounts(const Json &value) {
+  return value.is_object() && optionalNumberAt(value, "input_tokens") &&
+         optionalNumberAt(value, "output_tokens") && optionalNumberAt(value, "reasoning_tokens");
+}
+
+bool validUsage(const Json &value) {
+  if (!value.is_object()) return false;
+  if (const Json *tokens = member(value, "tokens"); tokens != nullptr && !validTokenCounts(*tokens)) return false;
+  if (const Json *billed = member(value, "billed_units"); billed != nullptr && !validTokenCounts(*billed)) return false;
+  return optionalNumberAt(value, "cached_tokens");
+}
+
 bool validKnownEvent(const std::string &type, const Json &event) {
   if (type == "content-start" || type == "content-delta") {
     const Json *delta = member(event, "delta");
@@ -398,7 +413,7 @@ bool validKnownEvent(const std::string &type, const Json &event) {
     const Json *delta = member(event, "delta");
     const Json *reason = delta ? member(*delta, "finish_reason") : nullptr;
     const Json *usage = delta ? member(*delta, "usage") : nullptr;
-    return reason != nullptr && reason->is_string() && (usage == nullptr || usage->is_object());
+    return reason != nullptr && reason->is_string() && (usage == nullptr || validUsage(*usage));
   }
   return true;
 }

@@ -37,6 +37,7 @@ model::Model cohereModel(const std::string &id) {
   out.id = id;
   out.provider = "cohere";
   out.language = model::LanguageFields{.api = cohere::api()};
+  out.language->api.host.baseURL = api::BaseURL(std::string(cohere::DEFAULT_BASE_URL));
   return out;
 }
 

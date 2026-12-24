@@ -261,7 +261,7 @@ packages/ai/src/protocols/bedrock-event-stream.ts	TODO
 packages/ai/src/protocols/cartesia-speech.ts	TODO		
 packages/ai/src/protocols/cloudflare-run-decisions.ts	TODO		
 packages/ai/src/protocols/cloudflare-workers-ai-images.ts	TODO		
-packages/ai/src/protocols/cohere-chat.ts	TODO		ported in src/ai/protocols/cohere_chat.* (body lowering and stream decoding)
+packages/ai/src/protocols/cohere-chat.ts	DONE	src/ai/protocols/cohere_chat.hpp,src/ai/protocols/cohere_chat.cpp	native v2 Chat body lowering, strict options/event decoding, lifecycle/tool streaming, usage/finish mapping; 10 pure test cases in tests/ai/cohere_chat_test.cpp; HTTP-error/incomplete-stream runtime cases await runtime
 packages/ai/src/protocols/deepgram-speech.ts	TODO		
 packages/ai/src/protocols/deepgram-transcription.ts	TODO		
 packages/ai/src/protocols/elevenlabs-speech.ts	TODO		

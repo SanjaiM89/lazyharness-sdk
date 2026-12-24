@@ -53,7 +53,7 @@ bool terminal(const Json &event);
 
 route::LanguageProtocol protocol();
 
-// The native API record, with Cohere's default host.
+// The native API record; the provider binds its host and auth.
 api::LanguageApi api();
 
 }  // namespace lazycode::ai::protocols::cohere_chat
