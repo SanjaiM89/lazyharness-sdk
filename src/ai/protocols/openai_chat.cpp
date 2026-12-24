@@ -1,6 +1,7 @@
 #include "ai/protocols/openai_chat.hpp"
 
 #include <algorithm>
+#include <initializer_list>
 #include <map>
 #include <memory>
 #include <set>
@@ -892,7 +893,7 @@ api::LanguageApi api() {
   input.name = "chat-completions";
   input.protocol = protocol();
   input.path = route::endpoint::path<route::WireJson, route::Request>(std::string(PATH));
-  input.framing = route::framing::sse;
+  input.framing = route::framing::sseWithDone();
   auto out = route::http(std::move(input));
   return out;
 }
@@ -987,15 +988,27 @@ bool isNullableString(const Json *value) { return value == nullptr || value->is_
 
 bool isNullableNumber(const Json *value) { return value == nullptr || value->is_null() || value->is_number(); }
 
+bool validUsageDetails(const Json &details, std::initializer_list<const char *> numberKeys) {
+  if (!details.is_object()) return false;
+  for (const char *key : numberKeys)
+    if (!isNullableNumber(member(details, key))) return false;
+  return true;
+}
+
 bool validUsage(const Json &usage) {
   if (!usage.is_object()) return false;
-  for (const auto &[key, value] : usage.items()) {
-    if (key == "prompt_tokens_details" || key == "completion_tokens_details") {
-      if (!value.is_null() && !value.is_object()) return false;
-      continue;
-    }
-    if (!value.is_null() && !value.is_number()) return false;
-  }
+  for (const char *key : {"prompt_tokens", "completion_tokens", "total_tokens", "cached_tokens",
+                          "prompt_cache_hit_tokens", "cache_read_input_tokens", "cache_created_input_tokens",
+                          "reasoning_tokens"})
+    if (!isNullableNumber(member(usage, key))) return false;
+  if (const Json *details = member(usage, "prompt_tokens_details");
+      details != nullptr && !details->is_null() &&
+      !validUsageDetails(*details, {"cached_tokens", "cache_write_tokens"}))
+    return false;
+  if (const Json *details = member(usage, "completion_tokens_details");
+      details != nullptr && !details->is_null() &&
+      !validUsageDetails(*details, {"reasoning_tokens", "accepted_prediction_tokens", "rejected_prediction_tokens"}))
+    return false;
   return true;
 }
 

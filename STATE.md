@@ -2,10 +2,16 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 371 DONE, 1829 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (4441 assertions in 677 cases).
+Ledger: 2202 rows — 372 DONE, 1828 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (4698 assertions in 705 cases).
 
 ## Just finished
+- `provider/openai-compatible-chat.test.ts` (28 cases in
+  `tests/ai/openai_compatible_chat_test.cpp`): OpenAI Chat framing now uses
+  `sseWithDone()` so frames after `[DONE]` are ignored; usage validation
+  accepts provider extra fields (e.g. string `cost`) while still checking
+  known numeric/detail fields are nullable numbers; reasoning-only opaque
+  replay, Mistral tool bridging, tool-stream and finish mapping verified.
 - Embedding stack and Cohere provider: `embedding.ts`, `embedding-client.ts`,
   `protocols/openai-embeddings.ts`, `providers/cohere.ts` (+ chat/embeddings
   entrypoints) and `provider/cohere.test.ts` DONE. New
@@ -94,4 +100,4 @@ passes; `ai_tests` passes (4441 assertions in 677 cases).
 - `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
   execution unsupported.
 - fs-util injectable realPath/read failure tests not ported (row TODO).
-- 1836 TODO rows remain; continue unit-by-unit.
+- 1828 TODO rows remain; continue unit-by-unit.
