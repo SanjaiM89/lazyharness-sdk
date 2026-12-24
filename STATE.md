@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 379 DONE, 1821 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (5211 assertions in 789 cases).
+Ledger: 2202 rows — 380 DONE, 1820 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- Azure Messages (`tests/ai/azure_provider_test.cpp`, 4 cases): Azure provider
+  now serves Anthropic Messages at `https://<resource>.services.ai.azure.com/
+  anthropic/v1` (or configured baseURL) with `x-api-key` auth, cache policy
+  markers and per-request `apiKey` overrides.
 - Server foundation (`src/server/{auth,cors,server_info}.{hpp,cpp}`, new
   `server_tests` binary): auth HMAC sessions/file tickets, CORS origin
   allowlists and server-info connection URLs; `auth.test.ts`,

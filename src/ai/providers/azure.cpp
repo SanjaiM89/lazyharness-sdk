@@ -6,6 +6,7 @@
 #include <string>
 
 #include "ai/api.hpp"
+#include "ai/protocols/anthropic_messages.hpp"
 #include "ai/protocols/openai_chat.hpp"
 #include "ai/protocols/openai_embeddings.hpp"
 #include "ai/provider_error.hpp"
@@ -173,9 +174,23 @@ lazycode::Result<provider::Provider, schema::AIError> build(const Settings &rawS
   embeddingPatch.auth = authentication;
   embedding = api::withEmbedding(std::move(embedding), embeddingPatch);
 
+  // Claude on Foundry's Anthropic Messages under the resource's
+  // `services.ai.azure.com` host; it takes the key as `x-api-key` and rejects
+  // `api-key`.
+  const std::string messagesBase =
+      host.baseURL ? route::endpoint::trimBaseUrl(*host.baseURL)
+                   : "https://" + *host.resourceName + ".services.ai.azure.com/anthropic/v1";
+  const route::auth::Definition messagesAuth = azureKey(rawSettings, "x-api-key");
+  api::LanguageApi messages = protocols::anthropic_messages::api();
+  api::LanguageSettings messagesPatch;
+  messagesPatch.baseURL = messagesBase;
+  messagesPatch.query = host.queryParams;
+  messagesPatch.auth = route::auth::Authentication(messagesAuth);
+  messages = api::withLanguage(std::move(messages), messagesPatch);
+
   provider::Input input;
   input.id = "azure";
-  input.apis.byKind[api::Kind::language] = {chat};
+  input.apis.byKind[api::Kind::language] = {chat, messages};
   input.apis.byKind[api::Kind::embedding] = {embedding};
   auto factory = provider::make(std::move(input));
   if (!factory) return Outcome::err(factory.error());

@@ -2,6 +2,7 @@ add_executable(ai_tests
   anthropic_compaction_test.cpp
   anthropic_messages_test.cpp
   anthropic_thinking_binding_test.cpp
+  azure_provider_test.cpp
   api_internal_test.cpp
   api_test.cpp
   async_tools_test.cpp

@@ -355,7 +355,7 @@ packages/ai/src/providers/azure/embeddings.ts	TODO
 packages/ai/src/providers/azure/images.ts	TODO		
 packages/ai/src/providers/azure/messages.ts	TODO		
 packages/ai/src/providers/azure/responses.ts	TODO		
-packages/ai/src/providers/azure.ts	TODO		
+packages/ai/src/providers/azure.ts	TODO		chat, embeddings and Foundry Anthropic Messages wired; Responses/Images/Decisions and Responses WebSocket still wait on those protocols
 packages/ai/src/providers/baseten/decisions.ts	TODO		
 packages/ai/src/providers/baseten.ts	TODO		
 packages/ai/src/providers/byteplus/videos.ts	TODO		
@@ -579,7 +579,7 @@ packages/ai/test/provider/anthropic-thinking-binding.test.ts	DONE	tests/ai/anthr
 packages/ai/test/provider/assemblyai-transcription.recorded.test.ts	TODO		
 packages/ai/test/provider/async-tools.recorded.test.ts	TODO		
 packages/ai/test/provider/azure.recorded.test.ts	TODO		
-packages/ai/test/provider/azure.test.ts	TODO		
+packages/ai/test/provider/azure.test.ts	DONE	tests/ai/azure_provider_test.cpp	all 4 Azure Messages cases; Azure provider now wires Anthropic Messages on Foundry resources with x-api-key
 packages/ai/test/provider/bedrock-converse-cache.recorded.test.ts	TODO		
 packages/ai/test/provider/bedrock-converse-cache.test.ts	TODO		
 packages/ai/test/provider/bedrock-converse-options.recorded.test.ts	TODO		
