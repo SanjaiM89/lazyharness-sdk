@@ -5,10 +5,14 @@ add_library(lazycode_util STATIC
   util/app_node.cpp
   util/app_node_platform.cpp
   util/base64.cpp
+  util/canonical_json.cpp
   util/bom.cpp
   util/clock.cpp
   util/duration.cpp
   util/effect_flock.cpp
+  util/error_summary.cpp
+  util/gateway_url.cpp
+  util/git_executable.cpp
   util/encode.cpp
   util/execute_output.cpp
   util/flock.cpp
@@ -31,6 +35,7 @@ add_library(lazycode_util STATIC
   util/session_turn.cpp
   util/teardown.cpp
   util/patch.cpp
+  util/private_executable.cpp
   util/path.cpp
   util/qr.cpp
   util/fs_util.cpp
@@ -44,8 +49,11 @@ add_library(lazycode_util STATIC
   util/sse.cpp
   util/stream.cpp
   util/text_boundary.cpp
+  util/token.cpp
   util/tracing.cpp
   util/uuid.cpp
+  util/which.cpp
+  util/wildcard.cpp
   platform/http_client.cpp
   platform/opener_linux.cpp
   platform/spawner_linux.cpp

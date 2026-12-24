@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 388 DONE, 1812 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 401 DONE, 1799 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- Core utilities (`src/util/{canonical_json,gateway_url,lazy,token,wildcard,
+  error_summary,git_executable,private_executable,which}.*`,
+  `tests/util/{core_util,error_summary,git_executable,private_executable,
+  which}_test.cpp`): 13 ledger rows DONE (9 sources + 4 tests), including
+  private executable install and platform-aware Git resolution.
 - Server helpers (`src/server/{range,content_headers,media_uri,service_status,
   request_site,pairing}.{hpp,cpp}`, `tests/server/{service_status,request_site,
   helpers}_test.cpp`): byte ranges, download/disposition headers, media-ref

@@ -5,8 +5,11 @@ add_executable(util_tests
   util/base64_test.cpp
   util/binary_test.cpp
   util/bom_test.cpp
+  util/core_util_test.cpp
   util/effect_flock_test.cpp
   util/encode_test.cpp
+  util/error_summary_test.cpp
+  util/git_executable_test.cpp
   util/execute_output_test.cpp
   util/global_roots_test.cpp
   util/global_test.cpp
@@ -25,6 +28,7 @@ add_executable(util_tests
   util/observability_test.cpp
   util/open_test.cpp
   util/otlp_test.cpp
+  util/private_executable_test.cpp
   util/patch_test.cpp
   util/path_test.cpp
   util/process_test.cpp
@@ -40,6 +44,7 @@ add_executable(util_tests
   util/text_boundary_test.cpp
   util/tracing_test.cpp
   util/uuid_test.cpp
+  util/which_test.cpp
 )
 target_include_directories(util_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(util_tests PRIVATE Catch2::Catch2WithMain lazycode_util)

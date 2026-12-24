@@ -1308,16 +1308,16 @@ packages/core/src/tool/search.ts	TODO
 packages/core/src/tool-output.ts	TODO		
 packages/core/src/tool.ts	TODO		
 packages/core/src/usage-limits.ts	TODO		
-packages/core/src/util/canonical-json.ts	TODO		
-packages/core/src/util/error-summary.ts	TODO		
-packages/core/src/util/gateway-url.ts	TODO		
-packages/core/src/util/git-executable.ts	TODO		
-packages/core/src/util/lazy.ts	TODO		
-packages/core/src/util/private-executable.ts	TODO		
+packages/core/src/util/canonical-json.ts	DONE	src/util/canonical_json.hpp,src/util/canonical_json.cpp	sorted keys and compact JSON (integral float formatting normalized)
+packages/core/src/util/error-summary.ts	DONE	src/util/error_summary.hpp,src/util/error_summary.cpp	cause-chain summaries of at most 8 errors using an ErrorLike record
+packages/core/src/util/gateway-url.ts	DONE	src/util/gateway_url.hpp,src/util/gateway_url.cpp	http(s) origin and pathname with suffix stripping
+packages/core/src/util/git-executable.ts	DONE	src/util/git_executable.hpp,src/util/git_executable.cpp	platform-aware Git resolution with macOS developer directory probing
+packages/core/src/util/lazy.ts	DONE	src/util/lazy.hpp	header-only lazy memoized thunk
+packages/core/src/util/private-executable.ts	DONE	src/util/private_executable.hpp,src/util/private_executable.cpp	private directory checks, checksum validation and atomic install
 packages/core/src/util/slug.ts	TODO		
-packages/core/src/util/token.ts	TODO		
-packages/core/src/util/which.ts	TODO		
-packages/core/src/util/wildcard.ts	TODO		
+packages/core/src/util/token.ts	DONE	src/util/token.hpp,src/util/token.cpp	length / 4 rounded estimate
+packages/core/src/util/which.ts	DONE	src/util/which.hpp,src/util/which.cpp	POSIX PATH lookup; Windows PATHEXT and app execution alias handling omitted (Linux target)
+packages/core/src/util/wildcard.ts	DONE	src/util/wildcard.hpp,src/util/wildcard.cpp	* and ? wildcard matching with slash normalization and optional tail
 packages/core/src/v1/config/agent.ts	TODO		
 packages/core/src/v1/config/command.ts	TODO		
 packages/core/src/v1/config/mcp.ts	TODO		
@@ -1596,7 +1596,7 @@ packages/core/test/plugin/worktree.test.ts	TODO
 packages/core/test/plugin-failure.test.ts	TODO		
 packages/core/test/plugin.test.ts	TODO		
 packages/core/test/preload.test.ts	TODO		
-packages/core/test/private-executable.test.ts	TODO		
+packages/core/test/private-executable.test.ts	DONE	tests/util/private_executable_test.cpp	all 3 cases
 packages/core/test/process/process.test.ts	DONE	tests/util/process_test.cpp	
 packages/core/test/project-activate.test.ts	TODO		
 packages/core/test/project-icon.test.ts	TODO		
@@ -1760,11 +1760,11 @@ packages/core/test/tool-websearch.test.ts	TODO
 packages/core/test/tool-write.test.ts	TODO		
 packages/core/test/usage-limits.test.ts	TODO		
 packages/core/test/util/effect-flock.test.ts	TODO		
-packages/core/test/util/error-summary.test.ts	TODO		
+packages/core/test/util/error-summary.test.ts	DONE	tests/util/error_summary_test.cpp	all 2 cases
 packages/core/test/util/flock.test.ts	TODO		
 packages/core/test/util/fs-util.test.ts	TODO	tests/util/fs_util_test.cpp	basic path/IO tests in tests/util/fs_util_test.cpp; injectable realPath/read failure cases remain
-packages/core/test/util/git-executable.test.ts	TODO		
-packages/core/test/util/which.test.ts	TODO		
+packages/core/test/util/git-executable.test.ts	DONE	tests/util/git_executable_test.cpp	all 7 cases
+packages/core/test/util/which.test.ts	DONE	tests/util/which_test.cpp	Linux cases pass; Windows-only cases skipped on Linux like upstream platform guards
 packages/core/test/v1-migration.test.ts	TODO		
 packages/core/test/variant.test.ts	TODO		
 packages/core/test/vcs-hg.test.ts	TODO		
