@@ -32,6 +32,7 @@ add_executable(ai_tests
   media_test.cpp
   mistral_tool_id_test.cpp
   openai_chat_test.cpp
+  openai_chat_provider_test.cpp
   openai_compatible_chat_test.cpp
   openai_freeform_test.cpp
   open_responses_options_test.cpp

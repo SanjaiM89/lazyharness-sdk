@@ -54,6 +54,11 @@ add_library(lazycode_ai STATIC
   providers/togetherai.cpp
   providers/anthropic_compatible.cpp
   providers/catalog/anthropic.cpp
+  providers/catalog/openai.cpp
+  providers/azure.cpp
+  providers/openai.cpp
+  providers/openai_compatible.cpp
+  providers/xai.cpp
   providers/open_responses_options.cpp
   providers/openai_options.cpp
   cost.cpp

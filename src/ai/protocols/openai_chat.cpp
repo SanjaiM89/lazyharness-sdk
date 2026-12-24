@@ -401,7 +401,8 @@ lazycode::Result<LoweredTools, schema::AIError> lowerToolMessages(const schema::
       auto lowered = lowerMedia(shared::toolFileMedia(*file), options);
       if (!lowered) return ToolsOutcome::err(lowered.error());
       Json value = std::move(lowered).value();
-      if (file->name && value.value("type", "") != "file") out.attachments.push_back(textContent(*file->name, std::nullopt));
+      if (file->name && !file->name->empty() && value.value("type", "") != "file")
+        out.attachments.push_back(textContent(*file->name, std::nullopt));
       out.attachments.push_back(std::move(value));
     }
   }

@@ -655,7 +655,7 @@ packages/ai/test/provider/open-responses-finals.test.ts	TODO
 packages/ai/test/provider/open-responses-lifecycle.test.ts	TODO		
 packages/ai/test/provider/open-responses-replay.test.ts	TODO		
 packages/ai/test/provider/openai-chat-reasoning.recorded.test.ts	TODO		
-packages/ai/test/provider/openai-chat.test.ts	TODO		body and event cases plus the parser state machine in tests/ai/openai_chat_test.cpp; the remaining body and runtime cases wait for the AI service
+packages/ai/test/provider/openai-chat.test.ts	DONE	tests/ai/openai_chat_provider_test.cpp,tests/ai/openai_chat_test.cpp	all 99 cases ported; OpenAI/OpenAI-compatible/xAI/Azure providers, bundled OpenAI catalog, reasoning details replay, tool streaming, stream errors and mid-turn system updates
 packages/ai/test/provider/openai-compatible-chat.test.ts	DONE	tests/ai/openai_compatible_chat_test.cpp	all 28 cases ported, including nullable usage/provider fields, [DONE] sentinel handling, opaque reasoning replay, Mistral bridging, tool-stream and finish mapping
 packages/ai/test/provider/openai-compatible-responses.test.ts	TODO		
 packages/ai/test/provider/openai-images.recorded.test.ts	TODO		
