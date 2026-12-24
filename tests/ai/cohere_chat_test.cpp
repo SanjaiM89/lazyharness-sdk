@@ -10,13 +10,17 @@
 #include "ai/model.hpp"
 #include "ai/protocols/cohere_chat.hpp"
 #include "ai/route/client.hpp"
+#include "ai/route/executor.hpp"
+#include "ai/route/executor_service.hpp"
 #include "ai/route/request.hpp"
 #include "ai/schema/errors.hpp"
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
 #include "ai/schema/tools.hpp"
 #include "ai/text.hpp"
+#include "ai/text_runtime.hpp"
 #include "support/awaitable.hpp"
+#include "util/stream.hpp"
 
 namespace {
 
@@ -308,6 +312,46 @@ TEST_CASE("Cohere preserves native tool plans in continued history", "[cohere-ch
   REQUIRE(call.has_value());
   REQUIRE(call->id == "lookup-1");
   REQUIRE(call->input == Json{{"city", "Paris"}});
+
+  const std::string body =
+      "data: {\"type\":\"message-start\"}\n\n"
+      "data: {\"type\":\"tool-plan-delta\",\"delta\":{\"message\":{\"tool_plan\":\"Look up the weather.\"}}}\n\n"
+      "data: {\"type\":\"tool-call-start\",\"index\":0,\"delta\":{\"message\":{\"tool_calls\":{\"id\":\"lookup-1\",\"function\":{\"name\":\"lookup\",\"arguments\":\"\"}}}}}\n\n"
+      "data: {\"type\":\"tool-call-delta\",\"index\":0,\"delta\":{\"message\":{\"tool_calls\":{\"function\":{\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}}}}}\n\n"
+      "data: {\"type\":\"tool-call-end\",\"index\":0}\n\n"
+      "data: {\"type\":\"message-end\",\"delta\":{\"finish_reason\":\"TOOL_CALL\"}}\n\n"
+      "data: [DONE]\n\n";
+  namespace executor = lazycode::ai::route::executor;
+  namespace runtime = lazycode::ai::text_runtime;
+  executor::Execute execute =
+      [body](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+             const executor::ExecuteOptions &)
+      -> asio::awaitable<lazycode::Result<executor::HttpResponse, schema::AIError>> {
+    executor::HttpResponse response;
+    response.request = request;
+    response.status = 200;
+    response.headers["content-type"] = "text/event-stream";
+    response.stream = lazycode::util::fromArray<std::string, schema::AIError>({body});
+    co_return lazycode::Result<executor::HttpResponse, schema::AIError>::ok(std::move(response));
+  };
+  const auto service = client::textOperations(executor::Interface{execute});
+  auto generated = runAwaitable(runtime::generate(service, text::request(input("command-a-03-2025"))));
+  REQUIRE(generated);
+  const auto calls = schema::toolCalls(generated.value().message);
+  REQUIRE(calls.size() == 1);
+  REQUIRE(calls[0].input == Json{{"city", "Paris"}});
+
+  schema::ToolResultPart toolResult{.id = "lookup-1", .name = "lookup",
+                                    .result = schema::defaultToolResultValue(Json{{"sunny", true}})};
+  auto continued = input("command-a-03-2025");
+  continued.prompt.reset();
+  continued.messages = {schema::Message(generated.value().message), schema::makeTool({toolResult})};
+  const Json continuedBody = compileBody(text::request(continued));
+  REQUIRE(continuedBody["messages"][0]["role"] == Json("assistant"));
+  REQUIRE(continuedBody["messages"][0]["tool_plan"] == Json("Look up the weather."));
+  REQUIRE(continuedBody["messages"][0]["tool_calls"][0]["id"] == Json("lookup-1"));
+  REQUIRE(continuedBody["messages"][1]["role"] == Json("tool"));
+  REQUIRE(continuedBody["messages"][1]["tool_call_id"] == Json("lookup-1"));
 }
 
 TEST_CASE("Cohere signals completion only at message-end", "[cohere-chat]") {

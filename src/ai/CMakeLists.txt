@@ -5,6 +5,7 @@ add_library(lazycode_ai STATIC
   model.cpp
   protocols/anthropic_messages.cpp
   protocols/cohere_chat.cpp
+  protocols/openai_embeddings.cpp
   protocols/meta_messages.cpp
   protocols/openai_chat.cpp
   protocols/openai_freeform.cpp
@@ -24,6 +25,7 @@ add_library(lazycode_ai STATIC
   route/auth.cpp
   route/client.cpp
   route/media_protocol.cpp
+  route/media.cpp
   route/executor.cpp
   route/executor_http.cpp
   route/executor_service.cpp
@@ -45,6 +47,7 @@ add_library(lazycode_ai STATIC
   loop.cpp
   provider.cpp
   providers/anthropic.cpp
+  providers/cohere.cpp
   providers/cerebras.cpp
   providers/deepseek.cpp
   providers/groq.cpp
@@ -73,6 +76,8 @@ add_library(lazycode_ai STATIC
   utils/media_type.cpp
   utils/sanitize.cpp
   utils/tool_result.cpp
+  embedding.cpp
+  embedding_client.cpp
 )
 
 target_include_directories(lazycode_ai PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)

@@ -226,8 +226,8 @@ packages/ai/src/decision.ts	TODO
 packages/ai/src/effect-api.ts	TODO		
 packages/ai/src/effect.ts	TODO		
 packages/ai/src/effort-updates.ts	DONE	src/ai/effort_updates.hpp,src/ai/effort_updates.cpp	
-packages/ai/src/embedding-client.ts	TODO		
-packages/ai/src/embedding.ts	TODO		
+packages/ai/src/embedding-client.ts	DONE	src/ai/embedding_client.hpp,src/ai/embedding_client.cpp	
+packages/ai/src/embedding.ts	DONE	src/ai/embedding.hpp,src/ai/embedding.cpp	
 packages/ai/src/experimental/cloudflare-run-extraction.ts	TODO		
 packages/ai/src/experimental/extraction.ts	TODO		
 packages/ai/src/experimental/realtime.ts	TODO		
@@ -239,7 +239,7 @@ packages/ai/src/index.ts	TODO
 packages/ai/src/loop.ts	DONE	src/ai/loop.hpp,src/ai/loop.cpp,src/ai/text_runtime.hpp,src/ai/text_runtime.cpp	
 packages/ai/src/media-client.ts	TODO		
 packages/ai/src/media-io.ts	DONE	src/ai/media_io.hpp,src/ai/media_io.cpp	explicit request executor argument; redirects followed manually with cross-origin header stripping; per-asset middleware omitted (DIVERGENCES.md)
-packages/ai/src/media-model.ts	TODO		
+packages/ai/src/media-model.ts	TODO		embedding inlineRouteOf lives in src/ai/route/media.*; media model routes wait for media protocols
 packages/ai/src/media-state.ts	DONE	src/ai/media_state.hpp,src/ai/media_state.cpp	shared handle instead of the WeakMap; the download middleware is omitted (DIVERGENCES.md)
 packages/ai/src/media.ts	DONE	src/ai/media.hpp,src/ai/media.cpp,src/ai/media_state.hpp,src/ai/media_state.cpp	assets, sources, codecs and constructors; url download middleware omitted (DIVERGENCES.md)
 packages/ai/src/model.ts	DONE	src/ai/model.hpp,src/ai/model.cpp	the plain model record and isModel, tested in model_test.cpp
@@ -289,7 +289,7 @@ packages/ai/src/protocols/open-responses-continuation.ts	TODO
 packages/ai/src/protocols/open-responses.ts	TODO		
 packages/ai/src/protocols/openai-chat.ts	DONE	src/ai/protocols/openai_chat.hpp,src/ai/protocols/openai_chat.cpp	body lowering, SSE event decode, parser state machine, finish/usage mapping, protocol/api in src/ai/protocols/openai_chat.*
 packages/ai/src/protocols/openai-decisions.ts	TODO		
-packages/ai/src/protocols/openai-embeddings.ts	TODO		
+packages/ai/src/protocols/openai-embeddings.ts	DONE	src/ai/protocols/openai_embeddings.hpp,src/ai/protocols/openai_embeddings.cpp	
 packages/ai/src/protocols/openai-freeform.ts	DONE	src/ai/protocols/openai_freeform.hpp,src/ai/protocols/openai_freeform.cpp	freeform resolve/tools/grammar/description/toRaw/parse/streaming/metadata with all 16 upstream test cases
 packages/ai/src/protocols/openai-images.ts	TODO		
 packages/ai/src/protocols/openai-responses.ts	TODO		
@@ -368,9 +368,9 @@ packages/ai/src/providers/cloudflare-shared.ts	TODO
 packages/ai/src/providers/cloudflare-workers-ai/decisions.ts	TODO		
 packages/ai/src/providers/cloudflare-workers-ai/images.ts	TODO		
 packages/ai/src/providers/cloudflare-workers-ai.ts	TODO		
-packages/ai/src/providers/cohere/chat.ts	TODO		
-packages/ai/src/providers/cohere/embeddings.ts	TODO		
-packages/ai/src/providers/cohere.ts	TODO		
+packages/ai/src/providers/cohere/chat.ts	DONE	src/ai/providers/cohere.hpp,src/ai/providers/cohere.cpp	entrypoint helper chatModel
+packages/ai/src/providers/cohere/embeddings.ts	DONE	src/ai/providers/cohere.hpp,src/ai/providers/cohere.cpp	entrypoint helper embeddingsModel
+packages/ai/src/providers/cohere.ts	DONE	src/ai/providers/cohere.hpp,src/ai/providers/cohere.cpp	
 packages/ai/src/providers/deepgram/transcriptions.ts	TODO		
 packages/ai/src/providers/deepgram.ts	TODO		
 packages/ai/src/providers/deepinfra/embeddings.ts	TODO		
@@ -487,8 +487,8 @@ packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/en
 packages/ai/src/route/executor-service.ts	TODO		contract, helpers and response stream in src/ai/route/executor_service.*; upstream executor/http-timeout suites still pending the rest of the route stack
 packages/ai/src/route/executor.ts	TODO		pure helpers and the HTTP executor in src/ai/route/executor.* and executor_http.*; upstream executor.test.ts/http-timeout.test.ts still pending the rest of the route stack
 packages/ai/src/route/framing.ts	DONE	src/ai/route/framing.hpp,src/ai/route/framing.cpp	
-packages/ai/src/route/media-protocol.ts	TODO		
-packages/ai/src/route/media.ts	TODO		
+packages/ai/src/route/media-protocol.ts	TODO	src/ai/route/media_protocol.hpp,src/ai/route/media_protocol.cpp	text()/invalid() implemented; full media protocol helpers wait for media routes
+packages/ai/src/route/media.ts	TODO	src/ai/route/media.hpp,src/ai/route/media.cpp	embedding inline route implemented; image/speech/transcription/decision routes wait for their protocols
 packages/ai/src/route/protocol.ts	DONE	src/ai/route/protocol.hpp	
 packages/ai/src/route/send.ts	TODO		body overlay, jsonParts and prepareJson in src/ai/route/send.*; body compression and transport execution wait for the streaming HTTP client
 packages/ai/src/route/transport/http.ts	TODO		httpJson preparation and execution in src/ai/route/transport/http.hpp; the real HTTP client and websocket transport are pending
@@ -524,7 +524,7 @@ packages/ai/src/utils/tool-result.ts	DONE	src/ai/utils/tool_result.cpp
 packages/ai/src/video.ts	TODO		
 packages/ai/src/websocket.ts	TODO		
 packages/ai/test/adapter.test.ts	TODO		
-packages/ai/test/api-media.test.ts	TODO		
+packages/ai/test/api-media.test.ts	TODO		5 embedding cases in tests/ai/embedding_test.cpp; Cartesia speech and decision cases wait for those protocols
 packages/ai/test/api.test.ts	DONE	tests/ai/api_make_test.cpp,tests/ai/api_with_test.cpp	
 packages/ai/test/async-tools.test.ts	TODO		4 request-level cases in tests/ai/async_tools_test.cpp; the provider-body, catalog and streamed-replay cases wait for the protocols
 packages/ai/test/auth.test.ts	DONE	tests/ai/auth_test.cpp	
@@ -535,7 +535,7 @@ packages/ai/test/compile.test.ts	TODO		8 pipeline cases in tests/ai/client_test.
 packages/ai/test/cost.test.ts	DONE	tests/ai/cost_test.cpp	
 packages/ai/test/decision.test.ts	TODO		
 packages/ai/test/effort-updates.test.ts	TODO		5 pure cases in tests/ai/effort_updates_test.cpp; the Anthropic Messages lowering cases wait for that protocol
-packages/ai/test/embedding.test.ts	TODO		
+packages/ai/test/embedding.test.ts	TODO		6 OpenAI / OpenAI-compatible cases in tests/ai/embedding_test.cpp; Google and Vertex cases wait for those providers
 packages/ai/test/endpoint.test.ts	DONE	tests/ai/endpoint_test.cpp	
 packages/ai/test/error-partial.test.ts	DONE	tests/ai/error_partial_test.cpp	all 6 cases
 packages/ai/test/examples.test.ts	TODO		
@@ -595,7 +595,7 @@ packages/ai/test/provider/cloudflare-workers-ai-images.recorded.test.ts	TODO
 packages/ai/test/provider/cloudflare-workers-ai-images.test.ts	TODO		
 packages/ai/test/provider/cloudflare.test.ts	TODO		
 packages/ai/test/provider/cohere.recorded.test.ts	TODO		
-packages/ai/test/provider/cohere.test.ts	TODO		10 body and stream cases in tests/ai/cohere_chat_test.cpp; the HTTP-error and incomplete-stream cases wait for the runtime
+packages/ai/test/provider/cohere.test.ts	DONE	tests/ai/cohere_chat_test.cpp,tests/ai/cohere_provider_test.cpp	all 13 cases
 packages/ai/test/provider/compaction-websocket.test.ts	TODO		
 packages/ai/test/provider/compaction.test.ts	TODO		
 packages/ai/test/provider/conversation-lowering.test.ts	TODO		

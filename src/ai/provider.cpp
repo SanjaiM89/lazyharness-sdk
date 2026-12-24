@@ -607,7 +607,7 @@ Result<Factory, schema::AIError> make(Input declared) {
                                                                         : std::optional<std::string>(input.id));
           patch.headers = settings.headers;
           auto bound = api::withEmbedding(api, patch);
-          deployment.api = std::move(bound);
+          deployment.api = api_internal::view(bound, modelID);
           break;
         }
         default: {

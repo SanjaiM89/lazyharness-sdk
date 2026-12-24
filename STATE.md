@@ -2,10 +2,21 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 364 DONE, 1836 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (4304 assertions in 662 cases).
+Ledger: 2202 rows — 371 DONE, 1829 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (4441 assertions in 677 cases).
 
 ## Just finished
+- Embedding stack and Cohere provider: `embedding.ts`, `embedding-client.ts`,
+  `protocols/openai-embeddings.ts`, `providers/cohere.ts` (+ chat/embeddings
+  entrypoints) and `provider/cohere.test.ts` DONE. New
+  `src/ai/embedding.*`, `src/ai/embedding_client.*`,
+  `src/ai/protocols/openai_embeddings.*`, `src/ai/providers/cohere.*`,
+  embedding inline route in `src/ai/route/media.*` and `route/media_protocol.*`.
+  Chunked embedding requests send up to 4 chunks concurrently in input order.
+  13 Cohere provider cases (extended `tests/ai/cohere_chat_test.cpp` +
+  `tests/ai/cohere_provider_test.cpp`) and 11 embedding/API-media cases
+  (`tests/ai/embedding_test.cpp`) pass; those test rows remain TODO only for
+  Google/Vertex, Cartesia and decision cases.
 - `media.test.ts` (13 cases) and `media-input.test.ts` `Media.make` +
   request plain-media-input cases in `tests/ai/media_test.cpp`: new
   `src/ai/media_io.*` (`bytes`, `base64`, `dataUrl`, `chunks`,

@@ -21,6 +21,8 @@ add_executable(ai_tests
   client_test.cpp
   client_runtime_test.cpp
   cohere_chat_test.cpp
+  cohere_provider_test.cpp
+  embedding_test.cpp
   claude_model_test.cpp
   cost_test.cpp
   effort_updates_test.cpp

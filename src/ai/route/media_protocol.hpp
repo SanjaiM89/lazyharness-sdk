@@ -1,12 +1,17 @@
 #pragma once
 
+#include <asio.hpp>
+
 #include <functional>
+#include <optional>
 #include <string>
 
+#include "ai/route/executor_service.hpp"
 #include "ai/schema/errors.hpp"
+#include "util/result.hpp"
 
-// The media route contract. It grows here as the media routes land; image
-// sizing needs only the identity's name and failure constructor.
+// The media route contract: identities, the text reader and the shared
+// failure helpers media protocols build their errors with.
 namespace lazycode::ai::route::media_protocol {
 
 struct Identity {
@@ -18,5 +23,20 @@ struct Identity {
 };
 
 Identity identity(std::string id, std::string name, std::string provider);
+
+// A response body read as text, with the HTTP context and provider code kept
+// for every downstream error.
+struct TextOutput {
+  std::string body;
+  schema::HttpContext http;
+  std::optional<std::string> code;
+  // `InvalidOutput` naming this protocol's route, with the body and HTTP
+  // context attached.
+  std::function<schema::AIError(const std::string &message, std::optional<schema::Defect> cause)> invalid;
+};
+
+// Reads the response body as text, failing with the read error.
+asio::awaitable<lazycode::Result<TextOutput, schema::AIError>> text(const Identity &identity,
+                                                                     executor::HttpResponse &response);
 
 }  // namespace lazycode::ai::route::media_protocol

@@ -48,7 +48,9 @@ std::optional<std::map<std::string, std::string>> mergeStringRecords(
   if (defined.empty()) return std::nullopt;
   if (defined.size() == 1) return defined[0];
   std::map<std::string, std::string> result;
-  for (const auto &item : defined) result.insert(item.begin(), item.end());
+  for (const auto &item : defined) {
+    for (const auto &[key, value] : item) result[key] = value;
+  }
   if (result.empty()) return std::nullopt;
   return result;
 }

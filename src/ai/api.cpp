@@ -138,11 +138,9 @@ EmbeddingApi withEmbedding(EmbeddingApi self, const EmbeddingSettings &patch) {
   overlay(self.auth, patch.auth);
   self.headers = mergeRecord(self.headers, patch.headers);
   if (patch.maxValues) {
-    ByModel<std::size_t> next;
-    next.fixed = patch.maxValues;
     const auto keepNext = [](const std::optional<std::size_t> &base,
                              const std::optional<std::size_t> &later) { return later ? later : base; };
-    self.maxValues = self.maxValues ? mergeByModel(*self.maxValues, next, keepNext) : next;
+    self.maxValues = self.maxValues ? mergeByModel(*self.maxValues, *patch.maxValues, keepNext) : patch.maxValues;
   }
   return self;
 }

@@ -79,6 +79,9 @@ using BaseURL = std::variant<std::string, std::function<std::optional<std::strin
 // route/wire.hpp once the route request type exists; the API holds it by
 // pointer so the model record stays acyclic.
 struct LanguageWire;
+// The protocol and endpoint behind a built-in embedding API. Defined in
+// route/media.hpp.
+struct EmbeddingWire;
 
 // The function behind a language API built by `Api.make`. Defined in
 // route/client.hpp, where the request and transport types are known.
@@ -152,7 +155,7 @@ struct DecisionApi {
 
 // What `with` sets on an embedding API.
 struct EmbeddingSettings : MediaSettings {
-  std::optional<std::size_t> maxValues;
+  std::optional<ByModel<std::size_t>> maxValues;
 };
 
 // An embedding API.
@@ -164,6 +167,8 @@ struct EmbeddingApi {
   std::optional<route::auth::Authentication> auth;
   std::optional<StringRecord> headers;
   std::optional<ByModel<std::size_t>> maxValues;
+  // The protocol and endpoint behind a built-in API; unset when it has none.
+  std::shared_ptr<EmbeddingWire> wire;
 };
 
 // Any API, as providers list them.
