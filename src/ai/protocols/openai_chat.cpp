@@ -889,12 +889,11 @@ route::LanguageProtocol protocol() {
 
 api::LanguageApi api() {
   route::HttpInput input;
-  input.name = "openai-chat";
+  input.name = "chat-completions";
   input.protocol = protocol();
   input.path = route::endpoint::path<route::WireJson, route::Request>(std::string(PATH));
   input.framing = route::framing::sse;
   auto out = route::http(std::move(input));
-  out.host.baseURL = api::BaseURL(std::string(DEFAULT_BASE_URL));
   return out;
 }
 

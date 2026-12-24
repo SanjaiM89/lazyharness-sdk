@@ -8,7 +8,11 @@
 #include "ai/auth_source.hpp"
 #include "ai/providers/anthropic.hpp"
 #include "ai/providers/anthropic_compatible.hpp"
+#include "ai/providers/cerebras.hpp"
+#include "ai/providers/deepseek.hpp"
+#include "ai/providers/togetherai.hpp"
 #include "ai/providers/open_responses_options.hpp"
+#include "ai/providers/openai_options.hpp"
 #include "ai/route/auth.hpp"
 #include "ai/route/endpoint.hpp"
 #include "ai/route/request.hpp"
@@ -201,4 +205,83 @@ TEST_CASE("Anthropic reads its key from the environment and uses bearer authToke
   const auto &reason = std::get<ais::ProviderConfiguration>(both.error().reason);
   REQUIRE(reason.provider == "anthropic");
   REQUIRE(reason.message == "Anthropic apiKey cannot be combined with authToken");
+}
+
+
+namespace openai_options = lazycode::ai::providers::openai_options;
+
+TEST_CASE("OpenAI GPT-5 defaults apply only to eligible reasoning models", "[providers][openai-options]") {
+  REQUIRE(openai_options::gpt5DefaultOptions("gpt-5.2", std::nullopt) ==
+          std::optional<Json>(Json{{"reasoningEffort", "medium"}, {"reasoningSummary", "auto"}}));
+  REQUIRE(openai_options::gpt5DefaultOptions("GPT-5-mini", std::nullopt).has_value());
+  REQUIRE_FALSE(openai_options::gpt5DefaultOptions("gpt-5-chat-latest", std::nullopt).has_value());
+  REQUIRE_FALSE(openai_options::gpt5DefaultOptions("gpt-5-pro", std::nullopt).has_value());
+  REQUIRE_FALSE(openai_options::gpt5DefaultOptions("gpt-4o", std::nullopt).has_value());
+  ais::Capabilities unsupported;
+  unsupported.reasoning = ais::Capabilities::Reasoning{};
+  unsupported.reasoning->supported = false;
+  REQUIRE_FALSE(openai_options::gpt5DefaultOptions("gpt-5.2", unsupported).has_value());
+}
+
+TEST_CASE("OpenAI default options disable storage and merge GPT-5 reasoning defaults", "[providers][openai-options]") {
+  REQUIRE(openai_options::openAIDefaultOptions("gpt-4o", std::nullopt) ==
+          std::optional<Json>(Json{{"store", false}}));
+  REQUIRE(openai_options::openAIDefaultOptions("gpt-5", std::nullopt) ==
+          std::optional<Json>(
+              Json{{"store", false}, {"reasoningEffort", "medium"}, {"reasoningSummary", "auto"}}));
+}
+
+
+TEST_CASE("native Chat Completions providers keep their identity and API presets", "[providers][openai-chat]") {
+  namespace deepseek = lazycode::ai::providers::deepseek;
+  namespace cerebras = lazycode::ai::providers::cerebras;
+  namespace togetherai = lazycode::ai::providers::togetherai;
+
+  Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("fixture")};
+  const auto deep = deepseek::model("deepseek-chat", settings);
+  REQUIRE(deep);
+  REQUIRE(deep.value().provider == "deepseek");
+  REQUIRE(deep.value().language->api.name == "chat-completions");
+  REQUIRE(deep.value().language->api.host.metadataKey == std::optional<std::string>("deepseek"));
+  REQUIRE(api::baseURL(deep.value().language->api.host.baseURL, "deepseek-chat") ==
+          std::optional<std::string>("https://api.deepseek.com/v1"));
+  REQUIRE(deep.value().language->compatibility->maxTokensField ==
+          std::optional<lazycode::schema::model_compatibility::MaxTokensField>(
+              lazycode::schema::model_compatibility::MaxTokensField::max_tokens));
+
+  const auto cbs = cerebras::model("qwen-3", settings);
+  REQUIRE(cbs);
+  REQUIRE(cbs.value().provider == "cerebras");
+  REQUIRE(api::baseURL(cbs.value().language->api.host.baseURL, "qwen-3") ==
+          std::optional<std::string>("https://api.cerebras.ai/v1"));
+  REQUIRE(cbs.value().language->compatibility->maxTokensField ==
+          std::optional<lazycode::schema::model_compatibility::MaxTokensField>(
+              lazycode::schema::model_compatibility::MaxTokensField::max_tokens));
+  REQUIRE(cbs.value().language->compatibility->reasoningField == std::optional<std::string>("reasoning"));
+  const auto &cache = std::get<ais::Capabilities::Cache>(*cbs.value().language->capabilities->cache);
+  REQUIRE(cache.affinity == std::optional<bool>(true));
+
+  const auto together = togetherai::model("llama", settings);
+  REQUIRE(together);
+  REQUIRE(together.value().provider == "togetherai");
+  REQUIRE(api::baseURL(together.value().language->api.host.baseURL, "llama") ==
+          std::optional<std::string>("https://api.together.xyz/v1"));
+  REQUIRE(together.value().language->compatibility->maxTokensField ==
+          std::optional<lazycode::schema::model_compatibility::MaxTokensField>(
+              lazycode::schema::model_compatibility::MaxTokensField::max_tokens));
+  REQUIRE(together.value().language->capabilities->tools->strict == std::optional<bool>(false));
+  const auto env = togetherai::togetherai();
+  REQUIRE(env);
+  const auto envModel = env.value().language("llama");
+  REQUIRE(envModel);
+  REQUIRE(envModel.value().auth.vars ==
+          std::vector<std::string>{"TOGETHER_API_KEY", "TOGETHER_AI_API_KEY"});
+
+  Settings custom = settings;
+  custom.baseURL = "https://gateway.example/v1";
+  const auto customDeep = deepseek::model("deepseek-chat", custom);
+  REQUIRE(customDeep);
+  REQUIRE(api::baseURL(customDeep.value().language->api.host.baseURL, "deepseek-chat") ==
+          std::optional<std::string>("https://gateway.example/v1"));
 }

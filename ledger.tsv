@@ -361,7 +361,7 @@ packages/ai/src/providers/baseten.ts	TODO
 packages/ai/src/providers/byteplus/videos.ts	TODO		
 packages/ai/src/providers/byteplus.ts	TODO		
 packages/ai/src/providers/cartesia.ts	TODO		
-packages/ai/src/providers/cerebras.ts	TODO		
+packages/ai/src/providers/cerebras.ts	DONE	src/ai/providers/cerebras.hpp,src/ai/providers/cerebras.cpp	native Chat Completions host with max_tokens, reasoning field and cache affinity
 packages/ai/src/providers/cloudflare-ai-gateway/decisions.ts	TODO		
 packages/ai/src/providers/cloudflare-ai-gateway.ts	TODO		
 packages/ai/src/providers/cloudflare-shared.ts	TODO		
@@ -376,7 +376,7 @@ packages/ai/src/providers/deepgram.ts	TODO
 packages/ai/src/providers/deepinfra/embeddings.ts	TODO		
 packages/ai/src/providers/deepinfra/images.ts	TODO		
 packages/ai/src/providers/deepinfra.ts	TODO		
-packages/ai/src/providers/deepseek.ts	TODO		
+packages/ai/src/providers/deepseek.ts	DONE	src/ai/providers/deepseek.hpp,src/ai/providers/deepseek.cpp	native Chat Completions host with max_tokens compatibility
 packages/ai/src/providers/digitalocean/decisions.ts	TODO		
 packages/ai/src/providers/digitalocean/embeddings.ts	TODO		
 packages/ai/src/providers/digitalocean/images.ts	TODO		
@@ -441,7 +441,7 @@ packages/ai/src/providers/openai-compatible/responses.ts	TODO
 packages/ai/src/providers/openai-compatible/speech.ts	TODO		
 packages/ai/src/providers/openai-compatible/transcriptions.ts	TODO		
 packages/ai/src/providers/openai-compatible.ts	TODO		
-packages/ai/src/providers/openai-options.ts	TODO		
+packages/ai/src/providers/openai-options.ts	DONE	src/ai/providers/openai_options.hpp,src/ai/providers/openai_options.cpp	GPT-5 and OpenAI default native options
 packages/ai/src/providers/openai.ts	TODO		
 packages/ai/src/providers/opencode/decisions.ts	TODO		
 packages/ai/src/providers/opencode/speech.ts	TODO		
@@ -453,7 +453,7 @@ packages/ai/src/providers/openrouter/images.ts	TODO
 packages/ai/src/providers/openrouter/responses.ts	TODO		
 packages/ai/src/providers/openrouter/videos.ts	TODO		
 packages/ai/src/providers/openrouter.ts	TODO		
-packages/ai/src/providers/togetherai.ts	TODO		
+packages/ai/src/providers/togetherai.ts	DONE	src/ai/providers/togetherai.hpp,src/ai/providers/togetherai.cpp	native Chat Completions host with max_tokens and non-strict tools
 packages/ai/src/providers/typesafe-ai/decisions.ts	TODO		
 packages/ai/src/providers/typesafe-ai.ts	TODO		
 packages/ai/src/providers/venice/responses.ts	TODO		

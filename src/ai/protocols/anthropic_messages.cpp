@@ -1885,7 +1885,6 @@ api::LanguageApi api() {
   input.framing = route::framing::sseEvents(SSE_EVENTS);
   input.headers = [](const route::Request &request) { return anthropicHeaders(request); };
   auto out = route::http(std::move(input));
-  out.host.baseURL = api::BaseURL(std::string(DEFAULT_BASE_URL));
   out.capabilities = schema::Capabilities{.cache = schema::Capabilities::Cache{.explicit_ = true}};
   return out;
 }

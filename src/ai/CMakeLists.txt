@@ -40,9 +40,13 @@ add_library(lazycode_ai STATIC
   loop.cpp
   provider.cpp
   providers/anthropic.cpp
+  providers/cerebras.cpp
+  providers/deepseek.cpp
+  providers/togetherai.cpp
   providers/anthropic_compatible.cpp
   providers/catalog/anthropic.cpp
   providers/open_responses_options.cpp
+  providers/openai_options.cpp
   cost.cpp
   schema/errors.cpp
   schema/events.cpp
