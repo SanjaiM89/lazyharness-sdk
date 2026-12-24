@@ -2,7 +2,7 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 337 DONE, 1863 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 338 DONE, 1862 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes (DONE files exist, no stub markers, DONE upstream tests have matching
 `TEST_CASE`s, upstream source/tests are tracked in the ledger).
 
@@ -25,11 +25,12 @@ passes (DONE files exist, no stub markers, DONE upstream tests have matching
   remain).
 - Gate script `tools/gate.py` added and green. Fixed old DONE-test mismatches:
   renamed endpoint/loop/qr cases, strengthened endpoint path encoding and poll
-  duration case, added cache-policy tool deduplication case. Downgraded retry and
-  fs-util test rows to TODO with accurate notes.
+  duration case, added cache-policy tool deduplication case. Ported the retry
+  real-network reset case (util now complete). fs-util test row remains TODO for
+  injectable realPath/read failure coverage.
 
 ## Earlier completed
-- schema 139/139 and util 74/75 (fs-util injection test pending); ai 51+/503.
+- schema 139/139 and util complete (all package/util rows DONE; real-network reset case added to retry tests).
 - protocol 56/57 (only `openapi-patterns.test.ts`, blocked on JSON Schema
   derivation from codecs; see `DIVERGENCES.md`).
 - OpenAI Chat parser/body/stream, Cohere Chat, OpenAI freeform, route client

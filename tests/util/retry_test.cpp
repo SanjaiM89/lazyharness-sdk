@@ -1,7 +1,10 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <asio.hpp>
+#include <asio/ip/tcp.hpp>
 
+#include <algorithm>
+#include <array>
 #include <condition_variable>
 #include <functional>
 #include <mutex>
@@ -57,22 +60,68 @@ TEST_CASE("retries transient failures up to the configured attempt count", "[ret
   REQUIRE(attempts == 3);
 }
 
-TEST_CASE("retries a transient failure wrapped as the cause of a transport error", "[retry]") {
+TEST_CASE("retries a real network failure wrapped as the cause of a transport error", "[retry]") {
+  asio::io_context io;
+  asio::ip::tcp::acceptor acceptor(io, asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), 0));
+  const auto port = acceptor.local_endpoint().port();
   std::vector<RetryError> failures;
-  const auto result = runSync<ErrorResult>([&]() -> asio::awaitable<ErrorResult> {
-    co_return co_await retry<std::string>(
-        [&]() -> asio::awaitable<ErrorResult> {
-          const RetryError cause{"Failed to fetch"};
-          failures.push_back(cause);
-          co_return ErrorResult::err(
-              RetryError{.message = "Transport", .cause = std::make_shared<const RetryError>(cause)});
-        },
-        RetryOptions{.delayMs = 0});
-  });
-  REQUIRE_FALSE(result.hasValue());
-  REQUIRE(result.error().message == "Transport");
+  std::optional<ErrorResult> result;
+
+  asio::co_spawn(
+      io,
+      [&]() -> asio::awaitable<void> {
+        for (int attempt = 0; attempt < 3; ++attempt) {
+          asio::ip::tcp::socket server = co_await acceptor.async_accept(asio::use_awaitable);
+          std::array<char, 1024> request{};
+          asio::error_code readError;
+          co_await server.async_read_some(asio::buffer(request),
+                                          asio::redirect_error(asio::use_awaitable, readError));
+          server.set_option(asio::socket_base::linger(true, 0));
+          server.close();
+        }
+      },
+      asio::detached);
+
+  asio::co_spawn(
+      io,
+      [&]() -> asio::awaitable<void> {
+        result = co_await retry<std::string>(
+            [&]() -> asio::awaitable<ErrorResult> {
+              asio::ip::tcp::socket socket(io);
+              co_await socket.async_connect(asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), port),
+                                            asio::use_awaitable);
+              co_await asio::async_write(socket, asio::buffer(std::string("GET /api/project HTTP/1.1\r\n\r\n")),
+                                         asio::use_awaitable);
+              std::array<char, 64> response{};
+              asio::error_code error;
+              co_await socket.async_read_some(asio::buffer(response), asio::redirect_error(asio::use_awaitable, error));
+              if (!error) {
+                co_await socket.async_read_some(asio::buffer(response),
+                                                asio::redirect_error(asio::use_awaitable, error));
+              }
+              RetryError cause;
+              cause.message = error.message();
+              if (error == asio::error::connection_reset) cause.code = "ECONNRESET";
+              else if (error == asio::error::connection_refused) cause.code = "ECONNREFUSED";
+              else if (error == asio::error::broken_pipe) cause.code = "EPIPE";
+              else if (error == asio::error::timed_out) cause.code = "ETIMEDOUT";
+              failures.push_back(cause);
+              co_return ErrorResult::err(
+                  RetryError{.message = "Transport", .cause = std::make_shared<const RetryError>(cause)});
+            },
+            RetryOptions{.delayMs = 0});
+        io.stop();
+      },
+      asio::detached);
+
+  io.run();
+  REQUIRE(result.has_value());
+  REQUIRE_FALSE(result->hasValue());
+  REQUIRE(result->error().message == "Transport");
   REQUIRE(failures.size() == 3);
-  REQUIRE(isTransientError(result.error()));
+  REQUIRE(std::all_of(failures.begin(), failures.end(), [](const RetryError &cause) {
+    return isTransientError(cause);
+  }));
 }
 
 TEST_CASE("does not retry a transport error whose cause is not transient", "[retry]") {

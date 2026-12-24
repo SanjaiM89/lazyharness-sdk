@@ -189,7 +189,7 @@ packages/util/src/process-signal.ts	DONE	src/util/process_signal.hpp,src/util/pr
 packages/util/src/process.ts	DONE	src/util/process.hpp,src/util/process.cpp	
 packages/util/src/qr.ts	DONE	src/util/qr.hpp,src/util/qr.cpp	
 packages/util/src/record.ts	DONE	src/util/record.hpp	
-packages/util/src/retry.test.ts	TODO	tests/util/retry_test.cpp	4 request-level cases in tests/util/retry_test.cpp; real-network reset case remains
+packages/util/src/retry.test.ts	DONE	tests/util/retry_test.cpp	all 5 upstream cases, including real socket reset wrapped as transport cause
 packages/util/src/retry.ts	DONE	src/util/retry.hpp,src/util/retry.cpp	
 packages/util/src/runtime/import.bun.ts	DONE	src/util/runtime_import.hpp,src/util/runtime_import.cpp	
 packages/util/src/runtime/import.node.ts	DONE	src/util/runtime_import.hpp,src/util/runtime_import.cpp	
