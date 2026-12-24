@@ -110,4 +110,11 @@ struct Provider {
 using Factory = std::function<lazycode::Result<Provider, schema::AIError>(const Settings &)>;
 lazycode::Result<Factory, schema::AIError> make(Input declared);
 
+// The package-path `model(modelID, settings)` helper: build the provider, pick
+// the language API (else the first API) or the named API, and build a model
+// with an explicit definition so a bundled catalog is never read.
+lazycode::Result<model::Model, schema::AIError> entrypoint(
+    const Factory &provider, const std::string &modelID, const Settings &settings = {},
+    const std::optional<std::string> &api = std::nullopt);
+
 }  // namespace lazycode::ai::provider

@@ -1,6 +1,8 @@
 #include "ai/provider.hpp"
 
 #include <algorithm>
+#include <cctype>
+#include <cmath>
 #include <set>
 #include <string>
 #include <utility>
@@ -13,6 +15,8 @@ namespace lazycode::ai::provider {
 namespace {
 
 using lazycode::Result;
+
+Definition decodeDefinition(const Json &entry, const std::string &apiName);
 
 schema::AIError unsupported(const Input &input, api::Kind kind, const std::optional<std::string> &name) {
   schema::Unsupported reason;
@@ -91,13 +95,342 @@ std::optional<Definition> bundled(const std::optional<Json> &catalog, const std:
     if (foundApi == catalog->end() || !foundApi->is_object()) continue;
     const auto foundModel = foundApi->find(modelID);
     if (foundModel == foundApi->end() || !foundModel->is_object()) continue;
-    // The catalog's per-model facts are applied once their schema codecs
-    // land; the model list and default API selection already read the entry.
-    Definition definition;
-    definition.api = name;
-    return definition;
+    return decodeDefinition(*foundModel, name);
   }
   return std::nullopt;
+}
+
+const Json *fieldAt(const Json &object, const char *key) {
+  if (!object.is_object()) return nullptr;
+  const auto found = object.find(key);
+  return found == object.end() ? nullptr : &*found;
+}
+
+std::optional<bool> boolAt(const Json &object, const char *key) {
+  const Json *value = fieldAt(object, key);
+  if (value == nullptr || !value->is_boolean()) return std::nullopt;
+  return value->get<bool>();
+}
+
+std::optional<double> numberAt(const Json &object, const char *key) {
+  const Json *value = fieldAt(object, key);
+  if (value == nullptr || !value->is_number()) return std::nullopt;
+  return value->get<double>();
+}
+
+std::optional<std::string> stringAt(const Json &object, const char *key) {
+  const Json *value = fieldAt(object, key);
+  if (value == nullptr || !value->is_string()) return std::nullopt;
+  return value->get<std::string>();
+}
+
+std::optional<std::vector<std::string>> stringArrayAt(const Json &object, const char *key) {
+  const Json *value = fieldAt(object, key);
+  if (value == nullptr || !value->is_array()) return std::nullopt;
+  std::vector<std::string> out;
+  for (const auto &item : *value) {
+    if (!item.is_string()) return std::nullopt;
+    out.push_back(item.get<std::string>());
+  }
+  return out;
+}
+
+std::optional<schema::Capabilities::CacheImplicit> decodeImplicitCache(const Json &value) {
+  if (value.is_boolean()) return std::nullopt;
+  if (!value.is_object()) return std::nullopt;
+  schema::Capabilities::CacheImplicit out;
+  out.ttl = stringArrayAt(value, "ttl");
+  out.minTokens = numberAt(value, "minTokens");
+  return out;
+}
+
+std::optional<schema::Capabilities::CacheExplicit> decodeExplicitCache(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::Capabilities::CacheExplicit out;
+  out.ttl = stringArrayAt(value, "ttl");
+  out.maxBreakpoints = numberAt(value, "maxBreakpoints");
+  out.targets = stringArrayAt(value, "targets");
+  out.minTokens = numberAt(value, "minTokens");
+  return out;
+}
+
+std::optional<schema::Capabilities> decodeCapabilities(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::Capabilities out;
+  bool any = false;
+
+  if (const Json *toolsValue = fieldAt(value, "tools"); toolsValue != nullptr && toolsValue->is_object()) {
+    schema::Capabilities::Tools tools;
+    tools.supported = boolAt(*toolsValue, "supported");
+    tools.strict = boolAt(*toolsValue, "strict");
+    tools.choice = stringArrayAt(*toolsValue, "choice");
+    tools.search = boolAt(*toolsValue, "search");
+    tools.freeform = stringArrayAt(*toolsValue, "freeform");
+    tools.updates = stringArrayAt(*toolsValue, "updates");
+    tools.async = boolAt(*toolsValue, "async");
+    out.tools = std::move(tools);
+    any = true;
+  }
+
+  if (const Json *reasoningValue = fieldAt(value, "reasoning");
+      reasoningValue != nullptr && reasoningValue->is_object()) {
+    schema::Capabilities::Reasoning reasoning;
+    reasoning.supported = boolAt(*reasoningValue, "supported");
+    if (const Json *defaultValue = fieldAt(*reasoningValue, "default");
+        defaultValue != nullptr && defaultValue->is_object()) {
+      const auto type = stringAt(*defaultValue, "type");
+      const Json *defaultSetting = fieldAt(*defaultValue, "value");
+      if (type && defaultSetting != nullptr) {
+        reasoning.default_ = schema::Capabilities::ReasoningDefault{*type, *defaultSetting};
+      }
+    }
+    reasoning.toggle = boolAt(*reasoningValue, "toggle");
+    reasoning.effort = stringArrayAt(*reasoningValue, "effort");
+    if (const Json *budgetValue = fieldAt(*reasoningValue, "budget");
+        budgetValue != nullptr && budgetValue->is_object()) {
+      schema::Capabilities::ReasoningBudget budget;
+      budget.min = numberAt(*budgetValue, "min");
+      budget.max = numberAt(*budgetValue, "max");
+      reasoning.budget = budget;
+    }
+    reasoning.updates = boolAt(*reasoningValue, "updates");
+    reasoning.blockBinding = boolAt(*reasoningValue, "blockBinding");
+    out.reasoning = std::move(reasoning);
+    any = true;
+  }
+
+  if (const Json *cacheValue = fieldAt(value, "cache")) {
+    if (cacheValue->is_boolean() && !cacheValue->get<bool>()) {
+      out.cache = std::variant<bool, schema::Capabilities::Cache>(false);
+      any = true;
+    } else if (cacheValue->is_object()) {
+      schema::Capabilities::Cache cache;
+      if (const Json *implicit = fieldAt(*cacheValue, "implicit")) {
+        if (implicit->is_boolean()) {
+          if (implicit->get<bool>()) cache.implicit = std::variant<bool, schema::Capabilities::CacheImplicit>(true);
+        } else if (const auto decoded = decodeImplicitCache(*implicit)) {
+          cache.implicit = *decoded;
+        }
+      }
+      cache.affinity = boolAt(*cacheValue, "affinity");
+      if (const Json *explicitValue = fieldAt(*cacheValue, "explicit")) {
+        if (explicitValue->is_boolean()) {
+          if (explicitValue->get<bool>()) {
+            cache.explicit_ = std::variant<bool, schema::Capabilities::CacheExplicit>(true);
+          }
+        } else if (const auto decoded = decodeExplicitCache(*explicitValue)) {
+          cache.explicit_ = *decoded;
+        }
+      }
+      cache.policy = boolAt(*cacheValue, "policy");
+      out.cache = std::move(cache);
+      any = true;
+    }
+  }
+
+  const auto booleanCapability = [&](const char *key, std::optional<bool> &target) {
+    if (const auto parsed = boolAt(value, key)) {
+      target = parsed;
+      any = true;
+    }
+  };
+  booleanCapability("structuredOutput", out.structuredOutput);
+  booleanCapability("temperature", out.temperature);
+  booleanCapability("topP", out.topP);
+  booleanCapability("topK", out.topK);
+  booleanCapability("systemUpdates", out.systemUpdates);
+  booleanCapability("store", out.store);
+  booleanCapability("streamUsage", out.streamUsage);
+  if (const auto serviceTier = stringArrayAt(value, "serviceTier")) {
+    out.serviceTier = serviceTier;
+    any = true;
+  }
+  return any ? std::optional<schema::Capabilities>(std::move(out)) : std::nullopt;
+}
+
+std::optional<schema::Limits> decodeLimits(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::Limits out;
+  out.context = numberAt(value, "context");
+  out.input = numberAt(value, "input");
+  out.output = numberAt(value, "output");
+  if (!out.context && !out.input && !out.output) return std::nullopt;
+  return out;
+}
+
+long long ttlMilliseconds(std::string_view value) {
+  size_t index = 0;
+  while (index < value.size() && std::isdigit(static_cast<unsigned char>(value[index])) != 0) index++;
+  if (index == 0) return 0;
+  long long amount = 0;
+  try {
+    amount = std::stoll(std::string(value.substr(0, index)));
+  } catch (...) {
+    return 0;
+  }
+  const std::string_view unit = value.substr(index);
+  if (unit == "ms") return amount;
+  if (unit == "s") return amount * 1000LL;
+  if (unit == "m") return amount * 60LL * 1000LL;
+  if (unit == "h") return amount * 60LL * 60LL * 1000LL;
+  if (unit == "d") return amount * 24LL * 60LL * 60LL * 1000LL;
+  return 0;
+}
+
+std::optional<schema::CachePrices> decodeCachePrices(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::CachePrices out;
+  out.read = numberAt(value, "read");
+  out.storage = numberAt(value, "storage");
+  if (const Json *write = fieldAt(value, "write")) {
+    if (write->is_number()) {
+      out.write = write->get<double>();
+    } else if (write->is_object()) {
+      std::vector<std::pair<std::string, double>> lifetimes;
+      for (const auto &[ttl, price] : write->items()) {
+        if (!price.is_number()) continue;
+        lifetimes.emplace_back(ttl, price.get<double>());
+      }
+      // Catalog files list cache lifetimes shortest first, and the first is
+      // the fallback when a request names no lifetime. JSON objects sort keys,
+      // so restore that order by duration.
+      std::stable_sort(lifetimes.begin(), lifetimes.end(), [](const auto &left, const auto &right) {
+        const long long l = ttlMilliseconds(left.first);
+        const long long r = ttlMilliseconds(right.first);
+        if (l != r) return l < r;
+        return left.first < right.first;
+      });
+      out.write = std::move(lifetimes);
+    }
+  }
+  if (!out.read && !out.write && !out.storage) return std::nullopt;
+  return out;
+}
+
+std::optional<schema::InputPrices> decodeInputPrices(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::InputPrices out;
+  out.price = numberAt(value, "price").value_or(0);
+  if (const Json *cache = fieldAt(value, "cache"); cache != nullptr && cache->is_object()) {
+    out.cache = decodeCachePrices(*cache);
+    if (const Json *explicitValue = fieldAt(*cache, "explicit"); explicitValue != nullptr) {
+      out.explicit_ = decodeCachePrices(*explicitValue);
+    }
+  }
+  out.unit = stringAt(value, "unit");
+  if (const Json *overrides = fieldAt(value, "overrides"); overrides != nullptr && overrides->is_array()) {
+    out.overrides = *overrides;
+  }
+  return out;
+}
+
+std::optional<schema::OutputPrices> decodeOutputPrices(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::OutputPrices out;
+  out.price = numberAt(value, "price").value_or(0);
+  out.reasoning = numberAt(value, "reasoning");
+  out.unit = stringAt(value, "unit");
+  if (const Json *overrides = fieldAt(value, "overrides"); overrides != nullptr && overrides->is_array()) {
+    out.overrides = *overrides;
+  }
+  return out;
+}
+
+std::optional<schema::ModalityCost> decodeModalityCost(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::ModalityCost out;
+  if (const Json *input = fieldAt(value, "input"); input != nullptr && input->is_object()) {
+    out.input = decodeInputPrices(*input);
+  }
+  if (const Json *output = fieldAt(value, "output"); output != nullptr && output->is_object()) {
+    out.output = decodeOutputPrices(*output);
+  }
+  if (!out.input && !out.output) return std::nullopt;
+  return out;
+}
+
+std::optional<schema::Cost> decodeCost(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::Cost out;
+  if (const Json *text = fieldAt(value, "text"); text != nullptr) out.text = decodeModalityCost(*text);
+  if (const Json *image = fieldAt(value, "image"); image != nullptr) out.image = decodeModalityCost(*image);
+  if (const Json *audio = fieldAt(value, "audio"); audio != nullptr) out.audio = decodeModalityCost(*audio);
+  if (const Json *video = fieldAt(value, "video"); video != nullptr) out.video = decodeModalityCost(*video);
+  if (const Json *webSearch = fieldAt(value, "webSearch");
+      webSearch != nullptr && webSearch->is_object()) {
+    out.webSearch = *webSearch;
+  }
+  if (const Json *multipliers = fieldAt(value, "multipliers");
+      multipliers != nullptr && multipliers->is_array()) {
+    out.multipliers = *multipliers;
+  }
+  if (!out.text && !out.image && !out.audio && !out.video && !out.webSearch && !out.multipliers) {
+    return std::nullopt;
+  }
+  return out;
+}
+
+std::optional<schema::Modalities> decodeModalities(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  const auto input = stringArrayAt(value, "input");
+  const auto output = stringArrayAt(value, "output");
+  if (!input || !output) return std::nullopt;
+  schema::Modalities out;
+  out.input = *input;
+  out.output = *output;
+  return out;
+}
+
+
+std::optional<schema::LanguageModelCompatibility> decodeCompatibility(const Json &value) {
+  if (!value.is_object()) return std::nullopt;
+  schema::LanguageModelCompatibility out;
+  bool any = false;
+  if (const auto sanitizer = stringAt(value, "sanitizer")) {
+    out.sanitizer = schema::sanitizerCompatibilityFromString(*sanitizer);
+    any = any || out.sanitizer.has_value();
+  }
+  if (const auto field = stringAt(value, "reasoningField")) {
+    out.reasoningField = field;
+    any = true;
+  }
+  const auto boolean = [&](const char *key, std::optional<bool> &target) {
+    if (const auto parsed = boolAt(value, key)) {
+      target = parsed;
+      any = true;
+    }
+  };
+  boolean("requireReasoning", out.requireReasoning);
+  if (const auto maxTokens = stringAt(value, "maxTokensField")) {
+    out.maxTokensField = lazycode::schema::model_compatibility::maxTokensFieldFromString(*maxTokens);
+    any = any || out.maxTokensField.has_value();
+  }
+  boolean("requireFinishReason", out.requireFinishReason);
+  boolean("requireAssistantAfterTool", out.requireAssistantAfterTool);
+  boolean("requireAssistantContent", out.requireAssistantContent);
+  boolean("zaiToolStream", out.zaiToolStream);
+  boolean("requireSignature", out.requireSignature);
+  return any ? std::optional<schema::LanguageModelCompatibility>(std::move(out)) : std::nullopt;
+}
+
+Definition decodeDefinition(const Json &entry, const std::string &apiName) {
+  Definition out;
+  out.api = apiName;
+  if (!entry.is_object()) return out;
+  if (const Json *capabilities = fieldAt(entry, "capabilities")) out.capabilities = decodeCapabilities(*capabilities);
+  if (const Json *compatibility = fieldAt(entry, "compatibility")) out.compatibility = decodeCompatibility(*compatibility);
+  if (const Json *limits = fieldAt(entry, "limits")) out.limits = decodeLimits(*limits);
+  if (const Json *cost = fieldAt(entry, "cost")) out.cost = decodeCost(*cost);
+  if (const Json *modalities = fieldAt(entry, "modalities")) out.modalities = decodeModalities(*modalities);
+  return out;
+}
+
+schema::AIError unsupported_from_provider(const std::string &providerID, const std::string &operation) {
+  schema::Unsupported reason;
+  reason.message = providerID + " has no APIs";
+  reason.operation = operation;
+  reason.provider = providerID;
+  return schema::AIError{schema::AIErrorReason{reason}, std::nullopt};
 }
 
 Json mergedNative(const Settings &settings) {
@@ -178,7 +511,7 @@ Result<Factory, schema::AIError> make(Input declared) {
         const auto providerBase = api::baseURL(input.baseURL, modelID);
         connectionBase = settings.baseURL ? settings.baseURL : (apiBase ? apiBase : providerBase);
       }
-      if (settings.apiKey && !std::holds_alternative<bool>(*settings.apiKey) && settings.authToken) {
+      if (settings.apiKey && settings.authToken) {
         return ModelResult::err(
             provider_error::configurationError(input.id, input.name.value_or(input.id) + " apiKey cannot be combined with authToken"));
       }
@@ -186,9 +519,11 @@ Result<Factory, schema::AIError> make(Input declared) {
       // Provider options: every key the provider did not read, plus native.
       const Json native = mergedNative(settings);
       schema::HttpOptions http;
-      if (settings.headers) http.headers = settings.headers;
-      if (settings.body) http.body = settings.body;
-      const bool hasHttp = settings.headers.has_value() || settings.body.has_value();
+      const bool hasHeaders = settings.headers && !settings.headers->empty();
+      const bool hasBody = settings.body && !(settings.body->is_object() && settings.body->empty());
+      if (hasHeaders) http.headers = settings.headers;
+      if (hasBody) http.body = settings.body;
+      const bool hasHttp = hasHeaders || hasBody;
       std::vector<std::optional<schema::RequestOptions>> layers;
       if (hasHttp) {
         schema::RequestOptions layer;
@@ -213,7 +548,9 @@ Result<Factory, schema::AIError> make(Input declared) {
         api::LanguageSettings patch;
         patch.baseURL = connectionBase;
         patch.auth = std::visit([](const auto &item) { return item.auth; }, *selected);
-        patch.metadataKey = input.metadataKey;
+        patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
+                                                 : (input.metadataKey ? input.metadataKey
+                                                                      : std::optional<std::string>(input.id));
         const api::LanguageApi bound = api::withLanguage(api, patch);
         model::LanguageFields fields;
         fields.api = api_internal::view(bound, modelID);
@@ -245,7 +582,9 @@ Result<Factory, schema::AIError> make(Input declared) {
           auto api = std::get<api::DecisionApi>(*selected);
           api::DecisionSettings patch;
           patch.baseURL = connectionBase;
-          patch.metadataKey = input.metadataKey;
+          patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
+                                                   : (input.metadataKey ? input.metadataKey
+                                                                        : std::optional<std::string>(input.id));
           patch.headers = settings.headers;
           auto bound = api::withDecision(api, patch);
           deployment.api = std::move(bound);
@@ -255,7 +594,9 @@ Result<Factory, schema::AIError> make(Input declared) {
           auto api = std::get<api::EmbeddingApi>(*selected);
           api::EmbeddingSettings patch;
           patch.baseURL = connectionBase;
-          patch.metadataKey = input.metadataKey;
+          patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
+                                                   : (input.metadataKey ? input.metadataKey
+                                                                        : std::optional<std::string>(input.id));
           patch.headers = settings.headers;
           auto bound = api::withEmbedding(api, patch);
           deployment.api = std::move(bound);
@@ -265,7 +606,9 @@ Result<Factory, schema::AIError> make(Input declared) {
           auto api = std::get<api::MediaApi>(*selected);
           api::MediaSettings patch;
           patch.baseURL = connectionBase;
-          patch.metadataKey = input.metadataKey;
+          patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
+                                                   : (input.metadataKey ? input.metadataKey
+                                                                        : std::optional<std::string>(input.id));
           patch.headers = settings.headers;
           auto bound = api::withMedia(api, patch);
           deployment.api = std::move(bound);
@@ -292,6 +635,39 @@ Result<Factory, schema::AIError> make(Input declared) {
     return Built::ok(std::move(provider));
   };
   return Outcome::ok(std::move(factory));
+}
+
+Result<model::Model, schema::AIError> entrypoint(const Factory &provider, const std::string &modelID,
+                                                 const Settings &settings,
+                                                 const std::optional<std::string> &api) {
+  using ModelResult = Result<model::Model, schema::AIError>;
+  const auto built = provider(settings);
+  if (!built) return ModelResult::err(built.error());
+  const auto &value = built.value();
+  const auto apis = value.apis.all();
+  std::optional<api::AnyApi> selected;
+  if (api) {
+    const auto found = std::find_if(apis.begin(), apis.end(),
+                                    [&api](const api::AnyApi &item) { return api::nameOf(item) == *api; });
+    if (found != apis.end()) selected = *found;
+    if (!selected) {
+      schema::Unsupported reason;
+      reason.message = value.id + " serves no API named " + *api;
+      reason.operation = "model";
+      reason.provider = value.id;
+      return ModelResult::err(schema::AIError{schema::AIErrorReason{reason}, std::nullopt});
+    }
+  } else {
+    const auto language = std::find_if(apis.begin(), apis.end(), [](const api::AnyApi &item) {
+      return api::kindOf(item) == api::Kind::language;
+    });
+    if (language != apis.end()) selected = *language;
+    else if (!apis.empty()) selected = apis.front();
+  }
+  if (!selected) return ModelResult::err(unsupported_from_provider(value.id, "model"));
+  Definition definition;
+  definition.api = api::nameOf(*selected);
+  return value.build(api::kindOf(*selected), modelID, definition);
 }
 
 }  // namespace lazycode::ai::provider
