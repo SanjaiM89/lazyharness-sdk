@@ -9,6 +9,7 @@ add_library(lazycode_util STATIC
   util/canonical_json.cpp
   util/bom.cpp
   util/clock.cpp
+  util/config_provider_options.cpp
   util/duration.cpp
   util/effect_flock.cpp
   util/error_summary.cpp

@@ -1324,7 +1324,7 @@ packages/core/src/v1/config/mcp.ts	TODO
 packages/core/src/v1/config/migrate.ts	TODO		
 packages/core/src/v1/config/permission.ts	TODO		
 packages/core/src/v1/config/plugin.ts	TODO		
-packages/core/src/v1/config/provider-options.ts	TODO		
+packages/core/src/v1/config/provider-options.ts	DONE	src/util/config_provider_options.hpp,src/util/config_provider_options.cpp	provider/model/compatibleModel option overlays
 packages/core/src/v1/config/provider.ts	TODO		
 packages/core/src/variant.ts	TODO		
 packages/core/src/vcs/patch.ts	TODO		
@@ -1391,7 +1391,7 @@ packages/core/test/config/model.test.ts	DONE	tests/schema/config_model_test.cpp	
 packages/core/test/config/normalization.test.ts	TODO		
 packages/core/test/config/overlay.test.ts	TODO		
 packages/core/test/config/policy.test.ts	TODO		
-packages/core/test/config/provider-options.test.ts	TODO		
+packages/core/test/config/provider-options.test.ts	DONE	tests/util/config_provider_options_test.cpp	all 3 cases
 packages/core/test/config/provider.test.ts	TODO		
 packages/core/test/config/reload.test.ts	TODO		
 packages/core/test/config/session-search.test.ts	TODO		
