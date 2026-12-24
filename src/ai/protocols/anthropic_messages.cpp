@@ -1796,82 +1796,121 @@ route::LanguageProtocol protocol() {
 namespace {
 
 
-std::vector<std::string> requiredBetaHeaders(const route::Request &request) {
+bool hasContentBlockType(const Json &message, const char *type) {
+  const Json *content = member(message, "content");
+  if (content == nullptr || !content->is_array()) return false;
+  for (const auto &block : *content) {
+    if (!block.is_object()) continue;
+    const Json *value = member(block, "type");
+    if (value != nullptr && value->is_string() && value->get<std::string>() == type) return true;
+  }
+  return false;
+}
+
+std::vector<std::string> requiredBetaHeaders(const Json &body) {
   // Always request interleaved thinking: the API accepts the header on any
   // model and ignores it where unsupported, while manual-thinking models need
   // it for thinking between tool calls.
   std::vector<std::string> betas{"interleaved-thinking-2025-05-14"};
-  auto decoded = decodeOptions(request.native.value_or(Json::object()));
-  const Options *options = decoded ? &decoded.value() : nullptr;
 
-  const bool requestsCompaction =
-      options && options->contextManagement && !options->contextManagement->edits.empty();
+  const Json *context = member(body, "context_management");
+  const Json *edits = context != nullptr ? member(*context, "edits") : nullptr;
+  const bool requestsCompaction = edits != nullptr && edits->is_array() && !edits->empty();
+
   bool replaysCompaction = false;
-  for (const auto &message : request.messages) {
-    const auto *assistant = std::get_if<schema::AssistantMessage>(&message);
-    if (assistant == nullptr) continue;
-    for (const auto &part : assistant->content)
-      if (std::holds_alternative<schema::CompactionPart>(part)) replaysCompaction = true;
+  bool hasOutputUpdate = false;
+  bool hasToolsUpdate = false;
+  const Json *messages = member(body, "messages");
+  if (messages != nullptr && messages->is_array()) {
+    for (const auto &message : *messages) {
+      if (hasContentBlockType(message, "compaction")) replaysCompaction = true;
+      const Json *role = member(message, "role");
+      if (role == nullptr || !role->is_string() || role->get<std::string>() != "system") continue;
+      if (member(message, "output_config") != nullptr) hasOutputUpdate = true;
+      if (hasContentBlockType(message, "tool_addition") || hasContentBlockType(message, "tool_removal"))
+        hasToolsUpdate = true;
+    }
   }
   if (requestsCompaction || replaysCompaction) betas.push_back("compact-2026-01-12");
+  if (hasOutputUpdate) betas.push_back("mid-conversation-output-config-2026-07-01");
+  if (hasToolsUpdate) betas.push_back("inline-tools-2026-09-15");
 
-  for (const auto &message : request.messages)
-    if (lazycode::ai::effort_updates::effortUpdate(message)) {
-      betas.push_back("mid-conversation-output-config-2026-07-01");
-      break;
+  const Json *speed = member(body, "speed");
+  if (speed != nullptr && !speed->is_null()) betas.push_back("fast-mode-2026-02-01");
+
+  const Json *thinking = member(body, "thinking");
+  if (thinking != nullptr && thinking->is_object()) {
+    const Json *type = member(*thinking, "type");
+    const bool off =
+        type != nullptr && type->is_string() &&
+        (type->get<std::string>() == "disabled" || type->get<std::string>() == "between_tools");
+    if (!off) {
+      const Json *binding = member(*thinking, "block_binding");
+      if (binding != nullptr && !binding->is_null())
+        betas.push_back(std::string(utils::claude_model::THINKING_BINDING_BETA));
+      const Json *display = member(*thinking, "display");
+      if (display != nullptr && display->is_string() && display->get<std::string>() == "titles")
+        betas.push_back(std::string(utils::claude_model::THINKING_TITLES_BETA));
     }
-  for (const auto &message : request.messages)
-    if (const auto update = lazycode::ai::toolsUpdate(message);
-        update && (!update->add.empty() || !update->remove.empty())) {
-      betas.push_back("inline-tools-2026-09-15");
-      break;
-    }
-
-  if (options && options->speed) betas.push_back("fast-mode-2026-02-01");
-
-  const double maxTokens = request.maxTokens.value_or(DEFAULT_MAX_TOKENS);
-  const auto thinking =
-      applyThinkingBindingDefault(request, fitThinking(options ? options->thinking : std::nullopt, maxTokens));
-  if (thinking && !isThinkingOff(thinking)) {
-    if (thinking->blockBinding) betas.push_back(std::string(utils::claude_model::THINKING_BINDING_BETA));
-    if (thinking->display == "titles") betas.push_back(std::string(utils::claude_model::THINKING_TITLES_BETA));
   }
   return betas;
 }
 
-std::map<std::string, std::string> anthropicHeaders(const route::Request &request) {
-  std::vector<std::string> existing;
-  if (request.http && request.http->headers) {
-    for (const auto &[key, value] : *request.http->headers) {
-      std::string lowered = lowercased(key);
-      if (lowered != "anthropic-beta") continue;
-      size_t start = 0;
-      while (start <= value.size()) {
-        const size_t comma = value.find(',', start);
-        std::string item = value.substr(start, comma == std::string::npos ? std::string::npos : comma - start);
-        const size_t begin = item.find_first_not_of(" \t");
-        const size_t end = item.find_last_not_of(" \t");
-        if (begin != std::string::npos) existing.push_back(item.substr(begin, end - begin + 1));
-        if (comma == std::string::npos) break;
-        start = comma + 1;
-      }
+void mergeRequiredBetas(route::transport::TransportPrepareInput &input, const std::vector<std::string> &required) {
+  if (required.empty()) return;
+  if (!input.request.http) input.request.http = schema::RequestHttpOptions{};
+  if (!input.request.http->headers) input.request.http->headers = std::map<std::string, std::string>{};
+  auto &headers = *input.request.http->headers;
+
+  std::vector<std::string> betas;
+  std::set<std::string> seen;
+  const auto add = [&](const std::string &beta) {
+    if (beta.empty() || !seen.insert(beta).second) return;
+    betas.push_back(beta);
+  };
+  std::vector<std::string> keys;
+  for (const auto &[key, value] : headers)
+    if (lowercased(key) == "anthropic-beta") keys.push_back(key);
+  for (const auto &key : keys) {
+    const auto value = headers.at(key);
+    size_t start = 0;
+    while (start <= value.size()) {
+      const size_t comma = value.find(',', start);
+      const std::string item =
+          value.substr(start, comma == std::string::npos ? std::string::npos : comma - start);
+      const size_t begin = item.find_first_not_of(" \t");
+      const size_t end = item.find_last_not_of(" \t");
+      if (begin != std::string::npos) add(item.substr(begin, end - begin + 1));
+      if (comma == std::string::npos) break;
+      start = comma + 1;
     }
   }
-  std::vector<std::string> betas = existing;
-  for (const auto &required : requiredBetaHeaders(request))
-    if (std::find(betas.begin(), betas.end(), required) == betas.end()) betas.push_back(required);
+  for (const auto &beta : required) add(beta);
+  for (const auto &key : keys) headers.erase(key);
+
   std::string joined;
   for (const auto &beta : betas) {
     if (!joined.empty()) joined += ",";
     joined += beta;
   }
-  return {{"anthropic-version", "2023-06-01"}, {"anthropic-beta", joined}};
+  headers["anthropic-beta"] = std::move(joined);
 }
-
 
 }  // namespace
 
 api::LanguageApi api() {
+  route::transport::HttpJsonInput<std::string> transportInput{route::framing::sseEvents(SSE_EVENTS)};
+  auto httpTransport = route::transport::httpJson<std::string>(transportInput);
+  route::LanguageTransport transport = httpTransport.transport;
+  auto basePrepare = transport.prepare;
+  transport.prepare = [basePrepare](const route::transport::TransportPrepareInput &prepareInput) {
+    const auto requiredBetas = requiredBetaHeaders(prepareInput.body);
+    if (requiredBetas.empty()) return basePrepare(prepareInput);
+    route::transport::TransportPrepareInput next = prepareInput;
+    mergeRequiredBetas(next, requiredBetas);
+    return basePrepare(next);
+  };
+
   route::HttpInput input;
   input.name = "messages";
   input.protocol = protocol();
@@ -1882,8 +1921,10 @@ api::LanguageApi api() {
                        ? std::string(PATH) + "?beta=true"
                        : std::string(PATH);
           }));
-  input.framing = route::framing::sseEvents(SSE_EVENTS);
-  input.headers = [](const route::Request &request) { return anthropicHeaders(request); };
+  input.transport = std::move(transport);
+  input.headers = [](const route::Request &) {
+    return std::map<std::string, std::string>{{"anthropic-version", "2023-06-01"}};
+  };
   auto out = route::http(std::move(input));
   out.capabilities = schema::Capabilities{.cache = schema::Capabilities::Cache{.explicit_ = true}};
   return out;

@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 359 DONE, 1841 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
-passes; `ai_tests` passes (3890 assertions in 622 cases).
+Ledger: 2202 rows — 360 DONE, 1840 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+passes; `ai_tests` passes (4005 assertions in 640 cases).
 
 ## Just finished
+- `provider/anthropic-thinking-binding.test.ts` (18 cases in
+  `tests/ai/anthropic_thinking_binding_test.cpp`): Anthropic transport prepare
+  now merges required beta headers from the lowered body with caller betas,
+  matching upstream thinking-binding defaults, explicit overrides and titles.
 - `provider/groq.test.ts` (6 cases in `tests/ai/groq_test.cpp`): Groq options,
   reasoning format/exclusion, parallel tool calls, validation.
 - `llm.test.ts` (10 cases in `tests/ai/text_test.cpp`), `raw-events.test.ts`
@@ -63,4 +67,4 @@ passes; `ai_tests` passes (3890 assertions in 622 cases).
 - `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
   execution unsupported.
 - fs-util injectable realPath/read failure tests not ported (row TODO).
-- 1841 TODO rows remain; continue unit-by-unit.
+- 1840 TODO rows remain; continue unit-by-unit.
