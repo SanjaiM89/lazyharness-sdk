@@ -30,8 +30,12 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - The npm CLI cannot install a `::path:` monorepo subdirectory, so the port
   clones the repository at the ref itself, installs the subdirectory as a
   local package, records the resolved commit in the lockfile, and keeps the
-  clone under the generation's `.sources` directory (npm links local
-  directories instead of copying them).
+  clone under the generation's `.sources` directory. It clones every Git spec
+  this way, rewrites relative `file:` dependencies in the clone to absolute
+  paths, and passes `--install-links` so the installed files are copies rather
+  than symlinks. This also avoids npm 9 failing with `ENOENT` on relative
+  `file:` dependencies inside Git packages; the lockfile's `resolved` entry is
+  rewritten back to the Git URL and commit so revision reads match upstream.
 
 ## Runtime imports (`packages/util/src/runtime/import.*.ts`)
 

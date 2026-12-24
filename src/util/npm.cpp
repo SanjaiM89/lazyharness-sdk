@@ -347,6 +347,42 @@ Package metadata(const std::string &root, const std::string &name, const std::st
   return result;
 }
 
+// npm 9 fails to resolve relative `file:` dependencies inside Git/local
+// packages (`ENOENT .../dependency/package.json`). Rewriting them to absolute
+// paths before installing keeps the package contents identical. See
+// DIVERGENCES.md.
+void rewriteFileDependencies(const std::string &dir) {
+  std::error_code ignored;
+  for (auto it = fs::recursive_directory_iterator(dir, ignored); it != fs::recursive_directory_iterator(); ++it) {
+    if (ignored) break;
+    const auto &entry = *it;
+    const std::string name = entry.path().filename().string();
+    if (entry.is_directory() && (name == ".git" || name == "node_modules")) {
+      it.disable_recursion_pending();
+      continue;
+    }
+    if (!entry.is_regular_file() || name != "package.json") continue;
+    auto manifest = readJsonSafe(entry.path().string());
+    if (!manifest || !manifest->is_object()) continue;
+    bool changed = false;
+    for (const char *section : {"dependencies", "devDependencies", "optionalDependencies"}) {
+      if (!manifest->contains(section) || !(*manifest)[section].is_object()) continue;
+      for (auto &[key, value] : (*manifest)[section].items()) {
+        if (!value.is_string()) continue;
+        std::string spec = value.get<std::string>();
+        if (!spec.starts_with("file:")) continue;
+        std::string relative = spec.substr(5);
+        if (!relative.empty() && relative.front() == '/') continue;
+        const fs::path target = fs::weakly_canonical(entry.path().parent_path() / relative, ignored);
+        if (ignored) continue;
+        value = "file:" + target.string();
+        changed = true;
+      }
+    }
+    if (changed) std::ofstream(entry.path()) << manifest->dump(2);
+  }
+}
+
 std::string kebabKey(const std::string &key) {
   if (key.find_first_of("@:/") != std::string::npos) return key;
   std::string out;
@@ -496,6 +532,7 @@ asio::awaitable<Result<void, InstallFailedError>> Npm::reify(const std::string &
   args.push_back("--no-progress");
   args.push_back("--no-fund");
   args.push_back("--save-prod");
+  args.push_back("--install-links");
   if (update) args.push_back("--prefer-online");
   args.push_back(pkg);
 
@@ -559,12 +596,13 @@ asio::awaitable<Result<Package, InstallFailedError>> Npm::install(const std::str
     };
 
     const GitTarget *gitTarget = target ? std::get_if<GitTarget>(&*target) : nullptr;
-    std::optional<std::string> subpathCommit;
-    if (gitTarget && gitTarget->subpath) {
-      // The npm CLI cannot install a `::path:` subdirectory, so clone the
-      // repository at the ref and install the subdirectory as a local
-      // package; the resolved commit is written into the lockfile below so
-      // revision reads still see Git provenance.
+    std::optional<std::string> gitCommit;
+    if (gitTarget) {
+      // Clone every Git package ourselves: the npm CLI cannot install a
+      // `::path:` subdirectory, and older npm releases fail to resolve
+      // relative `file:` dependencies inside Git packages. The resolved
+      // commit is written into the lockfile below so revision reads still see
+      // Git provenance.
       const std::string clone = join(staging, ".sources");
       fs_util::ensureDir(staging);
       const std::vector<std::string> cloneArgs = {"clone", "--quiet", gitTarget->remote, clone};
@@ -587,8 +625,10 @@ asio::awaitable<Result<Package, InstallFailedError>> Npm::install(const std::str
         cleanup();
         co_return Installed::err(InstallFailedError(dir, head.error(), std::vector<std::string>{pkg}));
       }
-      subpathCommit = head.value();
-      auto staged = co_await reify(staging, dir, join(clone, *gitTarget->subpath), update);
+      gitCommit = head.value();
+      const std::string source = gitTarget->subpath ? join(clone, *gitTarget->subpath) : clone;
+      rewriteFileDependencies(source);
+      auto staged = co_await reify(staging, dir, source, update);
       if (!staged) {
         cleanup();
         co_return Installed::err(staged.error());
@@ -601,13 +641,14 @@ asio::awaitable<Result<Package, InstallFailedError>> Npm::install(const std::str
       }
     }
     const std::string installed = installedName(pkg, staging, target);
-    if (subpathCommit && gitTarget) {
+    if (gitCommit && gitTarget) {
       auto lock = readJsonSafe(join(staging, "package-lock.json"));
       if (lock && lock->contains("packages")) {
         Json &entry = (*lock)["packages"]["node_modules/" + installed];
         if (!entry.is_object()) entry = Json::object();
-        entry["resolved"] =
-            "git+" + gitTarget->remote + "#" + *subpathCommit + "::path:" + *gitTarget->subpath;
+        std::string resolved = "git+" + gitTarget->remote + "#" + *gitCommit;
+        if (gitTarget->subpath) resolved += "::path:" + *gitTarget->subpath;
+        entry["resolved"] = resolved;
         std::ofstream(join(staging, "package-lock.json")) << lock->dump(2);
       }
     }
