@@ -2,10 +2,16 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 382 DONE, 1818 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 388 DONE, 1812 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- Server helpers (`src/server/{range,content_headers,media_uri,service_status,
+  request_site,pairing}.{hpp,cpp}`, `tests/server/{service_status,request_site,
+  helpers}_test.cpp`): byte ranges, download/disposition headers, media-ref
+  capability check, lifecycle status and single-use pairing codes; 3
+  service-status cases DONE, request-site pure case ported (integration waits
+  on HTTP runtime).
 - Server options (`src/server/options.{hpp,cpp}`, `tests/server/options_test.cpp`,
   6 cases): AppOptions/ServerOptions validation, ephemeral port 0, CORS
   allowlist and embedder fetch handling.

@@ -1,8 +1,11 @@
 add_executable(server_tests
   auth_test.cpp
   cors_test.cpp
+  helpers_test.cpp
   options_test.cpp
+  request_site_test.cpp
   server_info_test.cpp
+  service_status_test.cpp
 )
 target_link_libraries(server_tests PRIVATE Catch2::Catch2WithMain lazycode_server)
 

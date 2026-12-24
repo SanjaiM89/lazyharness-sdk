@@ -1,8 +1,14 @@
 add_library(lazycode_server STATIC
   auth.cpp
+  content_headers.cpp
   cors.cpp
+  media_uri.cpp
   options.cpp
+  pairing.cpp
+  range.cpp
+  request_site.cpp
   server_info.cpp
+  service_status.cpp
 )
 target_link_libraries(lazycode_server PUBLIC lazycode_util OpenSSL::Crypto)
 

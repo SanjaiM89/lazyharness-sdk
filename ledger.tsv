@@ -1835,7 +1835,7 @@ packages/protocol/test/openapi-stabilize.test.ts	DONE	tests/protocol/openapi_tes
 packages/protocol/test/session-cursor.test.ts	DONE	tests/protocol/session_test.cpp	
 packages/server/src/api.ts	TODO		
 packages/server/src/auth.ts	DONE	src/server/auth.hpp,src/server/auth.cpp	HMAC session/file-ticket signing, constant-time credential checks and empty-password handling
-packages/server/src/content-headers.ts	TODO		
+packages/server/src/content-headers.ts	DONE	src/server/content_headers.hpp,src/server/content_headers.cpp	download headers with active-content neutralization and RFC 6266 dispositions
 packages/server/src/cors.ts	DONE	src/server/cors.hpp,src/server/cors.cpp	default origins, custom allowlist and same-host request origin checks
 packages/server/src/event-feed.ts	TODO		
 packages/server/src/fetch.ts	TODO		
@@ -1886,7 +1886,7 @@ packages/server/src/handlers/websearch.ts	TODO
 packages/server/src/handlers/worktree.ts	TODO		
 packages/server/src/handlers.ts	TODO		
 packages/server/src/location.ts	TODO		
-packages/server/src/media-uri.ts	TODO		
+packages/server/src/media-uri.ts	DONE	src/server/media_uri.hpp,src/server/media_uri.cpp	experimental-media-uri capability header check
 packages/server/src/middleware/authorization.ts	TODO		
 packages/server/src/middleware/defect-response.ts	TODO		
 packages/server/src/middleware/etag.ts	TODO		
@@ -1894,15 +1894,15 @@ packages/server/src/middleware/form-location.ts	TODO
 packages/server/src/middleware/schema-error.ts	TODO		
 packages/server/src/middleware/session-location.ts	TODO		
 packages/server/src/options.ts	DONE	src/server/options.hpp,src/server/options.cpp	AppOptions/ServerOptions validation mirroring the Effect schema; embedder fetch is supplied as a C++ callable
-packages/server/src/pairing.ts	TODO		
+packages/server/src/pairing.ts	DONE	src/server/pairing.hpp,src/server/pairing.cpp	single-use pairing codes with 5 minute TTL and 1000-entry capacity
 packages/server/src/process.ts	TODO		
-packages/server/src/range.ts	TODO		
+packages/server/src/range.ts	DONE	src/server/range.hpp,src/server/range.cpp	single byte-range parsing with suffix ranges and unsatisfiable results
 packages/server/src/remote-access.ts	TODO		
-packages/server/src/request-site.ts	TODO		
+packages/server/src/request-site.ts	TODO	src/server/request_site.hpp,src/server/request_site.cpp	rejected() implemented and pure test ported; HTTP middleware wrapper awaits server runtime
 packages/server/src/request-tracing.ts	TODO		
 packages/server/src/routes.ts	TODO		
 packages/server/src/server-info.ts	DONE	src/server/server_info.hpp,src/server/server_info.cpp	connectionURLs with loopback/interfaces and getifaddrs default
-packages/server/src/service-status.ts	TODO		
+packages/server/src/service-status.ts	DONE	src/server/service_status.hpp,src/server/service_status.cpp	starting/ready/stopping/failed lifecycle state
 packages/server/src/space-store.ts	TODO		
 packages/server/src/workerd-machine-link.ts	TODO		
 packages/server/src/workerd.ts	TODO		
@@ -1948,13 +1948,13 @@ packages/server/test/pty-socket.test.ts	TODO
 packages/server/test/pty-transport.test.ts	TODO		
 packages/server/test/push-routes.test.ts	TODO		
 packages/server/test/remote-access.test.ts	TODO		
-packages/server/test/request-site.test.ts	TODO		
+packages/server/test/request-site.test.ts	TODO	tests/server/request_site_test.cpp	pure rejection case ported; it.live integration awaits HTTP runtime
 packages/server/test/request-tracing.test.ts	TODO		
 packages/server/test/rpc-handler-errors.test.ts	TODO		
 packages/server/test/schema-error.test.ts	TODO		
 packages/server/test/scratch.test.ts	TODO		
 packages/server/test/server-info.test.ts	DONE	tests/server/server_info_test.cpp	all 2 cases
-packages/server/test/service-status.test.ts	TODO		
+packages/server/test/service-status.test.ts	DONE	tests/server/service_status_test.cpp	all 3 cases
 packages/server/test/session-admit-location.test.ts	TODO		
 packages/server/test/session-asset.test.ts	TODO		
 packages/server/test/session-create.test.ts	TODO		
