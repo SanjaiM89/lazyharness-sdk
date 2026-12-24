@@ -129,3 +129,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   grammars) therefore list object keys in sorted order instead of the upstream
   insertion order. Semantics are unchanged; exact-string comparisons against
   upstream order are adapted in the tests.
+
+## Surrogate sanitizing (`packages/ai/src/utils/sanitize.ts`)
+
+- `sanitizeSurrogates` is overloaded for a `std::string` and for a JSON tree
+  instead of taking a generic JS value. Media assets, secrets and durations are
+  not part of the JSON tree, so their codecs leave them untouched; unchanged
+  JSON subtrees compare equal but are not reference-shared because `Json` is a
+  value type.

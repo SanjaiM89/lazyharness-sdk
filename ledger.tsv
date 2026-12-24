@@ -217,7 +217,7 @@ packages/ai/src/ai.ts	TODO
 packages/ai/src/api-internal.ts	TODO		
 packages/ai/src/api.ts	TODO		
 packages/ai/src/apis.ts	TODO		
-packages/ai/src/async-tools.ts	TODO		ported in src/ai/async_tools.*
+packages/ai/src/async-tools.ts	DONE	src/ai/async_tools.hpp,src/ai/async_tools.cpp	
 packages/ai/src/auth-source.ts	DONE	src/ai/auth_source.hpp,src/ai/auth_source.cpp	ported as src/ai/auth_source.*
 packages/ai/src/cache-policy.ts	DONE	src/ai/cache_policy.hpp,src/ai/cache_policy.cpp	ported as src/ai/cache_policy.*
 packages/ai/src/cost.ts	DONE	src/ai/cost.hpp,src/ai/cost.cpp	
@@ -225,7 +225,7 @@ packages/ai/src/decision-client.ts	TODO
 packages/ai/src/decision.ts	TODO		
 packages/ai/src/effect-api.ts	TODO		
 packages/ai/src/effect.ts	TODO		
-packages/ai/src/effort-updates.ts	TODO		ported in src/ai/effort_updates.*
+packages/ai/src/effort-updates.ts	DONE	src/ai/effort_updates.hpp,src/ai/effort_updates.cpp	
 packages/ai/src/embedding-client.ts	TODO		
 packages/ai/src/embedding.ts	TODO		
 packages/ai/src/experimental/cloudflare-run-extraction.ts	TODO		
@@ -307,14 +307,14 @@ packages/ai/src/protocols/utils/claude-model.ts	DONE	src/ai/protocols/utils/clau
 packages/ai/src/protocols/utils/gateway-protocol.ts	TODO		
 packages/ai/src/protocols/utils/gemini-embed-content.ts	TODO		
 packages/ai/src/protocols/utils/gemini-generate-content.ts	TODO		
-packages/ai/src/protocols/utils/gemini-json-schema.ts	TODO		ported in src/ai/protocols/utils/gemini_json_schema.*; upstream tests are provider integration tests
+packages/ai/src/protocols/utils/gemini-json-schema.ts	DONE	src/ai/protocols/utils/gemini_json_schema.hpp,src/ai/protocols/utils/gemini_json_schema.cpp	
 packages/ai/src/protocols/utils/google-adc.ts	TODO		
 packages/ai/src/protocols/utils/image-sizing.ts	DONE	src/ai/protocols/utils/image_sizing.hpp,src/ai/protocols/utils/image_sizing.cpp	fit, nearest and exact over the media route identity
 packages/ai/src/protocols/utils/interactions-job.ts	TODO		
-packages/ai/src/protocols/utils/lifecycle.ts	TODO		ported in src/ai/protocols/utils/lifecycle.*; upstream coverage is the provider lifecycle tests
+packages/ai/src/protocols/utils/lifecycle.ts	DONE	src/ai/protocols/utils/lifecycle.hpp,src/ai/protocols/utils/lifecycle.cpp	
 packages/ai/src/protocols/utils/media-input.ts	TODO		
 packages/ai/src/protocols/utils/mistral-tool-id.ts	DONE	src/ai/protocols/utils/mistral_tool_id.hpp,src/ai/protocols/utils/mistral_tool_id.cpp	
-packages/ai/src/protocols/utils/open-responses-options.ts	TODO		ported in src/ai/protocols/utils/open_responses_options.*; upstream coverage is the Open Responses provider tests
+packages/ai/src/protocols/utils/open-responses-options.ts	DONE	src/ai/protocols/utils/open_responses_options.hpp,src/ai/protocols/utils/open_responses_options.cpp	
 packages/ai/src/protocols/utils/partial-json-options.ts	DONE	src/ai/protocols/utils/partial_json_options.hpp	
 packages/ai/src/protocols/utils/partial-json.ts	DONE	src/ai/protocols/utils/partial_json.hpp,src/ai/protocols/utils/partial_json.cpp	
 packages/ai/src/protocols/utils/responses-checkpoint.ts	TODO		
@@ -482,7 +482,7 @@ packages/ai/src/providers.ts	TODO
 packages/ai/src/public.ts	TODO		
 packages/ai/src/route/auth.ts	DONE	src/ai/route/auth.hpp,src/ai/route/auth.cpp	
 packages/ai/src/route/client.ts	TODO		request preparation and compile in src/ai/route/client.*; the streaming runtime, compaction, custom run and fetch middleware remain
-packages/ai/src/route/credential.ts	TODO		ported in src/ai/route/credential.*
+packages/ai/src/route/credential.ts	DONE	src/ai/route/credential.hpp,src/ai/route/credential.cpp	
 packages/ai/src/route/endpoint.ts	DONE	src/ai/route/endpoint.hpp,src/ai/route/endpoint.cpp	
 packages/ai/src/route/executor-service.ts	TODO		contract, helpers and response stream in src/ai/route/executor_service.*; upstream executor/http-timeout suites still pending the rest of the route stack
 packages/ai/src/route/executor.ts	TODO		pure helpers and the HTTP executor in src/ai/route/executor.* and executor_http.*; upstream executor.test.ts/http-timeout.test.ts still pending the rest of the route stack
@@ -519,7 +519,7 @@ packages/ai/src/utils/json.ts	DONE	src/ai/utils/json.hpp,src/ai/utils/json.cpp
 packages/ai/src/utils/media-type.ts	DONE	src/ai/utils/media_type.hpp,src/ai/utils/media_type.cpp	
 packages/ai/src/utils/provider-codes.ts	DONE	src/ai/utils/provider_codes.hpp,src/ai/utils/provider_codes.cpp	
 packages/ai/src/utils/record.ts	DONE	src/ai/utils/record.hpp	
-packages/ai/src/utils/sanitize.ts	TODO		ported in src/ai/utils/sanitize.*; upstream sanitize.test.ts needs the ai request layer
+packages/ai/src/utils/sanitize.ts	DONE	src/ai/utils/sanitize.hpp,src/ai/utils/sanitize.cpp	
 packages/ai/src/utils/tool-result.ts	DONE	src/ai/utils/tool_result.cpp	
 packages/ai/src/video.ts	TODO		
 packages/ai/src/websocket.ts	TODO		
@@ -696,7 +696,7 @@ packages/ai/test/realtime.test.ts	TODO
 packages/ai/test/request-encoding.test.ts	TODO		
 packages/ai/test/request-transport.test.ts	TODO		
 packages/ai/test/response.test.ts	DONE	tests/ai/response_test.cpp	
-packages/ai/test/sanitize.test.ts	TODO		
+packages/ai/test/sanitize.test.ts	DONE	tests/ai/sanitize_test.cpp	
 packages/ai/test/schema.test.ts	DONE	tests/ai/schema_test.cpp,tests/ai/errors_test.cpp,tests/ai/framing_test.cpp,tests/ai/shared_test.cpp	
 packages/ai/test/seedance-video.test.ts	TODO		
 packages/ai/test/speech.test.ts	TODO		
