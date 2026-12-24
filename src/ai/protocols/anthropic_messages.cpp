@@ -1068,8 +1068,10 @@ std::optional<schema::StreamEvent> serverToolResultEvent(const Json &block, cons
     const Json *contentType = member(*content, "type");
     if (contentType != nullptr && contentType->is_string()) errorPayload = contentType->get<std::string>();
   }
-  const bool isError = errorPayload.size() >= 16 &&
-                       errorPayload.compare(errorPayload.size() - 16, 16, "_tool_result_error") == 0;
+  static constexpr std::string_view TOOL_RESULT_ERROR = "_tool_result_error";
+  const bool isError = errorPayload.size() >= TOOL_RESULT_ERROR.size() &&
+                       errorPayload.compare(errorPayload.size() - TOOL_RESULT_ERROR.size(),
+                                            TOOL_RESULT_ERROR.size(), TOOL_RESULT_ERROR) == 0;
   schema::ToolResult result;
   result.id = streamStringAt(block, "tool_use_id").value_or("");
   result.name = SERVER_TOOL_RESULT_NAMES.at(*type);
@@ -1624,7 +1626,7 @@ bool supportsEffortUpdates(const route::Request &request) {
 
 lazycode::Result<Json, schema::AIError> decodeEvent(const std::string &frame) {
   using Outcome = lazycode::Result<Json, schema::AIError>;
-  auto parsed = shared::parseJson(ADAPTER, frame, "Invalid JSON");
+  auto parsed = shared::parseJson(ADAPTER, frame, "Invalid anthropic/messages stream event");
   if (!parsed) return Outcome::err(parsed.error());
   Json event = std::move(parsed).value();
   if (!event.is_object()) return Outcome::err(invalidStreamEvent(event));
@@ -1767,6 +1769,27 @@ route::LanguageProtocol protocol() {
   out.stream.initial = [](const route::Request &request) { return initialState(request); };
   out.stream.step = [](const Json &state, const Json &event) { return step(state, event); };
   out.supportsEffortUpdates = supportsEffortUpdates;
+  ToolUpdateEncoding updates;
+  updates.kinds = {"add", "remove", "replace"};
+  // A held marker is released just before the next assistant message, where
+  // Anthropic only accepts a native system message after a user message or
+  // tool result; a marker that would land elsewhere folds.
+  updates.placeable = [](const route::Request &request, size_t index) {
+    if (!supportsNativeSystemUpdates(request)) return false;
+    size_t end = request.messages.size();
+    for (size_t at = index + 1; at < request.messages.size(); ++at) {
+      if (schema::role(request.messages[at]) == "assistant") {
+        end = at;
+        break;
+      }
+    }
+    for (size_t at = end; at > 0; --at) {
+      const std::string_view role = schema::role(request.messages[at - 1]);
+      if (role != "system") return role == "user" || role == "tool";
+    }
+    return false;
+  };
+  out.toolUpdates = std::move(updates);
   return route::protocol::make(out);
 }
 

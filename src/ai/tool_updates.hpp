@@ -20,13 +20,12 @@ namespace lazycode::ai {
 using ToolUpdate = std::string;
 
 // What a protocol can send in place of a Message.tools marker; the model's
-// tools.updates narrows it. Upstream placeable takes the request too; callers
-// capture it in the function.
+// tools.updates narrows it.
 struct ToolUpdateEncoding {
   std::vector<ToolUpdate> kinds;
   // Whether the marker at this message index can be sent where it is.
   // Defaults to anywhere.
-  std::function<bool(size_t index)> placeable;
+  std::function<bool(const route::Request &request, size_t index)> placeable;
   // Whether a tool can be added or removed in place. Defaults to every tool.
   std::function<bool(const schema::ToolEntry &)> declarable;
 };
@@ -221,7 +220,11 @@ Request planToolUpdates(const Request &request, const std::vector<ToolUpdate> &s
     bool allDeclarable = true;
     for (const auto &tool : change.changes.add) allDeclarable = allDeclarable && declarable(tool);
     for (const auto &tool : removed) allDeclarable = allDeclarable && declarable(tool);
-    const bool placeable = !encoding || !encoding->placeable || encoding->placeable(change.index);
+    bool placeable = true;
+    if (encoding && encoding->placeable) {
+      if constexpr (std::is_same_v<Request, route::Request>)
+        placeable = encoding->placeable(request, change.index);
+    }
     const bool native = firstTurn != request.messages.size() && change.index > firstTurn && allSupported &&
                         allDeclarable && placeable;
 

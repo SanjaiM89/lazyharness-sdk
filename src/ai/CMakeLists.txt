@@ -5,6 +5,7 @@ add_library(lazycode_ai STATIC
   model.cpp
   protocols/anthropic_messages.cpp
   protocols/cohere_chat.cpp
+  protocols/meta_messages.cpp
   protocols/openai_chat.cpp
   protocols/openai_freeform.cpp
   protocols/shared.cpp

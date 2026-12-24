@@ -91,7 +91,7 @@ TEST_CASE("appends the assistant message and one tool message per call", "[loop-
                                          false, std::nullopt, std::nullopt, std::nullopt}}));
 }
 
-TEST_CASE("resets a forced toolChoice and adds the replayed call for invalidEvent input", "[loop-steps]") {
+TEST_CASE("resets a forced toolChoice and adds the replayed call for invalid input", "[loop-steps]") {
   lazycode::ai::route::Request request;
   request.messages = {ais::user("Read the file.")};
   request.toolChoice = ais::ToolChoice{"required"};

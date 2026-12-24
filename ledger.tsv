@@ -189,7 +189,7 @@ packages/util/src/process-signal.ts	DONE	src/util/process_signal.hpp,src/util/pr
 packages/util/src/process.ts	DONE	src/util/process.hpp,src/util/process.cpp	
 packages/util/src/qr.ts	DONE	src/util/qr.hpp,src/util/qr.cpp	
 packages/util/src/record.ts	DONE	src/util/record.hpp	
-packages/util/src/retry.test.ts	DONE	tests/util/retry_test.cpp	
+packages/util/src/retry.test.ts	TODO	tests/util/retry_test.cpp	4 request-level cases in tests/util/retry_test.cpp; real-network reset case remains
 packages/util/src/retry.ts	DONE	src/util/retry.hpp,src/util/retry.cpp	
 packages/util/src/runtime/import.bun.ts	DONE	src/util/runtime_import.hpp,src/util/runtime_import.cpp	
 packages/util/src/runtime/import.node.ts	DONE	src/util/runtime_import.hpp,src/util/runtime_import.cpp	
@@ -254,7 +254,7 @@ packages/ai/src/protocols/alibaba-chat.ts	TODO
 packages/ai/src/protocols/alibaba-images.ts	TODO		
 packages/ai/src/protocols/alibaba-messages.ts	TODO		
 packages/ai/src/protocols/alibaba-responses.ts	TODO		
-packages/ai/src/protocols/anthropic-messages.ts	TODO		body lowering, SSE event decode, stream parser/state machine, protocol/api/compatibleApi in src/ai/protocols/anthropic_messages.*; remaining upstream provider test cases still to port
+packages/ai/src/protocols/anthropic-messages.ts	DONE	src/ai/protocols/anthropic_messages.hpp,src/ai/protocols/anthropic_messages.cpp	body lowering, typed options, cache breakpoints, message/media lowering, SSE decode, full stream parser, protocol/api/compatibleApi
 packages/ai/src/protocols/assemblyai-transcription.ts	TODO		
 packages/ai/src/protocols/bedrock-converse.ts	TODO		
 packages/ai/src/protocols/bedrock-event-stream.ts	TODO		
@@ -278,7 +278,7 @@ packages/ai/src/protocols/google-transcription.ts	TODO
 packages/ai/src/protocols/google-vertex-embed-content.ts	TODO		
 packages/ai/src/protocols/google-vertex-predict-embeddings.ts	TODO		
 packages/ai/src/protocols/meta-images.ts	TODO		
-packages/ai/src/protocols/meta-messages.ts	TODO		
+packages/ai/src/protocols/meta-messages.ts	DONE	src/ai/protocols/meta_messages.hpp,src/ai/protocols/meta_messages.cpp	Meta wrapper over Anthropic Messages: hoists tool-result videos, lowers meta web_search
 packages/ai/src/protocols/meta-responses.ts	TODO		
 packages/ai/src/protocols/meta-video.ts	TODO		
 packages/ai/src/protocols/minimax-images.ts	TODO		
@@ -511,7 +511,7 @@ packages/ai/src/testing.ts	TODO
 packages/ai/src/text.ts	TODO		request builder ported in src/ai/text.*; generate/stream/loop/compact wait for the AI service
 packages/ai/src/tool-history.ts	DONE	src/ai/tool_history.hpp,src/ai/tool_history.cpp	
 packages/ai/src/tool-runtime.ts	TODO		
-packages/ai/src/tool-updates.ts	TODO		
+packages/ai/src/tool-updates.ts	DONE	src/ai/tool_updates.hpp,src/ai/tool_updates.cpp	request-aware tool update planning/encoding, flattening, folding and mapping
 packages/ai/src/tool.ts	TODO		
 packages/ai/src/transcription.ts	TODO		
 packages/ai/src/utils/bytes.ts	DONE	src/ai/utils/bytes.hpp,src/ai/utils/bytes.cpp	
@@ -574,7 +574,7 @@ packages/ai/test/provider/alibaba.recorded.test.ts	TODO
 packages/ai/test/provider/alibaba.test.ts	TODO		
 packages/ai/test/provider/anthropic-compaction.test.ts	TODO		
 packages/ai/test/provider/anthropic-messages-cache.recorded.test.ts	TODO		
-packages/ai/test/provider/anthropic-messages.test.ts	TODO		14 body cases in tests/ai/anthropic_messages_test.cpp; the stream and runtime cases wait for the stream parser and AI service
+packages/ai/test/provider/anthropic-messages.test.ts	DONE	tests/ai/anthropic_messages_test.cpp	86 Catch2 cases including all 85 upstream names; HTTP error path exercised through route executor
 packages/ai/test/provider/anthropic-thinking-binding.test.ts	TODO		
 packages/ai/test/provider/assemblyai-transcription.recorded.test.ts	TODO		
 packages/ai/test/provider/async-tools.recorded.test.ts	TODO		
@@ -633,7 +633,7 @@ packages/ai/test/provider/image-detail.test.ts	TODO
 packages/ai/test/provider/media-entrypoints.test.ts	TODO		
 packages/ai/test/provider/meta-capabilities.test.ts	TODO		
 packages/ai/test/provider/meta-images.recorded.test.ts	TODO		
-packages/ai/test/provider/meta-messages.recorded.test.ts	TODO		
+packages/ai/test/provider/meta-messages.recorded.test.ts	TODO	tests/ai/anthropic_messages_test.cpp	Meta video hoisting case covered in tests/ai/anthropic_messages_test.cpp; recorded provider cases remain
 packages/ai/test/provider/meta-search.recorded.test.ts	TODO		
 packages/ai/test/provider/meta-video.recorded.test.ts	TODO		
 packages/ai/test/provider/meta.recorded.test.ts	TODO		
@@ -708,7 +708,7 @@ packages/ai/test/tool-runtime.test.ts	TODO
 packages/ai/test/tool-schema-projection.test.ts	TODO		5 of 8 cases in tests/ai/tool_schema_projection_test.cpp; the typed empty-struct cases wait for tool.ts
 packages/ai/test/tool-standard-schema.test.ts	TODO		
 packages/ai/test/tool-stream.test.ts	DONE	tests/ai/tool_stream_test.cpp	
-packages/ai/test/tool-updates.test.ts	TODO		
+packages/ai/test/tool-updates.test.ts	TODO	tests/ai/tool_updates_test.cpp	15 pure/Anthropic placement cases in tests/ai/tool_updates_test.cpp; OpenAI Responses/Gemini/loop/cassette cases remain
 packages/ai/test/transcription.test.ts	TODO		
 packages/ai/test/video.test.ts	TODO		
 packages/ai/test/websocket-pool-lifecycle.test.ts	TODO		
@@ -1762,7 +1762,7 @@ packages/core/test/usage-limits.test.ts	TODO
 packages/core/test/util/effect-flock.test.ts	TODO		
 packages/core/test/util/error-summary.test.ts	TODO		
 packages/core/test/util/flock.test.ts	TODO		
-packages/core/test/util/fs-util.test.ts	DONE	tests/util/fs_util_test.cpp	
+packages/core/test/util/fs-util.test.ts	TODO	tests/util/fs_util_test.cpp	basic path/IO tests in tests/util/fs_util_test.cpp; injectable realPath/read failure cases remain
 packages/core/test/util/git-executable.test.ts	TODO		
 packages/core/test/util/which.test.ts	TODO		
 packages/core/test/v1-migration.test.ts	TODO		

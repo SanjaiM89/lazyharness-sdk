@@ -174,7 +174,7 @@ TEST_CASE("SVG and terminal output reproduce the reference modules", "[qr]") {
   }
 }
 
-TEST_CASE("random pairing payloads round-trip through the terminal renderer", "[qr]") {
+TEST_CASE("random pairing payloads decode", "[qr]") {
   for (int index = 0; index < 30; index++) {
     nlohmann::json payload;
     payload["code"] = randomBase64Url();

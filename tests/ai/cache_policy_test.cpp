@@ -7,6 +7,8 @@
 #include <vector>
 
 #include "ai/api.hpp"
+#include "ai/protocols/anthropic_messages.hpp"
+#include "ai/route/client.hpp"
 #include "ai/cache_policy.hpp"
 #include "ai/model.hpp"
 #include "ai/route/request.hpp"
@@ -480,4 +482,31 @@ TEST_CASE("returns the same request reference when policy is a no-op (pure funct
   request.messages = {schema::user("hi")};
   request.cache = std::string("none");
   REQUIRE(sameRequest(cache_policy::applyCachePolicy(request), request));
+}
+
+TEST_CASE("deduplicates tools before counting cache hints", "[cache-policy]") {
+  namespace anthropic = lazycode::ai::protocols::anthropic_messages;
+  auto value = explicitModel();
+  value.language->api = anthropic::api();
+  value.language->api.host.baseURL = api::BaseURL(std::string("https://api.anthropic.test/v1/"));
+  auto request = makeRequest(value);
+  request.messages = {schema::user("Hello")};
+  request.cache = schema::CachePolicyObject{.tools = true};
+  const schema::CacheHint manual{"ephemeral"};
+  const auto duplicate = [&](const std::string &description) {
+    schema::ToolDefinition out = std::get<schema::ToolDefinition>(toolDefinition("lookup", manual));
+    out.description = description;
+    return schema::ToolEntry(out);
+  };
+  schema::ToolDefinition final;
+  final.name = "lookup";
+  final.description = "final";
+  final.inputSchema = Json::parse(R"({"type": "object", "properties": {}})");
+  request.tools = {duplicate("first"), duplicate("second"), duplicate("third"), duplicate("fourth"), schema::ToolEntry(final)};
+  const auto prepared = route::client::prepareRequest(request);
+  REQUIRE(prepared.tools.size() == 1);
+  const auto &tool = std::get<schema::ToolDefinition>(prepared.tools[0]);
+  REQUIRE(tool.name == "lookup");
+  REQUIRE(tool.description == "final");
+  REQUIRE(tool.cache.has_value());
 }
