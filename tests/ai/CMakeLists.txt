@@ -6,6 +6,7 @@ add_executable(ai_tests
   auth_test.cpp
   endpoint_test.cpp
   errors_test.cpp
+  schema_test.cpp
   flatten_test.cpp
   executor_test.cpp
   framing_test.cpp

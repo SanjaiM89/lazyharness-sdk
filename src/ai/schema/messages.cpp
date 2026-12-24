@@ -1,6 +1,8 @@
 #include "ai/schema/messages.hpp"
 
 #include <stdexcept>
+#include <typeinfo>
+#include <typeindex>
 #include <type_traits>
 #include <utility>
 
@@ -127,6 +129,24 @@ ReasoningPart reasoningPart(std::string text, std::optional<std::string> encrypt
 EffortPart effortPart(std::optional<ReasoningEffort> effort, std::optional<ReasoningEffort> previous) {
   return EffortPart{std::move(effort), std::move(previous)};
 }
+
+namespace content_part {
+namespace {
+bool matches(const Json &value, const std::type_info &want) {
+  const auto decoded = lazycode::schema::decode<ContentPart>(value);
+  if (!decoded) return false;
+  return std::visit(
+      [&](const auto &part) { return std::type_index(typeid(part)) == std::type_index(want); }, decoded.value());
+}
+}  // namespace
+bool text(const Json &value) { return matches(value, typeid(TextPart)); }
+bool media(const Json &value) { return matches(value, typeid(MediaPart)); }
+bool toolCall(const Json &value) { return matches(value, typeid(ToolCallPart)); }
+bool toolResult(const Json &value) { return matches(value, typeid(ToolResultPart)); }
+bool reasoning(const Json &value) { return matches(value, typeid(ReasoningPart)); }
+bool compaction(const Json &value) { return matches(value, typeid(CompactionPart)); }
+bool effort(const Json &value) { return matches(value, typeid(EffortPart)); }
+}  // namespace content_part
 
 Message makeMessage(const Json &input) {
   Json normalized = input;

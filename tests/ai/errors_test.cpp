@@ -65,7 +65,7 @@ TEST_CASE("AI errors serialize diagnostics only on their typed reason", "[ai-err
   REQUIRE(reason.cause->name == "SyntaxError");
 }
 
-TEST_CASE("AI error reasons are tagged with required messages", "[ai-errors]") {
+TEST_CASE("AI error reasons are tagged Errors with required messages", "[ai-errors]") {
   std::vector<AIErrorReason> reasons;
   reasons.push_back(InvalidRequest{ProviderReportFields{ReasonFields{"Invalid request"}, std::nullopt}, "model"});
   reasons.push_back(Unsupported{ReasonFields{"Unsupported operation"}, "compact", ProviderID("fake-provider"),

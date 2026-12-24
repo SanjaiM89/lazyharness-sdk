@@ -10,6 +10,7 @@
 #include "ai/schema/finish.hpp"
 #include "ai/schema/ids.hpp"
 #include "schema/codec.hpp"
+#include "schema/tool.hpp"
 
 namespace lazycode::ai::schema {
 
@@ -259,6 +260,9 @@ std::optional<uint32_t> retryAfterMs(const AIErrorReason &reason);
 bool isRetryable(const AIErrorReason &reason);
 
 // Every failure: `reason` says what went wrong as plain data.
+// Failure type for tool execute handlers; non-ToolFailure errors are defects.
+using ToolFailure = lazycode::schema::tool::Error;
+
 struct AIError {
   static constexpr std::string_view type = "AI.Error";
 

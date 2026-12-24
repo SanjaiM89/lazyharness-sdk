@@ -114,6 +114,18 @@ struct EffortPart {
 using ContentPart =
     std::variant<TextPart, MediaPart, ToolCallPart, ToolResultPart, ReasoningPart, CompactionPart, EffortPart>;
 
+// Tagged-union guards: each reports whether a raw content part decodes to
+// that variant, mirroring the schema's generated guards.
+namespace content_part {
+bool text(const Json &value);
+bool media(const Json &value);
+bool toolCall(const Json &value);
+bool toolResult(const Json &value);
+bool reasoning(const Json &value);
+bool compaction(const Json &value);
+bool effort(const Json &value);
+}  // namespace content_part
+
 // Tools changed here: `add` appends or redefines tools by name, `remove`
 // drops them by name.
 struct ToolChanges {
