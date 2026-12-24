@@ -2,9 +2,12 @@
 
 Current milestone: M2 (first provider slice: ai core, OpenAI Chat, Anthropic Messages, cassette replayer).
 
-Progress: schema 139/139 and util 75/75 are complete. ai is 43/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
+Progress: schema 139/139 and util 75/75 are complete. ai is 46/503. protocol is 56/57 (only `test/openapi-patterns.test.ts` remains; it needs JSON Schema derivation from codecs, which the port does not have - see DIVERGENCES.md).
 
 Just finished:
+- Auth source certified (`auth-source.ts`): ledger row marked DONE (`src/ai/auth_source.*`); no upstream test row. `gate.py check` reports no auth-source errors.
+- Cache policy certified (`cache-policy.ts` / `cache-policy.test.ts`): ledger rows marked DONE; `ai_tests` `[cache-policy]` passes (47 cases / 118 assertions) and `gate.py check` reports no cache-policy errors.
+- Anthropic Messages stream decoder and API (`anthropic-messages.ts`): `decodeEvent`, `initialState`, `step`, `protocol()`, `api()`, and `compatibleApi()` (beta-header transport, version header, `?beta=true` path) in `src/ai/protocols/anthropic_messages.*`; 32 stream/body cases in `anthropic_messages_test.cpp`.
 - Anthropic Messages request lowering (`anthropic-messages.ts`):
   `decodeOptions` for the typed `native` options (thinking with both budget
   spellings, effort, service tier, speed, metadata, container, inference geo,
@@ -45,10 +48,11 @@ Just finished:
   middleware, simulation.
 
 Next step:
-- Finish Anthropic Messages: the SSE event decoder and parser state machine
-  (`anthropic-messages.ts` stream half), then `protocol()`/`api()` with the
-  beta-header transport, the version header and the `?beta=true` path, plus
-  the stream cases from `anthropic-messages.test.ts`.
+- Finish and certify Anthropic Messages: mark `anthropic-messages.ts` and its
+  test row DONE once the remaining upstream `anthropic-messages.test.ts` cases
+  that don't need the AI service/cassette runtime are ported (currently 32/85
+  cases in `anthropic_messages_test.cpp`); the recorded cache test still waits
+  for cassette replay / AI service.
 - Then the remaining openai-chat body and stream cases, the transport index
   and websocket pool, the streaming AI service (`ai-service.ts`, `ai.ts`)
   with `text.ts`'s generate/stream/loop, and `bin/cassette_replay` over

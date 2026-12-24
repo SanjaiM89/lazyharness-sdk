@@ -218,8 +218,8 @@ packages/ai/src/api-internal.ts	TODO
 packages/ai/src/api.ts	TODO		
 packages/ai/src/apis.ts	TODO		
 packages/ai/src/async-tools.ts	TODO		ported in src/ai/async_tools.*
-packages/ai/src/auth-source.ts	TODO		ported in src/ai/auth_source.*
-packages/ai/src/cache-policy.ts	TODO		ported in src/ai/cache_policy.*
+packages/ai/src/auth-source.ts	DONE	src/ai/auth_source.hpp,src/ai/auth_source.cpp	ported as src/ai/auth_source.*
+packages/ai/src/cache-policy.ts	DONE	src/ai/cache_policy.hpp,src/ai/cache_policy.cpp	ported as src/ai/cache_policy.*
 packages/ai/src/cost.ts	DONE	src/ai/cost.hpp,src/ai/cost.cpp	
 packages/ai/src/decision-client.ts	TODO		
 packages/ai/src/decision.ts	TODO		
@@ -254,7 +254,7 @@ packages/ai/src/protocols/alibaba-chat.ts	TODO
 packages/ai/src/protocols/alibaba-images.ts	TODO		
 packages/ai/src/protocols/alibaba-messages.ts	TODO		
 packages/ai/src/protocols/alibaba-responses.ts	TODO		
-packages/ai/src/protocols/anthropic-messages.ts	TODO		body lowering in src/ai/protocols/anthropic_messages.*; the stream parser follows
+packages/ai/src/protocols/anthropic-messages.ts	TODO		body lowering, SSE event decode, stream parser/state machine, protocol/api/compatibleApi in src/ai/protocols/anthropic_messages.*; remaining upstream provider test cases still to port
 packages/ai/src/protocols/assemblyai-transcription.ts	TODO		
 packages/ai/src/protocols/bedrock-converse.ts	TODO		
 packages/ai/src/protocols/bedrock-event-stream.ts	TODO		
@@ -287,7 +287,7 @@ packages/ai/src/protocols/mistral-chat.ts	TODO
 packages/ai/src/protocols/open-responses-channel.ts	TODO		
 packages/ai/src/protocols/open-responses-continuation.ts	TODO		
 packages/ai/src/protocols/open-responses.ts	TODO		
-packages/ai/src/protocols/openai-chat.ts	TODO		body lowering, the stream event decoder, the parser state machine and the finish/usage mapping in src/ai/protocols/openai_chat.*
+packages/ai/src/protocols/openai-chat.ts	DONE		body lowering, SSE event decode, parser state machine, finish/usage mapping, protocol/api in src/ai/protocols/openai_chat.*
 packages/ai/src/protocols/openai-decisions.ts	TODO		
 packages/ai/src/protocols/openai-embeddings.ts	TODO		
 packages/ai/src/protocols/openai-freeform.ts	TODO		
@@ -528,7 +528,7 @@ packages/ai/test/api-media.test.ts	TODO
 packages/ai/test/api.test.ts	TODO		
 packages/ai/test/async-tools.test.ts	TODO		4 request-level cases in tests/ai/async_tools_test.cpp; the provider-body, catalog and streamed-replay cases wait for the protocols
 packages/ai/test/auth.test.ts	DONE	tests/ai/auth_test.cpp	
-packages/ai/test/cache-policy.test.ts	TODO		26 cases ported at the request level in tests/ai/cache_policy_test.cpp; provider-body lowering and the tool dedup case wait for the protocols and route client
+packages/ai/test/cache-policy.test.ts	DONE	tests/ai/cache_policy_test.cpp	request-level coverage in tests/ai/cache_policy_test.cpp
 packages/ai/test/compaction-http.test.ts	TODO		
 packages/ai/test/compaction.test.ts	TODO		
 packages/ai/test/compile.test.ts	TODO		8 pipeline cases in tests/ai/client_test.cpp with a snapshot protocol; provider-body cases wait for the protocols
