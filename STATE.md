@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 408 DONE, 1792 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 410 DONE, 1790 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- OAuth callback page renderer (`src/util/oauth_page.{hpp,cpp}`,
+  `tests/util/oauth_page_test.cpp`): `oauth/page.ts` and its 2-case test row
+  DONE.
 - Core PTY protocol (`src/util/pty_protocol.{hpp,cpp}`), plus test rows for
   PTY protocol, PTY info schema, config model selection and logging: 5 ledger
   rows DONE. Fixed `isValidShort` to accept slashes in model ids.

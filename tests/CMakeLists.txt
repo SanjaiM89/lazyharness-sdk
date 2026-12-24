@@ -29,6 +29,7 @@ add_executable(util_tests
   util/observability_test.cpp
   util/open_test.cpp
   util/otlp_test.cpp
+  util/oauth_page_test.cpp
   util/private_executable_test.cpp
   util/pty_protocol_test.cpp
   util/patch_test.cpp

@@ -28,6 +28,7 @@ add_library(lazycode_util STATIC
   util/no_timeout_fetch.cpp
   util/npm.cpp
   util/npm_config.cpp
+  util/oauth_page.cpp
   util/observability.cpp
   util/open.cpp
   util/otlp.cpp

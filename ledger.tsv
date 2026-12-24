@@ -1015,7 +1015,7 @@ packages/core/src/models-dev.ts	TODO
 packages/core/src/oauth/dpop.ts	TODO		
 packages/core/src/oauth/litellm.ts	TODO		
 packages/core/src/oauth/loopback.ts	TODO		
-packages/core/src/oauth/page.ts	TODO		
+packages/core/src/oauth/page.ts	DONE	src/util/oauth_page.hpp,src/util/oauth_page.cpp	self-contained callback HTML pages with HTML/script escaping
 packages/core/src/oauth/redirect.ts	TODO		
 packages/core/src/pdf.ts	TODO		
 packages/core/src/permission/policy.ts	TODO		
@@ -1500,7 +1500,7 @@ packages/core/test/models.test.ts	TODO
 packages/core/test/network-guard.test.ts	TODO		
 packages/core/test/npm-config.test.ts	DONE	tests/util/npm_config_test.cpp	
 packages/core/test/npm.test.ts	DONE	tests/util/npm_test.cpp	
-packages/core/test/oauth-page.test.ts	TODO		
+packages/core/test/oauth-page.test.ts	DONE	tests/util/oauth_page_test.cpp	both cases
 packages/core/test/opencode-api-skill.test.ts	TODO		
 packages/core/test/patch.test.ts	TODO		
 packages/core/test/pdf.test.ts	TODO		
