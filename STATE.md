@@ -2,11 +2,18 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 338 DONE, 1862 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 342 DONE, 1858 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes (DONE files exist, no stub markers, DONE upstream tests have matching
 `TEST_CASE`s, upstream source/tests are tracked in the ledger).
 
 ## Just finished
+- Provider factory (`provider.ts`) certified DONE: catalog decoding for
+  capabilities, compatibility, limits, cost, modalities; `provider::entrypoint`;
+  metadata-key precedence, auth conflict checks, API/auth fallback.
+- Anthropic-compatible and Anthropic providers certified DONE with embedded
+  Anthropic model catalog (`src/ai/providers/catalog/anthropic.*`); provider
+  tests cover settings mapping, baseURL/auth validation, bundled facts, and
+  bearer auth.
 - Anthropic Messages (`anthropic-messages.ts`) certified DONE: request body,
   typed options, cache breakpoints, media lowering, SSE decode, full stream
   parser, `protocol()`, `api()`, `compatibleApi()`. All 85 upstream
@@ -60,6 +67,6 @@ passes (DONE files exist, no stub markers, DONE upstream tests have matching
   `tests/ai/request_eq.hpp`.
 - `SessionEvent` Durable/All unions not ported.
 - `opencode_server` has no HTTP/SSE/WS runtime yet (only OpenAPI dump).
-- Retry real-network reset test and fs-util injectable realPath/read failure
-  tests are not ported (their test rows are TODO).
-- Full completion impossible in this context: 1863 TODO rows remain.
+- fs-util injectable realPath/read failure tests are not ported (their test
+  row is TODO).
+- Full completion impossible in this context: 1858 TODO rows remain.

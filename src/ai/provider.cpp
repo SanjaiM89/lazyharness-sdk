@@ -493,9 +493,11 @@ Result<Factory, schema::AIError> make(Input declared) {
           given ? given : bundled(input.catalog, input.apis.of(kind), modelID);
       const auto selected = select(input, kind, definition ? definition->api : std::nullopt);
       if (!selected) return ModelResult::err(selected.error());
-      const auto auth = credential(input, settings, std::visit(
-                                                        [](const auto &item) { return item.auth; },
-                                                        *selected));
+      // A model's auth: the API's, else the provider declaration's.
+      std::optional<route::auth::Authentication> effectiveAuth =
+          std::visit([](const auto &item) { return item.auth; }, *selected);
+      if (!effectiveAuth && input.auth) effectiveAuth = route::auth::Authentication(*input.auth);
+      const auto auth = credential(input, settings, effectiveAuth);
 
       // The connection the API is bound to.
       std::optional<std::string> connectionBase;
@@ -511,7 +513,8 @@ Result<Factory, schema::AIError> make(Input declared) {
         const auto providerBase = api::baseURL(input.baseURL, modelID);
         connectionBase = settings.baseURL ? settings.baseURL : (apiBase ? apiBase : providerBase);
       }
-      if (settings.apiKey && settings.authToken) {
+      const bool readsToken = input.auth && input.auth->authToken == true;
+      if (readsToken && settings.apiKey && settings.authToken) {
         return ModelResult::err(
             provider_error::configurationError(input.id, input.name.value_or(input.id) + " apiKey cannot be combined with authToken"));
       }
@@ -547,7 +550,7 @@ Result<Factory, schema::AIError> make(Input declared) {
         const auto &api = std::get<api::LanguageApi>(*selected);
         api::LanguageSettings patch;
         patch.baseURL = connectionBase;
-        patch.auth = std::visit([](const auto &item) { return item.auth; }, *selected);
+        patch.auth = effectiveAuth;
         patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
                                                  : (input.metadataKey ? input.metadataKey
                                                                       : std::optional<std::string>(input.id));
@@ -582,6 +585,7 @@ Result<Factory, schema::AIError> make(Input declared) {
           auto api = std::get<api::DecisionApi>(*selected);
           api::DecisionSettings patch;
           patch.baseURL = connectionBase;
+          patch.auth = effectiveAuth;
           patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
                                                    : (input.metadataKey ? input.metadataKey
                                                                         : std::optional<std::string>(input.id));
@@ -594,6 +598,7 @@ Result<Factory, schema::AIError> make(Input declared) {
           auto api = std::get<api::EmbeddingApi>(*selected);
           api::EmbeddingSettings patch;
           patch.baseURL = connectionBase;
+          patch.auth = effectiveAuth;
           patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
                                                    : (input.metadataKey ? input.metadataKey
                                                                         : std::optional<std::string>(input.id));
@@ -606,6 +611,7 @@ Result<Factory, schema::AIError> make(Input declared) {
           auto api = std::get<api::MediaApi>(*selected);
           api::MediaSettings patch;
           patch.baseURL = connectionBase;
+          patch.auth = effectiveAuth;
           patch.metadataKey = api.host.metadataKey ? api.host.metadataKey
                                                    : (input.metadataKey ? input.metadataKey
                                                                         : std::optional<std::string>(input.id));

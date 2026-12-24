@@ -39,6 +39,9 @@ add_library(lazycode_ai STATIC
   generation.cpp
   loop.cpp
   provider.cpp
+  providers/anthropic.cpp
+  providers/anthropic_compatible.cpp
+  providers/catalog/anthropic.cpp
   providers/open_responses_options.cpp
   cost.cpp
   schema/errors.cpp

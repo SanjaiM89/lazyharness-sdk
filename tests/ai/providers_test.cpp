@@ -1,6 +1,20 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <map>
+#include <optional>
+#include <string>
+#include <variant>
+
+#include "ai/auth_source.hpp"
+#include "ai/providers/anthropic.hpp"
+#include "ai/providers/anthropic_compatible.hpp"
 #include "ai/providers/open_responses_options.hpp"
+#include "ai/route/auth.hpp"
+#include "ai/route/endpoint.hpp"
+#include "ai/route/request.hpp"
+#include "ai/route/wire.hpp"
+#include "ai/schema/errors.hpp"
+#include "ai/schema/options.hpp"
 #include "schema/codec.hpp"
 
 namespace {
@@ -16,4 +30,175 @@ TEST_CASE("stateless responses keep nothing stored and request encrypted reasoni
   const Json expected{{"store", false}, {"include", Json::array({"reasoning.encrypted_content"})}};
   REQUIRE(*options.native == expected);
   REQUIRE(options.native == open_responses::statelessResponses().native);
+}
+
+
+namespace {
+
+namespace ais = lazycode::ai::schema;
+namespace api = lazycode::ai::api;
+namespace route = lazycode::ai::route;
+namespace provider = lazycode::ai::provider;
+namespace anthropic = lazycode::ai::providers::anthropic;
+namespace anthropic_compatible = lazycode::ai::providers::anthropic_compatible;
+using lazycode::ai::provider::Settings;
+
+std::string renderedPath(const lazycode::ai::model::Model &value) {
+  const auto &apiValue = value.language->api;
+  route::endpoint::Resolved<route::WireJson, route::Request> resolved;
+  resolved.baseURL = api::baseURL(apiValue.host.baseURL, value.id);
+  resolved.path = apiValue.wire->path;
+  route::Request request;
+  request.model = value;
+  const auto rendered = route::endpoint::render(
+      resolved, route::endpoint::EndpointInput<route::WireJson, route::Request>{request, route::WireJson::object()});
+  REQUIRE(rendered.hasValue());
+  return rendered.value().toString();
+}
+
+}  // namespace
+
+TEST_CASE("maps Anthropic-compatible settings onto the executable model", "[providers][anthropic-compatible]") {
+  Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("fixture")};
+  settings.baseURL = "https://messages.example.test/v1";
+  settings.provider = "example";
+  settings.headers = std::map<std::string, std::string>{{"x-application", "opencode"}};
+  settings.body = Json{{"metadata", {{"user_id", "user_1"}}}};
+  settings.extra = Json{{"effort", "low"}};
+
+  const auto selected = anthropic_compatible::model("compatible-model", settings);
+  REQUIRE(selected);
+  const auto &model = selected.value();
+  REQUIRE(model.provider == "example");
+  REQUIRE(model.language->api.name == "messages");
+  REQUIRE(model.language->api.wire->protocol.id == "anthropic-messages");
+  REQUIRE(model.language->api.host.metadataKey == std::optional<std::string>("example"));
+  REQUIRE(api::baseURL(model.language->api.host.baseURL, model.id) ==
+          std::optional<std::string>("https://messages.example.test/v1"));
+  REQUIRE(renderedPath(model) == "https://messages.example.test/v1/messages");
+  REQUIRE(model.language->options.has_value());
+  std::optional<std::map<std::string, std::string>> expectedHeaders =
+      std::map<std::string, std::string>{{"x-application", "opencode"}};
+  REQUIRE(model.language->options->http->headers == expectedHeaders);
+  REQUIRE(model.language->options->http->body == std::optional<Json>(Json{{"metadata", {{"user_id", "user_1"}}}}));
+  REQUIRE(model.language->options->native == std::optional<Json>(Json{{"effort", "low"}}));
+}
+
+TEST_CASE("Anthropic-compatible requires a base URL and rejects conflicting auth settings", "[providers][anthropic-compatible]") {
+  Settings missing;
+  missing.apiKey = provider::ApiKeySetting{std::string("fixture")};
+  const auto noBase = anthropic_compatible::model("compatible-model", missing);
+  REQUIRE_FALSE(noBase.hasValue());
+  REQUIRE(ais::tag(noBase.error().reason) == "ProviderConfiguration");
+  const auto &noBaseReason = std::get<ais::ProviderConfiguration>(noBase.error().reason);
+  REQUIRE(noBaseReason.provider == "anthropic-compatible");
+  REQUIRE(noBaseReason.message == "Anthropic-compatible providers require a baseURL");
+
+  Settings conflict = missing;
+  conflict.baseURL = "https://messages.example.test/v1";
+  conflict.authToken = std::string("token");
+  const auto both = anthropic_compatible::model("compatible-model", conflict);
+  REQUIRE_FALSE(both.hasValue());
+  REQUIRE(ais::tag(both.error().reason) == "ProviderConfiguration");
+  const auto &bothReason = std::get<ais::ProviderConfiguration>(both.error().reason);
+  REQUIRE(bothReason.provider == "anthropic-compatible");
+  REQUIRE(bothReason.message == "Anthropic-compatible apiKey cannot be combined with authToken");
+}
+
+TEST_CASE("Anthropic-compatible metadata follows a named provider", "[providers][anthropic-compatible]") {
+  Settings settings;
+  settings.baseURL = "https://example.test/v1";
+  settings.provider = "minimax";
+  const auto built = anthropic_compatible::anthropicCompatible(settings);
+  REQUIRE(built);
+  const auto selected = built.value().language("model");
+  REQUIRE(selected);
+  REQUIRE(selected.value().provider == "minimax");
+  REQUIRE(selected.value().language->api.host.metadataKey == std::optional<std::string>("minimax"));
+}
+
+TEST_CASE("maps Anthropic provider options onto the executable model", "[providers][anthropic]") {
+  Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("fixture")};
+  settings.extra = Json{{"thinking", {{"type", "adaptive"}}}};
+  const auto selected = anthropic::model("claude-sonnet-4-6", settings);
+  REQUIRE(selected);
+  REQUIRE(selected.value().provider == "anthropic");
+  REQUIRE(selected.value().language->api.name == "messages");
+  REQUIRE(selected.value().language->api.host.metadataKey == std::optional<std::string>("anthropic"));
+  REQUIRE(selected.value().language->options.has_value());
+  REQUIRE(selected.value().language->options->native ==
+          std::optional<Json>(Json{{"thinking", {{"type", "adaptive"}}}}));
+  // Package paths pass an explicit definition, so bundled facts are not read.
+  REQUIRE(!selected.value().language->limits.has_value());
+}
+
+TEST_CASE("Anthropic bundled catalog supplies model facts", "[providers][anthropic]") {
+  const auto built = anthropic::anthropic();
+  REQUIRE(built);
+  REQUIRE(std::find(built.value().models.begin(), built.value().models.end(), "claude-sonnet-4-6") !=
+          built.value().models.end());
+  const auto selected = built.value().language("claude-sonnet-4-6");
+  REQUIRE(selected);
+  const auto &model = selected.value();
+  REQUIRE(model.provider == "anthropic");
+  REQUIRE(api::baseURL(model.language->api.host.baseURL, model.id) ==
+          std::optional<std::string>("https://api.anthropic.com/v1"));
+  REQUIRE(renderedPath(model) == "https://api.anthropic.com/v1/messages?beta=true");
+  REQUIRE(model.language->limits == ais::Limits{.context = 1000000, .output = 128000});
+  REQUIRE(model.language->modalities ==
+          ais::Modalities{.input = {"text", "image/jpeg", "image/png", "image/gif", "image/webp",
+                                    "application/pdf"},
+                          .output = {"text"}});
+  REQUIRE(model.language->capabilities.has_value());
+  REQUIRE(model.language->capabilities->tools->choice ==
+          std::optional<std::vector<std::string>>({"auto", "none", "required", "tool"}));
+  REQUIRE(model.language->capabilities->reasoning->toggle == std::optional<bool>(true));
+  REQUIRE(model.language->capabilities->cache.has_value());
+  const auto &cache = std::get<ais::Capabilities::Cache>(*model.language->capabilities->cache);
+  const auto &explicitCache = std::get<ais::Capabilities::CacheExplicit>(*cache.explicit_);
+  REQUIRE(explicitCache.minTokens == std::optional<double>(1024));
+  REQUIRE(model.language->capabilities->temperature == std::optional<bool>(true));
+  REQUIRE(model.language->capabilities->structuredOutput == std::optional<bool>(true));
+  REQUIRE(model.language->cost.has_value());
+  REQUIRE(model.language->cost->text->input->price == 3);
+  REQUIRE(model.language->cost->text->output->price == 15);
+  REQUIRE(model.language->cost->text->input->cache->read == std::optional<double>(0.3));
+  const auto &write =
+      std::get<std::vector<std::pair<std::string, double>>>(*model.language->cost->text->input->cache->write);
+  REQUIRE(write.front() == std::pair<std::string, double>{"5m", 3.75});
+}
+
+TEST_CASE("Anthropic reads its key from the environment and uses bearer authToken", "[providers][anthropic]") {
+  const auto envBuilt = anthropic::anthropic();
+  REQUIRE(envBuilt);
+  const auto envModel = envBuilt.value().language("claude-sonnet-4-6");
+  REQUIRE(envModel);
+  REQUIRE(envModel.value().auth.type == lazycode::ai::auth_source::Source::Type::env);
+  REQUIRE(envModel.value().auth.vars == std::vector<std::string>{"ANTHROPIC_API_KEY"});
+
+  Settings settings;
+  settings.authToken = std::string("anthropic-token");
+  const auto tokenBuilt = anthropic::anthropic(settings);
+  REQUIRE(tokenBuilt);
+  const auto tokenModel = tokenBuilt.value().language("claude-sonnet-4-6");
+  REQUIRE(tokenModel);
+  REQUIRE(tokenModel.value().auth.type == lazycode::ai::auth_source::Source::Type::custom);
+  const auto handler = lazycode::ai::auth_source::handlerOf(tokenModel.value().auth);
+  REQUIRE(handler.has_value());
+  route::auth::AuthInput input;
+  const auto headers = route::auth::toEffect(*handler)(input);
+  REQUIRE(headers);
+  REQUIRE(headers.value().get("authorization") == std::optional<std::string>("Bearer anthropic-token"));
+
+  Settings conflict;
+  conflict.apiKey = provider::ApiKeySetting{std::string("fixture")};
+  conflict.authToken = std::string("token");
+  const auto both = anthropic::model("claude-sonnet-4-6", conflict);
+  REQUIRE_FALSE(both.hasValue());
+  REQUIRE(ais::tag(both.error().reason) == "ProviderConfiguration");
+  const auto &reason = std::get<ais::ProviderConfiguration>(both.error().reason);
+  REQUIRE(reason.provider == "anthropic");
+  REQUIRE(reason.message == "Anthropic apiKey cannot be combined with authToken");
 }

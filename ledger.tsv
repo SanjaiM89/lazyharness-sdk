@@ -346,8 +346,8 @@ packages/ai/src/providers/amazon-bedrock/mantle/messages.ts	TODO
 packages/ai/src/providers/amazon-bedrock/mantle/responses.ts	TODO		
 packages/ai/src/providers/amazon-bedrock/mantle.ts	TODO		
 packages/ai/src/providers/amazon-bedrock.ts	TODO		
-packages/ai/src/providers/anthropic-compatible.ts	TODO		
-packages/ai/src/providers/anthropic.ts	TODO		
+packages/ai/src/providers/anthropic-compatible.ts	DONE	src/ai/providers/anthropic_compatible.hpp,src/ai/providers/anthropic_compatible.cpp	required baseURL, idFromSettings, x-api-key/authToken Messages API
+packages/ai/src/providers/anthropic.ts	DONE	src/ai/providers/anthropic.hpp,src/ai/providers/anthropic.cpp,src/ai/providers/catalog/anthropic.hpp,src/ai/providers/catalog/anthropic.cpp	default baseURL, ANTHROPIC_API_KEY/authToken, bundled catalog, Messages API
 packages/ai/src/providers/assemblyai.ts	TODO		
 packages/ai/src/providers/azure/chat.ts	TODO		
 packages/ai/src/providers/azure/decisions.ts	TODO		
