@@ -2,11 +2,16 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 348 DONE, 1852 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 349 DONE, 1851 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes (DONE files exist, no stub markers, DONE upstream tests have matching
 `TEST_CASE`s, upstream source/tests are tracked in the ledger).
 
 ## Just finished
+- `cohere-chat.ts` certified DONE (commit `b9046d7`): native v2 Chat body
+  lowering, strict options/usage/event decoding, lifecycle/tool streaming,
+  usage/finish mapping; host base URL left to provider. 10 pure cases in
+  `tests/ai/cohere_chat_test.cpp`; HTTP-error and incomplete-stream cases await
+  the runtime.
 - Provider defaults and native hosts: `openai-options.ts`, `deepseek.ts`,
   `cerebras.ts`, `togetherai.ts`, and `groq.ts` certified DONE; protocol API
   records no longer set default base URLs so providers bind the host. Tests in
