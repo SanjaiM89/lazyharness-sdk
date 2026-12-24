@@ -38,6 +38,7 @@ add_executable(util_tests
   util/process_signal_test.cpp
   util/qr_test.cpp
   util/retry_test.cpp
+  util/shell_result_test.cpp
   util/runtime_import_test.cpp
   util/session_mention_test.cpp
   util/session_title_fallback_test.cpp

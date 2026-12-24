@@ -4,6 +4,7 @@ add_library(lazycode_util STATIC
   util/artifact.cpp
   util/app_node.cpp
   util/app_node_platform.cpp
+  util/background_result.cpp
   util/base64.cpp
   util/canonical_json.cpp
   util/bom.cpp
@@ -49,6 +50,7 @@ add_library(lazycode_util STATIC
   util/retry.cpp
   util/run_id.cpp
   util/runtime_import.cpp
+  util/shell_result.cpp
   util/sse.cpp
   util/stream.cpp
   util/text_boundary.cpp

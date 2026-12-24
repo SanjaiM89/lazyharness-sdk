@@ -1180,7 +1180,7 @@ packages/core/src/rpc.ts	TODO
 packages/core/src/schema.ts	TODO		
 packages/core/src/session/affinity.ts	TODO		
 packages/core/src/session/asset.ts	TODO		
-packages/core/src/session/background-result.ts	TODO		
+packages/core/src/session/background-result.ts	DONE	src/util/background_result.hpp,src/util/background_result.cpp	render helper
 packages/core/src/session/background.ts	TODO		
 packages/core/src/session/blob.ts	TODO		
 packages/core/src/session/command.ts	TODO		
@@ -1257,7 +1257,7 @@ packages/core/src/shared-cache.ts	TODO
 packages/core/src/shell/capture.ts	TODO		
 packages/core/src/shell/parse.ts	TODO		
 packages/core/src/shell/permissions.ts	TODO		
-packages/core/src/shell/result.ts	TODO		
+packages/core/src/shell/result.ts	DONE	src/util/shell_result.hpp,src/util/shell_result.cpp	output/interrupted/notice/metadata/notification helpers including signal exit codes
 packages/core/src/shell/scan.ts	TODO		
 packages/core/src/shell/select.ts	TODO		
 packages/core/src/shell.ts	TODO		
@@ -1689,7 +1689,7 @@ packages/core/test/shell-parse-syntax.test.ts	TODO
 packages/core/test/shell-parse.test.ts	TODO		
 packages/core/test/shell-remote.test.ts	TODO		
 packages/core/test/shell-restart.test.ts	TODO		
-packages/core/test/shell-result.test.ts	TODO		
+packages/core/test/shell-result.test.ts	DONE	tests/util/shell_result_test.cpp	all 5 cases
 packages/core/test/shell-retention.test.ts	TODO		
 packages/core/test/shell-scan/adversarial.test.ts	TODO		
 packages/core/test/shell-scan/arithmetic.test.ts	TODO		

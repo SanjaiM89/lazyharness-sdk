@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 410 DONE, 1790 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 413 DONE, 1787 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- Shell result helpers (`src/util/shell_result.{hpp,cpp}`) and background
+  result renderer (`src/util/background_result.{hpp,cpp}`): `shell/result.ts`
+  (5-case test), `session/background-result.ts` DONE.
 - OAuth callback page renderer (`src/util/oauth_page.{hpp,cpp}`,
   `tests/util/oauth_page_test.cpp`): `oauth/page.ts` and its 2-case test row
   DONE.
