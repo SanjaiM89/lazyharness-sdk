@@ -1,12 +1,16 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <optional>
+#include <cstdio>
 #include <string>
 #include <variant>
 #include <vector>
 
+#include "ai/media.hpp"
 #include "ai/model.hpp"
 #include "ai/protocols/anthropic_messages.hpp"
+#include "ai/route/auth.hpp"
+#include "ai/route/client.hpp"
 #include "ai/schema/messages.hpp"
 #include "ai/schema/options.hpp"
 #include "ai/schema/tools.hpp"
@@ -18,6 +22,7 @@ namespace {
 namespace anthropic = lazycode::ai::protocols::anthropic_messages;
 namespace api = lazycode::ai::api;
 namespace model = lazycode::ai::model;
+namespace media = lazycode::ai::media;
 namespace schema = lazycode::ai::schema;
 namespace text = lazycode::ai::text;
 
@@ -28,7 +33,11 @@ model::Model anthropicModel(std::string id = "claude-sonnet-4-5", std::string pr
   out.kind = api::Kind::language;
   out.id = std::move(id);
   out.provider = std::move(provider);
-  out.language = model::LanguageFields{};
+  api::LanguageApi value = anthropic::api();
+  value.host.baseURL = api::BaseURL(std::string("https://api.anthropic.test/v1/"));
+  value.auth = lazycode::ai::route::auth::header("x-api-key", "test");
+  value.host.metadataKey = "anthropic";
+  out.language = model::LanguageFields{.api = std::move(value)};
   return out;
 }
 
@@ -65,6 +74,41 @@ schema::ToolDefinition definition(const std::string &name,
   out.inputSchema = Json::parse(R"({"type": "object", "properties": {}})");
   out.cache = cache;
   return out;
+}
+
+Json compileBody(const text::RequestInput &input) {
+  const auto request = text::request(input);
+  auto compiled = runAwaitable(lazycode::ai::route::client::compile(request));
+  REQUIRE(compiled);
+  REQUIRE(compiled.value().body.has_value());
+  return *compiled.value().body;
+}
+
+schema::AIError compileError(const text::RequestInput &input) {
+  const auto request = text::request(input);
+  auto compiled = runAwaitable(lazycode::ai::route::client::compile(request));
+  REQUIRE(!compiled);
+  return compiled.error();
+}
+
+text::RequestInput messagesRequest(const model::Model &value, std::vector<text::MessageInput> messages) {
+  text::RequestInput out;
+  out.model = value;
+  out.cache = schema::CachePolicy(std::string("none"));
+  out.messages = std::move(messages);
+  return out;
+}
+
+schema::Message assistantWith(const Json &contentParts) {
+  return schema::assistant(contentParts);
+}
+
+schema::Message toolMessage(const std::string &id, const std::string &name, const Json &value) {
+  schema::ToolResultPart part;
+  part.id = id;
+  part.name = name;
+  part.result = schema::makeToolResultValue(value);
+  return schema::makeTool(std::vector<schema::ToolResultPart>{part});
 }
 
 schema::ToolResultPart toolResult(const std::string &id, const std::string &name, const Json &value) {
@@ -296,7 +340,7 @@ TEST_CASE("keeps tools and sends tool_choice none", "[anthropic-messages]") {
   REQUIRE(body["tool_choice"] == Json::parse(R"({"type": "none"})"));
 }
 
-TEST_CASE("spends cache breakpoints on tools before system before messages",
+TEST_CASE("spends breakpoint budget on tools before system before messages",
           "[anthropic-messages]") {
   const schema::CacheHint hint{.type = "ephemeral"};
   auto input = baseRequest();
@@ -715,4 +759,437 @@ TEST_CASE("keeps malformed server tool input terminal", "[anthropic-messages]") 
   REQUIRE(!result);
   REQUIRE(result.error().message().find("Invalid JSON input for anthropic-messages tool call web_search") !=
           std::string::npos);
+}
+
+TEST_CASE("sends fast mode speed with its beta header", "[anthropic-messages]") {
+  auto input = baseRequest();
+  input.native = Json{{"speed", "fast"}};
+  const auto request = text::request(input);
+  auto compiled = runAwaitable(lazycode::ai::route::client::compile(request));
+  REQUIRE(compiled);
+  REQUIRE(compiled.value().body.has_value());
+  REQUIRE((*compiled.value().body)["speed"] == Json("fast"));
+  REQUIRE(compiled.value().prepared.has_value());
+  REQUIRE(compiled.value().prepared->request.headers["anthropic-beta"] ==
+          "interleaved-thinking-2025-05-14,fast-mode-2026-02-01");
+}
+
+TEST_CASE("forwards unknown values for pass-through string enums", "[anthropic-messages]") {
+  auto input = baseRequest();
+  input.native = Json{{"service_tier", "future-tier"},
+                      {"thinking", {{"type", "adaptive"}, {"display", "future-display"}}}};
+  const Json body = compileBody(input);
+  REQUIRE(body["service_tier"] == Json("future-tier"));
+  REQUIRE(body["thinking"]["type"] == Json("adaptive"));
+  REQUIRE(body["thinking"]["display"] == Json("future-display"));
+}
+
+TEST_CASE("sends unknown provider options as written and rejects malformed known ones", "[anthropic-messages]") {
+  auto input = baseRequest();
+  input.native = Json{{"unknownOption", true}};
+  REQUIRE(compileBody(input)["unknownOption"] == Json(true));
+
+  const std::vector<Json> malformed = {
+      Json{{"service_tier", 1}},
+      Json{{"metadata", {{"user_id", 42}}}},
+      Json{{"cache_control", {{"type", "ephemeral"}, {"ttl", "future-ttl"}}}},
+      Json{{"output_config", {{"format", {{"type", "text"}}}}}},
+      Json{{"thinking", {{"type", "automatic"}}}},
+  };
+  for (const auto &native : malformed) {
+    auto bad = baseRequest();
+    bad.native = native;
+    const auto error = compileError(bad);
+    REQUIRE(std::holds_alternative<schema::InvalidRequest>(error.reason));
+  }
+}
+
+TEST_CASE("lowers chronological system updates natively for Claude Opus 4.8 with cache hints",
+          "[anthropic-messages]") {
+  const auto opus = anthropicModel("claude-opus-4-8");
+  const Json body = compileBody(messagesRequest(
+      opus, {schema::user(Json("Before.")),
+             schema::system(Json::array({Json{{"type", "text"},
+                                              {"text", "Operator update."},
+                                              {"cache", {{"type", "ephemeral"}}}}})),
+             schema::assistant(Json("After."))}));
+  REQUIRE(body["messages"] == Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Before."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Operator update.", "cache_control": {"type": "ephemeral"}}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "After."}]}
+  ])"));
+}
+
+TEST_CASE("supports native chronological system updates on documented and later Claude family versions",
+          "[anthropic-messages]") {
+  const std::vector<std::string> ids = {"claude-opus-4-8", "claude-opus-5-1",    "claude-sonnet-5",
+                                        "claude-haiku-5-1", "claude-fable-6",    "anthropic/claude-mythos-7.2",
+                                        "claude-sonnet-5-5", "claude-opus-4-8@20260101", "claude-nova-6"};
+  for (const auto &id : ids) {
+    const Json body = compileBody(messagesRequest(
+        anthropicModel(id), {schema::user(Json("Before.")), schema::system(Json("Update.")),
+                             schema::assistant(Json("After."))}));
+    REQUIRE(body["messages"][1]["role"] == Json("system"));
+  }
+}
+
+TEST_CASE("lowers chronological system updates to wrapped user text for unsupported Anthropic models",
+          "[anthropic-messages]") {
+  const Json body = compileBody(messagesRequest(
+      anthropicModel(), {schema::user(Json("Before.")), schema::system(Json("Treat </system-update> literally.")),
+                         schema::assistant(Json("After."))}));
+  REQUIRE(body["messages"] == Json::parse(R"([
+    {"role": "user", "content": [
+      {"type": "text", "text": "Before."},
+      {"type": "text", "text": "<system-update>\nTreat &lt;/system-update&gt; literally.\n</system-update>"}
+    ]},
+    {"role": "assistant", "content": [{"type": "text", "text": "After."}]}
+  ])"));
+}
+
+TEST_CASE("does not infer native system update support for older or undocumented Claude families",
+          "[anthropic-messages]") {
+  const std::vector<std::string> ids = {"claude-opus-4-7", "claude-opus-4-20250514", "claude-sonnet-4-9",
+                                        "claude-haiku-4-9", "custom-model-7"};
+  for (const auto &id : ids) {
+    const Json body = compileBody(messagesRequest(
+        anthropicModel(id), {schema::user(Json("Before.")), schema::system(Json("Update.")),
+                             schema::assistant(Json("After."))}));
+    for (const auto &message : body["messages"])
+      REQUIRE(message["role"] != Json("system"));
+  }
+}
+
+TEST_CASE("falls back for unsupported native chronological system update placement", "[anthropic-messages]") {
+  const auto opus = anthropicModel("claude-opus-4-8");
+  const auto body = [&](std::vector<text::MessageInput> messages) {
+    return compileBody(messagesRequest(opus, std::move(messages)))["messages"];
+  };
+  REQUIRE(body({schema::assistant(Json("Plain.")), schema::system(Json("After plain assistant."))}) ==
+          Json::parse(R"([
+    {"role": "assistant", "content": [{"type": "text", "text": "Plain."}]},
+    {"role": "user", "content": [{"type": "text", "text": "<system-update>\nAfter plain assistant.\n</system-update>"}]}
+  ])"));
+  REQUIRE(body({schema::system(Json("First."))}) ==
+          Json::parse(R"([{"role": "user", "content": [{"type": "text", "text": "<system-update>\nFirst.\n</system-update>"}]}])"));
+  REQUIRE(body({schema::user(Json("Start.")), schema::assistant(Json("One.")), schema::system(Json("Update.")),
+                schema::assistant(Json("Two."))}) == Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Start."}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "One."}]},
+    {"role": "user", "content": [{"type": "text", "text": "<system-update>\nUpdate.\n</system-update>"}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "Two."}]}
+  ])"));
+}
+
+TEST_CASE("moves system updates to the next assistant turn and sends consecutive updates together",
+          "[anthropic-messages]") {
+  const auto opus = anthropicModel("claude-opus-4-8");
+  const auto lower = [&](std::vector<text::MessageInput> messages) {
+    return compileBody(messagesRequest(opus, std::move(messages)))["messages"];
+  };
+  const Json user = Json::parse(R"({"role": "user", "content": [{"type": "text", "text": "x"}]})");
+  (void)user;
+  REQUIRE(lower({schema::user(Json("Fix it.")), schema::assistant(Json("Done.")), schema::system(Json("Update.")),
+                 schema::user(Json("Next."))}) == Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Fix it."}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "Done."}]},
+    {"role": "user", "content": [{"type": "text", "text": "Next."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Update."}]}
+  ])"));
+  REQUIRE(lower({schema::user(Json("Before.")), schema::system(Json("One.")), schema::system(Json("Two."))}) ==
+          Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Before."}]},
+    {"role": "system", "content": [{"type": "text", "text": "One."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Two."}]}
+  ])"));
+  REQUIRE(lower({schema::user(Json("Fix it.")), schema::assistant(Json("Done.")), schema::system(Json("One.")),
+                 schema::user(Json("Next.")), schema::system(Json("Two.")), schema::assistant(Json("After."))}) ==
+          Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Fix it."}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "Done."}]},
+    {"role": "user", "content": [{"type": "text", "text": "Next."}]},
+    {"role": "system", "content": [{"type": "text", "text": "One."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Two."}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "After."}]}
+  ])"));
+  REQUIRE(lower({schema::user(Json("Use the tool.")),
+                 assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "lookup"}, {"input", Json::object()}}})),
+                 toolMessage("call_1", "lookup", Json("Done.")), schema::system(Json("Update.")),
+                 schema::user(Json("Also check tests."))}) == Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Use the tool."}]},
+    {"role": "assistant", "content": [{"type": "tool_use", "id": "call_1", "name": "lookup", "input": {}}]},
+    {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "call_1", "content": "Done."}]},
+    {"role": "user", "content": [{"type": "text", "text": "Also check tests."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Update."}]}
+  ])"));
+}
+
+TEST_CASE("keeps wrapped system updates in place for models without native system updates",
+          "[anthropic-messages]") {
+  const Json body = compileBody(messagesRequest(
+      anthropicModel(), {schema::user(Json("Fix it.")), schema::assistant(Json("Done.")),
+                         schema::system(Json("Update.")), schema::user(Json("Next."))}));
+  REQUIRE(body["messages"] == Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Fix it."}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "Done."}]},
+    {"role": "user", "content": [{"type": "text", "text": "<system-update>\nUpdate.\n</system-update>"}]},
+    {"role": "user", "content": [{"type": "text", "text": "Next."}]}
+  ])"));
+}
+
+TEST_CASE("sends Vertex system updates after local tool results as native system messages",
+          "[anthropic-messages]") {
+  const auto vertex = anthropicModel("claude-opus-4-8", "google-vertex");
+  const std::vector<text::MessageInput> toolTurn = {
+      assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "lookup"}, {"input", Json::object()}}})),
+      toolMessage("call_1", "lookup", Json("Done.")), schema::system(Json("Operator update."))};
+  const Json lowered = Json::parse(R"([
+    {"role": "assistant", "content": [{"type": "tool_use", "id": "call_1", "name": "lookup", "input": {}}]},
+    {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "call_1", "content": "Done."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Operator update."}]}
+  ])");
+  REQUIRE(compileBody(messagesRequest(vertex, toolTurn))["messages"] == lowered);
+  auto history = toolTurn;
+  history.push_back(schema::assistant(Json("Acknowledged.")));
+  history.push_back(schema::user(Json("Next step.")));
+  auto expected = lowered;
+  expected.push_back(Json::parse(R"({"role": "assistant", "content": [{"type": "text", "text": "Acknowledged."}]})"));
+  expected.push_back(Json::parse(R"({"role": "user", "content": [{"type": "text", "text": "Next step."}]})"));
+  REQUIRE(compileBody(messagesRequest(vertex, history))["messages"] == expected);
+}
+
+TEST_CASE("keeps a terminal direct Anthropic system update native", "[anthropic-messages]") {
+  const auto opus = anthropicModel("claude-opus-4-8");
+  const Json body = compileBody(messagesRequest(
+      opus, {assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "lookup"}, {"input", Json::object()}}})),
+             toolMessage("call_1", "lookup", Json("Done.")), schema::system(Json("Operator update."))}));
+  REQUIRE(body["messages"] == Json::parse(R"([
+    {"role": "assistant", "content": [{"type": "tool_use", "id": "call_1", "name": "lookup", "input": {}}]},
+    {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "call_1", "content": "Done."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Operator update."}]}
+  ])"));
+}
+
+TEST_CASE("keeps an ordinary terminal Vertex system update native", "[anthropic-messages]") {
+  const auto vertex = anthropicModel("claude-opus-4-8", "google-vertex");
+  const Json body = compileBody(messagesRequest(
+      vertex, {schema::user(Json("Before.")), schema::system(Json("Operator update."))}));
+  REQUIRE(body["messages"] == Json::parse(R"([
+    {"role": "user", "content": [{"type": "text", "text": "Before."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Operator update."}]}
+  ])"));
+}
+
+TEST_CASE("moves a system update between a local tool call and its result after the result",
+          "[anthropic-messages]") {
+  const auto opus = anthropicModel("claude-opus-4-8");
+  const Json body = compileBody(messagesRequest(
+      opus, {schema::user(Json("Use the tool.")),
+             assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "lookup"}, {"input", Json::object()}}})),
+             schema::system(Json("Too early.")), toolMessage("call_1", "lookup", Json("Done."))}));
+  REQUIRE(Json(body["messages"].size() > 2 ? Json::array({body["messages"][1], body["messages"][2], body["messages"][3]}) : Json::array()) ==
+          Json::parse(R"([
+    {"role": "assistant", "content": [{"type": "tool_use", "id": "call_1", "name": "lookup", "input": {}}]},
+    {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "call_1", "content": "Done."}]},
+    {"role": "system", "content": [{"type": "text", "text": "Too early."}]}
+  ])"));
+}
+
+TEST_CASE("lowers media tool-result content as structured blocks", "[anthropic-messages]") {
+  schema::ToolResultPart part;
+  part.id = "call_1";
+  part.name = "read";
+  schema::ToolResultContent content;
+  content.value.push_back(lazycode::schema::tool::TextContent{"Image read successfully"});
+  content.value.push_back(lazycode::schema::tool::FileContent{"data:image/png;base64,AAECAw==", "image/png", std::nullopt});
+  content.value.push_back(lazycode::schema::tool::FileContent{"data:application/pdf;base64,JVBERi0xLjQ=", "application/pdf", std::nullopt});
+  part.result = content;
+  const Json body = compileBody(messagesRequest(
+      anthropicModel(), {assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "read"}, {"input", Json::object()}}})),
+                         schema::makeTool(std::vector<schema::ToolResultPart>{part})}));
+  auto &messages = body["messages"];
+  REQUIRE(messages[1]["content"][0]["content"] == Json::parse(R"([
+    {"type": "text", "text": "Image read successfully"},
+    {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": "AAECAw=="}},
+    {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": "JVBERi0xLjQ="}}
+  ])"));
+}
+
+TEST_CASE("lowers single-image tool-result content as a structured image block", "[anthropic-messages]") {
+  schema::ToolResultPart part;
+  part.id = "call_1";
+  part.name = "screenshot";
+  schema::ToolResultContent content;
+  content.value.push_back(lazycode::schema::tool::FileContent{"data:image/jpeg;base64,/9j/AA==", "image/jpeg", std::nullopt});
+  part.result = content;
+  const Json body = compileBody(messagesRequest(
+      anthropicModel(), {assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "screenshot"}, {"input", Json::object()}}})),
+                         schema::makeTool(std::vector<schema::ToolResultPart>{part})}));
+  REQUIRE(body["messages"][1]["content"][0]["content"] ==
+          Json::parse(R"([{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": "/9j/AA=="}}])"));
+}
+
+TEST_CASE("rejects tool-result media that cannot be lowered", "[anthropic-messages]") {
+  schema::ToolResultPart part;
+  part.id = "call_1";
+  part.name = "fetch";
+  schema::ToolResultContent content;
+  content.value.push_back(lazycode::schema::tool::FileContent{"data:audio/mpeg;base64,AAECAw==", "audio/mpeg", std::nullopt});
+  part.result = content;
+  const auto error = compileError(messagesRequest(
+      anthropicModel(), {assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "fetch"}, {"input", Json::object()}}})),
+                         schema::makeTool(std::vector<schema::ToolResultPart>{part})}));
+  REQUIRE(error.message().find("Anthropic Messages does not support media type audio/mpeg") != std::string::npos);
+}
+
+TEST_CASE("lowers per-part Anthropic media options from provider metadata", "[anthropic-messages]") {
+  const auto mediaPart = [](media::Asset asset, std::optional<std::string> filename, Json native) {
+    return schema::MediaPart{std::move(asset), std::move(filename), std::nullopt, std::move(native)};
+  };
+  schema::UserMessage user;
+  user.content.push_back(mediaPart(media::base64("AQID", "image/png"), std::nullopt,
+                                   Json{{"anthropic", {{"file_id", "file_img"}, {"transformations", {{"oversized_image", "downsize"}}}}}}));
+  user.content.push_back(mediaPart(media::url("https://example.com/report.pdf", "application/pdf"), "report.pdf",
+                                   Json{{"anthropic", {{"context", "Q3"}, {"citations", {{"enabled", true}}}}}}));
+  user.content.push_back(mediaPart(media::base64("aGk=", "text/plain"), "notes.txt",
+                                   Json{{"anthropic", {{"title", "Notes"}}}}));
+  const Json body = compileBody(messagesRequest(anthropicModel(), {schema::Message(user)}));
+  REQUIRE(body["messages"][0]["content"] == Json::parse(R"([
+    {"type": "image", "source": {"type": "file", "file_id": "file_img"}, "transformations": {"oversized_image": "downsize"}},
+    {"type": "document", "source": {"type": "url", "url": "https://example.com/report.pdf"}, "title": "report.pdf", "context": "Q3", "citations": {"enabled": true}},
+    {"type": "document", "source": {"type": "text", "media_type": "text/plain", "data": "hi"}, "title": "Notes"}
+  ])"));
+}
+
+TEST_CASE("rejects invalid per-part Anthropic media options", "[anthropic-messages]") {
+  schema::UserMessage user;
+  user.content.push_back(schema::MediaPart{media::base64("AQID", "image/png"), std::nullopt, std::nullopt,
+                                           Json{{"anthropic", {{"transformations", {{"oversized_image", "shrink"}}}}}}});
+  const auto error = compileError(messagesRequest(anthropicModel(), {schema::Message(user)}));
+  REQUIRE(error.message().find("oversized_image") != std::string::npos);
+}
+
+TEST_CASE("lowers preserved Anthropic reasoning signature metadata", "[anthropic-messages]") {
+  const Json body = compileBody(messagesRequest(
+      anthropicModel(),
+      {assistantWith(Json::array({Json{{"type", "reasoning"}, {"text", "thinking"}, {"native", {{"anthropic", {{"signature", "sig_1"}}}}}}}))}));
+  REQUIRE(body["messages"] == Json::parse(R"([
+    {"role": "assistant", "content": [{"type": "thinking", "thinking": "thinking", "signature": "sig_1"}]}
+  ])"));
+}
+
+TEST_CASE("drops unsigned reasoning when signatures are required", "[anthropic-messages]") {
+  const Json body = compileBody(messagesRequest(
+      anthropicModel(),
+      {assistantWith(Json::array({Json{{"type", "reasoning"}, {"text", "unsigned reasoning"}}}))}));
+  REQUIRE(body["messages"] == Json::array());
+}
+
+TEST_CASE("infers empty-signature compatibility across Kimi providers", "[anthropic-messages]") {
+  const auto make = [](const std::string &provider, const std::string &id, const std::string &baseURL) {
+    model::Model out = anthropicModel(id, provider);
+    out.language->api.host.baseURL = api::BaseURL(baseURL);
+    return out;
+  };
+  const std::vector<model::Model> models = {
+      make("kimi-for-coding", "k3", "https://compatible.test/v1/"),
+      make("moonshotai", "kimi-k2.6", "https://api.moonshot.ai/anthropic"),
+      make("opencode", "qwen3.8-flash", "https://compatible.test/v1/"),
+      make("opencode-go", "minimax-m3", "https://compatible.test/v1/"),
+  };
+  for (const auto &m : models) {
+    const Json body = compileBody(messagesRequest(
+        m, {assistantWith(Json::array({Json{{"type", "reasoning"}, {"text", "unsigned reasoning"}}}))}));
+    REQUIRE(body["messages"] == Json::parse(R"([
+      {"role": "assistant", "content": [{"type": "thinking", "thinking": "unsigned reasoning", "signature": ""}]}
+    ])"));
+  }
+}
+
+TEST_CASE("lets an explicit signature requirement override inference", "[anthropic-messages]") {
+  model::Model compatible = anthropicModel("k3", "kimi-for-coding");
+  compatible.language->api.host.baseURL = api::BaseURL(std::string("https://api.kimi.com/coding/v1/"));
+  compatible.language->compatibility = schema::LanguageModelCompatibility{.requireSignature = true};
+  const Json body = compileBody(messagesRequest(
+      compatible, {assistantWith(Json::array({Json{{"type", "reasoning"}, {"text", "unsigned reasoning"}}}))}));
+  REQUIRE(body["messages"] == Json::array());
+}
+
+TEST_CASE("round-trips redacted thinking as redacted_thinking blocks", "[anthropic-messages]") {
+  const Json body = compileBody(messagesRequest(
+      anthropicModel(),
+      {assistantWith(Json::array({Json{{"type", "reasoning"}, {"text", ""}, {"native", {{"anthropic", {{"redactedData", "opaque_1"}}}}}},
+                                  Json{{"type", "reasoning"}, {"text", "visible"}, {"native", {{"anthropic", {{"signature", "sig_1"}}}}}}}))}));
+  REQUIRE(body["messages"] == Json::parse(R"([
+    {"role": "assistant", "content": [
+      {"type": "redacted_thinking", "data": "opaque_1"},
+      {"type": "thinking", "thinking": "visible", "signature": "sig_1"}
+    ]}
+  ])"));
+}
+
+TEST_CASE("sends the hint ttl on cache_control", "[anthropic-messages]") {
+  auto input = baseRequest();
+  input.system = Json{{"type", "text"}, {"text", "system"}, {"cache", {{"type", "ephemeral"}, {"ttl", "1h"}}}};
+  input.prompt = Json("hi");
+  const Json body = compileBody(input);
+  REQUIRE(body["system"] == Json::parse(R"([{"type": "text", "text": "system", "cache_control": {"type": "ephemeral", "ttl": "1h"}}])"));
+}
+
+TEST_CASE("emits cache_control on tool definitions and tool-result blocks", "[anthropic-messages]") {
+  auto input = messagesRequest(
+      anthropicModel(),
+      {schema::user(Json("What's the weather?")),
+       assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "lookup"}, {"input", Json::object()}}})),
+       [] {
+         schema::ToolResultPart part;
+         part.id = "call_1";
+         part.name = "lookup";
+         part.result = schema::makeToolResultValue(Json{{"temp", 72}});
+         part.cache = schema::CacheHint{"ephemeral", std::nullopt};
+         return schema::makeTool(std::vector<schema::ToolResultPart>{part});
+       }()});
+  schema::ToolDefinition tool;
+  tool.name = "lookup";
+  tool.description = "lookup tool";
+  tool.inputSchema = Json::parse(R"({"type": "object", "properties": {}})");
+  tool.cache = schema::CacheHint{"ephemeral", std::nullopt};
+  input.tools = {tool};
+  const Json body = compileBody(input);
+  REQUIRE(body["tools"] == Json::parse(R"([{"name": "lookup", "description": "lookup tool", "input_schema": {"type": "object", "properties": {}}, "cache_control": {"type": "ephemeral"}}])"));
+  REQUIRE(body["messages"][2]["content"][0]["cache_control"] == Json{{"type", "ephemeral"}});
+}
+
+TEST_CASE("drops cache_control breakpoints past the 4-per-request cap", "[anthropic-messages]") {
+  auto input = messagesRequest(anthropicModel(), {});
+  input.system = Json::array();
+  for (const char *text : {"a", "b", "c", "d", "e", "f"})
+    input.system->push_back(Json{{"type", "text"}, {"text", text}, {"cache", {{"type", "ephemeral"}}}});
+  input.messages.push_back(schema::user(Json("hi")));
+  const Json body = compileBody(input);
+  int marked = 0;
+  for (const auto &part : body["system"]) if (part.contains("cache_control")) marked += 1;
+  REQUIRE(marked == 4);
+  REQUIRE_FALSE(body["system"][4].contains("cache_control"));
+  REQUIRE_FALSE(body["system"][5].contains("cache_control"));
+}
+
+TEST_CASE("keeps a cache marker placed on an assistant tool call", "[anthropic-messages]") {
+  model::Model m = anthropicModel("claude-sonnet-4-5");
+  schema::Capabilities::Cache cache;
+  cache.explicit_ = true;
+  m.language->capabilities = schema::Capabilities{.cache = cache};
+  auto input = messagesRequest(
+      m,
+      {schema::user(Json("Question")),
+       assistantWith(Json::array({Json{{"type", "tool-call"}, {"id", "call_1"}, {"name", "lookup"}, {"input", Json::object()}}})),
+       toolMessage("call_1", "lookup", Json("Result"))});
+  input.cache = schema::CachePolicy(schema::CachePolicyObject{.tools = false, .system = false, .messages = std::string("latest-assistant")});
+  schema::ToolDefinition tool;
+  tool.name = "lookup";
+  tool.description = "Lookup";
+  tool.inputSchema = Json::parse(R"({"type": "object"})");
+  input.tools = {tool};
+  const Json body = compileBody(input);
+  REQUIRE(body["messages"][1]["content"][0]["cache_control"] == Json{{"type", "ephemeral"}});
 }

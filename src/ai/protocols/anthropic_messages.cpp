@@ -180,12 +180,14 @@ lazycode::Result<MediaOptions, schema::AIError> decodeMediaOptions(const Json &i
     out.title = fields.optional<std::string>("title");
     out.context = fields.optional<std::string>("context");
     if (fields.has("citations")) {
-      lazycode::schema::ObjectDecoder citations(fields.required<Json>("citations"));
+      const Json citationsValue = fields.required<Json>("citations");
+      lazycode::schema::ObjectDecoder citations(citationsValue);
       citations.required<bool>("enabled");
       out.citations = citations.value();
     }
     if (fields.has("transformations")) {
-      lazycode::schema::ObjectDecoder transformations(fields.required<Json>("transformations"));
+      const Json transformationsValue = fields.required<Json>("transformations");
+      lazycode::schema::ObjectDecoder transformations(transformationsValue);
       const auto oversized = transformations.optional<std::string>("oversized_image");
       if (oversized && *oversized != "downsize" && *oversized != "error")
         transformations.fail("oversized_image", "expected downsize or error");
@@ -670,7 +672,8 @@ Thinking decodeThinking(const Json &input) {
   if (type == "enabled" || type == "adaptive") {
     out.display = fields.optional<std::string>("display");
     if (fields.has("block_binding")) {
-      lazycode::schema::ObjectDecoder binding(fields.required<Json>("block_binding"));
+      const Json bindingValue = fields.required<Json>("block_binding");
+      lazycode::schema::ObjectDecoder binding(bindingValue);
       ThinkingBlockBinding decoded;
       decoded.prefixMismatchBehavior = binding.optional<std::string>("prefix_mismatch_behavior");
       out.blockBinding = std::move(decoded);
