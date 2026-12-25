@@ -2,14 +2,20 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 521 DONE, 1679 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 523 DONE, 1677 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
+- Instructions engine (`src/schema/instructions.{hpp,cpp}`,
+  `tests/schema/instructions_test.cpp`): typed sources, combine/read/diff,
+  initial/update rendering, canonical SHA-256 hashes, hash-delta folding and
+  list diff/update; all 14 upstream cases (28 assertions) pass; source and test rows DONE.
 - Repository parsing (`src/util/repository.{hpp,cpp}`,
   `tests/util/repository_test.cpp`): GitHub shorthand, host/path, scp and
   URL/file references, safe hosts/segments, branch validation, cache paths
   and identities; all 7 upstream cases pass; source and test rows DONE.
-- Attribution provider plugins (`src/ai/provider_attribution.*`,\n  `tests/ai/provider_attribution_test.cpp`): five rule-based header\n  transforms, matching/stamping and partial plugin-ID registration; all 18\n  focused cases pass and source plus five upstream test rows DONE.\n  ProviderPlugins registry and plugin host dispatch remain unported.
+- Attribution provider plugins (`src/ai/provider_attribution.*`,
+  `tests/ai/provider_attribution_test.cpp`): five rule-based header transforms,
+  matching/stamping and partial plugin-ID registration; 18 focused cases pass; source plus five test rows DONE; full ProviderPlugins registry not ported.
 - Databricks provider plugin transforms (`src/ai/provider_databricks.*`,
   `tests/ai/provider_databricks_test.cpp`): integration env method,
   DATABRICKS_HOST normalization/template substitution and Claude model
@@ -82,10 +88,10 @@ passes; util/schema/ai/server/client suites pass.
 - Earlier completed utilities/tests remain valid: canonicalJson, gatewayURL, lazy, token estimate, wildcard, error_summary, git executable, which, MIME, PTY protocol, OAuth page, shell/background result, config provider options, session usage, patch (44 cases), app, session system prompt, model parse, live text/tool metadata, session inbox plan/runner reach, codemode input blocks, provider gateway fingerprint, slug, PDF password (6), config markdown (13), x25519 (7), handoff signal, session environment, command registry, codemode fetch, fs_util, keyed mutex (3), database batch, config watch, client usage, logging/otlp/observability, layer node, worktree adopt.
 
 ## Active
-- None; candidate next units: standalone `claude-agent-error.ts`, util helpers referenced by larger tests, or start unported server/session runtime.
+- None; next candidate: `packages/core/src/reference/instructions.ts` using the Instructions engine.
 
 ## Blocked
-- Full completion cannot fit one context: 1679 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1677 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

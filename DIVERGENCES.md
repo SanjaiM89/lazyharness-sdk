@@ -230,3 +230,14 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   provides for these git reference forms (authority/userinfo/port, file paths,
   percent-decoded hosts); cache paths use `std::filesystem::path`. The
   `RepositoryCache` service remains unported.
+
+## Instructions engine (`packages/core/src/instructions/index.ts`)
+
+- The engine lives in `schema/instructions` (`lazycode_schema`) because it
+  instantiates schema codecs; `lazycode_util` underpins schema and cannot depend
+  on it without a cycle. Sources are synchronous read callables and `read`
+  evaluates them sequentially rather than with Effect's unbounded concurrency.
+  `Unavailable`/`Removed` are typed variant alternatives (JSON `null` remains a
+  value), initialization/duplicate/empty-render failures are C++ exceptions with
+  the upstream messages, and `Values` is a `std::map` of key to hash. Canonical
+  JSON hashing uses the existing `canonicalJson`/SHA-256 implementation.

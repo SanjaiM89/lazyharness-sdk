@@ -47,6 +47,7 @@ add_library(lazycode_schema STATIC
   installation_event.cpp
   instruction.cpp
   instruction_entry.cpp
+  instructions.cpp
   integration.cpp
   job.cpp
   llm.cpp
