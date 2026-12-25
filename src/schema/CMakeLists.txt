@@ -77,6 +77,7 @@ add_library(lazycode_schema STATIC
   provider_cloudflare.cpp
   provider_configured.cpp
   provider_credential_settings.cpp
+  provider_poe.cpp
   provider_sap_ai_core.cpp
   provider_sdk_factory.cpp
   location.cpp

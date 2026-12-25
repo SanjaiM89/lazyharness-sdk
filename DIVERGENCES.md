@@ -649,3 +649,9 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - Profile names are trimmed with ASCII whitespace and sorted bytewise rather
   than JS Unicode `trim()` plus UTF-16 `toSorted()`; upstream fixtures use
   ASCII profile names.
+
+## Poe OAuth helpers (`packages/core/src/plugin/provider/poe.ts`)
+
+- Token key trimming and whitespace rejection use ASCII whitespace rather
+  than JS Unicode `trim()`/`\S`; callback query parsing and authorize URL
+  encoding reuse `util::Url`.
