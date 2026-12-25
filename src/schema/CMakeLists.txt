@@ -6,7 +6,9 @@ add_library(lazycode_schema STATIC
   automation.cpp
   automation_event.cpp
   blob_store.cpp
+  codemode_diagnostic.cpp
   codemode_snapshot_file.cpp
+  codemode_tool_error.cpp
   codemode_snapshots.cpp
   codec.cpp
   command.cpp

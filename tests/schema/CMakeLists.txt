@@ -9,6 +9,7 @@ add_executable(schema_tests
   compatibility_test.cpp
   config_model_test.cpp
   config_test.cpp
+  codemode_diagnostic_test.cpp
   codemode_snapshot_test.cpp
   connection_key_test.cpp
   console_access_test.cpp

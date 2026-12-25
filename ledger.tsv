@@ -2045,7 +2045,7 @@ packages/client/test/solid-refresh.test.ts	TODO
 packages/client/test/solid-usage.test.ts	DONE	tests/util/client_usage_test.cpp	both upstream cases ported with literal names
 packages/client/test/worktree.test.ts	DONE	tests/client/worktree_test.cpp	all 6 upstream cases: adopt rules, Windows case, alias normalization, durable Resolved decode without adopted; runs against schema/worktree
 packages/codemode/src/codemode/codemode.ts	TODO		
-packages/codemode/src/codemode/diagnostic.ts	TODO		
+packages/codemode/src/codemode/diagnostic.ts	DONE	src/schema/codemode_diagnostic.hpp,src/schema/codemode_diagnostic.cpp,tests/schema/codemode_diagnostic_test.cpp	11 diagnostic kinds with codecs, optional location/suggestions, normalization of unknown kinds to ExecutionFailure; focused tests
 packages/codemode/src/codemode/extension.ts	TODO		
 packages/codemode/src/codemode/namespace.ts	TODO		
 packages/codemode/src/codemode/openapi/index.ts	TODO		
@@ -2053,7 +2053,7 @@ packages/codemode/src/codemode/openapi/runtime.ts	TODO
 packages/codemode/src/codemode/openapi/spec.ts	TODO		
 packages/codemode/src/codemode/openapi/types.ts	TODO		
 packages/codemode/src/codemode/scan.ts	TODO		
-packages/codemode/src/codemode/tool-error.ts	TODO		
+packages/codemode/src/codemode/tool-error.ts	DONE	src/schema/codemode_tool_error.hpp,src/schema/codemode_tool_error.cpp,tests/schema/codemode_diagnostic_test.cpp	ToolError tagged struct/codec with optional arbitrary cause (null preserved), toolError helpers; focused tests
 packages/codemode/src/codemode/tool-runtime.ts	TODO		
 packages/codemode/src/codemode/tool-schema.ts	TODO		
 packages/codemode/src/codemode/tool.ts	TODO		
