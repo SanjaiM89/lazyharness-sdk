@@ -852,3 +852,16 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   build still runs before the first failure is returned.
 - The Effect `LayerMap`/service implementation, private instances, `onBoot` and
   scope lifecycle remain runtime wiring and are not part of this helper.
+
+## Event logger (`packages/core/src/event-logger.ts`)
+
+- `src/schema/event_logger.{hpp,cpp}` is a synchronous helper over event JSON
+  values. `listen(subscribe, log)` takes an injected `subscribe(listener)`
+  returning its unsubscribe function, mirroring `Bus.listen`; the returned RAII
+  `Subscription` invokes that unsubscribe once on close/destruction like the
+  Effect layer finalizer. `Log` receives `Entry{message="event", fields={"event":
+  event}}` in place of `Effect.logInfo("event", { event })` and structured
+  Logger formatting.
+- The literal `event-logger.test.ts` case runs against an in-test FakeBus and
+  actual schema event definitions for payload shapes; the full
+  Bus/Database/AppNode/Effect Logger runtime integration remains TODO.

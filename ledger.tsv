@@ -915,7 +915,7 @@ packages/core/src/environment/path.ts	DONE	src/schema/environment_path.hpp,src/s
 packages/core/src/environment/workspace-connector.ts	TODO		
 packages/core/src/environments.ts	TODO		
 packages/core/src/event/sql.ts	TODO		
-packages/core/src/event-logger.ts	TODO		
+packages/core/src/event-logger.ts	DONE	src/schema/event_logger.hpp,src/schema/event_logger.cpp,tests/schema/event_logger_test.cpp	allowlist for agent/provider/model/command/config.updated, JSON event filter logging structured event entries, subscribe callback + RAII one-shot unsubscribe; source helper DONE, Bus/Effect Layer/AppNode/structured logger wiring pending
 packages/core/src/experimental/browser-tunnel.ts	TODO		
 packages/core/src/file-access.ts	TODO		
 packages/core/src/file-mutation.ts	TODO		
@@ -1420,7 +1420,7 @@ packages/core/test/effect-app-node-platform.test.ts	TODO
 packages/core/test/effect-simplification-types.test.ts	TODO		
 packages/core/test/environment.test.ts	TODO		
 packages/core/test/environments.test.ts	TODO		
-packages/core/test/event-logger.test.ts	TODO		
+packages/core/test/event-logger.test.ts	DONE	tests/schema/event_logger_test.cpp	literal upstream case logs explicitly listed updated events ported with synchronous FakeBus and real schema event payload definitions; full Bus/Database/AppNode runtime integration still TODO
 packages/core/test/file-access-path.test.ts	TODO		
 packages/core/test/file-access.test.ts	TODO		
 packages/core/test/file-mutation.test.ts	TODO		

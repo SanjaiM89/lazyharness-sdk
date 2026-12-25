@@ -57,6 +57,7 @@ add_library(lazycode_schema STATIC
   event.cpp
   event_manifest.cpp
   event_log.cpp
+  event_logger.cpp
   file_diff.cpp
   filesystem.cpp
   filesystem_error.cpp
