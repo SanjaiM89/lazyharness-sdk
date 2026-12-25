@@ -1070,7 +1070,7 @@ packages/core/src/plugin/provider/claude-agent/claude/websearch.ts	TODO
 packages/core/src/plugin/provider/claude-agent/index.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/instructions.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/integration.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/language-model/claude-agent-error.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/language-model/claude-agent-error.ts	DONE	src/ai/claude_agent/error.hpp,src/ai/claude_agent/error.cpp	terminal failure state machine over SDK messages: rate-limit/assistant diagnostics, login hint rewrite, 5xx retry messages, quota window body/reset text/retryAfterMs, injectable clock/formatter; focused tests in tests/ai/claude_agent_error_test.cpp
 packages/core/src/plugin/provider/claude-agent/language-model/claude-agent-language-model.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/language-model/convert-claude-stream.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/language-model/convert-to-claude-message.ts	DONE	src/ai/claude_agent/convert_to_claude_message.hpp,src/ai/claude_agent/convert_to_claude_message.cpp	role-tagged history, tool call/result blocks, image/PDF base64 or URL attachments, past image wrapping, unsupported file notes
@@ -1534,7 +1534,7 @@ packages/core/test/plugin/provider/claude-agent/claude/status.test.ts	TODO
 packages/core/test/plugin/provider/claude-agent/claude/sync.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/claude/tools.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/language-model/convert.test.ts	TODO		
-packages/core/test/plugin/provider/claude-agent/language-model/error.test.ts	TODO		
+packages/core/test/plugin/provider/claude-agent/language-model/error.test.ts	TODO		error state machine ported in src/ai/claude_agent/error.*; test needs ConvertClaudeStream parts and toSessionError quota mapping
 packages/core/test/plugin/provider/claude-agent/plugin.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/sync/sync.test.ts	DONE	tests/ai/claude_agent_sync_test.cpp	all 7 literal upstream cases ported for history reconciliation, boundaries, decision kinds, fingerprint visibility, and catch-up conversion
 packages/core/test/plugin/provider/claude-agent/tools/tools.test.ts	DONE	tests/ai/claude_agent_tools_test.cpp	all 3 literal cases: name round-trip/sanitize/unique/unknown, error/json conversion, tool media content blocks and hook replacement
