@@ -12,6 +12,7 @@ add_executable(schema_tests
   config_model_test.cpp
   config_reference_plugin_test.cpp
   config_test.cpp
+  codemode_api_test.cpp
   codemode_diagnostic_test.cpp
   codemode_snapshot_test.cpp
   connection_key_test.cpp

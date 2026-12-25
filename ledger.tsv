@@ -734,7 +734,7 @@ packages/core/src/blob-store/sql.ts	TODO
 packages/core/src/blob-store.ts	TODO		
 packages/core/src/bus.ts	TODO		
 packages/core/src/codemode/agents.ts	TODO		
-packages/core/src/codemode/api.ts	TODO		
+packages/core/src/codemode/api.ts	DONE	src/schema/codemode_api.hpp,src/schema/codemode_api.cpp,tests/schema/codemode_api_test.cpp	opencode:///api URI validation, WHATWG-compatible path dot/percent normalization and query preservation, unavailable/disabled messages; helper source DONE, service node/layer wiring pending
 packages/core/src/codemode/bun.ts	TODO		
 packages/core/src/codemode/catalog.ts	TODO		
 packages/core/src/codemode/diffs.ts	TODO		
