@@ -913,3 +913,25 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - Upstream's async `Npm.which` and `AppProcess.run` layers are not wired here;
   `ConfigFormatterPlugin` integration will supply them alongside the Formatter
   service. `formatter.test.ts` runtime cases remain TODO.
+
+## Tool input repair (`packages/core/src/plugin/tool-input-repair.ts`)
+
+- `src/schema/tool_input_repair.{hpp,cpp}` ports the complete pure repair
+  algorithm, `renameCwd`, `bash`/`Bash` -> `shell` alias selection, qualified
+  Code Mode target lookup, `toolExpression` and the `<tool-repair>` note text.
+  `before` models execute.before and returns an optional `Note`; because C++
+  values cannot preserve the upstream `WeakMap` keyed by input reference,
+  callers pass the returned note to `afterNote`/`withNoteContent`/
+  `failureMessage` instead of relying on identity lookup. Effect plugin hook
+  registration and Tool runtime `definition()` wiring remain pending.
+- Upstream identity assertions map to `Result::changed`: an unchanged repair
+  keeps `changed == false`, while any copied/repaired node sets it. Tests also
+  compare values and check nested helper calls directly; pointer identity of
+  untouched nested containers is not representable in the value-based JSON
+  model.
+- Coerced integral numbers are stored as JSON integers (matching JavaScript
+  `JSON.stringify` output) and non-integral finite numbers as doubles.
+  `withNoteContent` falls back to `util::canonicalJson` for non-string tool
+  output, inheriting its sorted-key and number-format divergences documented
+  above. The unit tests cover the 15 literal upstream cases through a pure
+  `run` adapter; `tool-input-repair-integration.test.ts` remains TODO.

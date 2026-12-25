@@ -1134,7 +1134,7 @@ packages/core/src/plugin/skill/opencode/api.ts	TODO
 packages/core/src/plugin/skill.ts	TODO		
 packages/core/src/plugin/source-directory.ts	DONE	src/util/plugin_source_directory.hpp,src/util/plugin_source_directory.cpp,src/util/fs_util.hpp,src/util/fs_util.cpp	injected fs discovery over plugin/plugins: source .ts/.js files, directories, symlinks resolved via isFile/isDir, lexicographic target ordering, failed reads empty; plugin config source consumer remains unported
 packages/core/src/plugin/supervisor.ts	TODO		
-packages/core/src/plugin/tool-input-repair.ts	TODO		
+packages/core/src/plugin/tool-input-repair.ts	DONE	src/schema/tool_input_repair.hpp,src/schema/tool_input_repair.cpp,tests/schema/tool_input_repair_test.cpp	portable tool input repair algorithm (JSON-string root/nested decode, closed-object extra removal, optional null/empty placeholder drops, JS number/safe-integer/boolean coercion, array wrapping/tuple prefixItems+items/additionalItems/rest, typed dictionaries, local $refs, anyOf/oneOf nullable unions, type-array narrowing, depth 6), shell cwd->workdir rename, bash/Bash->shell alias selection, qualified-name Code Mode target lookup, toolExpression and before/after <tool-repair> note builders with afterNote/withNoteContent/failureMessage helpers; 15 literal upstream unit cases plus 2 focused cases (93 assertions); source helper DONE, Effect plugin hook/WeakMap note/Tool runtime definition and integration test runtime wiring pending
 packages/core/src/plugin/update.ts	DONE	src/schema/plugin_update.hpp,src/schema/plugin_update.cpp,tests/schema/plugin_update_test.cpp	interval 86400000; per-target keyed-mutex check/update, cycle-fresh status cache, refresh bypass, failure warning preserving previous value, change/interval listeners via injected callbacks, updating/final notifications with status clear on success; focused async tests; scoped timer/Stream/PubSub/Effect Layer wiring pending
 packages/core/src/plugin/vcs/git.ts	TODO		
 packages/core/src/plugin/vcs/hg.ts	TODO		
@@ -1587,7 +1587,7 @@ packages/core/test/plugin/skill.test.ts	TODO
 packages/core/test/plugin/supervisor-reload.test.ts	TODO		
 packages/core/test/plugin/supervisor.test.ts	TODO		
 packages/core/test/plugin/tool-input-repair-integration.test.ts	TODO		
-packages/core/test/plugin/tool-input-repair.test.ts	TODO		
+packages/core/test/plugin/tool-input-repair.test.ts	DONE	tests/schema/tool_input_repair_test.cpp	all 15 literal upstream describe/it.effect cases ported through pure helper adapter (info-only run path, shell rename, schema object repair); reference identity assertions use the Result.changed flag plus per-field unchanged checks per C++ value semantics; integration host row stays TODO
 packages/core/test/plugin/vcs-init.test.ts	TODO		
 packages/core/test/plugin/verbosity.test.ts	DONE	tests/ai/verbosity_test.cpp	single upstream case exercises supported/unsupported model IDs, provider settings inheritance, variant/settings overrides and existing textVerbosity through the pure applyHook helper; plugin host wiring stays with the source row
 packages/core/test/plugin/warming.test.ts	TODO		

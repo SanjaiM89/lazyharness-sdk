@@ -103,6 +103,7 @@ add_executable(schema_tests
   tui_event_test.cpp
   token_usage_test.cpp
   tool_file_diff_test.cpp
+  tool_input_repair_test.cpp
   tool_test.cpp
   tool_search_test.cpp
   tool_todo_test.cpp
