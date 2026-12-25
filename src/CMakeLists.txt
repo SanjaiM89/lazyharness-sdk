@@ -45,6 +45,7 @@ add_library(lazycode_util STATIC
   util/npm.cpp
   util/npm_config.cpp
   util/oauth_page.cpp
+  util/oauth_dpop.cpp
   util/observability.cpp
   util/open.cpp
   util/otlp.cpp
@@ -59,6 +60,7 @@ add_library(lazycode_util STATIC
   util/patch.cpp
   util/private_executable.cpp
   util/provider_gateway.cpp
+  util/push_crypto.cpp
   util/pty_protocol.cpp
   util/pty_ticket.cpp
   util/path.cpp

@@ -1012,7 +1012,7 @@ packages/core/src/model.ts	TODO
 packages/core/src/models-dev/bundled.ts	TODO		
 packages/core/src/models-dev/v1.ts	TODO		
 packages/core/src/models-dev.ts	TODO		
-packages/core/src/oauth/dpop.ts	TODO		
+packages/core/src/oauth/dpop.ts	DONE	src/util/oauth_dpop.hpp,src/util/oauth_dpop.cpp	Key struct/generation, ES256 DPoP JWK proof with ordered header/claims, URL htu stripping query/fragment, key validation
 packages/core/src/oauth/litellm.ts	TODO		
 packages/core/src/oauth/loopback.ts	TODO		
 packages/core/src/oauth/page.ts	DONE	src/util/oauth_page.hpp,src/util/oauth_page.cpp	self-contained callback HTML pages with HTML/script escaping
@@ -1164,7 +1164,7 @@ packages/core/src/pty/pty.ts	TODO
 packages/core/src/pty/pty.workerd.ts	TODO		
 packages/core/src/pty/ticket.ts	DONE	src/util/pty_ticket.hpp,src/util/pty_ticket.cpp,tests/util/pty_ticket_test.cpp	in-memory TTL store with atomic one-time scoped consume; Effect Cache replaced by store; global node wiring omitted
 packages/core/src/pty.ts	TODO		
-packages/core/src/push/crypto.ts	TODO		
+packages/core/src/push/crypto.ts	DONE	src/util/push_crypto.hpp,src/util/push_crypto.cpp	P-256 newServerKey/serverKeyFromPrivate, canonical point check, ECDH + HKDF-SHA256 agreement, AES-256-GCM seal with explicit/random nonce
 packages/core/src/push/list.ts	TODO		
 packages/core/src/push/sender.ts	TODO		
 packages/core/src/push/watcher.ts	TODO		

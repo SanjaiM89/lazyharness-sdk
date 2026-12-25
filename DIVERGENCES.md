@@ -316,3 +316,23 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   with the `tooLarge()` message as the error. Header parsing mirrors
   `Number.parseInt(..., 10)` + safe-integer/non-negative gating; allocation
   growth details are not observable and are not reproduced.
+
+## Push crypto and DPoP proof helpers (`packages/core/src/push/crypto.ts`, `packages/core/src/oauth/dpop.ts`)
+
+- `push_crypto` wraps OpenSSL 3 EVP APIs and returns `std::optional<Agreement>`
+  from `agree`, matching the upstream Option for invalid/non-canonical base64,
+  wrong point length/prefix or off-curve points. `ServerKey` is a move-only RAII
+  key pair (`newServerKey`); `serverKeyFromPrivate` exposes the deterministic
+  import used by the known-key interop test. `seal` takes a nonce span or
+  generates a random 12-byte nonce and uses the upstream context/id AAD.
+- `oauth_dpop` uses a plain `Key` struct with default `EC`/`P-256` fields.
+  `key()` and `proof()` are synchronous wrappers over OpenSSL rather than
+  WebCrypto promises. `ProofInput::iat` is a 64-bit integer in Unix seconds.
+  Proof JSON is serialized with `nlohmann::ordered_json` to preserve the
+  upstream field order, ES256 DER signatures from EVP are converted to the raw
+  64-byte `R || S` JOSE form, and JWK import validates that the private scalar
+  matches the public coordinates.
+- The embedded URL parser supports special HTTP(S)/WS(S)/FTP URLs, lowercases
+  scheme/host, drops default ports/userinfo/query/fragment and normalizes dot
+  segments; non-special schemes are rejected as invalid DPoP target URLs.
+  URL percent-encoding normalization beyond dot segments is not reproduced.
