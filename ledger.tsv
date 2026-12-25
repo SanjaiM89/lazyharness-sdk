@@ -1007,7 +1007,7 @@ packages/core/src/mime.ts	DONE	src/util/mime.hpp,src/util/mime.cpp	magic-byte de
 packages/core/src/modal/models.ts	TODO		
 packages/core/src/model/inherit.ts	TODO		
 packages/core/src/model-resolver.ts	TODO		
-packages/core/src/model-retry.ts	TODO		
+packages/core/src/model-retry.ts	DONE	src/ai/model_retry.hpp,src/ai/model_retry.cpp	retry policy state, unreachable/certificate detection, exponential backoff with jitter and retry-after, timeout cap, retry/retryOneShot templates
 packages/core/src/model.ts	TODO		
 packages/core/src/models-dev/bundled.ts	TODO		
 packages/core/src/models-dev/v1.ts	TODO		
@@ -1227,7 +1227,7 @@ packages/core/src/session/runner/live-tool-metadata.ts	DONE	src/util/live_tool_m
 packages/core/src/session/runner/llm.ts	TODO		
 packages/core/src/session/runner/model.ts	TODO		
 packages/core/src/session/runner/publish-stream-event.ts	TODO		
-packages/core/src/session/runner/retry.ts	TODO		
+packages/core/src/session/runner/retry.ts	DONE	src/ai/session_runner_retry.hpp,src/ai/session_runner_retry.cpp	policy wrapper with hook event and delay normalization, session retry factories
 packages/core/src/session/runner/step.ts	TODO		
 packages/core/src/session/runner/to-llm-message.ts	TODO		
 packages/core/src/session/schema.ts	TODO		
@@ -1660,7 +1660,7 @@ packages/core/test/session-revert.test.ts	TODO
 packages/core/test/session-run-coordinator.test.ts	TODO		
 packages/core/test/session-runner-message.test.ts	TODO		
 packages/core/test/session-runner-recorded.test.ts	TODO		
-packages/core/test/session-runner-retry.test.ts	TODO		
+packages/core/test/session-runner-retry.test.ts	TODO		8 of 10 cases ported in tests/ai/session_runner_retry_test.cpp; 2 toSessionError cases await unported error stack
 packages/core/test/session-runner-tool-events.test.ts	TODO		
 packages/core/test/session-runner.test.ts	TODO		
 packages/core/test/session-search-build.test.ts	TODO		

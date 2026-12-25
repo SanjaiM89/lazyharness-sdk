@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 479 DONE, 1721 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 481 DONE, 1719 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Model retry and session retry (`src/ai/model_retry.{hpp,cpp}`,
+  `src/ai/session_runner_retry.{hpp,cpp}`,
+  `tests/ai/session_runner_retry_test.cpp`): backoff policy, unreachable
+  budget, certificate/timeout rules, hook decision normalization, one-shot
+  retries; 8 upstream cases ported (toSessionError cases remain TODO).
 - Subagent completion (`src/ai/subagent_completion.{hpp,cpp}`,
   `tests/ai/subagent_completion_test.cpp`): report text joins, clean/truncate,
   background item formatting, join-mode hiding, cancelled replay, synthetic
@@ -91,8 +96,3 @@ passes; util/schema/ai/server suites pass.
   unclosed diagnostics, collision tracking and parse-error hints; source and
   test rows DONE.
 - Inbox boundary plan and runner reach (`src/util/session_inbox_plan.*`,
-  `src/util/session_runner_reach.*`, `tests/util/session_inbox_plan_test.cpp`):
-  all 9 upstream plan cases plus the reach case; test row DONE, source rows
-  stay TODO for the DB/service layer.
-- Live session overlays (`src/util/live_text.*`, `src/util/live_tool_metadata.*`,
-  `tests/util/live_{text,tool_metadata}_test.cpp`): ephemeral streamed text and

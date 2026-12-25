@@ -81,6 +81,8 @@ add_library(lazycode_ai STATIC
   tool_history.cpp
   context_usage_classify.cpp
   subagent_completion.cpp
+  model_retry.cpp
+  session_runner_retry.cpp
   tool_model_policy.cpp
   tool_updates.cpp
   utils/bytes.cpp
