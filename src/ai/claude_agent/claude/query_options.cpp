@@ -16,10 +16,16 @@ std::string homeDirectory(const std::optional<std::string> &overrideHome) {
   return home == nullptr ? std::string() : std::string(home);
 }
 
+std::string normalizePath(const std::filesystem::path &value) {
+  std::string result = value.lexically_normal().string();
+  while (result.size() > 1 && result.back() == '/') result.pop_back();
+  return result;
+}
+
 std::string absolutePath(const std::string &value) {
   std::filesystem::path path(value);
   if (path.is_relative()) path = std::filesystem::current_path() / path;
-  return path.lexically_normal().string();
+  return normalizePath(path);
 }
 
 std::string defaultClaudeFolder(const std::optional<std::string> &home) {
@@ -84,7 +90,7 @@ std::vector<std::string> configDirs(const std::optional<schema::Json> &value, st
     if (!item.is_string()) return;
     const std::string text = item.get<std::string>();
     if (text.starts_with("~/")) {
-      dirs.push_back((std::filesystem::path(homeDirectory(home)) / text.substr(2)).lexically_normal().string());
+      dirs.push_back(normalizePath(std::filesystem::path(homeDirectory(home)) / text.substr(2)));
     } else {
       dirs.push_back(absolutePath(text));
     }

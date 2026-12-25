@@ -69,6 +69,8 @@ TEST_CASE("connection environment mirrors Claude connection settings", "[claude-
   REQUIRE((query_options::configDirs(Json::array({"/a", 1, nullptr, "~/b"}), std::string("/home/x")) ==
            std::vector<std::string>{"/a", "/home/x/b"}));
   REQUIRE(query_options::configDirs(Json("/tmp/../tmp/folder")) == std::vector<std::string>{"/tmp/folder"});
+  REQUIRE(query_options::configDirs(Json("/tmp/folder/")) == std::vector<std::string>{"/tmp/folder"});
+  REQUIRE(query_options::configDirs(Json("~/"), std::string("/home/x/")) == std::vector<std::string>{"/home/x"});
   REQUIRE(query_options::configDirs(Json(1)).empty());
 }
 
