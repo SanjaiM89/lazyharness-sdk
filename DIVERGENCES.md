@@ -357,3 +357,20 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   and edits. The route key uses provider/model/string base URL; a function base
   URL contributes the empty string as upstream. The service is a plain
   non-synchronized object rather than a global Effect node.
+
+
+## Session settlement, identity and fork-notice helpers (`packages/core/src/session/interaction-settlement.ts`, `packages/core/src/plugin/identity.ts`, `packages/core/src/plugin/fork-notice.ts`)
+
+- `interaction_settlement::settle` takes injected `Forms` and `Permission`
+  callback structs mirroring the upstream service methods. Callback results
+  carry `std::string` errors: lookup failures are returned and stop
+  settlement, while per-item cancel and reject failures are ignored and
+  iteration continues. Missing callbacks are rejected. The Form and
+  Permission service implementations and plugin hooks remain unported, so
+  this is a standalone adapter rather than a live location/session effect.
+- `plugin_identity::identity` is the pure formatter only; the session
+  context/compaction/generate hook that inserts the block at system index 1
+  depends on the unported plugin host and model resolver.
+- `plugin_fork_notice` exposes the exact notice text and a payload builder for
+  the synthetic `msg_fork_notice_<sessionID>` message. The session fork hook
+  that submits the message remains unported.

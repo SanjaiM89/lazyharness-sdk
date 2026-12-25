@@ -47,6 +47,7 @@ add_library(lazycode_schema STATIC
   helpers.cpp
   identifier.cpp
   installation_event.cpp
+  interaction_settlement.cpp
   instruction.cpp
   instruction_entry.cpp
   instructions.cpp
@@ -69,6 +70,8 @@ add_library(lazycode_schema STATIC
   permission_saved.cpp
   persistent_pty.cpp
   plugin.cpp
+  plugin_fork_notice.cpp
+  plugin_identity.cpp
   project.cpp
   prompt.cpp
   prompt_input.cpp

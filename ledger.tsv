@@ -1031,13 +1031,13 @@ packages/core/src/persistent-pty/pty-binding.ts	TODO
 packages/core/src/persistent-pty.ts	TODO		
 packages/core/src/plugin/agent.ts	TODO		
 packages/core/src/plugin/command.ts	TODO		pure append/render, MCP prompt text/name/argument/error helpers and install of built-in init/review plus MCP prompt commands implemented in src/util/command_plugin.hpp,src/util/command_plugin.cpp,src/util/command_templates.hpp; Bus/Mcp/Location plugin runtime registration waits for plugin runtime
-packages/core/src/plugin/fork-notice.ts	TODO		
+packages/core/src/plugin/fork-notice.ts	DONE	src/schema/plugin_fork_notice.hpp,src/schema/plugin_fork_notice.cpp	exact fork notice text and synthetic message payload (msg_fork_notice_<sessionID>, description, resume false); plugin session fork hook remains
 packages/core/src/plugin/goal.ts	TODO		
 packages/core/src/plugin/gui.ts	TODO		
 packages/core/src/plugin/home-memory.ts	TODO		
 packages/core/src/plugin/hooks.ts	TODO		
 packages/core/src/plugin/host.ts	TODO		
-packages/core/src/plugin/identity.ts	TODO		
+packages/core/src/plugin/identity.ts	DONE	src/schema/plugin_identity.hpp,src/schema/plugin_identity.cpp	renders the structured model identity block; plugin session context/compaction/generate hook registration remains
 packages/core/src/plugin/instance.ts	TODO		
 packages/core/src/plugin/internal.ts	TODO		
 packages/core/src/plugin/mcp-codemode-defaults.ts	TODO		pure defaults transform apply implemented in src/util/mcp_codemode_defaults.hpp,src/util/mcp_codemode_defaults.cpp; plugin hook registration waits for plugin runtime
@@ -1209,7 +1209,7 @@ packages/core/src/session/info.ts	TODO
 packages/core/src/session/instruction-entry.ts	TODO		
 packages/core/src/session/instruction-state.ts	TODO		
 packages/core/src/session/instructions.ts	TODO		
-packages/core/src/session/interaction-settlement.ts	TODO		
+packages/core/src/session/interaction-settlement.ts	DONE	src/schema/interaction_settlement.hpp,src/schema/interaction_settlement.cpp	injected Form/Permission callbacks settle a session: cancel pending forms then reject pending permissions, ignore item errors, propagate lookup errors; missing form/permission service runtime remains
 packages/core/src/session/media-limit.ts	DONE	src/ai/media_limit.hpp,src/ai/media_limit.cpp,tests/ai/media_limit_test.cpp	parseMediaCountLimit wordings, count hysteresis, route-shared explicit caps, per-session halving/payload caps, clearSession
 packages/core/src/session/message-updater.ts	TODO		
 packages/core/src/session/message.ts	TODO		

@@ -18,6 +18,9 @@ add_executable(schema_tests
   generate_test.cpp
   go_refusal_test.cpp
   identifier_test.cpp
+  interaction_settlement_test.cpp
+  plugin_fork_notice_test.cpp
+  plugin_identity_test.cpp
   reference_instructions_test.cpp
   instructions_test.cpp
   legacy_event_test.cpp
