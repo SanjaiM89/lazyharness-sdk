@@ -1,5 +1,6 @@
 add_library(lazycode_ai STATIC
   api.cpp
+  aisdk_native.cpp
   async_tools.cpp
   api_internal.cpp
   model.cpp

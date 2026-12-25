@@ -459,3 +459,14 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   provider settings' arbitrary `rest` map (none of those keys are named
   schema fields); Alibaba keeps `region`, all other targets drop the full
   regional AWS key set.
+
+## AI SDK native package rewrite (`packages/core/src/aisdk-native.ts`)
+
+- `aisdk_native` represents the rewrite target/settings as generic `Json`
+  values, matching the upstream `rewrite(target, context)` signature, instead
+  of the full model/provider TypeScript types. `Provider.builtinPackages` is
+  represented by `provider_package_metadata::all()`. JSON output key ordering
+  follows `nlohmann::json`'s sorted object keys; upstream JS object insertion
+  order for headers such as `X-Provider-API-Keys` is not preserved. Header
+  merging is case-insensitive as upstream and preserves the later entry's
+  casing.

@@ -1,7 +1,8 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 555 DONE, 1645 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+Ledger: 2202 rows — 557 DONE, 1643 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
 - Model setting inheritance (`src/ai/model_inherit.{hpp,cpp}`, `src/ai/provider_package_metadata.{hpp,cpp}`, focused tests): transcription wire-protocol map, Bedrock alias detection with package metadata, AWS settings omission (Alibaba keeps region), custom/unknown and Bedrock targets pass through; generated provider package metadata + aliases/auth helpers ported; 4 focused cases (66 assertions); `model/inherit.ts` DONE, loader rows TODO.
+- AI SDK native rewrite (`src/ai/aisdk_native.{hpp,cpp}`, focused tests): package/host routing, settings/headers/body overlays, Bedrock and OpenRouter translation, sdkSettings/nativeOptions; all 21 literal upstream cases plus 3 focused cases; source and test rows DONE.
 - Schema re-export shims (`session/schema.ts`, `session/message.ts`, `session/event.ts`, `plugin/rpc.ts`): mapped to existing C++ `schema::session`, `schema::session_message`, `schema::session_event` and `schema::rpc` headers/codecs; four source rows DONE.
 - Session hook message (`src/schema/session_hook_message.{hpp,cpp}`, focused tests): toHook/fromHook rename native/providerMetadata on messages and content parts, preserve metadata/other fields, overwrite/prefer keys per own-property rules, round-trip; 5 focused cases (38 assertions); source row DONE, hook runtime TODO.
 - OAuth pasted redirect helper (`src/ai/oauth_redirect.{hpp,cpp}`, focused tests): trimmed URL parse, state query validation, error_description/error precedence, code check, submit received/failed callback adapter; 5 focused cases (56 assertions); source row DONE, loopback runtime TODO.
@@ -70,7 +71,6 @@ Ledger: 2202 rows — 555 DONE, 1645 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - MCP Code Mode defaults (`src/util/mcp_codemode_defaults.*`, `tests/util/mcp_codemode_defaults_test.cpp`): executor rules and PostHog header; 15 upstream cases pass; test row DONE, source TODO for plugin hook registration.
 - Flag resolve (`src/schema/config/flag_resolve.*`, `tests/schema/flag_resolve_test.cpp`): pure Flag.resolve with flags parsing, wildcards, precedence; 10 pure upstream cases pass; resolve.ts DONE, flag.test.ts TODO.
 - Claude Agent tool bridge (`src/ai/claude_agent/tools/names.*`, `result.*`, `tests/ai/claude_agent_tools_test.cpp`): short names, result conversion, tool-group collection; 3 upstream cases pass; names/result/tools.test rows DONE.
-- LayerNode compile-child test (`tests/util/layer_node_child_test.cpp`): 6 upstream cases; test row DONE.
 - Observability test (`tests/util/observability_test.cpp`): 6 core cases for OTEL resource, fallback logging, atomic lines, nested flatten; test row DONE.
 - Client worktree test (`tests/client/worktree_test.cpp`): 6 upstream cases for Worktree.adopt and durable Resolved decode; test row DONE.
 - Claude Agent helpers (`src/ai/claude_agent/{record,checkpoints,system_prompt,usage}.{hpp,cpp}`, `tests/ai/claude_agent_helpers_test.cpp`): storage round-trip, checkpoint IDs, prompts, usage; 5 source rows DONE.
@@ -91,7 +91,7 @@ Ledger: 2202 rows — 555 DONE, 1645 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 ## Active
 - None; next candidate: next self-contained instruction/config/schema source and test pair.
 ## Blocked
-- Full completion cannot fit one context: 1645 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1643 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

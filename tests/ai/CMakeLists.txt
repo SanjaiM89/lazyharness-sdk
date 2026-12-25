@@ -1,4 +1,5 @@
 add_executable(ai_tests
+  aisdk_native_test.cpp
   anthropic_compaction_test.cpp
   anthropic_messages_test.cpp
   anthropic_thinking_binding_test.cpp

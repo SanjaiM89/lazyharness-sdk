@@ -717,7 +717,7 @@ packages/ai/test/websocket-pool-session.test.ts	TODO
 packages/ai/test/websocket-pool.test.ts	TODO		
 packages/core/src/account/sql.ts	TODO		
 packages/core/src/agent.ts	TODO		
-packages/core/src/aisdk-native.ts	TODO		
+packages/core/src/aisdk-native.ts	DONE	src/ai/aisdk_native.hpp,src/ai/aisdk_native.cpp	native package routing/rewrite/settings, Bedrock/OpenRouter translation and SDK-only option remapping; focused tests added
 packages/core/src/aisdk-provider.ts	TODO		
 packages/core/src/aisdk.ts	TODO		
 packages/core/src/app.ts	DONE	src/util/app.hpp,src/util/app.cpp	App.Info/make/useragent/layer/configured/node; Effect Context service mapped to layer_node
@@ -1344,7 +1344,7 @@ packages/core/src/worktree/sql.ts	TODO
 packages/core/src/worktree/strategies.ts	TODO		
 packages/core/src/worktree.ts	TODO		
 packages/core/test/agent.test.ts	TODO		
-packages/core/test/aisdk-native.test.ts	TODO		
+packages/core/test/aisdk-native.test.ts	DONE	tests/ai/aisdk_native_test.cpp	
 packages/core/test/aisdk.test.ts	TODO		
 packages/core/test/app.test.ts	DONE	tests/util/app_test.cpp	upstream case plus default and layer assertions
 packages/core/test/artifact.test.ts	TODO		
