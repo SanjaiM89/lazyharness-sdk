@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 450 DONE, 1750 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 452 DONE, 1748 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Config watch (`src/util/config_watch.{hpp,cpp}`,
+  `tests/util/config_watch_test.cpp`): inputs predicate and plan targets; source
+  and test rows DONE.
 - Database batching (`src/util/database_batch.hpp`,
   `tests/util/database_batch_test.cpp`): parameter-limit batching helper; source
   row DONE (column count supplied explicitly instead of drizzle metadata).

@@ -15,6 +15,7 @@ add_library(lazycode_util STATIC
   util/database_batch.hpp
   util/keyed_mutex.cpp
   util/config_markdown.cpp
+  util/config_watch.cpp
   util/config_provider_options.cpp
   util/duration.cpp
   util/effect_flock.cpp

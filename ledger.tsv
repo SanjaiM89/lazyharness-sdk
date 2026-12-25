@@ -779,7 +779,7 @@ packages/core/src/config/plugin/skill-scan.ts	TODO
 packages/core/src/config/plugin/skill.ts	TODO		
 packages/core/src/config/plugin/source.ts	TODO		
 packages/core/src/config/variable.ts	TODO		
-packages/core/src/config/watch.ts	TODO		
+packages/core/src/config/watch.ts	DONE	src/util/config_watch.hpp,src/util/config_watch.cpp,tests/util/config_watch_test.cpp	inputs predicate and watch plan ported; Sources mirrors ConfigDiscovery.Sources locally while discovery service remains TODO
 packages/core/src/config.ts	TODO		
 packages/core/src/console-access.ts	TODO		
 packages/core/src/credential/sql.ts	TODO		
@@ -1399,7 +1399,7 @@ packages/core/test/config/shell.test.ts	TODO
 packages/core/test/config/skill.test.ts	TODO		
 packages/core/test/config/snapshot.test.ts	TODO		
 packages/core/test/config/tool-output.test.ts	TODO		
-packages/core/test/config/watch.test.ts	TODO		
+packages/core/test/config/watch.test.ts	DONE	tests/util/config_watch_test.cpp	both upstream plan cases plus inputs predicate coverage
 packages/core/test/config/websearch.test.ts	TODO		
 packages/core/test/credential-refresh.test.ts	TODO		
 packages/core/test/credential.test.ts	TODO		
