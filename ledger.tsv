@@ -897,7 +897,7 @@ packages/core/src/effect/client-tls/client-tls.bun.ts	TODO
 packages/core/src/effect/client-tls/client-tls.node.ts	TODO		
 packages/core/src/effect/client-tls/client-tls.ts	TODO		
 packages/core/src/effect/client-tls/client-tls.workerd.ts	TODO		
-packages/core/src/effect/keyed-mutex.ts	TODO		
+packages/core/src/effect/keyed-mutex.ts	DONE	src/util/keyed_mutex.hpp,src/util/keyed_mutex.cpp	per-key async mutex with cancellation-aware waiter cleanup and entry removal
 packages/core/src/effect/websocket-constructor/options.ts	TODO		
 packages/core/src/effect/websocket-constructor/websocket-constructor.bun.ts	TODO		
 packages/core/src/effect/websocket-constructor/websocket-constructor.node.ts	TODO		
@@ -1410,7 +1410,7 @@ packages/core/test/database-snapshot.test.ts	TODO
 packages/core/test/database.test.ts	TODO		
 packages/core/test/durable-tool-restart.test.ts	TODO		
 packages/core/test/effect/cross-spawn-spawner.test.ts	TODO		
-packages/core/test/effect/keyed-mutex.test.ts	TODO		
+packages/core/test/effect/keyed-mutex.test.ts	DONE	tests/util/keyed_mutex_test.cpp	all three upstream cases: same-key serialization, independent keys, interrupted waiter cleanup
 packages/core/test/effect/layer-node/compile-child.test.ts	TODO		
 packages/core/test/effect/layer-node/layer-node-types.test.ts	TODO		
 packages/core/test/effect/layer-node/layer-node.test.ts	TODO		

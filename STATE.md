@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 447 DONE, 1753 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 449 DONE, 1751 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Keyed mutex (`src/util/keyed_mutex.{hpp,cpp}`, `tests/util/keyed_mutex_test.cpp`):
+  per-key async mutex with cancellation-aware waiter removal; source and test
+  rows DONE.
 - FSUtil failure hooks (`src/util/fs_util.{hpp,cpp}`, `tests/util/fs_util_test.cpp`):
   injectable realPath/readFileString with PlatformError, EACCES/EPERM fallback and
   EIO fatal; upstream fs-util test row DONE.
