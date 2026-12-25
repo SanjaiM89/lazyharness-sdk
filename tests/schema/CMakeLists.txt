@@ -11,6 +11,7 @@ add_executable(schema_tests
   event_manifest_test.cpp
   event_test.cpp
   filesystem_v1_test.cpp
+  flag_resolve_test.cpp
   form_test.cpp
   generate_test.cpp
   go_refusal_test.cpp

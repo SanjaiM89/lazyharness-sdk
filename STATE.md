@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 497 DONE, 1703 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 498 DONE, 1702 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Flag resolve (`src/schema/config/flag_resolve.*`,
+  `tests/schema/flag_resolve_test.cpp`): pure `Flag.resolve` ported with
+  OPENCODE_FLAGS parsing/wildcards, experimental document precedence, global
+  `all_flags`, opt-in-only and local-only rules; all 10 pure upstream cases
+  pass; resolve.ts row DONE, flag.test.ts stays TODO for Effect service cases.
 - Claude Agent tool bridge (`src/ai/claude_agent/tools/names.*`, `result.*`,
   `tests/ai/claude_agent_tools_test.cpp`): name shortening/sanitizing with
   lookup, tool result conversion to MCP + hook replacement, and tool-group
@@ -91,8 +96,3 @@ passes; util/schema/ai/server suites pass.
   injectable realPath/readFileString with PlatformError, EACCES/EPERM fallback and
   EIO fatal; upstream fs-util test row DONE.
 - Code Mode fetch helper (`src/util/codemode_fetch.{hpp,cpp}`,
-  `tests/util/codemode_fetch_test.cpp`): idempotency predicate and display;
-  fetch test row DONE, source row TODO for full runtime.
-- Command registry (`src/util/command.{hpp,cpp}`, `tests/util/command_test.cpp`):
-  add/replace/get/list/execute, error mapping and parseArguments; source and
-  test rows DONE.

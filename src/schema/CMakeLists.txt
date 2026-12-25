@@ -11,6 +11,7 @@ add_library(lazycode_schema STATIC
   config/compaction.cpp
   config/experimental.cpp
   config/flag.cpp
+  config/flag_resolve.cpp
   config/formatter.cpp
   config/identity.cpp
   config/lsp.cpp

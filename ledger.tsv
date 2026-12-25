@@ -934,7 +934,7 @@ packages/core/src/filesystem/search.ts	TODO
 packages/core/src/filesystem/watcher-binding.ts	TODO		
 packages/core/src/filesystem/watcher.ts	TODO		
 packages/core/src/filesystem.ts	TODO		
-packages/core/src/flag/resolve.ts	TODO		
+packages/core/src/flag/resolve.ts	DONE	src/schema/config/flag_resolve.hpp,src/schema/config/flag_resolve.cpp	pure Flag.resolve: OPENCODE_FLAGS parsing with all/-key wildcard, highest-priority experimental document, persistent all_flags, opt-in-only and local-only rules; covered by tests/schema/flag_resolve_test.cpp (pure Flag.resolve portion of flag.test.ts)
 packages/core/src/flag.ts	TODO		
 packages/core/src/form.ts	TODO		
 packages/core/src/formatter/builtins.ts	TODO		
@@ -1430,7 +1430,7 @@ packages/core/test/filesystem/filesystem.test.ts	TODO
 packages/core/test/filesystem/location-watcher-policy.test.ts	TODO		
 packages/core/test/filesystem/search.test.ts	TODO		
 packages/core/test/filesystem/watcher.test.ts	TODO		
-packages/core/test/flag.test.ts	TODO		
+packages/core/test/flag.test.ts	TODO		all pure Flag.resolve cases (build defaults, opt-in/local-only, overrides, experimental/all_flags precedence) ported in tests/schema/flag_resolve_test.cpp; Effect Flag.enabled service/stream cases remain
 packages/core/test/form.test.ts	TODO		
 packages/core/test/formatter-target-environment.test.ts	TODO		
 packages/core/test/formatter.test.ts	TODO		
