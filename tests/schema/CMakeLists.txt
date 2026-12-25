@@ -59,8 +59,10 @@ add_executable(schema_tests
   model_test.cpp
   model_parse_test.cpp
   oauth_litellm_test.cpp
+  provider_cloudflare_test.cpp
   provider_configured_test.cpp
   provider_credential_settings_test.cpp
+  provider_sap_ai_core_test.cpp
   provider_sdk_factory_test.cpp
   session_asset_test.cpp
   session_helpers_test.cpp

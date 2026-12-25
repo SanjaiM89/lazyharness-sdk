@@ -635,3 +635,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - `configured` validates http/https URLs with the `util::Url` WHATWG subset;
   endpoint roots omit URL userinfo, and special-scheme URLs without `//` are
   not repaired into absolute URLs.
+
+## SAP AI Core factory options (`packages/core/src/plugin/provider/sap-ai-core.ts`)
+
+- Upstream builds `{ deploymentId: process.env.AICORE_DEPLOYMENT_ID,
+  resourceGroup: process.env.AICORE_RESOURCE_GROUP }`, which keeps keys
+  whose environment value is `undefined`. The C++ helper omits absent
+  environment keys from the returned JSON object because JSON has no
+  `undefined`; present values, including empty strings, are retained.
