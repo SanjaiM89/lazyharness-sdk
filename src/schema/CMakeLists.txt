@@ -96,6 +96,7 @@ add_library(lazycode_schema STATIC
   mcp_errors.cpp
   mcp_instructions.cpp
   mcp_resilience.cpp
+  mcp_socket_client.cpp
   mcp_target.cpp
   mcp_event.cpp
   mcp_event_stream.cpp

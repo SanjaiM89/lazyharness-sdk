@@ -710,3 +710,20 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   1,000,000 and checking finiteness. `limit` truncates toward zero like
   `Math.trunc`, then falls back when negative or not finite; values beyond
   `int64_t` range also fall back because the port stores integer limits.
+
+## MCP socket client (`packages/core/src/mcp/socket-client.ts`)
+
+- The default parser is a portable baseline JSON-RPC 2.0 envelope validator
+  instead of the MCP SDK schema codec: it accepts request/notification frames
+  (`method`, optional string/integer `id`, optional object `params`) and result
+  or error responses (`object result`, or error with integer `code` and string
+  `message`), rejects batches, and does not strip unknown fields. The MCP SDK
+  parser is injectable through `make(socket, parser)`.
+- Promise results (`start`/`send`/`close`) are modeled as
+  `Result<void, Error>` and callbacks are invoked synchronously; an incoming
+  socket callback or parser failure is not scheduled on a microtask.
+- The upstream fast-check property test is ported with deterministic
+  `std::mt19937` seeded to 60694 and 300 runs of up to 20 ops, but its op
+  distribution and shrinking are not the fast-check generator. The second
+  upstream case carrying an MCP session between SDK client and server remains
+  pending with the MCP SDK runtime.
