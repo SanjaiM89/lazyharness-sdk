@@ -249,3 +249,10 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `Reference.Service` runtime in `reference.ts` remains unported. Name sorting
   uses stable bytewise `std::string` comparison instead of JS `localeCompare`
   (identical for the ASCII reference names covered by upstream tests).
+
+## Agent instructions (`packages/core/src/instructions/agent.ts`)
+
+- Implemented as `schema/agent_instructions`, closing one agent into a
+  `core/agent` source. Focused tests cover the exact string wrappers,
+  structured selected/unselected texts, switches, edits and removal; session
+  context and instruction-state integration remain unported.

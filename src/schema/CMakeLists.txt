@@ -1,5 +1,6 @@
 add_library(lazycode_schema STATIC
   agent.cpp
+  agent_instructions.cpp
   artifact.cpp
   automation.cpp
   blob_store.cpp

@@ -954,7 +954,7 @@ packages/core/src/image.ts	TODO
 packages/core/src/instance/service.ts	TODO		
 packages/core/src/instance.ts	TODO		
 packages/core/src/instruction-discovery.ts	TODO		
-packages/core/src/instructions/agent.ts	TODO		
+packages/core/src/instructions/agent.ts	DONE	src/schema/agent_instructions.hpp,src/schema/agent_instructions.cpp	core/agent instruction source: string wrapper for starting/changed/unselected text, structured selected/unselected exact texts, switch inactive+active, same-id active change, silent removal while selected; 4 focused cases pass; session context/instruction-state integration unported
 packages/core/src/instructions/builtins.ts	TODO		
 packages/core/src/instructions/index.ts	DONE	src/schema/instructions.hpp,src/schema/instructions.cpp	generic instruction source engine: typed make codecs, combine/read/diff, initial/update rendering, canonical JSON SHA-256 hashing, hash-delta apply, diffByKey/listUpdate; sync reads sequential and Values is std::map; placed in schema library to avoid util/schema dependency cycle
 packages/core/src/integration/access.ts	TODO		
