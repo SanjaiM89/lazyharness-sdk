@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 579 DONE, 1621 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2505 assertions in 280 cases; full ai_tests 7784 assertions in 1001 cases.
+Ledger: 2202 rows — 580 DONE, 1620 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2579 assertions in 284 cases; full ai_tests 7784 assertions in 1001 cases.
+- MCP target parsing (`src/schema/mcp_target.{hpp,cpp}`, `src/util/url.{hpp,cpp}`, `tests/schema/mcp_target_test.cpp`): local/remote target parsing and OAuth URL validation, withProtocol, dialUrl boundary table (Google/Zoho/Dropbox/Wolfram/LaunchDarkly/loopback), withoutDialParams; JS-like URL hostname/origin/pathname/searchParams; 4 focused cases (69 assertions); source row DONE.
 - Core tagged errors (`src/schema/{filesystem_error,mcp_errors,session_errors}.{hpp,cpp}`, `tests/schema/core_errors_test.cpp`): FileSystem.UnavailableError, MCP auth/config/connect/lifecycle/skill errors, all 17 Session errors with ID validation, structured step error and computed messages; 6 focused cases (74 assertions); three source rows DONE.
 - Session stored schemas and recent text (`src/schema/session_stored.{hpp,cpp}`, `src/schema/session_recent_text.{hpp,cpp}`, `tests/schema/session_recent_text_test.cpp`): media ref helpers, FileRef/File union, ToolFileRef, stored UserPayload/User codecs, kept/messageToText for Info and stored User, UTF-16 code-point tool output truncation, tool content serialization; 11 focused cases (84 assertions); both source rows DONE.
 - Vertex text embeddings `:predict` protocol (`src/ai/protocols/google_vertex_predict_embeddings.{hpp,cpp}`, `tests/ai/google_embedding_test.cpp`): text-only Unsupported rejection, per-instance taskType/title and inputType mapping, dimensions/parameters native override, host body deep merge, prediction statistics/metadata into usage/native, endpoint paths, maxValues=250; 5 focused cases; source row DONE.
@@ -90,7 +91,7 @@ Ledger: 2202 rows — 579 DONE, 1621 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 ## Active
 - None; next candidate: inspect remaining standalone core helpers (location-watcher-policy, formatter, state) and AI protocol utilities.
 ## Blocked
-- Full completion cannot fit one context: 1621 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1620 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

@@ -88,6 +88,7 @@ add_library(lazycode_util STATIC
   util/token.cpp
   util/tracing.cpp
   util/uuid.cpp
+  util/url.cpp
   util/which.cpp
   util/x25519.cpp
   util/wildcard.cpp

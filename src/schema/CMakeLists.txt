@@ -63,6 +63,7 @@ add_library(lazycode_schema STATIC
   mcp.cpp
   mcp_errors.cpp
   mcp_instructions.cpp
+  mcp_target.cpp
   mcp_event.cpp
   model.cpp
   model_compatibility.cpp

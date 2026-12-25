@@ -28,6 +28,7 @@ add_executable(schema_tests
   legacy_event_test.cpp
   mcp_test.cpp
   mcp_instructions_test.cpp
+  mcp_target_test.cpp
   permission_policy_test.cpp
   permission_v1_test.cpp
   model_test.cpp
