@@ -50,6 +50,7 @@ add_executable(ai_tests
   shared_test.cpp
   text_test.cpp
   tool_history_test.cpp
+  tool_model_policy_test.cpp
   tool_runtime_test.cpp
   api_make_test.cpp
   api_with_test.cpp

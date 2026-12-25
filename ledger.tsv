@@ -1271,7 +1271,7 @@ packages/core/src/state.ts	TODO
 packages/core/src/tool/html-markdown.ts	TODO		
 packages/core/src/tool/http-body.ts	TODO		
 packages/core/src/tool/mcp.ts	TODO		
-packages/core/src/tool/model-policy.ts	TODO		
+packages/core/src/tool/model-policy.ts	DONE	src/ai/tool_model_policy.hpp,src/ai/tool_model_policy.cpp	full modelTools policy ported; five pure modelTools cases pass
 packages/core/src/tool/plugin/artifact.ts	TODO		
 packages/core/src/tool/plugin/automation.ts	TODO		
 packages/core/src/tool/plugin/cancel.ts	TODO		
@@ -1735,7 +1735,7 @@ packages/core/test/tool-html-markdown-budget.test.ts	TODO
 packages/core/test/tool-image-generate.test.ts	TODO		
 packages/core/test/tool-machine.test.ts	TODO		
 packages/core/test/tool-media-target-environment.test.ts	TODO		
-packages/core/test/tool-model-policy.test.ts	TODO		
+packages/core/test/tool-model-policy.test.ts	TODO	tests/ai/tool_model_policy_test.cpp	five pure modelTools cases ported with literal names; runtime SessionContext/Code Mode integration cases still pending
 packages/core/test/tool-opencode.test.ts	TODO		
 packages/core/test/tool-output.test.ts	TODO		
 packages/core/test/tool-patch-target-environment.test.ts	TODO		

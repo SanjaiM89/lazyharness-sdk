@@ -79,6 +79,7 @@ add_library(lazycode_ai STATIC
   provider_error.cpp
   secret.cpp
   tool_history.cpp
+  tool_model_policy.cpp
   tool_updates.cpp
   utils/bytes.cpp
   utils/sanitize.cpp

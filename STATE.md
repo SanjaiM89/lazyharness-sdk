@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 475 DONE, 1725 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 476 DONE, 1724 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Tool model policy (`src/ai/tool_model_policy.{hpp,cpp}`,
+  `tests/ai/tool_model_policy_test.cpp`): full `modelTools` selection with
+  GPT-5 patch rules, Code Mode hiding and websearch; five pure cases ported
+  with literal names (runtime integration cases remain).
 - Simulation protocol suite (`tests/protocol/simulation_protocol_test.cpp`):
   all 17 cases for JSON-RPC outcomes, backend notifications, handshake, surfaces,
   semantic snapshots, and tool lifecycle; fixed response oneOf + capability order.
@@ -92,51 +96,3 @@ passes; util/schema/ai/server suites pass.
   `tests/util/session_system_prompt_test.cpp`): default prompt text inlined,
   `make`/`render` append shell/write/edit guidance and replace
   `${OPENCODE_TOOL_GUIDANCE}`. Source and test rows DONE.
-- App metadata service (`src/util/app.{hpp,cpp}`, `tests/util/app_test.cpp`):
-  `App.make`/`useragent`/`layer`/`configured`/`node`; source and test DONE.
-- Core patch test suite (`tests/util/patch_upstream_test.cpp`): all 44 literal
-  upstream cases plus the parameterized insertion-order case pass; fixed
-  empty `*** Move to:` handling. `patch.test.ts` row DONE.
-- Session usage and cost (`src/ai/session_usage.{hpp,cpp}`,
-  `tests/ai/session_usage_test.cpp`): source and 3-case test row DONE.
-- v1 provider option overlays (`src/util/config_provider_options.*`),
-  shell/background result helpers, OAuth page, PTY protocol/config-model/
-  logging test rows, MIME detection, core utilities (canonicalJSON, gatewayURL,
-  lazy, token estimate, wildcard, error summary, git executable, private
-  executable, which), server helpers/options/foundation, Azure Messages,
-  OpenAI Chat/OpenAI-compatible/Cohere/xAI/OpenAI/Azure providers, embedding
-  stack and Cohere provider all DONE.
-- `provider/openai-chat.test.ts` (99 cases), `openai-compatible-chat.test.ts`
-  (28) and `cohere.test.ts` (13) pass; sources for OpenAI-family providers
-  remain partial until Responses/Images/Speech/Transcription/Decisions land.
-
-## Earlier completed
-- Media I/O, Anthropic compaction/thinking-binding, Groq, llm/raw-events/
-  error-partial tests, schema 139/139, util, protocol 56/57, OpenAI Chat
-  parser/body/stream, route client preparation, async tools, cache policy,
-  effort updates, auth, executor, transport prep, generation, provider
-  factory, API merging, model foundation, text runtime/loop/TestLLM, tool
-  model/runtime, Cohere Chat, OpenAI freeform, Anthropic/Anthropic-compatible/
-  DeepSeek/Cerebras/TogetherAI providers, server OpenAPI dump.
-
-## Next steps
-1. Small pure core units: `model.parse`, live-text/live-tool-metadata
-   overlays, inbox plan/runner reach, database batch, slug, markdown config.
-2. Full provider APIs: Responses, Images, Speech, Transcription, Decisions,
-   `text.ts` compaction, image/media routes and providers.
-3. Complete test rows blocked on those stacks; keep porting client/sdk/
-   codemode/simulation units.
-4. Replace `opencode_server --dump-openapi` with the real HTTP/SSE/WS runtime
-   matching upstream OpenAPI and passing end-to-end SDK tests.
-
-## Known gaps / blocked
-- Missing JSON Schema derivation from C++ codecs blocks OpenAPI schema
-  fidelity and `openapi-patterns.test.ts`; typed tool schemas need explicit
-  JSON schemas (`DIVERGENCES.md`).
-- `schema::LLMRequest` has no field-wise equality; tests use
-  `tests/ai/request_eq.hpp`. `SessionEvent` Durable/All unions not ported.
-- `opencode_server` has no HTTP/SSE/WS runtime yet (only OpenAPI dump).
-- `tool_runtime` lacks interruption signal on `ExecuteContext`; Promise
-  execution unsupported. fs-util injectable failure tests not ported.
-- Google/Vertex embeddings, Cartesia/Deepgram/OpenAIDecisions media,
-  compaction test rows, keyless auth and full provider APIs remain TODO.
