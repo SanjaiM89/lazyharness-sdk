@@ -881,3 +881,22 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `updating=false` change, clearing cached status before that notification only
   on success. Stream fan-out, scoped timer, and `Effect` service layering remain
   TODO.
+
+## Formatter (`packages/core/src/formatter.ts`)
+
+- `src/schema/formatter.{hpp,cpp}` is a synchronous helper over the ported
+  `schema::state` primitive. `Info` carries a shared identity so successful
+  command resolutions cache per formatter like the upstream `WeakMap`; a false
+  result is not cached, and `reload()` replays transforms to create fresh
+  `Info` values. `Info::enabled` is a synchronous callback returning
+  `std::optional<Command>` (`nullopt` for false) rather than an Effect.
+- `Service::file` takes `{absolute, local}` and uses a synchronous injected
+  process runner returning `{failed, error, exitCode}` in place of
+  `AppProcess.Service`; logging callbacks receive structured
+  `{level, message, fields}` entries matching the three upstream log calls.
+  The server `Location`/`AppProcess` layers, built-in/config plugin wiring,
+  Effect fibers and the literal `formatter.test.ts` /
+  `formatter-target-environment.test.ts` runtime cases remain TODO.
+- `$FILE` replacement mirrors JavaScript `String.prototype.replace` with a
+  string pattern: only the first occurrence in each argument is replaced and
+  `$` patterns in the replacement path are expanded.

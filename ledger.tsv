@@ -938,7 +938,7 @@ packages/core/src/flag/resolve.ts	DONE	src/schema/config/flag_resolve.hpp,src/sc
 packages/core/src/flag.ts	DONE	src/schema/config/flag_store.hpp,src/schema/config/flag_store.cpp,tests/schema/flag_store_test.cpp	portable Flag service store over flag_resolve: resolves current snapshot from config entries/channel/OPENCODE_FLAGS, refresh batches registry keys whose enabled state flipped (source-only edits update without publishing), fresh all/enabled reads; source helper DONE, Bus/PubSub/Stream/Effect service wiring and flag.test.ts Effect cases pending
 packages/core/src/form.ts	TODO		
 packages/core/src/formatter/builtins.ts	TODO		
-packages/core/src/formatter.ts	TODO		
+packages/core/src/formatter.ts	DONE	src/schema/formatter.hpp,src/schema/formatter.cpp,tests/schema/formatter_test.cpp	State-backed formatter store/editor (set in place/remove), Node path.extname extension matching on host flavor, per-Info resolved command cache excluding false, $FILE first-occurrence JS replacement-pattern expansion, ordered matching with spawn/exit failure logging and injected run/log callbacks; focused tests; Location/AppProcess/config plugin/Effect Layer and literal formatter.test.ts runtime cases pending
 packages/core/src/generate.ts	TODO		
 packages/core/src/git.ts	TODO		
 packages/core/src/github-copilot/models.ts	TODO		
