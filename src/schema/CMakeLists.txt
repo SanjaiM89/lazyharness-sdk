@@ -57,12 +57,14 @@ add_library(lazycode_schema STATIC
   location_event.cpp
   lsp_event.cpp
   machine.cpp
+  managed_policy.cpp
   mcp.cpp
   mcp_event.cpp
   model.cpp
   model_compatibility.cpp
   models_dev.cpp
   permission.cpp
+  permission_policy.cpp
   permission_saved.cpp
   persistent_pty.cpp
   plugin.cpp

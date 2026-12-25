@@ -989,7 +989,7 @@ packages/core/src/machine/wire.ts	TODO
 packages/core/src/machine/worker-client.ts	TODO		
 packages/core/src/machine/x25519.ts	DONE	src/util/x25519.hpp,src/util/x25519.cpp	derivePublicKey/sharedSecret; one C++ implementation replaces the Node/workerd split
 packages/core/src/machine/x25519.workerd.ts	DONE	src/util/x25519.hpp,src/util/x25519.cpp	RFC 7748 scalar mult with clamping, low-order zero result and input copy
-packages/core/src/managed-policy.ts	TODO		
+packages/core/src/managed-policy.ts	DONE	src/schema/managed_policy.hpp,src/schema/managed_policy.cpp	statements, match/decision, tool/auto/opaque toolPolicy, saveDenied, integration resources/accounts; organization document is an adapter struct
 packages/core/src/mcp/client.ts	TODO		
 packages/core/src/mcp/connection.ts	TODO		
 packages/core/src/mcp/errors.ts	TODO		
@@ -1018,7 +1018,7 @@ packages/core/src/oauth/loopback.ts	TODO
 packages/core/src/oauth/page.ts	DONE	src/util/oauth_page.hpp,src/util/oauth_page.cpp	self-contained callback HTML pages with HTML/script escaping
 packages/core/src/oauth/redirect.ts	TODO		
 packages/core/src/pdf.ts	DONE	src/util/pdf.hpp,src/util/pdf.cpp	needsPassword with PDF object/trailer parsing, RC4/AES-128/256, R5/R6 hardening and public-key filtering
-packages/core/src/permission/policy.ts	TODO		
+packages/core/src/permission/policy.ts	DONE	src/schema/permission_policy.hpp,src/schema/permission_policy.cpp	path/machine/workspace case rules, universal patterns, explicit actions, evaluate/evaluateAll, reachableEffects, relevant, scopedRules
 packages/core/src/permission/saved.ts	TODO		
 packages/core/src/permission/sql.ts	TODO		
 packages/core/src/permission.ts	TODO		

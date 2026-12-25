@@ -264,3 +264,21 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   adapts `location::Info` plus git state. Date strings use `localtime_r` with
   fixed English weekday/month names, matching JavaScript `Date.toDateString()`.
   All four upstream cases and three focused branch/date cases pass.
+
+## Permission policy and managed policy (`packages/core/src/permission/policy.ts`, `packages/core/src/managed-policy.ts`)
+
+- Both modules live in `lazycode_schema` (`schema/permission_policy`,
+  `schema/managed_policy`) because they depend on schema permission/config/
+  machine/workspace/credential types; `lazycode_util` cannot depend on schema.
+  Host case rules derive from the target platform (`win32`/`darwin`), with
+  paired-machine case-sensitivity and local case overrides injected through
+  `EvaluateOptions` exactly like upstream.
+- `managed_policy::statements` takes an adapter document record carrying an
+  explicit `integration` flag and optional organization rather than the
+  upstream `ConfigIntegration.Document` entry type, which still lacks a ported
+  `config/integration` document model. The `config::Entry` overload covers
+  plain config documents and skips directory entries.
+- `accounts` returns a `std::map` (sorted keys) instead of an insertion-ordered
+  JS `Map`, keeping the last credential per integration. Focused tests mirror
+  the pure upstream `config/policy.test.ts` cases; the full test row remains
+  TODO because its plugin/provider/credential runtime cases are unported.
