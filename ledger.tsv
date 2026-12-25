@@ -961,7 +961,7 @@ packages/core/src/integration/access.ts	TODO
 packages/core/src/integration/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	Connection schema re-exports already ported, plus key() identity helper for credential/id, env/name and undefined connections; focused tests in tests/schema/connection_key_test.cpp
 packages/core/src/integration.ts	TODO		
 packages/core/src/job/list.ts	TODO		
-packages/core/src/job/recovery.ts	TODO		
+packages/core/src/job/recovery.ts	DONE	src/schema/job_recovery.hpp,src/schema/job_recovery.cpp,tests/schema/job_recovery_test.cpp	job recovery schema unions and codecs: shell persistent marker (legacy/marked round-trip), image/video/codemode/subagent outstanding items, video recovery videoID+target (Place cwd/agent msg_ messageID callID authorizedExternal), subagent recovery parent/outstanding/afterSeq; focused tests; job.test.ts runtime cases remain pending
 packages/core/src/job/sql.ts	TODO		
 packages/core/src/job.ts	TODO		
 packages/core/src/kv/lease.ts	TODO		

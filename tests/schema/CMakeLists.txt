@@ -26,6 +26,7 @@ add_executable(schema_tests
   go_refusal_test.cpp
   identifier_test.cpp
   interaction_settlement_test.cpp
+  job_recovery_test.cpp
   plugin_fork_notice_test.cpp
   plugin_plan_test.cpp
   plugin_identity_test.cpp
