@@ -37,6 +37,7 @@ add_library(lazycode_schema STATIC
   config/worktree.cpp
   config_formatter_plugin.cpp
   config_mcp_plugin.cpp
+  config_reference_plugin.cpp
   connection.cpp
   console_access.cpp
   credential.cpp
