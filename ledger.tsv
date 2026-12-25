@@ -1094,7 +1094,7 @@ packages/core/src/plugin/provider/claude-context-caps.ts	DONE	src/ai/provider_cl
 packages/core/src/plugin/provider/cloudflare-ai-gateway.ts	TODO		
 packages/core/src/plugin/provider/cloudflare-workers-ai.ts	TODO		
 packages/core/src/plugin/provider/configured.ts	DONE	src/schema/provider_configured.hpp,src/schema/provider_configured.cpp,tests/schema/provider_configured_test.cpp	foldSettings deep merge, configuredAPIKey, foldProvider headers/env/canonical/discovery/identity/package; focused helper tests; configuredSettings Provider.Service/Config.Service wiring remains pending
-packages/core/src/plugin/provider/credential-settings.ts	TODO		
+packages/core/src/plugin/provider/credential-settings.ts	DONE	src/schema/provider_credential_settings.hpp,src/schema/provider_credential_settings.cpp,tests/schema/provider_credential_settings_test.cpp	metadataSettings selects listed non-empty string credential metadata; activeCredential/storedCredential/credentialSettings service hooks remain pending
 packages/core/src/plugin/provider/databricks.ts	DONE	src/ai/provider_databricks.hpp,src/ai/provider_databricks.cpp	integration env method DATABRICKS_TOKEN, DATABRICKS_HOST scheme/trailing-slash normalization and baseURL template substitution, Databricks Claude anthropic cacheFormat compatibility; catalog transforms with injectable env; plugin host registration/runtime remains unported
 packages/core/src/plugin/provider/digitalocean.ts	TODO		
 packages/core/src/plugin/provider/discovery.ts	TODO		
