@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 501 DONE, 1699 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 502 DONE, 1698 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Verbosity plugin helpers (`src/ai/verbosity.*`, `tests/ai/verbosity_test.cpp`):
+  model ID support rules, provider-package mapping and textVerbosity hook
+  applied over resolved model info; upstream case passes; test row DONE,
+  source row TODO for plugin hook registration.
 - Claude Agent pending tools and hooks (`src/ai/claude_agent/tools/pending.*`,
   `hooks.*`, `tests/ai/claude_agent_pending_hooks_test.cpp`): awaitable
   call manager with PreToolUse IDs, PostToolUse replacements and clear
@@ -92,7 +96,3 @@ passes; util/schema/ai/server suites pass.
 - Client usage (`src/util/client_usage.{hpp,cpp}`,
   `tests/util/client_usage_test.cpp`): last assistant token usage with boundary
   and compaction reset; source and test rows DONE.
-- Config watch (`src/util/config_watch.{hpp,cpp}`,
-  `tests/util/config_watch_test.cpp`): inputs predicate and plan targets; source
-  and test rows DONE.
-- Database batching (`src/util/database_batch.hpp`,
