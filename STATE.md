@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 434 DONE, 1766 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 436 DONE, 1764 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Markdown frontmatter (`src/util/config_markdown.{hpp,cpp}`,
+  `tests/util/config_markdown_test.cpp`): parse/parseOption/sanitize and
+  joinLegacyVariant with YAML frontmatter subset; source and test rows DONE.
 - PDF password detection (`src/util/pdf.{hpp,cpp}`, `tests/util/pdf_test.cpp`,
   `tests/fixtures/pdf/`): standard security handler owner/user checks for
   RC4, AES-128/256, R5/R6 hardening and public-key filter; source and test

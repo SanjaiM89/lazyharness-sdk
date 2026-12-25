@@ -760,7 +760,7 @@ packages/core/src/config/discovery.ts	TODO
 packages/core/src/config/host.bun.ts	TODO		
 packages/core/src/config/host.ts	TODO		
 packages/core/src/config/integration.ts	TODO		
-packages/core/src/config/markdown.ts	TODO		
+packages/core/src/config/markdown.ts	DONE	src/util/config_markdown.hpp,src/util/config_markdown.cpp	parse/parseOption/sanitize/joinLegacyVariant with YAML frontmatter subset and flow scanner
 packages/core/src/config/normalize.ts	TODO		
 packages/core/src/config/plugin/agent.ts	TODO		
 packages/core/src/config/plugin/command.ts	TODO		
@@ -1386,7 +1386,7 @@ packages/core/test/config/config.test.ts	TODO
 packages/core/test/config/discovery.test.ts	TODO		
 packages/core/test/config/entry-observer.test.ts	TODO		
 packages/core/test/config/image.test.ts	TODO		
-packages/core/test/config/markdown.test.ts	TODO		
+packages/core/test/config/markdown.test.ts	DONE	tests/util/config_markdown_test.cpp	all 13 upstream cases
 packages/core/test/config/model.test.ts	DONE	tests/schema/config_model_test.cpp	both cases; fixed isValidShort to allow slashes in model ids
 packages/core/test/config/normalization.test.ts	TODO		
 packages/core/test/config/overlay.test.ts	TODO		
