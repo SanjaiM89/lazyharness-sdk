@@ -51,7 +51,8 @@ std::optional<Frontmatter> findFrontmatter(std::string_view content) {
       if (lineStart == pos) return std::nullopt;
       size_t frontEnd = lineStart - 1;  // the newline before the closing delimiter
       if (frontEnd > pos && content[frontEnd - 1] == '\r') --frontEnd;
-      return Frontmatter{pos, frontEnd, lineStart + 3};
+      const size_t closeEnd = newline == std::string_view::npos ? content.size() : newline + 1;
+      return Frontmatter{pos, frontEnd, closeEnd};
     }
     if (newline == std::string_view::npos) break;
     lineStart = newline + 1;
@@ -431,96 +432,285 @@ Json parsePlainTopLevel(const std::string &value) {
   return plainValue(scalar);
 }
 
-Json parseFrontmatter(const std::string &front) {
-  const std::vector<std::string> lines = splitLines(front);
-  Json data = Json::object();
-  size_t i = 0;
-  while (i < lines.size()) {
-    const std::string &line = lines[i];
-    const std::string trimmed = trim(line);
-    if (trimmed.empty() || trimmed[0] == '#') {
-      ++i;
-      continue;
-    }
-    if (!line.empty() && (line[0] == ' ' || line[0] == '\t')) {
-      throw std::runtime_error("invalid YAML: unexpected indentation");
-    }
-    std::string key;
-    std::string value;
-    if (!splitEntry(line, key, value, true)) throw std::runtime_error("invalid YAML: expected entry");
-    if (!value.empty() && (value[0] == '|' || value[0] == '>')) {
-      const bool folded = value[0] == '>';
-      size_t at = 1;
-      char chomp = 0;
-      if (at < value.size() && (value[at] == '+' || value[at] == '-')) {
-        chomp = value[at];
-        ++at;
+bool isSequenceLine(const std::string &content) {
+  return !content.empty() && content[0] == '-' && (content.size() == 1 || content[1] == ' ' || content[1] == '\t');
+}
+
+bool splitBlockEntry(const std::string &content, std::string &key, std::string &value) {
+  if (content.empty()) return false;
+  size_t colon = std::string::npos;
+  size_t keyStart = 0;
+  size_t keyEnd = 0;
+  if (content[0] == '"' || content[0] == '\'') {
+    const char quote = content[0];
+    size_t at = 1;
+    std::string decoded;
+    while (at < content.size()) {
+      const char ch = content[at++];
+      if (quote == '"' && ch == '\\') {
+        if (at >= content.size()) return false;
+        decoded.push_back(content[at++]);
+        continue;
       }
-      while (at < value.size() && value[at] >= '0' && value[at] <= '9') ++at;
-      const std::string rest = trim(value.substr(at));
-      if (!rest.empty() && rest[0] != '#') throw std::runtime_error("invalid YAML: bad block scalar header");
-      std::vector<std::string> contentLines;
-      size_t next = i + 1;
-      while (next < lines.size()) {
-        const std::string &candidate = lines[next];
-        if (candidate.empty()) {
-          contentLines.push_back(candidate);
-          ++next;
-          continue;
-        }
-        if (candidate[0] == ' ' || candidate[0] == '\t') {
-          contentLines.push_back(candidate);
-          ++next;
+      if (ch == quote) {
+        if (quote == '\'' && at < content.size() && content[at] == '\'') {
+          decoded.push_back('\'');
+          ++at;
           continue;
         }
         break;
       }
-      size_t indent = std::string::npos;
-      for (const auto &entry : contentLines) {
-        if (entry.empty()) continue;
-        size_t count = 0;
-        while (count < entry.size() && (entry[count] == ' ' || entry[count] == '\t')) ++count;
-        indent = indent == std::string::npos ? count : std::min(indent, count);
-      }
-      if (indent == std::string::npos) indent = 0;
-      std::string text;
-      for (size_t index = 0; index < contentLines.size(); ++index) {
-        std::string entry = contentLines[index];
-        if (!entry.empty()) entry.erase(0, std::min(indent, entry.size()));
-        if (index > 0) text += folded ? " " : "\n";
-        text += entry;
-      }
-      if (chomp != '-' && !contentLines.empty()) {
-        if (!folded) text += "\n";
-      }
-      if (chomp == '-') {
-        while (!text.empty() && text.back() == '\n') text.pop_back();
-      }
-      data[key] = text;
-      i = next;
-      continue;
+      decoded.push_back(ch);
     }
-    if (!value.empty() && (value[0] == '[' || value[0] == '{')) {
-      std::string collected = value;
-      FlowScan scan = scanFlow(value, {});
-      while (scan.status == FlowStatus::Open) {
-        ++i;
-        if (i >= lines.size()) throw std::runtime_error("invalid YAML: unclosed flow collection");
-        collected += "\n" + lines[i];
-        scan = scanFlow(lines[i], scan.state);
-      }
-      if (scan.status != FlowStatus::Closed) throw std::runtime_error("invalid YAML: bad flow collection");
-      FlowParser parser(collected);
-      data[key] = parser.parseDocument();
-      ++i;
-      continue;
-    }
-    data[key] = parsePlainTopLevel(value);
-    ++i;
+    if (at > content.size() || decoded.empty()) return false;
+    while (at < content.size() && (content[at] == ' ' || content[at] == '\t')) ++at;
+    if (at >= content.size() || content[at] != ':') return false;
+    key = decoded;
+    value = trim(content.substr(at + 1));
+    return true;
   }
-  return data;
+  for (size_t at = 0; at < content.size(); ++at) {
+    if (content[at] != ':') continue;
+    if (at + 1 == content.size() || content[at + 1] == ' ' || content[at + 1] == '\t') {
+      colon = at;
+      break;
+    }
+  }
+  if (colon == std::string::npos) return false;
+  keyEnd = colon;
+  while (keyEnd > keyStart && (content[keyEnd - 1] == ' ' || content[keyEnd - 1] == '\t')) --keyEnd;
+  if (keyEnd == keyStart) return false;
+  key = content.substr(keyStart, keyEnd - keyStart);
+  value = trim(content.substr(colon + 1));
+  return true;
 }
 
+class BlockParser {
+ public:
+  explicit BlockParser(const std::vector<std::string> &lines) : lines_(lines) {}
+
+  Json parseDocument() {
+    skipIgnorable();
+    if (pos_ >= lines_.size()) return Json::object();
+    if (indentOf(lines_[pos_]) != 0) throw std::runtime_error("invalid YAML: unexpected indentation");
+    Json value = parseNode(0);
+    skipIgnorable();
+    if (pos_ < lines_.size()) throw std::runtime_error("invalid YAML: unexpected content");
+    return value;
+  }
+
+ private:
+  const std::vector<std::string> &lines_;
+  size_t pos_ = 0;
+
+  size_t indentOf(const std::string &line) const {
+    size_t count = 0;
+    while (count < line.size()) {
+      if (line[count] == ' ') {
+        ++count;
+        continue;
+      }
+      if (line[count] == '\t') throw std::runtime_error("invalid YAML: tab indentation");
+      break;
+    }
+    return count;
+  }
+
+  void skipIgnorable() {
+    while (pos_ < lines_.size()) {
+      const std::string trimmed = trim(lines_[pos_]);
+      if (!trimmed.empty() && trimmed[0] != '#') break;
+      ++pos_;
+    }
+  }
+
+  static Json parseScalar(const std::string &raw) {
+    return parsePlainTopLevel(raw);
+  }
+
+  Json parseFlow(std::string collected) {
+    FlowScan scan = scanFlow(collected, {});
+    while (scan.status == FlowStatus::Open) {
+      if (pos_ >= lines_.size()) throw std::runtime_error("invalid YAML: unclosed flow collection");
+      collected += "\n" + lines_[pos_++];
+      scan = scanFlow(lines_[pos_ - 1], scan.state);
+    }
+    if (scan.status != FlowStatus::Closed) throw std::runtime_error("invalid YAML: bad flow collection");
+    FlowParser parser(collected);
+    return parser.parseDocument();
+  }
+
+  Json parseBlockScalar(const std::string &header, size_t ownerIndent) {
+    const bool folded = header[0] == '>';
+    size_t at = 1;
+    char chomp = 0;
+    if (at < header.size() && (header[at] == '+' || header[at] == '-')) {
+      chomp = header[at];
+      ++at;
+    }
+    while (at < header.size() && header[at] >= '0' && header[at] <= '9') ++at;
+    const std::string rest = trim(header.substr(at));
+    if (!rest.empty() && rest[0] != '#') throw std::runtime_error("invalid YAML: bad block scalar header");
+    std::vector<std::string> contentLines;
+    while (pos_ < lines_.size()) {
+      const std::string &candidate = lines_[pos_];
+      if (candidate.empty()) {
+        contentLines.push_back(candidate);
+        ++pos_;
+        continue;
+      }
+      const size_t indent = indentOf(candidate);
+      if (indent <= ownerIndent) break;
+      contentLines.push_back(candidate);
+      ++pos_;
+    }
+    size_t indent = std::string::npos;
+    for (const auto &entry : contentLines) {
+      if (entry.empty()) continue;
+      size_t count = 0;
+      while (count < entry.size() && (entry[count] == ' ' || entry[count] == '\t')) ++count;
+      indent = indent == std::string::npos ? count : std::min(indent, count);
+    }
+    if (indent == std::string::npos) indent = 0;
+    std::string text;
+    for (size_t index = 0; index < contentLines.size(); ++index) {
+      std::string entry = contentLines[index];
+      if (!entry.empty()) entry.erase(0, std::min(indent, entry.size()));
+      if (index > 0) text += folded ? " " : "\n";
+      text += entry;
+    }
+    if (chomp != '-' && !contentLines.empty()) {
+      if (!folded) text += "\n";
+    }
+    if (chomp == '-') {
+      while (!text.empty() && text.back() == '\n') text.pop_back();
+    }
+    return Json(text);
+  }
+
+  Json parseValue(const std::string &raw, size_t ownerIndent) {
+    const std::string value = trim(raw);
+    if (value.empty() || value[0] == '#') {
+      skipIgnorable();
+      if (pos_ < lines_.size()) {
+        const size_t nextIndent = indentOf(lines_[pos_]);
+        if (nextIndent > ownerIndent) return parseNode(nextIndent);
+        if (nextIndent == ownerIndent && isSequenceLine(lines_[pos_].substr(nextIndent))) {
+          return parseSequence(nextIndent);
+        }
+      }
+      return Json(nullptr);
+    }
+    if (value[0] == '|' || value[0] == '>') return parseBlockScalar(value, ownerIndent);
+    if (value[0] == '[' || value[0] == '{') return parseFlow(value);
+    return parseScalar(value);
+  }
+
+  Json parseSequenceMapItem(const std::string &first, size_t seqIndent) {
+    Json object = Json::object();
+    std::string key;
+    std::string raw;
+    if (!splitBlockEntry(first, key, raw)) throw std::runtime_error("invalid YAML: expected mapping entry");
+    const size_t itemIndent = seqIndent + 2;
+    object[key] = parseValue(raw, itemIndent);
+    while (true) {
+      skipIgnorable();
+      if (pos_ >= lines_.size()) break;
+      const size_t actual = indentOf(lines_[pos_]);
+      if (actual <= seqIndent) break;
+      if (actual != itemIndent) throw std::runtime_error("invalid YAML: unexpected indentation");
+      const std::string content = lines_[pos_].substr(actual);
+      if (isSequenceLine(content)) break;
+      std::string nestedKey;
+      std::string nestedRaw;
+      if (!splitBlockEntry(content, nestedKey, nestedRaw)) {
+        throw std::runtime_error("invalid YAML: expected mapping entry");
+      }
+      ++pos_;
+      object[nestedKey] = parseValue(nestedRaw, itemIndent);
+    }
+    return object;
+  }
+
+  Json parseSequence(size_t indent) {
+    Json array = Json::array();
+    while (true) {
+      skipIgnorable();
+      if (pos_ >= lines_.size()) break;
+      const size_t actual = indentOf(lines_[pos_]);
+      if (actual < indent) break;
+      if (actual > indent) throw std::runtime_error("invalid YAML: unexpected indentation");
+      const std::string content = lines_[pos_].substr(indent);
+      if (!isSequenceLine(content)) break;
+      std::string rest = content.size() > 1 ? content.substr(1) : std::string();
+      size_t skip = 0;
+      while (skip < rest.size() && (rest[skip] == ' ' || rest[skip] == '\t')) ++skip;
+      rest = rest.substr(skip);
+      ++pos_;
+      if (rest.empty() || rest[0] == '#') {
+        skipIgnorable();
+        if (pos_ < lines_.size() && indentOf(lines_[pos_]) > indent) {
+          array.push_back(parseNode(indentOf(lines_[pos_])));
+        } else {
+          array.push_back(Json(nullptr));
+        }
+        continue;
+      }
+      if (rest[0] == '|' || rest[0] == '>') {
+        array.push_back(parseBlockScalar(rest, indent));
+        continue;
+      }
+      if (rest[0] == '[' || rest[0] == '{') {
+        array.push_back(parseFlow(rest));
+        continue;
+      }
+      std::string key;
+      std::string raw;
+      if (splitBlockEntry(rest, key, raw)) {
+        array.push_back(parseSequenceMapItem(rest, indent));
+        continue;
+      }
+      array.push_back(parseScalar(rest));
+    }
+    return array;
+  }
+
+  Json parseMapping(size_t indent) {
+    Json object = Json::object();
+    while (true) {
+      skipIgnorable();
+      if (pos_ >= lines_.size()) break;
+      const size_t actual = indentOf(lines_[pos_]);
+      if (actual < indent) break;
+      if (actual > indent) throw std::runtime_error("invalid YAML: unexpected indentation");
+      const std::string content = lines_[pos_].substr(indent);
+      if (isSequenceLine(content)) throw std::runtime_error("invalid YAML: unexpected sequence");
+      std::string key;
+      std::string value;
+      if (!splitBlockEntry(content, key, value)) throw std::runtime_error("invalid YAML: expected entry");
+      ++pos_;
+      object[key] = parseValue(value, indent);
+    }
+    return object;
+  }
+
+  Json parseNode(size_t indent) {
+    skipIgnorable();
+    if (pos_ >= lines_.size()) return Json(nullptr);
+    const size_t actual = indentOf(lines_[pos_]);
+    if (actual < indent) return Json(nullptr);
+    if (actual != indent) throw std::runtime_error("invalid YAML: unexpected indentation");
+    const std::string content = lines_[pos_].substr(indent);
+    if (isSequenceLine(content)) return parseSequence(indent);
+    return parseMapping(indent);
+  }
+};
+
+Json parseFrontmatter(const std::string &front) {
+  const std::vector<std::string> lines = splitLines(front);
+  BlockParser parser(lines);
+  return parser.parseDocument();
+}
 }  // namespace
 
 Parsed parse(std::string_view content) {

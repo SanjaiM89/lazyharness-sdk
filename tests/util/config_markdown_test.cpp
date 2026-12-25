@@ -161,3 +161,43 @@ TEST_CASE("parses plain content without frontmatter", "[config-markdown]") {
   REQUIRE(parsed.content == "just body");
   REQUIRE(parsed.data == nlohmann::json::object());
 }
+
+TEST_CASE("parses nested block mappings and sequences", "[config-markdown]") {
+  const auto parsed = parse(
+      "---\n"
+      "name: deploy\n"
+      "metadata:\n"
+      "  opencode/autoinvoke: false\n"
+      "  nested:\n"
+      "    key: value\n"
+      "skills:\n"
+      "  - first\n"
+      "  - second\n"
+      "steps:\n"
+      "- one\n"
+      "- two\n"
+      "entries:\n"
+      "  - name: first\n"
+      "    enabled: true\n"
+      "  - name: second\n"
+      "    enabled: false\n"
+      "---\n"
+      "# body");
+  REQUIRE(parsed.data.at("name") == "deploy");
+  REQUIRE(parsed.data.at("metadata") ==
+          nlohmann::json({{"opencode/autoinvoke", false}, {"nested", {{"key", "value"}}}}));
+  REQUIRE(parsed.data.at("skills") == nlohmann::json::array({"first", "second"}));
+  REQUIRE(parsed.data.at("steps") == nlohmann::json::array({"one", "two"}));
+  REQUIRE(parsed.data.at("entries") ==
+          nlohmann::json::array({{{"name", "first"}, {"enabled", true}}, {{"name", "second"}, {"enabled", false}}}));
+  REQUIRE(parsed.content == "# body");
+}
+
+TEST_CASE("block scalar content keeps the newline after the closing delimiter", "[config-markdown]") {
+  const auto withoutBlank = parse("---\nname: x\n---\nbody");
+  REQUIRE(withoutBlank.content == "body");
+  const auto withBlank = parse("---\nname: x\n---\n\nbody");
+  REQUIRE(withBlank.content == "\nbody");
+  const auto crlf = parse("---\r\nname: x\r\n---\r\nbody");
+  REQUIRE(crlf.content == "body");
+}

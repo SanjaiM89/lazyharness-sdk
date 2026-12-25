@@ -25,6 +25,7 @@ add_executable(schema_tests
   plugin_fork_notice_test.cpp
   plugin_identity_test.cpp
   reference_instructions_test.cpp
+  skill_file_test.cpp
   skill_instructions_test.cpp
   instructions_test.cpp
   legacy_event_test.cpp

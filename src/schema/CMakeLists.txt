@@ -114,6 +114,7 @@ add_library(lazycode_schema STATIC
   shell.cpp
   shell_persistent.cpp
   skill.cpp
+  skill_file.cpp
   skill_instructions.cpp
   space.cpp
   subagent_depth.cpp
