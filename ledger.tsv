@@ -1073,16 +1073,16 @@ packages/core/src/plugin/provider/claude-agent/integration.ts	TODO
 packages/core/src/plugin/provider/claude-agent/language-model/claude-agent-error.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/language-model/claude-agent-language-model.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/language-model/convert-claude-stream.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/language-model/convert-to-claude-message.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/language-model/convert-to-claude-message.ts	DONE	src/ai/claude_agent/convert_to_claude_message.hpp,src/ai/claude_agent/convert_to_claude_message.cpp	role-tagged history, tool call/result blocks, image/PDF base64 or URL attachments, past image wrapping, unsupported file notes
 packages/core/src/plugin/provider/claude-agent/language-model/request-kind.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/language-model/system-prompt.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/language-model/usage.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/provider.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/session.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/sync/catch-up.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/sync/catch-up.ts	DONE	src/ai/claude_agent/catch_up.hpp,src/ai/claude_agent/catch_up.cpp	missed-turn checkpoint splitting around the last non-user group and current request content
 packages/core/src/plugin/provider/claude-agent/sync/checkpoints.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/sync/decide.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/sync/fingerprint.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/sync/decide.ts	DONE	src/ai/claude_agent/decide.hpp,src/ai/claude_agent/decide.cpp,src/ai/claude_agent/record.hpp	fresh/changed/catch-up/continue decisions, interrupted partial reply handling, safe checkpoint boundary selection
+packages/core/src/plugin/provider/claude-agent/sync/fingerprint.ts	DONE	src/ai/claude_agent/prompt.hpp,src/ai/claude_agent/prompt.cpp,src/ai/claude_agent/fingerprint.hpp,src/ai/claude_agent/fingerprint.cpp	canonical SHA-256 message groups, user-note merge/sort with submitted-input checkpoints, tool media attachment, visibility filtering
 packages/core/src/plugin/provider/claude-agent/sync/record.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/tools/hooks.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/tools/names.ts	TODO		
@@ -1536,7 +1536,7 @@ packages/core/test/plugin/provider/claude-agent/claude/tools.test.ts	TODO
 packages/core/test/plugin/provider/claude-agent/language-model/convert.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/language-model/error.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/plugin.test.ts	TODO		
-packages/core/test/plugin/provider/claude-agent/sync/sync.test.ts	TODO		
+packages/core/test/plugin/provider/claude-agent/sync/sync.test.ts	DONE	tests/ai/claude_agent_sync_test.cpp	all 7 literal upstream cases ported for history reconciliation, boundaries, decision kinds, fingerprint visibility, and catch-up conversion
 packages/core/test/plugin/provider/claude-agent/tools/tools.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/websearch.test.ts	TODO		
 packages/core/test/plugin/provider-amazon-bedrock.test.ts	TODO		

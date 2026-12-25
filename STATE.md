@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 481 DONE, 1719 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 486 DONE, 1714 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Claude Agent history sync (`src/ai/claude_agent/{prompt,fingerprint,decide,
+  convert_to_claude_message,catch_up}.{hpp,cpp}`, `record.hpp`,
+  `tests/ai/claude_agent_sync_test.cpp`): canonical message groups,
+  fresh/changed/catch-up/continue decisions, safe tool-call boundaries, and
+  catch-up content conversion; all 7 upstream sync cases ported and DONE.
 - Model retry and session retry (`src/ai/model_retry.{hpp,cpp}`,
   `src/ai/session_runner_retry.{hpp,cpp}`,
   `tests/ai/session_runner_retry_test.cpp`): backoff policy, unreachable
@@ -91,8 +96,3 @@ passes; util/schema/ai/server suites pass.
 - Provider gateway test row (`tests/util/provider_gateway_test.cpp`):
   gatewayURL cases and `provider_gateway::fingerprint`; `gateway.ts` source
   stays TODO for chatAuth/catalogModel.
-- Code Mode input blocks (`src/util/codemode_input_blocks.*`,
-  `tests/util/codemode_input_blocks_test.cpp`): block extraction, duplicate/
-  unclosed diagnostics, collision tracking and parse-error hints; source and
-  test rows DONE.
-- Inbox boundary plan and runner reach (`src/util/session_inbox_plan.*`,

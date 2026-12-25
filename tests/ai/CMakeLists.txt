@@ -53,6 +53,7 @@ add_executable(ai_tests
   context_usage_classify_test.cpp
   subagent_completion_test.cpp
   session_runner_retry_test.cpp
+  claude_agent_sync_test.cpp
   tool_model_policy_test.cpp
   tool_runtime_test.cpp
   api_make_test.cpp

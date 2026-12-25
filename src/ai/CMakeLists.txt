@@ -83,6 +83,11 @@ add_library(lazycode_ai STATIC
   subagent_completion.cpp
   model_retry.cpp
   session_runner_retry.cpp
+  claude_agent/prompt.cpp
+  claude_agent/fingerprint.cpp
+  claude_agent/decide.cpp
+  claude_agent/convert_to_claude_message.cpp
+  claude_agent/catch_up.cpp
   tool_model_policy.cpp
   tool_updates.cpp
   utils/bytes.cpp
