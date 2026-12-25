@@ -47,6 +47,7 @@ add_executable(ai_tests
   provider_test.cpp
   providers_test.cpp
   provider_databricks_test.cpp
+  provider_attribution_test.cpp
   request_encoding_test.cpp
   route_protocol_test.cpp
   shared_test.cpp

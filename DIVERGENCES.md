@@ -212,3 +212,12 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   (`type` equality); model compatibility is kept as `schema::Json` so an
   explicit `cacheFormat` overrides the `"anthropic"` default. Plugin host
   registration and runtime dispatch are not yet ported.
+
+## Provider attribution plugins (`packages/core/src/plugin/provider/attribution.ts`)
+
+- The shared rule engine operates on an injected `attribution::Catalog`
+  (providers with package, activation, settings and headers) and a configured
+  integration-ID set instead of Effect plugin/provider/integration services.
+  `registeredPluginIds()` lists only the five attribution plugins implemented
+  so far; the complete upstream `ProviderPlugins` registry (provider.ts) and
+  plugin host dispatch are not yet ported.

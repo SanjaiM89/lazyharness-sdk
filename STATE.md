@@ -2,9 +2,10 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 513 DONE, 1687 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 519 DONE, 1681 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
+- Attribution provider plugins (`src/ai/provider_attribution.*`,\n  `tests/ai/provider_attribution_test.cpp`): five rule-based header\n  transforms, matching/stamping and partial plugin-ID registration; all 18\n  focused cases pass and source plus five upstream test rows DONE.\n  ProviderPlugins registry and plugin host dispatch remain unported.
 - Databricks provider plugin transforms (`src/ai/provider_databricks.*`,
   `tests/ai/provider_databricks_test.cpp`): integration env method,
   DATABRICKS_HOST normalization/template substitution and Claude model
@@ -80,7 +81,7 @@ passes; util/schema/ai/server/client suites pass.
 - None; candidate next units: standalone `claude-agent-error.ts`, util helpers referenced by larger tests, or start unported server/session runtime.
 
 ## Blocked
-- Full completion cannot fit one context: 1695 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1681 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

@@ -1049,7 +1049,7 @@ packages/core/src/plugin/persistent.ts	TODO
 packages/core/src/plugin/plan.ts	TODO		
 packages/core/src/plugin/promise.ts	TODO		
 packages/core/src/plugin/provider/amazon-bedrock.ts	TODO		
-packages/core/src/plugin/provider/attribution.ts	TODO		
+packages/core/src/plugin/provider/attribution.ts	DONE	src/ai/provider_attribution.hpp,src/ai/provider_attribution.cpp	pure rule matching and header stamping for kilo/zenmux/nvidia/cerebras/llmgateway over a provider catalog and configured-integration set; injectable catalog replaces plugin host/services; partial registeredPluginIds includes the five implemented plugins; ProviderPlugins registry and plugin host dispatch remain unported
 packages/core/src/plugin/provider/azure.ts	TODO		
 packages/core/src/plugin/provider/bifrost.ts	TODO		
 packages/core/src/plugin/provider/chatgpt.ts	TODO		
@@ -1542,7 +1542,7 @@ packages/core/test/plugin/provider/claude-agent/websearch.test.ts	TODO
 packages/core/test/plugin/provider-amazon-bedrock.test.ts	TODO		
 packages/core/test/plugin/provider-azure.test.ts	TODO		
 packages/core/test/plugin/provider-bifrost.test.ts	TODO		
-packages/core/test/plugin/provider-cerebras.test.ts	TODO		
+packages/core/test/plugin/provider-cerebras.test.ts	DONE	tests/ai/provider_attribution_test.cpp	all 3 literal upstream cases ported and passing
 packages/core/test/plugin/provider-chatgpt.test.ts	TODO		
 packages/core/test/plugin/provider-cloudflare-ai-gateway.test.ts	TODO		
 packages/core/test/plugin/provider-cloudflare-workers-ai.test.ts	TODO		
@@ -1556,12 +1556,12 @@ packages/core/test/plugin/provider-gitlab-oauth.test.ts	TODO
 packages/core/test/plugin/provider-gitlab.test.ts	TODO		
 packages/core/test/plugin/provider-google-ai-plan.test.ts	TODO		
 packages/core/test/plugin/provider-google-vertex.test.ts	TODO		
-packages/core/test/plugin/provider-kilo.test.ts	TODO		
+packages/core/test/plugin/provider-kilo.test.ts	DONE	tests/ai/provider_attribution_test.cpp	all 3 literal upstream cases ported and passing, including shared registration case
 packages/core/test/plugin/provider-kong.test.ts	TODO		
 packages/core/test/plugin/provider-litellm.test.ts	TODO		
-packages/core/test/plugin/provider-llmgateway.test.ts	TODO		
+packages/core/test/plugin/provider-llmgateway.test.ts	DONE	tests/ai/provider_attribution_test.cpp	all 3 literal upstream cases ported and passing, including shared registration case
 packages/core/test/plugin/provider-lmstudio.test.ts	TODO		
-packages/core/test/plugin/provider-nvidia.test.ts	TODO		
+packages/core/test/plugin/provider-nvidia.test.ts	DONE	tests/ai/provider_attribution_test.cpp	all 4 literal upstream cases ported and passing, including shared registration case
 packages/core/test/plugin/provider-ollama.test.ts	TODO		
 packages/core/test/plugin/provider-openai-context-caps.test.ts	TODO		
 packages/core/test/plugin/provider-openai.test.ts	TODO		
@@ -1575,7 +1575,7 @@ packages/core/test/plugin/provider-sap-ai-core.test.ts	TODO
 packages/core/test/plugin/provider-snowflake-cortex.test.ts	TODO		
 packages/core/test/plugin/provider-vllm.test.ts	TODO		
 packages/core/test/plugin/provider-xai.test.ts	TODO		
-packages/core/test/plugin/provider-zenmux.test.ts	TODO		
+packages/core/test/plugin/provider-zenmux.test.ts	DONE	tests/ai/provider_attribution_test.cpp	all 5 literal upstream cases ported and passing, including shared registration case
 packages/core/test/plugin/push-send.test.ts	TODO		
 packages/core/test/plugin/session-compact.test.ts	TODO		
 packages/core/test/plugin/session-form.test.ts	TODO		
