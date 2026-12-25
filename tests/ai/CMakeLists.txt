@@ -71,6 +71,7 @@ add_executable(ai_tests
   claude_agent_helpers_test.cpp
   claude_agent_error_test.cpp
   claude_agent_stream_test.cpp
+  claude_agent_convert_test.cpp
   claude_agent_probe_test.cpp
   claude_agent_query_options_test.cpp
   claude_agent_fork_test.cpp

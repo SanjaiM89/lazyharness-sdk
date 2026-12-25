@@ -1533,7 +1533,7 @@ packages/core/test/plugin/provider/claude-agent/claude/sessions.test.ts	TODO
 packages/core/test/plugin/provider/claude-agent/claude/status.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/claude/sync.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/claude/tools.test.ts	TODO		
-packages/core/test/plugin/provider/claude-agent/language-model/convert.test.ts	TODO		
+packages/core/test/plugin/provider/claude-agent/language-model/convert.test.ts	DONE	tests/ai/claude_agent_convert_test.cpp	4 literal cases ported with tools.jsonl fixture: unoffered tool calls skipped, finish rateLimit metadata and result-only empty metadata, utility system prompt/content conversion, image/PDF byte/base64/URL attachments
 packages/core/test/plugin/provider/claude-agent/language-model/error.test.ts	DONE	tests/ai/claude_agent_stream_test.cpp	all 5 literal upstream cases against recorded api-error/text-cancel/text fixtures; quota body checked on typed QuotaExceeded (upstream via toSessionError)
 packages/core/test/plugin/provider/claude-agent/plugin.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/sync/sync.test.ts	DONE	tests/ai/claude_agent_sync_test.cpp	all 7 literal upstream cases ported for history reconciliation, boundaries, decision kinds, fingerprint visibility, and catch-up conversion
