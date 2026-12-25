@@ -9,6 +9,8 @@ add_library(lazycode_ai STATIC
   provider_package_metadata.cpp
   protocols/anthropic_messages.cpp
   protocols/cohere_chat.cpp
+  protocols/google_embed_content.cpp
+  protocols/google_vertex_embed_content.cpp
   protocols/openai_embeddings.cpp
   protocols/meta_messages.cpp
   protocols/openai_chat.cpp

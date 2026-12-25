@@ -27,6 +27,7 @@ add_executable(ai_tests
   cohere_chat_test.cpp
   cohere_provider_test.cpp
   embedding_test.cpp
+  google_embedding_test.cpp
   claude_model_test.cpp
   cost_test.cpp
   session_usage_test.cpp

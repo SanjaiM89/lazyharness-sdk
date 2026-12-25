@@ -579,3 +579,16 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `schema::Finish`; existing non-object `native` metadata is replaced by an
   object holding `gateway`, and `{}` gateway metadata is still attached when
   present.
+
+## Google and Vertex embedding protocols (`packages/ai/src/protocols/google-embed-content.ts`, `google-vertex-embed-content.ts`)
+
+- Response decode errors use the port's `schema::Defect` cause wrapping the
+  codec failure text, like other media decoders; message text and raw body
+  preservation match upstream. Decoded `UsageMetadata` is re-encoded through
+  its codec into `native` so unknown metadata fields survive.
+- Vertex `embedContent` omits `content`/`embedContentConfig` when the request
+  has no values or options; the embedding route validates non-empty values
+  before reaching the protocol.
+- The upstream `embedding.test.ts` and provider media-entrypoint rows remain
+  TODO because the Google/Vertex provider facades and Vertex `:predict`
+  embedding models are not yet ported.

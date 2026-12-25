@@ -268,14 +268,14 @@ packages/ai/src/protocols/elevenlabs-speech.ts	TODO
 packages/ai/src/protocols/elevenlabs-transcription.ts	TODO		
 packages/ai/src/protocols/gemini.ts	TODO		
 packages/ai/src/protocols/google-decisions.ts	TODO		
-packages/ai/src/protocols/google-embed-content.ts	TODO		
+packages/ai/src/protocols/google-embed-content.ts	DONE	src/ai/protocols/google_embed_content.hpp,src/ai/protocols/google_embed_content.cpp	batchEmbedContents request/response protocol, taskType/dimension/native config, usage/native metadata, maxValues=100; focused tests added
 packages/ai/src/protocols/google-images.ts	TODO		
 packages/ai/src/protocols/google-interactions-images.ts	TODO		
 packages/ai/src/protocols/google-interactions-video.ts	TODO		
 packages/ai/src/protocols/google-interactions.ts	TODO		
 packages/ai/src/protocols/google-speech.ts	TODO		
 packages/ai/src/protocols/google-transcription.ts	TODO		
-packages/ai/src/protocols/google-vertex-embed-content.ts	TODO		
+packages/ai/src/protocols/google-vertex-embed-content.ts	DONE	src/ai/protocols/google_vertex_embed_content.hpp,src/ai/protocols/google_vertex_embed_content.cpp	embedContent request/response protocol, embedContentConfig merging, usage/truncated/native metadata, maxValues=1; focused tests added
 packages/ai/src/protocols/google-vertex-predict-embeddings.ts	TODO		
 packages/ai/src/protocols/meta-images.ts	TODO		
 packages/ai/src/protocols/meta-messages.ts	DONE	src/ai/protocols/meta_messages.hpp,src/ai/protocols/meta_messages.cpp	Meta wrapper over Anthropic Messages: hoists tool-result videos, lowers meta web_search
