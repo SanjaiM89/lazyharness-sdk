@@ -1,7 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 549 DONE, 1651 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
-
+Ledger: 2202 rows — 550 DONE, 1650 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+- Session hook message (`src/schema/session_hook_message.{hpp,cpp}`, focused tests): toHook/fromHook rename native/providerMetadata on messages and content parts, preserve metadata/other fields, overwrite/prefer keys per own-property rules, round-trip; 5 focused cases (38 assertions); source row DONE, hook runtime TODO.
 - OAuth pasted redirect helper (`src/ai/oauth_redirect.{hpp,cpp}`, focused tests): trimmed URL parse, state query validation, error_description/error precedence, code check, submit received/failed callback adapter; 5 focused cases (56 assertions); source row DONE, loopback runtime TODO.
 - Claude context caps (`src/ai/provider_claude_context_caps.{hpp,cpp}`, focused tests): effective input window min/fallback, claude-family cap to 432k preserving input/output, non-Claude and absent models untouched; 3 focused cases (32 assertions); source row DONE.
 - Plugin source directory (`src/util/plugin_source_directory.{hpp,cpp}`, focused tests): `plugin`/`plugins` discovery, source-file/directory filtering, symlink resolution, sorted targets, failed-read fallback; `fs_util::Service` gained injectable directory-entry/isFile hooks; 5 focused cases (11 assertions); source row DONE.
@@ -91,7 +91,7 @@ Ledger: 2202 rows — 549 DONE, 1651 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - None; next candidate: next self-contained instruction/config/schema source and test pair.
 
 ## Blocked
-- Full completion cannot fit one context: 1651 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1650 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

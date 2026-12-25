@@ -88,6 +88,7 @@ add_library(lazycode_schema STATIC
   session_event.cpp
   session_fork.cpp
   session_id.cpp
+  session_hook_message.cpp
   session_inbox.cpp
   session_message.cpp
   session_revert.cpp

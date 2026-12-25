@@ -1203,7 +1203,7 @@ packages/core/src/session/execution/subagent-report.ts	TODO
 packages/core/src/session/execution.ts	TODO		
 packages/core/src/session/generate.ts	TODO		
 packages/core/src/session/history.ts	TODO		
-packages/core/src/session/hook-message.ts	TODO		
+packages/core/src/session/hook-message.ts	DONE	src/schema/session_hook_message.hpp,src/schema/session_hook_message.cpp	toHook/fromHook JSON message and content-part native/providerMetadata rename preserving other fields and metadata; focused tests added; hook registration/runtime remains unported
 packages/core/src/session/inbox.ts	TODO		
 packages/core/src/session/info.ts	TODO		
 packages/core/src/session/instruction-entry.ts	TODO		

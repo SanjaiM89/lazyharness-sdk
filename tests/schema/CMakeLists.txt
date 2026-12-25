@@ -32,6 +32,7 @@ add_executable(schema_tests
   oauth_litellm_test.cpp
   session_asset_test.cpp
   session_helpers_test.cpp
+  session_hook_message_test.cpp
   session_error_test.cpp
   session_event_test.cpp
   session_inbox_test.cpp

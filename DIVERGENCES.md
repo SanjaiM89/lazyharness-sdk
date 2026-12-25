@@ -418,3 +418,18 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   runtime: paste failures return without invoking either callback, provider
   errors invoke `failed`, and codes invoke `received`. The loopback HTTP
   server, MCP sign-in flow, and Deferred settlement remain unported.
+
+
+## Session hook message (`packages/core/src/session/hook-message.ts`)
+
+- `schema::session_hook_message` works on generic `Json` message objects
+  instead of the typed Effect Message structs, because hooks receive plain
+  message values and the plugin hook runtime is not yet ported. It applies the
+  same own-key rules: `toHook` removes `native` (including null values) and
+  writes `providerMetadata`, overwriting an existing one; `fromHook` removes
+  `providerMetadata` and writes `native` only when `native` was not already
+  present, preserving an existing native value even if null. The top-level
+  message and every object in its `content` array are renamed; all other
+  fields, including stored `metadata`, are preserved. Malformed non-object
+  messages or content fields are left as-is rather than throwing. The hook
+  registration path in `plugin/hooks.ts` remains unported.
