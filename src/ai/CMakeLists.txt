@@ -113,6 +113,7 @@ add_library(lazycode_ai STATIC
   claude_agent/record.cpp
   claude_agent/checkpoints.cpp
   claude_agent/system_prompt.cpp
+  claude_agent/instructions.cpp
   claude_agent/usage.cpp
   claude_agent/error.cpp
   claude_agent/stream.cpp

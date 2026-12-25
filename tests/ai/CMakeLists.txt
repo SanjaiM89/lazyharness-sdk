@@ -70,6 +70,7 @@ add_executable(ai_tests
   session_runner_retry_test.cpp
   claude_agent_sync_test.cpp
   claude_agent_helpers_test.cpp
+  claude_agent_instructions_test.cpp
   claude_agent_error_test.cpp
   claude_agent_stream_test.cpp
   claude_agent_convert_test.cpp
