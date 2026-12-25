@@ -19,6 +19,7 @@ add_executable(schema_tests
   contract_hygiene_test.cpp
   core_errors_test.cpp
   credential_legacy_test.cpp
+  database_path_test.cpp
   environment_path_test.cpp
   event_manifest_test.cpp
   event_test.cpp

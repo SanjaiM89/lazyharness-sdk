@@ -881,7 +881,7 @@ packages/core/src/database/migration/20261218030000_session_doorbell.ts	TODO
 packages/core/src/database/migration/20261220221803_clear_env_secret.ts	TODO		
 packages/core/src/database/migration.gen.ts	TODO		
 packages/core/src/database/migration.ts	TODO		
-packages/core/src/database/path.ts	TODO		
+packages/core/src/database/path.ts	DONE	src/schema/database_path.hpp,src/schema/database_path.cpp,tests/schema/database_path_test.cpp	stored path normalization/validation, platform conversion, directory empty preservation and absolute array column codecs with explicit platform flag; helper source DONE, SQLite/Drizzle column runtime wiring pending
 packages/core/src/database/schema.gen.ts	TODO		
 packages/core/src/database/schema.sql.ts	TODO		
 packages/core/src/database/sqlite.bun.ts	TODO		
