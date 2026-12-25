@@ -1013,7 +1013,7 @@ packages/core/src/models-dev/bundled.ts	TODO
 packages/core/src/models-dev/v1.ts	TODO		
 packages/core/src/models-dev.ts	TODO		
 packages/core/src/oauth/dpop.ts	DONE	src/util/oauth_dpop.hpp,src/util/oauth_dpop.cpp	Key struct/generation, ES256 DPoP JWK proof with ordered header/claims, URL htu stripping query/fragment, key validation
-packages/core/src/oauth/litellm.ts	TODO		
+packages/core/src/oauth/litellm.ts	DONE	src/schema/oauth_litellm.hpp,src/schema/oauth_litellm.cpp	LiteLLM provider/canonical check, strict browser SignIn metadata decode, gatewayURL /v1 token acceptance; plugin integration row remains
 packages/core/src/oauth/loopback.ts	TODO		
 packages/core/src/oauth/page.ts	DONE	src/util/oauth_page.hpp,src/util/oauth_page.cpp	self-contained callback HTML pages with HTML/script escaping
 packages/core/src/oauth/redirect.ts	TODO		
@@ -1120,7 +1120,7 @@ packages/core/src/plugin/provider/opencode.ts	TODO
 packages/core/src/plugin/provider/openrouter.ts	TODO		
 packages/core/src/plugin/provider/poe.ts	TODO		
 packages/core/src/plugin/provider/portkey.ts	TODO		
-packages/core/src/plugin/provider/prompt-cache-key.ts	TODO		
+packages/core/src/plugin/provider/prompt-cache-key.ts	DONE	src/ai/provider_prompt_cache_key.hpp,src/ai/provider_prompt_cache_key.cpp	catalog transform for 12 audited providers setting supportsPromptCacheKey while preserving compatibility; plugin host registration remains
 packages/core/src/plugin/provider/refresh.ts	TODO		
 packages/core/src/plugin/provider/sap-ai-core.ts	TODO		
 packages/core/src/plugin/provider/sdk-factory.ts	TODO		
@@ -1247,7 +1247,7 @@ packages/core/src/session/subagent-depth.ts	DONE	src/schema/subagent_depth.hpp,s
 packages/core/src/session/subagent-job.ts	TODO		
 packages/core/src/session/synthetic.ts	TODO		
 packages/core/src/session/system-prompt.ts	DONE	src/util/session_system_prompt.hpp,src/util/session_system_prompt.cpp	default prompt text inlined; render appends tool guidance and replaces placeholder
-packages/core/src/session/thinking-signature.ts	TODO		
+packages/core/src/session/thinking-signature.ts	DONE	src/ai/thinking_signature.hpp,src/ai/thinking_signature.cpp	per-route signature rejection memory, apply learns requireSignature unless compatibility decides, preserves other fields
 packages/core/src/session/title.ts	TODO		
 packages/core/src/session/to-session-error.ts	TODO		
 packages/core/src/session/transfer.ts	TODO		

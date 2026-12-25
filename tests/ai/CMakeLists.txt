@@ -48,6 +48,8 @@ add_executable(ai_tests
   providers_test.cpp
   provider_databricks_test.cpp
   provider_neon_test.cpp
+  provider_prompt_cache_key_test.cpp
+  thinking_signature_test.cpp
   provider_attribution_test.cpp
   request_encoding_test.cpp
   route_protocol_test.cpp

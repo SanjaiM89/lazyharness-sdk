@@ -2,9 +2,10 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 540 DONE, 1660 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 543 DONE, 1657 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
+- LiteLLM OAuth, prompt-cache-key and thinking-signature helpers (`src/schema/oauth_litellm.{hpp,cpp}`, `src/ai/provider_prompt_cache_key.{hpp,cpp}`, `src/ai/thinking_signature.{hpp,cpp}`, focused tests): strict sign-in metadata decode and proxy token acceptance, 12-provider cache-key transform, per-route signature memory; 14 focused cases (120 assertions) including 2 literal LiteLLM cases; three source rows DONE.
 - Push crypto and DPoP (`src/util/push_crypto.{hpp,cpp}`, `src/util/oauth_dpop.{hpp,cpp}`, focused tests): exact Android known-key box/sealed secret, P-256 agreement/HKDF/AES-GCM seal, random keys/nonces, JWK key generation and ES256 proof with URL normalization/key checks; 8 focused cases (235 assertions); both source rows DONE.
 - Worktree directory, protected paths, file retention and bounded HTTP bodies (`src/schema/worktree_directory.{hpp,cpp}`, `src/util/filesystem_protected.{hpp,cpp}`, `src/util/file_retention.{hpp,cpp}`, `src/util/http_body.{hpp,cpp}`, focused tests): canonical directory resolution with error, home/protected names, mtime retention cleanup, bounded response collection; 12 focused cases; four source rows DONE.
 - Session helpers and Neon plugin (`src/schema/session_affinity.hpp`, `src/schema/automation_author.hpp`, `src/schema/subagent_depth.{hpp,cpp}`, `src/ai/provider_neon.{hpp,cpp}`, focused tests): affinity lookup, author matching, subagent depth walk, Neon env method transform; 6 focused cases; four source rows DONE.
@@ -89,7 +90,7 @@ passes; util/schema/ai/server/client suites pass.
 - None; next candidate: next self-contained instruction/config/schema source and test pair.
 
 ## Blocked
-- Full completion cannot fit one context: 1660 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1657 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

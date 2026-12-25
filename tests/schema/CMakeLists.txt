@@ -26,6 +26,7 @@ add_executable(schema_tests
   permission_v1_test.cpp
   model_test.cpp
   model_parse_test.cpp
+  oauth_litellm_test.cpp
   session_asset_test.cpp
   session_helpers_test.cpp
   session_error_test.cpp

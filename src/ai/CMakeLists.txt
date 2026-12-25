@@ -61,6 +61,7 @@ add_library(lazycode_ai STATIC
   providers/xai.cpp
   provider_databricks.cpp
   provider_neon.cpp
+  provider_prompt_cache_key.cpp
   provider_attribution.cpp
   providers/open_responses_options.cpp
   providers/openai_options.cpp
@@ -81,6 +82,7 @@ add_library(lazycode_ai STATIC
   media_state.cpp
   provider_error.cpp
   secret.cpp
+  thinking_signature.cpp
   tool_history.cpp
   context_usage_classify.cpp
   subagent_completion.cpp

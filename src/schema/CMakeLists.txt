@@ -63,6 +63,7 @@ add_library(lazycode_schema STATIC
   model.cpp
   model_compatibility.cpp
   models_dev.cpp
+  oauth_litellm.cpp
   permission.cpp
   permission_policy.cpp
   permission_saved.cpp

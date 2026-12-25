@@ -336,3 +336,24 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   scheme/host, drops default ports/userinfo/query/fragment and normalizes dot
   segments; non-special schemes are rejected as invalid DPoP target URLs.
   URL percent-encoding normalization beyond dot segments is not reproduced.
+
+## LiteLLM OAuth, prompt-cache-key and thinking-signature helpers (`packages/core/src/oauth/litellm.ts`, `packages/core/src/plugin/provider/prompt-cache-key.ts`, `packages/core/src/session/thinking-signature.ts`)
+
+- `oauth_litellm` lives in `lazycode_schema` because it depends on the
+  credential structs and the util `gatewayURL` helper. `decodeSignIn` exposes
+  `Json`, `credential::Metadata` and `optional<Metadata>` overloads, matching
+  Effect schema struct decoding: required fields must be strings, known
+  optional fields must be strings when present, and unknown keys are ignored.
+  `acceptsLiteLLMToken` takes `optional<credential::Value>` and a `Json` URL so
+  non-string runtime inputs fail closed like the upstream unknown input. Both
+  pure upstream `acceptsLiteLLMToken` cases are ported literally; the plugin
+  integration test row remains TODO.
+- `prompt_cache_key` operates on a `std::map<string, provider::Info>` catalog
+  rather than a plugin editor. It updates only the 12 audited provider IDs,
+  setting `supportsPromptCacheKey = true` and preserving other compatibility
+  fields. Plugin host registration is not ported.
+- `thinking_signature::Service` uses an adapter `Resolved` carrying only the
+  model ref, API base URL and language compatibility fields the service reads
+  and edits. The route key uses provider/model/string base URL; a function base
+  URL contributes the empty string as upstream. The service is a plain
+  non-synchronized object rather than a global Effect node.
