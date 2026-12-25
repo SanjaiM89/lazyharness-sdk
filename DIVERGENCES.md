@@ -479,3 +479,12 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   Skill state service/node remains unported. Skill entries are sorted by ID
   using byte order, matching `localeCompare` for the lowercase IDs used by
   skills.
+
+## MCP instructions (`packages/core/src/mcp/instructions.ts`)
+
+- `mcp_instructions` owns the guidance source and visibility filtering over an
+  explicit `Snapshot` (direct tool definition names and optional Code Mode
+  catalog) plus injected server instructions/tools, mirroring
+  `McpInstructions.load`. The `Tool` registry snapshot, `Mcp.Service` runtime
+  and Location node remain unported; the pure `Codec` for summaries is
+  provided. Tool/namespace normalization matches `McpTool.namespace/name`.

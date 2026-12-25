@@ -60,6 +60,7 @@ add_library(lazycode_schema STATIC
   machine.cpp
   managed_policy.cpp
   mcp.cpp
+  mcp_instructions.cpp
   mcp_event.cpp
   model.cpp
   model_compatibility.cpp
