@@ -420,7 +420,9 @@ Result<std::vector<Hunk>, ParseError> parse(std::string_view patchText) {
       if (next < static_cast<int64_t>(lines.size())) {
         const std::string move = trimRight(lines[static_cast<size_t>(next)]);
         if (move == "*** Move to:" || move.starts_with("*** Move to: ")) {
-          movePath = trim(move.substr(std::string("*** Move to: ").size()));
+          static constexpr std::string_view prefix = "*** Move to: ";
+          // JavaScript's slice returns empty when the prefix is just the label.
+          movePath = trim(move.size() > prefix.size() ? std::string_view(move).substr(prefix.size()) : std::string_view{});
           if (movePath->empty()) {
             return Result<std::vector<Hunk>, ParseError>::err(ParseError{
                 InvalidHunkError{trim(lines[static_cast<size_t>(next)]), next + 1,

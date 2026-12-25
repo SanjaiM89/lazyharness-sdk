@@ -1502,7 +1502,7 @@ packages/core/test/npm-config.test.ts	DONE	tests/util/npm_config_test.cpp
 packages/core/test/npm.test.ts	DONE	tests/util/npm_test.cpp	
 packages/core/test/oauth-page.test.ts	DONE	tests/util/oauth_page_test.cpp	both cases
 packages/core/test/opencode-api-skill.test.ts	TODO		
-packages/core/test/patch.test.ts	TODO		
+packages/core/test/patch.test.ts	DONE	tests/util/patch_upstream_test.cpp	all 44 literal cases plus parameterized insertion-order cases; fixed empty Move to handling in patch parser
 packages/core/test/pdf.test.ts	TODO		
 packages/core/test/permission.test.ts	TODO		
 packages/core/test/persistent-pty-daemon.test.ts	TODO		

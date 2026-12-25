@@ -34,6 +34,7 @@ add_executable(util_tests
   util/private_executable_test.cpp
   util/pty_protocol_test.cpp
   util/patch_test.cpp
+  util/patch_upstream_test.cpp
   util/path_test.cpp
   util/process_test.cpp
   util/process_signal_test.cpp

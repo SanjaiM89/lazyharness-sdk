@@ -30,21 +30,29 @@ struct UpdateFileChunk {
   std::vector<std::string> newLines;
   std::optional<std::string> changeContext;
   std::optional<bool> endOfFile;
+
+  bool operator==(const UpdateFileChunk &) const = default;
 };
 
 struct AddHunk {
   std::string path;
   std::string contents;
+
+  bool operator==(const AddHunk &) const = default;
 };
 
 struct DeleteHunk {
   std::string path;
+
+  bool operator==(const DeleteHunk &) const = default;
 };
 
 struct UpdateHunk {
   std::string path;
   std::optional<std::string> movePath;
   std::vector<UpdateFileChunk> chunks;
+
+  bool operator==(const UpdateHunk &) const = default;
 };
 
 using Hunk = std::variant<AddHunk, DeleteHunk, UpdateHunk>;
@@ -52,6 +60,8 @@ using Hunk = std::variant<AddHunk, DeleteHunk, UpdateHunk>;
 struct FileUpdate {
   std::string content;
   bool bom;
+
+  bool operator==(const FileUpdate &) const = default;
 };
 
 Result<std::vector<Hunk>, ParseError> parse(std::string_view patchText);
