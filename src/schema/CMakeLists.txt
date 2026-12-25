@@ -126,6 +126,7 @@ add_library(lazycode_schema STATIC
   subagent_depth.cpp
   token_usage.cpp
   tool.cpp
+  tool_todo.cpp
   tool_runtime.cpp
   v1/config_agent.cpp
   v1/config_command.cpp

@@ -1297,7 +1297,7 @@ packages/core/src/tool/plugin/session-search.ts	TODO
 packages/core/src/tool/plugin/shell.ts	TODO		
 packages/core/src/tool/plugin/skill.ts	TODO		
 packages/core/src/tool/plugin/subagent.ts	TODO		
-packages/core/src/tool/plugin/todo.ts	TODO		
+packages/core/src/tool/plugin/todo.ts	DONE	src/schema/tool_todo.hpp,src/schema/tool_todo.cpp,tests/schema/tool_todo_test.cpp	todowrite description, strict todo codecs, input schema, summarize and execute result; focused tests; flag/permission/tool-registry plugin wiring remains TODO
 packages/core/src/tool/plugin/video-generate.ts	TODO		
 packages/core/src/tool/plugin/webfetch.ts	TODO		
 packages/core/src/tool/plugin/websearch.ts	TODO		
