@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 452 DONE, 1748 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 454 DONE, 1746 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Client usage (`src/util/client_usage.{hpp,cpp}`,
+  `tests/util/client_usage_test.cpp`): last assistant token usage with boundary
+  and compaction reset; source and test rows DONE.
 - Config watch (`src/util/config_watch.{hpp,cpp}`,
   `tests/util/config_watch_test.cpp`): inputs predicate and plan targets; source
   and test rows DONE.

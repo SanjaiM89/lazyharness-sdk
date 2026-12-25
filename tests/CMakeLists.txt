@@ -6,6 +6,7 @@ add_executable(util_tests
   util/binary_test.cpp
   util/bom_test.cpp
   util/codemode_input_blocks_test.cpp
+  util/client_usage_test.cpp
   util/codemode_fetch_test.cpp
   util/command_test.cpp
   util/database_batch_test.cpp

@@ -2015,7 +2015,7 @@ packages/client/src/solid/data.ts	TODO
 packages/client/src/solid/index.ts	TODO		
 packages/client/src/solid/pty.ts	TODO		
 packages/client/src/solid/retention.ts	TODO		
-packages/client/src/solid/usage.ts	TODO		
+packages/client/src/solid/usage.ts	DONE	src/util/client_usage.hpp,src/util/client_usage.cpp,tests/util/client_usage_test.cpp	lastAssistantWithUsage over session messages with boundary and completed compaction handling
 packages/client/test/contract-identity.test.ts	TODO		
 packages/client/test/deprecated-aliases.test.ts	TODO		
 packages/client/test/effect.test.ts	TODO		
@@ -2042,7 +2042,7 @@ packages/client/test/solid-pending-status.test.ts	TODO
 packages/client/test/solid-pty-protocol.test.ts	TODO		
 packages/client/test/solid-pty.test.ts	TODO		
 packages/client/test/solid-refresh.test.ts	TODO		
-packages/client/test/solid-usage.test.ts	TODO		
+packages/client/test/solid-usage.test.ts	DONE	tests/util/client_usage_test.cpp	both upstream cases ported with literal names
 packages/client/test/worktree.test.ts	TODO		
 packages/codemode/src/codemode/codemode.ts	TODO		
 packages/codemode/src/codemode/diagnostic.ts	TODO		
