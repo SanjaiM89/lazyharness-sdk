@@ -1762,7 +1762,7 @@ packages/core/test/usage-limits.test.ts	TODO
 packages/core/test/util/effect-flock.test.ts	TODO		
 packages/core/test/util/error-summary.test.ts	DONE	tests/util/error_summary_test.cpp	all 2 cases
 packages/core/test/util/flock.test.ts	TODO		
-packages/core/test/util/fs-util.test.ts	TODO	tests/util/fs_util_test.cpp	basic path/IO tests in tests/util/fs_util_test.cpp; injectable realPath/read failure cases remain
+packages/core/test/util/fs-util.test.ts	DONE	tests/util/fs_util_test.cpp	basic path/IO cases plus injectable Service failure hooks (EACCES/EPERM fallback, EIO fatal)
 packages/core/test/util/git-executable.test.ts	DONE	tests/util/git_executable_test.cpp	all 7 cases
 packages/core/test/util/which.test.ts	DONE	tests/util/which_test.cpp	Linux cases pass; Windows-only cases skipped on Linux like upstream platform guards
 packages/core/test/v1-migration.test.ts	TODO		

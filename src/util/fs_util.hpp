@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -9,6 +10,49 @@
 #include "util/glob.hpp"
 
 namespace lazycode::util::fs_util {
+
+class PlatformError : public std::runtime_error {
+ public:
+  PlatformError(std::string tag, std::string code, std::string method, std::string path)
+      : std::runtime_error("PlatformError: " + method + " " + path + " (" + tag + "/" + code + ")"),
+        tag_(std::move(tag)),
+        code_(std::move(code)),
+        method_(std::move(method)),
+        path_(std::move(path)) {}
+
+  [[nodiscard]] const std::string &tag() const { return tag_; }
+  [[nodiscard]] const std::string &code() const { return code_; }
+  [[nodiscard]] const std::string &method() const { return method_; }
+  [[nodiscard]] const std::string &path() const { return path_; }
+
+ private:
+  std::string tag_;
+  std::string code_;
+  std::string method_;
+  std::string path_;
+};
+
+// Injectable filesystem operations for tests. Callbacks throw PlatformError on failure.
+struct Hooks {
+  std::function<std::string(const std::string &)> realPath;
+  std::function<std::string(const std::string &)> readFileString;
+};
+
+class Service {
+ public:
+  Service() = default;
+  explicit Service(Hooks hooks) : hooks_(std::move(hooks)) {}
+
+  // Resolves to the canonical path; NotFound and access denials fall back to
+  // the lexically resolved path, while other failures stay fatal.
+  std::string resolve(const std::string &path) const;
+
+  // Reads a file, treating missing files and access denials as absent.
+  std::optional<std::string> readFileStringSafe(const std::string &path) const;
+
+ private:
+  Hooks hooks_;
+};
 
 class FileSystemError : public std::runtime_error {
  public:
@@ -52,6 +96,7 @@ std::vector<std::string> scan(const std::string &pattern, const glob::Options &o
 bool globMatch(const std::string &pattern, const std::string &filepath);
 
 bool isAccessDenied(const std::error_code &error);
+bool isAccessDenied(const PlatformError &error);
 std::string mimeType(const std::string &path);
 std::string normalizePath(const std::string &path);
 std::string resolvePath(const std::string &path);

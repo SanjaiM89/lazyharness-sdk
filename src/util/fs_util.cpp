@@ -86,17 +86,12 @@ bool isAccessDenied(const std::error_code &error) {
   return error == std::errc::permission_denied || error == std::errc::operation_not_permitted;
 }
 
+bool isAccessDenied(const PlatformError &error) {
+  return error.tag() == "PermissionDenied" || (error.tag() == "Unknown" && error.code() == "EPERM");
+}
+
 std::optional<std::string> readFileStringSafe(const std::string &path) {
-  std::ifstream input(path, std::ios::binary);
-  if (!input) {
-    const std::error_code error(errno, std::generic_category());
-    if (error == std::errc::no_such_file_or_directory || isAccessDenied(error)) return std::nullopt;
-    throw FileSystemError("readFileStringSafe", error.message());
-  }
-  std::stringstream buffer;
-  buffer << input.rdbuf();
-  if (input.bad()) throw FileSystemError("readFileStringSafe", "failed to read file");
-  return buffer.str();
+  return Service().readFileStringSafe(path);
 }
 
 schema::Json readJson(const std::string &path) {
@@ -145,7 +140,63 @@ void writeWithDirs(const std::string &path, const std::vector<uint8_t> &content,
   writeFileWithDirsImpl(path, std::string(reinterpret_cast<const char *>(content.data()), content.size()), mode);
 }
 
-std::string resolve(const std::string &path) { return resolvePath(path); }
+namespace {
+
+std::string defaultRealPath(const std::string &path) {
+  std::error_code error;
+  const std::string result = fs::canonical(path, error).string();
+  if (!error) return result;
+  if (error == std::errc::no_such_file_or_directory) throw PlatformError("NotFound", "ENOENT", "realPath", path);
+  if (error == std::errc::permission_denied) throw PlatformError("PermissionDenied", "EACCES", "realPath", path);
+  if (error == std::errc::operation_not_permitted) throw PlatformError("Unknown", "EPERM", "realPath", path);
+  throw PlatformError("Unknown", error.message(), "realPath", path);
+}
+
+std::string defaultReadFileString(const std::string &path) {
+  std::ifstream input(path, std::ios::binary);
+  if (!input) {
+    const int saved = errno;
+    if (saved == ENOENT) throw PlatformError("NotFound", "ENOENT", "readFile", path);
+    if (saved == EACCES) throw PlatformError("PermissionDenied", "EACCES", "readFile", path);
+    if (saved == EPERM) throw PlatformError("Unknown", "EPERM", "readFile", path);
+    throw PlatformError("Unknown", std::error_code(saved, std::generic_category()).message(), "readFile", path);
+  }
+  std::stringstream buffer;
+  buffer << input.rdbuf();
+  if (input.bad()) throw FileSystemError("readFileStringSafe", "failed to read file");
+  return buffer.str();
+}
+
+std::string lexicalResolve(const std::string &path) {
+  std::error_code error;
+  std::string absolute = fs::absolute(path, error).string();
+  if (error) absolute = path;
+  return fs::path(absolute).lexically_normal().string();
+}
+
+}  // namespace
+
+std::string Service::resolve(const std::string &input) const {
+  const std::string resolved = lexicalResolve(input);
+  try {
+    const std::string real = hooks_.realPath ? hooks_.realPath(resolved) : defaultRealPath(resolved);
+    return normalizePath(real);
+  } catch (const PlatformError &error) {
+    if (error.tag() == "NotFound" || isAccessDenied(error)) return normalizePath(resolved);
+    throw;
+  }
+}
+
+std::optional<std::string> Service::readFileStringSafe(const std::string &path) const {
+  try {
+    return hooks_.readFileString ? hooks_.readFileString(path) : defaultReadFileString(path);
+  } catch (const PlatformError &error) {
+    if (error.tag() == "NotFound" || isAccessDenied(error)) return std::nullopt;
+    throw;
+  }
+}
+
+std::string resolve(const std::string &path) { return Service().resolve(path); }
 
 std::vector<std::string> up(const UpOptions &options) {
   std::vector<std::string> result;

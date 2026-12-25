@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 446 DONE, 1754 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 447 DONE, 1753 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- FSUtil failure hooks (`src/util/fs_util.{hpp,cpp}`, `tests/util/fs_util_test.cpp`):
+  injectable realPath/readFileString with PlatformError, EACCES/EPERM fallback and
+  EIO fatal; upstream fs-util test row DONE.
 - Code Mode fetch helper (`src/util/codemode_fetch.{hpp,cpp}`,
   `tests/util/codemode_fetch_test.cpp`): idempotency predicate and display;
   fetch test row DONE, source row TODO for full runtime.

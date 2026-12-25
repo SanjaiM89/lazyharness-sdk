@@ -94,3 +94,41 @@ TEST_CASE("FSUtil mime types and ignored directories", "[fs-util]") {
   REQUIRE(fs_util::ignoredDirectories() == std::vector<std::string>{"node_modules", ".git", ".venv", "venv", "__pycache__"});
   REQUIRE(fs_util::ignoreGlobs().back() == "**/{node_modules,.git,.venv,venv,__pycache__}/**");
 }
+
+TEST_CASE("treats EACCES as an unresolvable, unreadable path", "[fs-util]") {
+  fs_util::Service fs(fs_util::Hooks{
+      .realPath = [](const std::string &path) -> std::string {
+        throw fs_util::PlatformError("PermissionDenied", "EACCES", "realPath", path);
+      },
+      .readFileString = [](const std::string &path) -> std::string {
+        throw fs_util::PlatformError("PermissionDenied", "EACCES", "readFile", path);
+      },
+  });
+  REQUIRE(fs.resolve("/denied/.agents") == fs::path("/denied/.agents").lexically_normal().string());
+  REQUIRE_FALSE(fs.readFileStringSafe("/denied/AGENTS.md").has_value());
+}
+
+TEST_CASE("treats EPERM as an unresolvable, unreadable path", "[fs-util]") {
+  fs_util::Service fs(fs_util::Hooks{
+      .realPath = [](const std::string &path) -> std::string {
+        throw fs_util::PlatformError("Unknown", "EPERM", "realPath", path);
+      },
+      .readFileString = [](const std::string &path) -> std::string {
+        throw fs_util::PlatformError("Unknown", "EPERM", "readFile", path);
+      },
+  });
+  REQUIRE(fs.resolve("/denied/.agents") == fs::path("/denied/.agents").lexically_normal().string());
+  REQUIRE_FALSE(fs.readFileStringSafe("/denied/AGENTS.md").has_value());
+}
+
+TEST_CASE("keeps other realPath failures fatal", "[fs-util]") {
+  fs_util::Service fs(fs_util::Hooks{
+      .realPath = [](const std::string &path) -> std::string {
+        throw fs_util::PlatformError("Unknown", "EIO", "realPath", path);
+      },
+      .readFileString = [](const std::string &path) -> std::string {
+        throw fs_util::PlatformError("Unknown", "EIO", "readFile", path);
+      },
+  });
+  REQUIRE_THROWS(fs.resolve("/broken"));
+}
