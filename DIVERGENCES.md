@@ -762,3 +762,22 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - The app-node service layer and watcher integration remain unported runtime
   wiring; the two literal upstream policy cases pass through this synchronous
   policy API.
+
+## Plugin GUI file scanner (`packages/core/src/plugin/gui.ts`)
+
+- The scanner exposes injectable `Hooks` (`realPath`, `readDirectory`, `stat`,
+  `readFile`) with real filesystem defaults so limit, symlink, and decode
+  behavior can be tested without native directory ordering. Returning
+  `std::nullopt` or throwing mirrors the upstream promise `catch` fallbacks
+  (`readDirectory` becomes empty). Result shape is `{files}` or `{error}` via a
+  `ReadResult` struct; on limit errors `files` is empty.
+- `decodeUtf8` matches Node `TextDecoder("utf-8", {fatal: true})`: one leading
+  UTF-8 BOM is stripped, later/mid-string BOMs remain U+FEFF, NUL is valid, and
+  overlong, surrogate, out-of-range, incomplete, lone-continuation, and bad
+  continuation sequences fail and cause the file to be skipped without counting
+  toward total bytes. Byte counts use raw file bytes including any BOM.
+- Symlink containment uses lexical `fs_util::contains` against the canonical
+  root, canonical visited dedup uses `std::set` of real paths, entries are
+  walked in `readdir` order, and output is sorted byte-wise by relative path.
+  Upstream GUI integration tests (`plugin.test.ts`, `module.test.ts`) remain
+  tracked separately until the plugin module/GUI bundle serving runtime exists.

@@ -1033,7 +1033,7 @@ packages/core/src/plugin/agent.ts	TODO
 packages/core/src/plugin/command.ts	TODO		pure append/render, MCP prompt text/name/argument/error helpers and install of built-in init/review plus MCP prompt commands implemented in src/util/command_plugin.hpp,src/util/command_plugin.cpp,src/util/command_templates.hpp; Bus/Mcp/Location plugin runtime registration waits for plugin runtime
 packages/core/src/plugin/fork-notice.ts	DONE	src/schema/plugin_fork_notice.hpp,src/schema/plugin_fork_notice.cpp	exact fork notice text and synthetic message payload (msg_fork_notice_<sessionID>, description, resume false); plugin session fork hook remains
 packages/core/src/plugin/goal.ts	TODO		
-packages/core/src/plugin/gui.ts	TODO		
+packages/core/src/plugin/gui.ts	DONE	src/schema/plugin_gui.hpp,src/schema/plugin_gui.cpp,tests/schema/plugin_gui_test.cpp	isKeptGuiFile mirror, strict fatal UTF-8 decoder with single leading BOM strip, injectable realPath/readDirectory/stat/readFile hooks with real filesystem defaults, depth 16, 512-file limit, 2 MiB file limit, 16 MiB total limit with exact error strings, symlink containment/canonical visited dedup, invalid UTF-8 skipped, sorted forward-slash relative paths; source helper DONE, GuiBundle/plugin module serving runtime wiring pending
 packages/core/src/plugin/home-memory.ts	TODO		
 packages/core/src/plugin/hooks.ts	TODO		
 packages/core/src/plugin/host.ts	TODO		
