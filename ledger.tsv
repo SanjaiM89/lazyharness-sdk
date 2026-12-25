@@ -943,7 +943,7 @@ packages/core/src/generate.ts	TODO
 packages/core/src/git.ts	TODO		
 packages/core/src/github-copilot/models.ts	TODO		
 packages/core/src/identity/oidc.ts	TODO		
-packages/core/src/identity.ts	TODO		
+packages/core/src/identity.ts	DONE	src/schema/identity.hpp,src/schema/identity.cpp,tests/schema/identity_test.cpp	configured identities merge, {identity:id} placeholder/bearer/requestHeaders helpers, credential owns check, lenient JWT claims/expiry, provider identity map with document filter, command output parser, error messages and codecs; source helper DONE, OIDC signIn/refresh, command cache and Effect Service/Layer runtime pending
 packages/core/src/image/photon-normalize.ts	TODO		
 packages/core/src/image/photon-wasm.bun.ts	TODO		
 packages/core/src/image/photon-wasm.node.ts	TODO		

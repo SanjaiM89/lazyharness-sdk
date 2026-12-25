@@ -668,3 +668,20 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - Directory source matching joins POSIX paths with `/` and compares via the
   lexical absolute `fs_util::contains` (Node `path.relative` semantics);
   Windows path variants are not modeled on the Linux target.
+
+## Identity helper (`packages/core/src/identity.ts`)
+
+- Header maps and provider/identity maps are `std::map` (sorted by key)
+  rather than JS insertion-ordered objects/Maps; `referenced` returns a
+  `std::set` so insertion order of ids is not preserved.
+- `providers` accepts a document filter instead of an `instanceof`
+  `ConfigIntegration.Document` check because port config entries do not carry
+  the integration-document marker yet; without a filter every document is
+  included.
+- JWT payload base64url decoding mirrors Node's lenient decoder; claim
+  validation rejects null/mistyped optional claims as Effect Schema does.
+  Command stdout trimming is ASCII whitespace, and `expires_at` string parsing
+  reuses `go_refusal::parseDate` (ISO 8601 timestamps; JS `Date.parse` also
+  accepts broader date formats).
+- `signIn`, refresh, the command token cache and the Effect Service/Layer
+  wiring remain unported runtime pieces.
