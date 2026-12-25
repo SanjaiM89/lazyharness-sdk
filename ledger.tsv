@@ -1058,7 +1058,7 @@ packages/core/src/plugin/provider/claude-agent/claude/accounts.ts	TODO
 packages/core/src/plugin/provider/claude-agent/claude/agent-sdk.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/agent-sdk.workerd.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/claude-folder-worker.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/claude/fork.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/claude/fork.ts	DONE	src/ai/claude_agent/claude/fork.hpp,src/ai/claude_agent/claude/fork.cpp	dependency-injected async SDK callbacks: getSessionMessages/forkSession/deleteSession, boundary and copied-prefix verification, UUID mapping, failed-fork cleanup; 4 focused cases in tests/ai/claude_agent_fork_test.cpp; no dedicated upstream test file
 packages/core/src/plugin/provider/claude-agent/claude/io.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/probe.ts	TODO	src/ai/claude_agent/claude/probe.hpp,src/ai/claude_agent/claude/probe.cpp	Pure helpers ported (atLeast, versionError, supportsContext, contextWindow validation, isLoggedIn, loginMessage); run/discoverContext need FakeClaude/SDK session harness
 packages/core/src/plugin/provider/claude-agent/claude/query-options.ts	TODO	src/ai/claude_agent/claude/query_options.hpp,src/ai/claude_agent/claude/query_options.cpp	Pure helpers ported (isolationEnv, connectionEnv, configDirs, withoutDefaultFolder); base/session need ClaudeIO, ToolServer and PendingTools runtime

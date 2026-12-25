@@ -60,6 +60,7 @@ add_executable(ai_tests
   claude_agent_stream_test.cpp
   claude_agent_probe_test.cpp
   claude_agent_query_options_test.cpp
+  claude_agent_fork_test.cpp
   claude_agent_tools_test.cpp
   claude_agent_pending_hooks_test.cpp
   tool_model_policy_test.cpp

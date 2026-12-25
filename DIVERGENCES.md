@@ -183,3 +183,12 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   are delivered through the `Options::warn` callback instead of Effect logging,
   and input/output are synchronous strings. File reader, process environment
   and home directory are injectable for tests.
+
+## Claude Agent fork (`packages/core/src/plugin/provider/claude-agent/claude/fork.ts`)
+
+- The Claude Agent SDK session functions (`getSessionMessages`,
+  `forkSession`, `deleteSession`) are injected as `asio::awaitable` callbacks
+  in `claude::fork::Sdk` rather than loaded dynamically. Message `message`
+  bodies compare by `schema::Json` value equality instead of JavaScript's
+  insertion-order `JSON.stringify`; verification errors propagate as
+  `std::runtime_error` after awaiting fork cleanup.
