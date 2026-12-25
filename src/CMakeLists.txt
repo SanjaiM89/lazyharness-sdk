@@ -12,6 +12,7 @@ add_library(lazycode_util STATIC
   util/codemode_input_blocks.cpp
   util/client_usage.cpp
   util/codemode_fetch.cpp
+  util/codemode_zstd.cpp
   util/command.cpp
   util/command_plugin.cpp
   util/database_batch.hpp
@@ -106,7 +107,8 @@ add_library(lazycode_util STATIC
 target_include_directories(lazycode_util PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 find_package(utf8proc CONFIG REQUIRED)
 find_package(asio CONFIG REQUIRED)
-target_link_libraries(lazycode_util PUBLIC nlohmann_json::nlohmann_json OpenSSL::Crypto OpenSSL::SSL utf8proc::utf8proc asio::asio ${CMAKE_DL_LIBS})
+target_include_directories(lazycode_util PRIVATE ${ZSTD_INCLUDE_DIR})
+target_link_libraries(lazycode_util PUBLIC nlohmann_json::nlohmann_json OpenSSL::Crypto OpenSSL::SSL utf8proc::utf8proc asio::asio ${CMAKE_DL_LIBS} PRIVATE ${ZSTD_LIBRARY})
 add_subdirectory(ai)
 add_subdirectory(protocol)
 add_subdirectory(server)

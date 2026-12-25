@@ -753,8 +753,8 @@ packages/core/src/codemode/snapshots.ts	DONE	src/schema/codemode_snapshots.hpp,s
 packages/core/src/codemode/sql.ts	TODO		
 packages/core/src/codemode/tool.ts	TODO		
 packages/core/src/codemode/warmup.ts	TODO		
-packages/core/src/codemode/zstd.bun.ts	TODO		
-packages/core/src/codemode/zstd.ts	TODO		
+packages/core/src/codemode/zstd.bun.ts	DONE	src/util/codemode_zstd.hpp,src/util/codemode_zstd.cpp,tests/util/codemode_zstd_test.cpp	Bun native zstd variant mapped to the shared libzstd standard-frame helper; no Bun runtime layer on Linux C++ target, REPL snapshot runtime caller pending
+packages/core/src/codemode/zstd.ts	DONE	src/util/codemode_zstd.hpp,src/util/codemode_zstd.cpp,tests/util/codemode_zstd_test.cpp	synchronous Linux C++ equivalent of Node async zlib zstd compress/decompress: level bounds + pledged content size standard frame, streaming decompression for unknown-size frames, corrupt/truncated errors; async libuv scheduling omitted on sync target, REPL snapshot runtime caller pending
 packages/core/src/command.ts	DONE	src/util/command.hpp,src/util/command.cpp	registry get/list/execute/transform, error mapping and parseArguments; bus publish and global node wiring omitted
 packages/core/src/config/discovery.ts	TODO		
 packages/core/src/config/host.bun.ts	TODO		
