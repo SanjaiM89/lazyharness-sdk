@@ -2,7 +2,7 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 526 DONE, 1674 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 528 DONE, 1672 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
 - Instructions engine (`src/schema/instructions.{hpp,cpp}`, `tests/schema/instructions_test.cpp`): typed sources, combine/read/diff, rendering, SHA-256 hashing and list diff/update; all 14 upstream cases pass; rows DONE.
@@ -11,6 +11,8 @@ passes; util/schema/ai/server/client suites pass.
   injected reference list, description filter/name sort, entries and list updates; all 4 upstream cases (8 assertions) pass; rows DONE.
 - Agent instructions (`src/schema/agent_instructions.{hpp,cpp}`, `tests/schema/agent_instructions_test.cpp`):
   exact starting/changed/switched/withdrawn texts, structured selected/unselected handling and silent same-agent removal; 4 focused cases (24 assertions) pass; source row DONE.
+- Builtin instructions (`src/schema/builtins_instructions.{hpp,cpp}`, `tests/schema/builtins_instructions_test.cpp`):
+  host-local date strings, location/machine environment blocks and temp-dir removal/restoration; all 4 upstream cases plus 3 focused cases pass; rows DONE.
 - Attribution provider plugins (`src/ai/provider_attribution.*`,
   `tests/ai/provider_attribution_test.cpp`): five rule-based header transforms,
   matching/stamping and partial plugin-ID registration; 18 focused cases pass; source plus five test rows DONE; full ProviderPlugins registry not ported.
@@ -86,10 +88,10 @@ passes; util/schema/ai/server/client suites pass.
 - Earlier completed utilities/tests remain valid: canonicalJson, gatewayURL, lazy, token estimate, wildcard, error_summary, git executable, which, MIME, PTY protocol, OAuth page, shell/background result, config provider options, session usage, patch (44 cases), app, session system prompt, model parse, live text/tool metadata, session inbox plan/runner reach, codemode input blocks, provider gateway fingerprint, slug, PDF password (6), config markdown (13), x25519 (7), handoff signal, session environment, command registry, codemode fetch, fs_util, keyed mutex (3), database batch, config watch, client usage, logging/otlp/observability, layer node, worktree adopt.
 
 ## Active
-- None; next candidate: `packages/core/src/instructions/builtins.ts` and its 4 literal tests.
+- None; next candidate: next self-contained instruction/config/schema source and test pair.
 
 ## Blocked
-- Full completion cannot fit one context: 1674 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1672 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

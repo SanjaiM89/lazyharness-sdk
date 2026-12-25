@@ -256,3 +256,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `core/agent` source. Focused tests cover the exact string wrappers,
   structured selected/unselected texts, switches, edits and removal; session
   context and instruction-state integration remain unported.
+
+## Builtin instructions (`packages/core/src/instructions/builtins.ts`)
+
+- The service takes injected clock, local environment and temporary-directory
+  facts rather than live Location/Global/DateTime services; `localEnvironment`
+  adapts `location::Info` plus git state. Date strings use `localtime_r` with
+  fixed English weekday/month names, matching JavaScript `Date.toDateString()`.
+  All four upstream cases and three focused branch/date cases pass.

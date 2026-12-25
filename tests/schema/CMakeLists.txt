@@ -1,6 +1,7 @@
 add_executable(schema_tests
   agent_test.cpp
   agent_instructions_test.cpp
+  builtins_instructions_test.cpp
   artifact_test.cpp
   automation_test.cpp
   blob_store_test.cpp
