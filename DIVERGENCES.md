@@ -727,3 +727,23 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   distribution and shrinking are not the fast-check generator. The second
   upstream case carrying an MCP session between SDK client and server remains
   pending with the MCP SDK runtime.
+
+## Optimize plugin prompt transform (`packages/core/src/plugin/optimize.ts`)
+
+- The nine `system-prompt/*.txt` assets are embedded verbatim as string views.
+  Model ID/family/name matching folds ASCII only, while JS `toLowerCase()` also
+  performs Unicode case mapping; model identifiers are expected to be ASCII.
+- The OpenAI Astra version check ports the regular expression
+  `/gpt-(\d)(?:[.-]?(\d+))?-astra\b/` using ASCII digits/word characters and
+  compares the minor version by significant digits, preserving the greedy
+  optional group and backtracking results.
+- Rules are exposed as function-pointer descriptors with per-plugin vectors and
+  registration-order `allRules()`. Effect plugin creation, session
+  context/compaction/generate hook registration, catalog model resolution and
+  WeakMap step cache, agent `system` gating, and the shared model-list count
+  with the identity plugin remain unported runtime wiring.
+- `combine` ports `trimEnd()` using JavaScript whitespace code points for UTF-8
+  rendered templates and strips only leading `\n` bytes from the tail. The
+  focused tests cover the upstream model-selection expectations through
+  `apply`/`applyRules`; the ten literal Effect hook test cases stay tracked as
+  pending until the plugin host runtime exists.

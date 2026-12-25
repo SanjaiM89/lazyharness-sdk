@@ -1044,7 +1044,7 @@ packages/core/src/plugin/mcp-codemode-defaults.ts	DONE	src/util/mcp_codemode_def
 packages/core/src/plugin/mcp-skill.ts	TODO		
 packages/core/src/plugin/models-dev.ts	TODO		
 packages/core/src/plugin/module.ts	TODO		
-packages/core/src/plugin/optimize.ts	TODO		
+packages/core/src/plugin/optimize.ts	DONE	src/schema/plugin_optimize.hpp,src/schema/plugin_optimize.cpp,tests/schema/plugin_optimize_test.cpp	verbatim embedded GPT/6.2/Astra/Astra-6.3/Meta/Meta-Ember/Kimi/Trinity/Anthropic prompt assets; OpenAI regex/version selection, Anthropic/Arcee/Meta/Kimi rules, override/append/after-first-line combine with JS trimEnd, per-plugin and registration-order applyRules; source helper DONE, Effect plugin registration/context/compaction/generate hooks, model catalog resolution/cache, agent system gating and identity prompt step cache wiring pending
 packages/core/src/plugin/persistent.ts	TODO		
 packages/core/src/plugin/plan.ts	DONE	src/schema/plugin_plan.hpp,src/schema/plugin_plan.cpp,tests/schema/plugin_plan_test.cpp	plan directory/enter-leave instructions, agent update (name/description/mode/permissions), blocked edit/write/patch tool error rewrite; all 6 literal upstream plugin/plan.test.ts cases ported via pure helpers; Effect plugin host registration remains
 packages/core/src/plugin/promise.ts	TODO		
@@ -1519,7 +1519,7 @@ packages/core/test/plugin/internal-flag.test.ts	TODO
 packages/core/test/plugin/mcp-codemode-defaults.test.ts	DONE	tests/util/mcp_codemode_defaults_test.cpp	all 15 server cases exercised through the pure apply transform (editor transform in upstream); plugin host wiring stays with the source row
 packages/core/test/plugin/models-dev.test.ts	TODO		
 packages/core/test/plugin/module.test.ts	TODO		
-packages/core/test/plugin/optimize.test.ts	TODO		
+packages/core/test/plugin/optimize.test.ts	TODO	tests/schema/plugin_optimize_test.cpp	7 focused cases (124 assertions) cover all upstream model ids, Ember insertion/single-line/non-Ember, Kimi family/id/name and family precedence, catalog-id alias cases, combine modes/Unicode trim, isolated plugins, rule order and prompt assets; 10 literal Effect hook cases remain TODO pending plugin host/model list/identity integration
 packages/core/test/plugin/permission-assert.test.ts	TODO		
 packages/core/test/plugin/plan.test.ts	DONE	tests/schema/plugin_plan_test.cpp	all 6 literal upstream cases ported: instructions, no directory creation, edit permissions, external directory allow, blocked failure rewrite, unrelated error preservation
 packages/core/test/plugin/promise-tool-cancel.test.ts	TODO		

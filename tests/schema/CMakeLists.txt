@@ -38,6 +38,7 @@ add_executable(schema_tests
   interaction_settlement_test.cpp
   job_recovery_test.cpp
   plugin_fork_notice_test.cpp
+  plugin_optimize_test.cpp
   plugin_plan_test.cpp
   plugin_identity_test.cpp
   plugin_instance_store_test.cpp
