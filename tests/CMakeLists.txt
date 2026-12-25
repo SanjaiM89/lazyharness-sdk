@@ -36,6 +36,8 @@ add_executable(util_tests
   util/app_test.cpp
   util/patch_test.cpp
   util/patch_upstream_test.cpp
+  util/live_text_test.cpp
+  util/live_tool_metadata_test.cpp
   util/path_test.cpp
   util/process_test.cpp
   util/process_signal_test.cpp

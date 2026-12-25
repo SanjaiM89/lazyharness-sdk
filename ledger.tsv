@@ -1222,8 +1222,8 @@ packages/core/src/session/recent-text.ts	TODO
 packages/core/src/session/revert.ts	TODO		
 packages/core/src/session/run-coordinator.ts	TODO		
 packages/core/src/session/runner/index.ts	TODO		
-packages/core/src/session/runner/live-text.ts	TODO		
-packages/core/src/session/runner/live-tool-metadata.ts	TODO		
+packages/core/src/session/runner/live-text.ts	DONE	src/util/live_text.hpp,src/util/live_text.cpp	global live text map with set/append/clear and Info/MediaInfo overlays on last text part
+packages/core/src/session/runner/live-tool-metadata.ts	DONE	src/util/live_tool_metadata.hpp,src/util/live_tool_metadata.cpp	global per-message call metadata with set/clear and running-tool metadata merge overlays
 packages/core/src/session/runner/llm.ts	TODO		
 packages/core/src/session/runner/model.ts	TODO		
 packages/core/src/session/runner/publish-stream-event.ts	TODO		
@@ -1639,8 +1639,8 @@ packages/core/test/session-generate.test.ts	TODO
 packages/core/test/session-inbox-plan.test.ts	TODO		
 packages/core/test/session-instructions.test.ts	TODO		
 packages/core/test/session-list.test.ts	TODO		
-packages/core/test/session-live-text.test.ts	TODO		
-packages/core/test/session-live-tool-metadata.test.ts	TODO		
+packages/core/test/session-live-text.test.ts	DONE	tests/util/live_text_test.cpp	both upstream cases plus append-without-set check
+packages/core/test/session-live-tool-metadata.test.ts	DONE	tests/util/live_tool_metadata_test.cpp	upstream case plus existing metadata merge and clear-by-message checks
 packages/core/test/session-log.test.ts	TODO		
 packages/core/test/session-model-request-hooks.test.ts	TODO		
 packages/core/test/session-model-request.test.ts	TODO		

@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 423 DONE, 1777 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 427 DONE, 1773 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Live session overlays (`src/util/live_text.*`, `src/util/live_tool_metadata.*`,
+  `tests/util/live_{text,tool_metadata}_test.cpp`): ephemeral streamed text and
+  running tool metadata overlay helpers; source and test rows DONE.
 - `Model.parse` test row (`tests/schema/model_parse_test.cpp`): lenient
   `schema::model::parse` splits at the first slash; source `model.ts` stays
   TODO for its service layer.

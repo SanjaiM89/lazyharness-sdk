@@ -25,6 +25,8 @@ add_library(lazycode_util STATIC
   util/js_text.cpp
   util/layer_node.cpp
   util/logging.cpp
+  util/live_text.cpp
+  util/live_tool_metadata.cpp
   util/media.cpp
   util/mime.cpp
   util/no_timeout_fetch.cpp
