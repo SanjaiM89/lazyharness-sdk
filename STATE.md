@@ -2,10 +2,12 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 431 DONE, 1769 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 432 DONE, 1768 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Session slug helper (`src/util/slug.{hpp,cpp}`, `tests/util/slug_test.cpp`):
+  fixed adjective/noun lists and `create`; `util/slug.ts` source row DONE.
 - Provider gateway test row (`tests/util/provider_gateway_test.cpp`):
   gatewayURL cases and `provider_gateway::fingerprint`; `gateway.ts` source
   stays TODO for chatAuth/catalogModel.

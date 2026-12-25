@@ -60,6 +60,7 @@ add_library(lazycode_util STATIC
   util/run_id.cpp
   util/runtime_import.cpp
   util/shell_result.cpp
+  util/slug.cpp
   util/sse.cpp
   util/stream.cpp
   util/text_boundary.cpp
