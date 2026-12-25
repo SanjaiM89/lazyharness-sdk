@@ -1038,7 +1038,7 @@ packages/core/src/plugin/home-memory.ts	TODO
 packages/core/src/plugin/hooks.ts	TODO		
 packages/core/src/plugin/host.ts	TODO		
 packages/core/src/plugin/identity.ts	DONE	src/schema/plugin_identity.hpp,src/schema/plugin_identity.cpp	renders the structured model identity block; plugin session context/compaction/generate hook registration remains
-packages/core/src/plugin/instance.ts	TODO		
+packages/core/src/plugin/instance.ts	DONE	src/schema/plugin_generation.hpp,src/schema/plugin_instance_store.hpp,src/schema/plugin_instance_store.cpp,tests/schema/plugin_instance_store_test.cpp	bound validation of duplicate instance plugin IDs with upstream error order/message and immutable Store all() stamped with revision instance and source sdk, preserving features/gui and input order; helper source DONE, Effect Layer/AppNode location binding and plugin host runtime pending
 packages/core/src/plugin/internal.ts	TODO		
 packages/core/src/plugin/mcp-codemode-defaults.ts	DONE	src/util/mcp_codemode_defaults.hpp,src/util/mcp_codemode_defaults.cpp	pure Code Mode defaults transform for executor, Cloudflare and PostHog MCP servers implemented; plugin host registration remains pending
 packages/core/src/plugin/mcp-skill.ts	TODO		

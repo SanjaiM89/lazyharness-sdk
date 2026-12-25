@@ -102,6 +102,7 @@ add_library(lazycode_schema STATIC
   plugin_fork_notice.cpp
   plugin_plan.cpp
   plugin_identity.cpp
+  plugin_instance_store.cpp
   project.cpp
   prompt.cpp
   prompt_input.cpp
