@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 576 DONE, 1624 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2416 assertions in 274 cases; full ai_tests 7784 assertions in 1001 cases.
+Ledger: 2202 rows — 579 DONE, 1621 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2505 assertions in 280 cases; full ai_tests 7784 assertions in 1001 cases.
+- Core tagged errors (`src/schema/{filesystem_error,mcp_errors,session_errors}.{hpp,cpp}`, `tests/schema/core_errors_test.cpp`): FileSystem.UnavailableError, MCP auth/config/connect/lifecycle/skill errors, all 17 Session errors with ID validation, structured step error and computed messages; 6 focused cases (74 assertions); three source rows DONE.
 - Session stored schemas and recent text (`src/schema/session_stored.{hpp,cpp}`, `src/schema/session_recent_text.{hpp,cpp}`, `tests/schema/session_recent_text_test.cpp`): media ref helpers, FileRef/File union, ToolFileRef, stored UserPayload/User codecs, kept/messageToText for Info and stored User, UTF-16 code-point tool output truncation, tool content serialization; 11 focused cases (84 assertions); both source rows DONE.
 - Vertex text embeddings `:predict` protocol (`src/ai/protocols/google_vertex_predict_embeddings.{hpp,cpp}`, `tests/ai/google_embedding_test.cpp`): text-only Unsupported rejection, per-instance taskType/title and inputType mapping, dimensions/parameters native override, host body deep merge, prediction statistics/metadata into usage/native, endpoint paths, maxValues=250; 5 focused cases; source row DONE.
 - Z.AI/Alibaba Messages and Chat dialects (`src/ai/protocols/{zai,alibaba}_{messages,chat}.{hpp,cpp}`, `tests/ai/zai_alibaba_test.cpp`, callable `utils::cache::cacheControl`): typed option validation, base-field erasure, thinking budgets/precedence, GLM tool-stream detection, compatibility/capabilities/API metadata, cache/audio lowering and unknown-native merging; 10 focused cases (203 assertions); four source rows DONE.
@@ -87,9 +88,9 @@ Ledger: 2202 rows — 576 DONE, 1624 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - Simulation network (`src/simulation/backend/network.*`, `tests/simulation/network_test.cpp`): JSON routes, bounded log, unmatched errors; source and test rows DONE.
 - Earlier completed utilities/tests remain valid: canonicalJson, gatewayURL, lazy, token estimate, wildcard, error_summary, git executable, which, MIME, PTY protocol, OAuth page, shell/background result, config provider options, session usage, patch (44 cases), app, session system prompt, model parse, live text/tool metadata, session inbox plan/runner reach, codemode input blocks, provider gateway fingerprint, slug, PDF password (6), config markdown (13), x25519 (7), handoff signal, session environment, command registry, codemode fetch, fs_util, keyed mutex (3), database batch, config watch, client usage, logging/otlp/observability, layer node, worktree adopt.
 ## Active
-- None; next candidate: inspect remaining standalone core helpers (filesystem/location-watcher-policy, formatter) and AI protocol utilities.
+- None; next candidate: inspect remaining standalone core helpers (location-watcher-policy, formatter, state) and AI protocol utilities.
 ## Blocked
-- Full completion cannot fit one context: 1624 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1621 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

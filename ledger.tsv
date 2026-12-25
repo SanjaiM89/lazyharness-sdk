@@ -921,7 +921,7 @@ packages/core/src/file-access.ts	TODO
 packages/core/src/file-mutation.ts	TODO		
 packages/core/src/file-retention.ts	DONE	src/util/file_retention.hpp,src/util/file_retention.cpp	cleanup with injected mtime/remove callbacks, cutoff, stat/remove errors ignored; sequential rather than concurrency 8
 packages/core/src/file-write.ts	TODO		
-packages/core/src/filesystem/error.ts	TODO		
+packages/core/src/filesystem/error.ts	DONE	src/schema/filesystem_error.hpp,src/schema/filesystem_error.cpp	FileSystem.UnavailableError tagged schema codec with message and focused tests in tests/schema/core_errors_test.cpp
 packages/core/src/filesystem/fff.bun.ts	TODO		
 packages/core/src/filesystem/fff.node.ts	TODO		
 packages/core/src/filesystem/fff.ts	TODO		
@@ -992,7 +992,7 @@ packages/core/src/machine/x25519.workerd.ts	DONE	src/util/x25519.hpp,src/util/x2
 packages/core/src/managed-policy.ts	DONE	src/schema/managed_policy.hpp,src/schema/managed_policy.cpp	statements, match/decision, tool/auto/opaque toolPolicy, saveDenied, integration resources/accounts; organization document is an adapter struct
 packages/core/src/mcp/client.ts	TODO		
 packages/core/src/mcp/connection.ts	TODO		
-packages/core/src/mcp/errors.ts	TODO		
+packages/core/src/mcp/errors.ts	DONE	src/schema/mcp_errors.hpp,src/schema/mcp_errors.cpp	NeedsAuth/InvalidConfig/Connect/SessionExpired/RequestInterrupted/ReplyLost/SkillMismatch tagged error codecs, refusal/check literals, computed messages; focused tests in tests/schema/core_errors_test.cpp
 packages/core/src/mcp/event-stream.ts	TODO		
 packages/core/src/mcp/index.ts	TODO		
 packages/core/src/mcp/instructions.ts	DONE	src/schema/mcp_instructions.hpp,src/schema/mcp_instructions.cpp	MCP guidance render/update, server visibility filtering and catalog path checks; focused tests added
@@ -1196,7 +1196,7 @@ packages/core/src/session/cwd.ts	TODO
 packages/core/src/session/diff.ts	TODO		
 packages/core/src/session/doorbell.ts	TODO		
 packages/core/src/session/environment.ts	DONE	src/util/session_environment.hpp,src/util/session_environment.cpp	in-memory per-session variables store with copy-on-set; global node wiring omitted
-packages/core/src/session/error.ts	TODO		
+packages/core/src/session/error.ts	DONE	src/schema/session_errors.hpp,src/schema/session_errors.cpp	all 17 Session tagged error codecs, session/message id validation, structured step error and computed messages; focused tests in tests/schema/core_errors_test.cpp
 packages/core/src/session/event.ts	DONE	src/schema/session_event.hpp,src/schema/session_event.cpp	re-export of @opencode/schema/session-event already ported under schema::session_event
 packages/core/src/session/execution/restart.ts	TODO		
 packages/core/src/session/execution/subagent-report.ts	TODO		

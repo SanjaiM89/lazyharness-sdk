@@ -9,6 +9,7 @@ add_executable(schema_tests
   config_model_test.cpp
   config_test.cpp
   contract_hygiene_test.cpp
+  core_errors_test.cpp
   credential_legacy_test.cpp
   event_manifest_test.cpp
   event_test.cpp

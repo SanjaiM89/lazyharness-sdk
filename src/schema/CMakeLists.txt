@@ -40,6 +40,7 @@ add_library(lazycode_schema STATIC
   event_log.cpp
   file_diff.cpp
   filesystem.cpp
+  filesystem_error.cpp
   form.cpp
   go_refusal.cpp
   generate.cpp
@@ -60,6 +61,7 @@ add_library(lazycode_schema STATIC
   machine.cpp
   managed_policy.cpp
   mcp.cpp
+  mcp_errors.cpp
   mcp_instructions.cpp
   mcp_event.cpp
   model.cpp
@@ -86,6 +88,7 @@ add_library(lazycode_schema STATIC
   rpc.cpp
   server_event.cpp
   session_error.cpp
+  session_errors.cpp
   session_event.cpp
   session_fork.cpp
   session_id.cpp
