@@ -935,7 +935,7 @@ packages/core/src/filesystem/watcher-binding.ts	TODO
 packages/core/src/filesystem/watcher.ts	TODO		
 packages/core/src/filesystem.ts	TODO		
 packages/core/src/flag/resolve.ts	DONE	src/schema/config/flag_resolve.hpp,src/schema/config/flag_resolve.cpp	pure Flag.resolve: OPENCODE_FLAGS parsing with all/-key wildcard, highest-priority experimental document, persistent all_flags, opt-in-only and local-only rules; covered by tests/schema/flag_resolve_test.cpp (pure Flag.resolve portion of flag.test.ts)
-packages/core/src/flag.ts	TODO		
+packages/core/src/flag.ts	DONE	src/schema/config/flag_store.hpp,src/schema/config/flag_store.cpp,tests/schema/flag_store_test.cpp	portable Flag service store over flag_resolve: resolves current snapshot from config entries/channel/OPENCODE_FLAGS, refresh batches registry keys whose enabled state flipped (source-only edits update without publishing), fresh all/enabled reads; source helper DONE, Bus/PubSub/Stream/Effect service wiring and flag.test.ts Effect cases pending
 packages/core/src/form.ts	TODO		
 packages/core/src/formatter/builtins.ts	TODO		
 packages/core/src/formatter.ts	TODO		
