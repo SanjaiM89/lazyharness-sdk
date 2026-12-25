@@ -1017,7 +1017,7 @@ packages/core/src/oauth/litellm.ts	TODO
 packages/core/src/oauth/loopback.ts	TODO		
 packages/core/src/oauth/page.ts	DONE	src/util/oauth_page.hpp,src/util/oauth_page.cpp	self-contained callback HTML pages with HTML/script escaping
 packages/core/src/oauth/redirect.ts	TODO		
-packages/core/src/pdf.ts	TODO		
+packages/core/src/pdf.ts	DONE	src/util/pdf.hpp,src/util/pdf.cpp	needsPassword with PDF object/trailer parsing, RC4/AES-128/256, R5/R6 hardening and public-key filtering
 packages/core/src/permission/policy.ts	TODO		
 packages/core/src/permission/saved.ts	TODO		
 packages/core/src/permission/sql.ts	TODO		
@@ -1503,7 +1503,7 @@ packages/core/test/npm.test.ts	DONE	tests/util/npm_test.cpp
 packages/core/test/oauth-page.test.ts	DONE	tests/util/oauth_page_test.cpp	both cases
 packages/core/test/opencode-api-skill.test.ts	TODO		
 packages/core/test/patch.test.ts	DONE	tests/util/patch_upstream_test.cpp	all 44 literal cases plus parameterized insertion-order cases; fixed empty Move to handling in patch parser
-packages/core/test/pdf.test.ts	TODO		
+packages/core/test/pdf.test.ts	DONE	tests/util/pdf_test.cpp	all six upstream cases including literal-string rewrite and non-array /ID
 packages/core/test/permission.test.ts	TODO		
 packages/core/test/persistent-pty-daemon.test.ts	TODO		
 packages/core/test/persistent-pty-session.test.ts	TODO		

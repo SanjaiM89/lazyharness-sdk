@@ -40,6 +40,7 @@ add_executable(util_tests
   util/live_text_test.cpp
   util/live_tool_metadata_test.cpp
   util/path_test.cpp
+  util/pdf_test.cpp
   util/provider_gateway_test.cpp
   util/process_test.cpp
   util/process_signal_test.cpp

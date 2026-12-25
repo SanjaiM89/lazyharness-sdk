@@ -50,6 +50,7 @@ add_library(lazycode_util STATIC
   util/provider_gateway.cpp
   util/pty_protocol.cpp
   util/path.cpp
+  util/pdf.cpp
   util/qr.cpp
   util/fs_util.cpp
   util/glob.cpp
