@@ -30,6 +30,7 @@ add_executable(util_tests
   util/glob_test.cpp
   util/go_models_test.cpp
   util/layer_node_test.cpp
+  util/layer_node_child_test.cpp
   util/logging_test.cpp
   util/media_test.cpp
   util/mime_test.cpp

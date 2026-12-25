@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 493 DONE, 1707 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 494 DONE, 1706 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- LayerNode compile-child test (`tests/util/layer_node_child_test.cpp`): all 6
+  upstream cases for tagged reachability, host globals/fresh locals, missing
+  host errors, global replacement rejection and host replacements; test row DONE.
 - Observability test (`tests/util/observability_test.cpp`): all 6 core cases
   for OTEL resource decoding/conflicts, invalid-endpoint local fallback,
   concurrent file logger atomic lines and nested flatten; `optionsFromEnv()`
@@ -93,6 +96,3 @@ passes; util/schema/ai/server suites pass.
   snapshots; source and test rows DONE.
 - Code Mode handoff signal (`src/util/handoff_signal.{hpp,cpp}`,
   `tests/util/handoff_signal_test.cpp`): TTL/REFUSED and begin/clear/active;
-  source and test rows DONE.
-- X25519 (`src/util/x25519.{hpp,cpp}`, `tests/util/x25519_test.cpp`):
-  RFC 7748 scalarMult/derivePublicKey/sharedSecret; Node and workerd rows

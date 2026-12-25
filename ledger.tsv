@@ -1411,7 +1411,7 @@ packages/core/test/database.test.ts	TODO
 packages/core/test/durable-tool-restart.test.ts	TODO		
 packages/core/test/effect/cross-spawn-spawner.test.ts	TODO		
 packages/core/test/effect/keyed-mutex.test.ts	DONE	tests/util/keyed_mutex_test.cpp	all three upstream cases: same-key serialization, independent keys, interrupted waiter cleanup
-packages/core/test/effect/layer-node/compile-child.test.ts	TODO		
+packages/core/test/effect/layer-node/compile-child.test.ts	DONE	tests/util/layer_node_child_test.cpp	all 6 cases: tagged reachability after replacements, host global reuse/fresh locals, transitive host globals, missing host global error, global child replacement rejection, host local replacements; existing compileChild/tagged implementation
 packages/core/test/effect/layer-node/layer-node-types.test.ts	TODO		
 packages/core/test/effect/layer-node/layer-node.test.ts	TODO		
 packages/core/test/effect/layer-node/node-build.test.ts	TODO		
