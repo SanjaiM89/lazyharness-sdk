@@ -57,6 +57,7 @@ add_library(lazycode_util STATIC
   util/private_executable.cpp
   util/provider_gateway.cpp
   util/pty_protocol.cpp
+  util/pty_ticket.cpp
   util/path.cpp
   util/pdf.cpp
   util/qr.cpp

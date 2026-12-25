@@ -1162,7 +1162,7 @@ packages/core/src/pty/pty.bun.ts	TODO
 packages/core/src/pty/pty.node.ts	TODO		
 packages/core/src/pty/pty.ts	TODO		
 packages/core/src/pty/pty.workerd.ts	TODO		
-packages/core/src/pty/ticket.ts	TODO		
+packages/core/src/pty/ticket.ts	DONE	src/util/pty_ticket.hpp,src/util/pty_ticket.cpp,tests/util/pty_ticket_test.cpp	in-memory TTL store with atomic one-time scoped consume; Effect Cache replaced by store; global node wiring omitted
 packages/core/src/pty.ts	TODO		
 packages/core/src/push/crypto.ts	TODO		
 packages/core/src/push/list.ts	TODO		
@@ -1606,7 +1606,7 @@ packages/core/test/pty/info-schema.test.ts	DONE	tests/schema/pty_info_schema_tes
 packages/core/test/pty/protocol.test.ts	DONE	tests/util/pty_protocol_test.cpp	all 3 cases
 packages/core/test/pty/pty-session.test.ts	TODO		
 packages/core/test/pty/pty-windows.test.ts	TODO		
-packages/core/test/pty/ticket.test.ts	TODO		
+packages/core/test/pty/ticket.test.ts	DONE	tests/util/pty_ticket_test.cpp	all five upstream cases ported with literal names
 packages/core/test/push-list.test.ts	TODO		
 packages/core/test/push-sender.test.ts	TODO		
 packages/core/test/push-watcher.test.ts	TODO		
