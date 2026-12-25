@@ -2161,7 +2161,7 @@ packages/sdk/src/internal/host.ts	TODO
 packages/sdk/src/internal/instances.ts	TODO		
 packages/sdk/src/internal/promise.ts	TODO		
 packages/sdk/src/internal/workerd.ts	TODO		
-packages/sdk/src/logging.ts	TODO		
+packages/sdk/src/logging.ts	DONE	src/sdk/logging.hpp,src/sdk/logging.cpp,tests/sdk/logging_test.cpp	structured log level mapping and entry conversion (annotations/details/spans/data/cause, swallowed writer errors); Effect Logger/Layer runtime adapted to handle/Layer config
 packages/sdk/src/opencode.ts	TODO		
 packages/sdk/src/tool.ts	TODO		
 packages/sdk/src/workerd.ts	TODO		
@@ -2172,7 +2172,7 @@ packages/sdk/test/environment.test.ts	TODO
 packages/sdk/test/instances-effect.test.ts	TODO		
 packages/sdk/test/instances-lifecycle.test.ts	TODO		
 packages/sdk/test/instances.test.ts	TODO		
-packages/sdk/test/logging.test.ts	TODO		
+packages/sdk/test/logging.test.ts	DONE	tests/sdk/logging_test.cpp	upstream level-mapping case ported with literal name plus entry conversion checks
 packages/sdk/test/promise.test.ts	TODO		
 packages/sdk/test/request-retention.test.ts	TODO		
 packages/sdk/test/transport.test.ts	TODO		
