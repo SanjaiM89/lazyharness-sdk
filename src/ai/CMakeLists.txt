@@ -80,6 +80,7 @@ add_library(lazycode_ai STATIC
   secret.cpp
   tool_history.cpp
   context_usage_classify.cpp
+  subagent_completion.cpp
   tool_model_policy.cpp
   tool_updates.cpp
   utils/bytes.cpp

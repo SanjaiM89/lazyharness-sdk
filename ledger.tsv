@@ -1242,7 +1242,7 @@ packages/core/src/session/stats.ts	TODO
 packages/core/src/session/stop-tree.ts	TODO		
 packages/core/src/session/store.ts	TODO		
 packages/core/src/session/stored.ts	TODO		
-packages/core/src/session/subagent-completion.ts	TODO		
+packages/core/src/session/subagent-completion.ts	DONE	src/ai/subagent_completion.hpp,src/ai/subagent_completion.cpp	text formatting, clean/truncate, background item lines, deliver result with synthetic report and notification ack; all six upstream cases ported
 packages/core/src/session/subagent-depth.ts	TODO		
 packages/core/src/session/subagent-job.ts	TODO		
 packages/core/src/session/synthetic.ts	TODO		
@@ -1719,7 +1719,7 @@ packages/core/test/state-group.test.ts	TODO
 packages/core/test/state-replay.test.ts	TODO		
 packages/core/test/state.test.ts	TODO		
 packages/core/test/storage-failure.test.ts	TODO		
-packages/core/test/subagent-completion.test.ts	TODO		
+packages/core/test/subagent-completion.test.ts	DONE	tests/ai/subagent_completion_test.cpp	all 6 literal upstream cases plus clean/truncate/line coverage
 packages/core/test/subagent-idle-e2e.test.ts	TODO		
 packages/core/test/subagent-join-restart.test.ts	TODO		
 packages/core/test/subagent-lifetime.test.ts	TODO		

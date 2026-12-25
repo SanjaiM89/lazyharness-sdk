@@ -51,6 +51,7 @@ add_executable(ai_tests
   text_test.cpp
   tool_history_test.cpp
   context_usage_classify_test.cpp
+  subagent_completion_test.cpp
   tool_model_policy_test.cpp
   tool_runtime_test.cpp
   api_make_test.cpp

@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 477 DONE, 1723 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 479 DONE, 1721 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Subagent completion (`src/ai/subagent_completion.{hpp,cpp}`,
+  `tests/ai/subagent_completion_test.cpp`): report text joins, clean/truncate,
+  background item formatting, join-mode hiding, cancelled replay, synthetic
+  delivery with notification ack; all 6 upstream cases ported and DONE.
 - Context usage classifier (`src/ai/context_usage_classify.{hpp,cpp}`,
   `tests/ai/context_usage_classify_test.cpp`): token estimates, prompt density,
   global agents paths, source buckets, tool/synthetic classification, system
@@ -92,7 +96,3 @@ passes; util/schema/ai/server suites pass.
   stay TODO for the DB/service layer.
 - Live session overlays (`src/util/live_text.*`, `src/util/live_tool_metadata.*`,
   `tests/util/live_{text,tool_metadata}_test.cpp`): ephemeral streamed text and
-  running tool metadata overlay helpers; source and test rows DONE.
-- `Model.parse` test row (`tests/schema/model_parse_test.cpp`): lenient
-  `schema::model::parse` splits at the first slash; source `model.ts` stays
-  TODO for its service layer.
