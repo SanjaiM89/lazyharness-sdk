@@ -403,3 +403,18 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   values (min when both are nonzero, otherwise the nonzero one). The plugin
   host and model editor registration remain unported, so the upstream
   provider-openai-context-caps integration test row stays open.
+
+
+## OAuth redirect (`packages/core/src/oauth/redirect.ts`)
+
+- `oauth_redirect` uses the existing `ai::route::endpoint::URL` parser (which
+  already models WHATWG-style absolute URLs and URLSearchParams query
+  decoding) instead of introducing a second URL stack. `pasted` trims ASCII
+  whitespace, requires a valid absolute URL with authority, compares the first
+  `state` value, prefers a non-empty `error_description` over `error`, and
+  requires a non-empty `code`. Paste validation failures return errors;
+  provider errors return a successful `Pasted` value with `error` set.
+- `submit` is a callback adapter because the port has no Effect Deferred
+  runtime: paste failures return without invoking either callback, provider
+  errors invoke `failed`, and codes invoke `received`. The loopback HTTP
+  server, MCP sign-in flow, and Deferred settlement remain unported.

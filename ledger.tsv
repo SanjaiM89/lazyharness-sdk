@@ -1016,7 +1016,7 @@ packages/core/src/oauth/dpop.ts	DONE	src/util/oauth_dpop.hpp,src/util/oauth_dpop
 packages/core/src/oauth/litellm.ts	DONE	src/schema/oauth_litellm.hpp,src/schema/oauth_litellm.cpp	LiteLLM provider/canonical check, strict browser SignIn metadata decode, gatewayURL /v1 token acceptance; plugin integration row remains
 packages/core/src/oauth/loopback.ts	TODO		
 packages/core/src/oauth/page.ts	DONE	src/util/oauth_page.hpp,src/util/oauth_page.cpp	self-contained callback HTML pages with HTML/script escaping
-packages/core/src/oauth/redirect.ts	TODO		
+packages/core/src/oauth/redirect.ts	DONE	src/ai/oauth_redirect.hpp,src/ai/oauth_redirect.cpp	pasted redirect URL trim/parse, state check, provider error_description/error precedence, code requirement, and submit callback adapter; loopback server/sign-in Deferred runtime remains unported
 packages/core/src/pdf.ts	DONE	src/util/pdf.hpp,src/util/pdf.cpp	needsPassword with PDF object/trailer parsing, RC4/AES-128/256, R5/R6 hardening and public-key filtering
 packages/core/src/permission/policy.ts	DONE	src/schema/permission_policy.hpp,src/schema/permission_policy.cpp	path/machine/workspace case rules, universal patterns, explicit actions, evaluate/evaluateAll, reachableEffects, relevant, scopedRules
 packages/core/src/permission/saved.ts	TODO		
