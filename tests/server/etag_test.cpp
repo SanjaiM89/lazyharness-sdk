@@ -12,13 +12,23 @@ namespace {
 
 std::vector<uint8_t> bytesOf(const std::string &text) { return std::vector<uint8_t>(text.begin(), text.end()); }
 
-Response jsonResponse(const std::string &body = R"({"ok":true})") {
+// Response::bytes is a span, so the fixture keeps the backing buffer alive
+// alongside the response for the whole call.
+struct OwnedResponse {
+  explicit OwnedResponse(const std::string &body = R"({"ok":true})") : storage(bytesOf(body)) {
+    response.status = 200;
+    response.contentType = "application/json";
+    response.body = Response::Body::buffered;
+    response.bytes = storage;
+  }
+
+  std::vector<uint8_t> storage;
   Response response;
-  response.status = 200;
-  response.contentType = "application/json";
-  response.body = Response::Body::buffered;
-  response.bytes = bytesOf(body);
-  return response;
+};
+
+std::optional<Applied> applyJson(const Request &request, const std::string &body = R"({"ok":true})") {
+  const OwnedResponse owned(body);
+  return apply(request, owned.response);
 }
 
 Request request(const std::string &url, const std::string &method = "GET",
@@ -31,7 +41,7 @@ Request request(const std::string &url, const std::string &method = "GET",
 TEST_CASE("emits weak ETag, Cache-Control, and Vary on allowlisted GET/HEAD JSON and returns 304 on weak match",
           "[server][etag]") {
   const std::string payload = R"({"data":[{"id":"m1"}]})";
-  const auto first = apply(request("/api/model"), jsonResponse(payload));
+  const auto first = applyJson(request("/api/model"), payload);
   REQUIRE(first.has_value());
   CHECK_FALSE(first->notModified);
   const std::string tag = first->etag;
@@ -48,7 +58,7 @@ TEST_CASE("emits weak ETag, Cache-Control, and Vary on allowlisted GET/HEAD JSON
 
   const std::string strong = tag.substr(2);
   for (const std::string &ifNoneMatch : {tag, strong, std::string("*"), "\"other\", " + tag, "w/" + strong}) {
-    const auto hit = apply(request("/api/model", "GET", ifNoneMatch), jsonResponse(payload));
+    const auto hit = applyJson(request("/api/model", "GET", ifNoneMatch), payload);
     REQUIRE(hit.has_value());
     CHECK(hit->notModified);
     CHECK(hit->etag == tag);
@@ -56,11 +66,11 @@ TEST_CASE("emits weak ETag, Cache-Control, and Vary on allowlisted GET/HEAD JSON
     CHECK(hit->vary == "Accept-Encoding, Authorization, X-OpenCode-Directory");
   }
 
-  const auto headHit = apply(request("/api/model", "HEAD", tag), jsonResponse(payload));
+  const auto headHit = applyJson(request("/api/model", "HEAD", tag), payload);
   REQUIRE(headHit.has_value());
   CHECK(headHit->notModified);
 
-  const auto withCommaTag = apply(request("/api/model", "GET", "\"a,*,b\", " + tag), jsonResponse(payload));
+  const auto withCommaTag = applyJson(request("/api/model", "GET", "\"a,*,b\", " + tag), payload);
   REQUIRE(withCommaTag.has_value());
   CHECK(withCommaTag->notModified);
 
@@ -73,7 +83,7 @@ TEST_CASE("emits weak ETag, Cache-Control, and Vary on allowlisted GET/HEAD JSON
            std::string("\"other\", *"),
            std::string("\"a\" \"b\""),
        }) {
-    const auto miss = apply(request("/api/model", "GET", nonMatch), jsonResponse(payload));
+    const auto miss = applyJson(request("/api/model", "GET", nonMatch), payload);
     REQUIRE(miss.has_value());
     CHECK_FALSE(miss->notModified);
     CHECK(miss->etag == tag);
@@ -81,64 +91,65 @@ TEST_CASE("emits weak ETag, Cache-Control, and Vary on allowlisted GET/HEAD JSON
 }
 
 TEST_CASE("merges existing Vary tokens without duplicates and preserves wildcard Vary", "[server][etag]") {
-  auto response = jsonResponse();
-  response.vary = "Origin, accept-encoding";
-  const auto merged = apply(request("/api/config"), response);
+  auto response = OwnedResponse();
+  response.response.vary = "Origin, accept-encoding";
+  const auto merged = apply(request("/api/config"), response.response);
   REQUIRE(merged.has_value());
   CHECK(merged->vary == "Origin, accept-encoding, Authorization, X-OpenCode-Directory");
 
-  auto wildcardResponse = jsonResponse();
-  wildcardResponse.vary = "Origin, *";
-  const auto wildcard = apply(request("/api/config"), wildcardResponse);
+  auto wildcardResponse = OwnedResponse();
+  wildcardResponse.response.vary = "Origin, *";
+  const auto wildcard = apply(request("/api/config"), wildcardResponse.response);
   REQUIRE(wildcard.has_value());
   CHECK(wildcard->vary == "*");
 }
 
 TEST_CASE("skips mutations, unallowlisted paths, existing ETag, no-store, streams, encoded, and >2 MiB bodies",
           "[server][etag]") {
-  CHECK_FALSE(apply(request("/api/config", "POST"), jsonResponse()).has_value());
-  CHECK_FALSE(apply(request("/api/config/secret"), jsonResponse()).has_value());
-  CHECK_FALSE(apply(request("/api/config;anything"), jsonResponse()).has_value());
-  CHECK_FALSE(apply(request("/api/config;v=1?x=1"), jsonResponse()).has_value());
-  CHECK_FALSE(apply(request("/api/event"), jsonResponse()).has_value());
+  CHECK_FALSE(applyJson(request("/api/config", "POST")).has_value());
+  CHECK_FALSE(applyJson(request("/api/config/secret")).has_value());
+  CHECK_FALSE(applyJson(request("/api/config;anything")).has_value());
+  CHECK_FALSE(applyJson(request("/api/config;v=1?x=1")).has_value());
+  CHECK_FALSE(applyJson(request("/api/event")).has_value());
 
-  auto notFound = jsonResponse();
-  notFound.status = 404;
-  CHECK_FALSE(apply(request("/api/config"), notFound).has_value());
+  auto notFound = OwnedResponse();
+  notFound.response.status = 404;
+  CHECK_FALSE(apply(request("/api/config"), notFound.response).has_value());
 
-  auto noStore = jsonResponse();
-  noStore.cacheControl = "private, no-store";
-  CHECK_FALSE(apply(request("/api/config"), noStore).has_value());
+  auto noStore = OwnedResponse();
+  noStore.response.cacheControl = "private, no-store";
+  CHECK_FALSE(apply(request("/api/config"), noStore.response).has_value());
 
-  auto encoded = jsonResponse();
-  encoded.contentEncoding = "gzip";
-  CHECK_FALSE(apply(request("/api/config"), encoded).has_value());
+  auto encoded = OwnedResponse();
+  encoded.response.contentEncoding = "gzip";
+  CHECK_FALSE(apply(request("/api/config"), encoded.response).has_value());
 
-  auto plain = jsonResponse();
-  plain.contentType = "text/plain";
-  CHECK_FALSE(apply(request("/api/config"), plain).has_value());
+  auto plain = OwnedResponse();
+  plain.response.contentType = "text/plain";
+  CHECK_FALSE(apply(request("/api/config"), plain.response).has_value());
 
-  auto streaming = jsonResponse();
-  streaming.body = Response::Body::streaming;
-  streaming.bytes = {};
-  CHECK_FALSE(apply(request("/api/config"), streaming).has_value());
+  auto streaming = OwnedResponse();
+  streaming.response.body = Response::Body::streaming;
+  streaming.response.bytes = {};
+  CHECK_FALSE(apply(request("/api/config"), streaming.response).has_value());
 
-  auto empty = jsonResponse();
-  empty.body = Response::Body::empty;
-  empty.bytes = {};
-  CHECK_FALSE(apply(request("/api/config"), empty).has_value());
+  auto empty = OwnedResponse();
+  empty.response.body = Response::Body::empty;
+  empty.response.bytes = {};
+  CHECK_FALSE(apply(request("/api/config"), empty.response).has_value());
 
-  auto huge = jsonResponse();
-  huge.bytes = std::vector<uint8_t>(2 * 1024 * 1024 + 1, 0x20);
-  CHECK_FALSE(apply(request("/api/config"), huge).has_value());
+  auto huge = OwnedResponse();
+  huge.storage.assign(2 * 1024 * 1024 + 1, 0x20);
+  huge.response.bytes = huge.storage;
+  CHECK_FALSE(apply(request("/api/config"), huge.response).has_value());
 
-  auto declaredHuge = jsonResponse();
-  declaredHuge.contentLength = 2 * 1024 * 1024 + 1;
-  CHECK_FALSE(apply(request("/api/config"), declaredHuge).has_value());
+  auto declaredHuge = OwnedResponse();
+  declaredHuge.response.contentLength = 2 * 1024 * 1024 + 1;
+  CHECK_FALSE(apply(request("/api/config"), declaredHuge.response).has_value());
 
-  auto existing = jsonResponse();
-  existing.etag = "\"keep-me\"";
-  CHECK_FALSE(apply(request("/api/config"), existing).has_value());
+  auto existing = OwnedResponse();
+  existing.response.etag = "\"keep-me\"";
+  CHECK_FALSE(apply(request("/api/config"), existing.response).has_value());
 }
 
 TEST_CASE("etag helpers normalize paths, JSON media types, weak validators and vary tokens", "[server][etag]") {
@@ -171,13 +182,13 @@ TEST_CASE("etag helpers normalize paths, JSON media types, weak validators and v
   CHECK(etagFor({}) == "W/\"47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU\"");
 
   // A matching validator only under a cacheable path is reported as notModified by apply.
-  auto noStore = jsonResponse();
-  noStore.cacheControl = "NO-STORE";
-  CHECK_FALSE(apply(request("/api/model"), noStore).has_value());
-  auto privateNoStore = jsonResponse();
-  privateNoStore.cacheControl = "public; no-store; max-age=0";
-  CHECK_FALSE(apply(request("/api/model"), privateNoStore).has_value());
-  auto forStore = jsonResponse();
-  forStore.cacheControl = "no-storex";
-  CHECK(apply(request("/api/model"), forStore).has_value());
+  auto noStore = OwnedResponse();
+  noStore.response.cacheControl = "NO-STORE";
+  CHECK_FALSE(apply(request("/api/model"), noStore.response).has_value());
+  auto privateNoStore = OwnedResponse();
+  privateNoStore.response.cacheControl = "public; no-store; max-age=0";
+  CHECK_FALSE(apply(request("/api/model"), privateNoStore.response).has_value());
+  auto forStore = OwnedResponse();
+  forStore.response.cacheControl = "no-storex";
+  CHECK(apply(request("/api/model"), forStore.response).has_value());
 }
