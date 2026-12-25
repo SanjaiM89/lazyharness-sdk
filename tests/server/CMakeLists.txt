@@ -6,6 +6,7 @@ add_executable(server_tests
   request_site_test.cpp
   server_info_test.cpp
   service_status_test.cpp
+  session_error_test.cpp
 )
 target_link_libraries(server_tests PRIVATE Catch2::Catch2WithMain lazycode_server)
 

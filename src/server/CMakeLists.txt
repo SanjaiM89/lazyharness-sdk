@@ -9,6 +9,7 @@ add_library(lazycode_server STATIC
   request_site.cpp
   server_info.cpp
   service_status.cpp
+  handlers/session_error.cpp
 )
 target_link_libraries(lazycode_server PUBLIC lazycode_util OpenSSL::Crypto)
 

@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 454 DONE, 1746 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 456 DONE, 1744 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Server session errors (`src/server/handlers/session_error.{hpp,cpp}`,
+  `tests/server/session_error_test.cpp`): core error mapping and opaque
+  failure helpers with log records; source and test rows DONE.
 - Client usage (`src/util/client_usage.{hpp,cpp}`,
   `tests/util/client_usage_test.cpp`): last assistant token usage with boundary
   and compaction reset; source and test rows DONE.

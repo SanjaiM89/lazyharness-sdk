@@ -1874,7 +1874,7 @@ packages/server/src/handlers/push.ts	TODO
 packages/server/src/handlers/reference.ts	TODO		
 packages/server/src/handlers/rpc.ts	TODO		
 packages/server/src/handlers/server.ts	TODO		
-packages/server/src/handlers/session-error.ts	TODO		
+packages/server/src/handlers/session-error.ts	DONE	src/server/handlers/session_error.hpp,src/server/handlers/session_error.cpp,tests/server/session_error_test.cpp	pure helpers returning protocol errors; opaque failures return UnknownError plus log record; core error services not yet ported so inputs mirror the core error fields
 packages/server/src/handlers/session.ts	TODO		
 packages/server/src/handlers/shell.ts	TODO		
 packages/server/src/handlers/skill.ts	TODO		
@@ -1923,7 +1923,7 @@ packages/server/test/flag-channel.test.ts	TODO
 packages/server/test/flag.test.ts	TODO		
 packages/server/test/fs.test.ts	TODO		
 packages/server/test/generate.test.ts	TODO		
-packages/server/test/handler-policy.test.ts	TODO		
+packages/server/test/handler-policy.test.ts	DONE	tests/server/session_error_test.cpp	both upstream cases ported with literal names; log annotations match
 packages/server/test/heap-dump.test.ts	TODO		
 packages/server/test/integration-oauth.test.ts	TODO		
 packages/server/test/integration-policy.test.ts	TODO		
