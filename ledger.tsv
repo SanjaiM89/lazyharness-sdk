@@ -720,7 +720,7 @@ packages/core/src/agent.ts	TODO
 packages/core/src/aisdk-native.ts	TODO		
 packages/core/src/aisdk-provider.ts	TODO		
 packages/core/src/aisdk.ts	TODO		
-packages/core/src/app.ts	TODO		
+packages/core/src/app.ts	DONE	src/util/app.hpp,src/util/app.cpp	App.Info/make/useragent/layer/configured/node; Effect Context service mapped to layer_node
 packages/core/src/artifact/sql.ts	TODO		
 packages/core/src/artifact.ts	TODO		
 packages/core/src/automation/author.ts	TODO		
@@ -1346,7 +1346,7 @@ packages/core/src/worktree.ts	TODO
 packages/core/test/agent.test.ts	TODO		
 packages/core/test/aisdk-native.test.ts	TODO		
 packages/core/test/aisdk.test.ts	TODO		
-packages/core/test/app.test.ts	TODO		
+packages/core/test/app.test.ts	DONE	tests/util/app_test.cpp	upstream case plus default and layer assertions
 packages/core/test/artifact.test.ts	TODO		
 packages/core/test/automation-event.test.ts	TODO		
 packages/core/test/automation-shell.test.ts	TODO		

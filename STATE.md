@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 418 DONE, 1782 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 420 DONE, 1780 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; `ai_tests`, `server_tests` and the other suites pass.
 
 ## Just finished
+- App metadata service (`src/util/app.{hpp,cpp}`, `tests/util/app_test.cpp`):
+  `App.make`/`useragent`/`layer`/`configured`/`node`; `src/app.ts` and
+  `test/app.test.ts` DONE.
 - Core patch test suite (`tests/util/patch_upstream_test.cpp`): all 44 literal
   upstream cases plus the parameterized insertion-order case pass; fixed
   empty `*** Move to:` handling. `patch.test.ts` row DONE.

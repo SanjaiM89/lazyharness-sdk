@@ -33,6 +33,7 @@ add_executable(util_tests
   util/oauth_page_test.cpp
   util/private_executable_test.cpp
   util/pty_protocol_test.cpp
+  util/app_test.cpp
   util/patch_test.cpp
   util/patch_upstream_test.cpp
   util/path_test.cpp
