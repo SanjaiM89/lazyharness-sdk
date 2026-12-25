@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 565 DONE, 1635 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+Ledger: 2202 rows — 566 DONE, 1634 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+- Bedrock media lowering (`src/ai/protocols/utils/bedrock_media.{hpp,cpp}`, `tests/ai/bedrock_media_test.cpp`): MIME routing to image/audio/video/document JSON blocks, inline base64 canonicalization, S3 audio/video sources, document label sanitization/truncation/uniqueness/rename notice; 4 focused cases (174 assertions); source row DONE.
 - Gemini generate/embed content utils (`src/ai/protocols/utils/gemini_generate_content.{hpp,cpp}`, `src/ai/protocols/utils/gemini_embed_content.{hpp,cpp}`, `tests/ai/gemini_content_test.cpp`): lenient modality counts, usage/native metadata, chunk decode/track, blocked/content-filter/incomplete errors, path/framing, tool media/media parts, embed content/config/usage and codecs; 11 focused cases (276 assertions); both source rows DONE.
 - Protocol media input (`src/ai/protocols/utils/media_input.{hpp,cpp}`, `tests/ai/media_input_test.cpp`): inline byte decoding/rejection, query validation/stringification, provider ref matching, decoded/image output assets, multipart FormData fields with overlay/reserved merging and repeated scalar arrays; 7 focused cases (111 assertions); source row DONE, upstream test row still TODO for image-edit/decision plain input (`ai.image.request`/`ai.decision.request`).
 - Model setting inheritance (`src/ai/model_inherit.{hpp,cpp}`, `src/ai/provider_package_metadata.{hpp,cpp}`, focused tests): transcription wire-protocol map, Bedrock alias detection with package metadata, AWS settings omission (Alibaba keeps region), custom/unknown and Bedrock targets pass through; generated provider package metadata + aliases/auth helpers ported; 4 focused cases (66 assertions); `model/inherit.ts` DONE, loader rows TODO.
@@ -88,9 +89,9 @@ Ledger: 2202 rows — 565 DONE, 1635 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - Simulation network (`src/simulation/backend/network.*`, `tests/simulation/network_test.cpp`): JSON routes, bounded log, unmatched errors; source and test rows DONE.
 - Earlier completed utilities/tests remain valid: canonicalJson, gatewayURL, lazy, token estimate, wildcard, error_summary, git executable, which, MIME, PTY protocol, OAuth page, shell/background result, config provider options, session usage, patch (44 cases), app, session system prompt, model parse, live text/tool metadata, session inbox plan/runner reach, codemode input blocks, provider gateway fingerprint, slug, PDF password (6), config markdown (13), x25519 (7), handoff signal, session environment, command registry, codemode fetch, fs_util, keyed mutex (3), database batch, config watch, client usage, logging/otlp/observability, layer node, worktree adopt.
 ## Active
-- None; next candidate: inspect remaining standalone AI protocol/tool helpers.
+- None; next candidate: inspect remaining standalone AI protocol/tool helpers (speech-stream, bedrock-auth, responses-hosted-tools).
 ## Blocked
-- Full completion cannot fit one context: 1635 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1634 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

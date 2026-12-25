@@ -15,6 +15,7 @@ add_library(lazycode_ai STATIC
   protocols/openai_freeform.cpp
   protocols/shared.cpp
   protocols/utils/bedrock_cache.cpp
+  protocols/utils/bedrock_media.cpp
   protocols/utils/gemini_json_schema.cpp
   protocols/utils/gemini_embed_content.cpp
   protocols/utils/gemini_generate_content.cpp

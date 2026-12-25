@@ -540,3 +540,21 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   embed content is built directly as JSON.
 - `route::media_protocol::Mode` (`generate`/`stream`) was added to the port's
   media-protocol header for `path`/`frames`.
+
+## Bedrock media lowering (`packages/ai/src/protocols/utils/bedrock-media.ts`)
+
+- `bedrock_media::lower` returns the Bedrock Converse wire blocks as
+  `std::vector<schema::Json>` rather than typed `ImageBlock`/`AudioBlock`/
+  `VideoBlock`/`DocumentBlock` structs; block shapes and key names match the
+  upstream JSON wire format.
+- MIME lowercasing is ASCII-only (media types are ASCII); audio MIME lookup
+  splits on `;` and trims ASCII whitespace before lookup, matching upstream.
+  Invalid base64 surfaces as a `schema::InvalidRequest` with message
+  `"Bedrock Converse media data must be valid base64"` and a `Defect` cause
+  carrying the decode error text. Base64 payloads are canonicalized by
+  decoding and re-encoding with the port's base64 utilities.
+- Document label sanitization matches upstream regex behavior for ASCII and
+  collapses runs of disallowed/whitespace characters to single spaces before
+  truncating to 200 characters; non-ASCII bytes are replaced by spaces and
+  collapse with any adjacent spaces. Document labels use the same sorted set
+  bookkeeping passed by reference so collisions receive ` 2`, ` 3`, ... suffixes.
