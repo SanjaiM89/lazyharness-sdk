@@ -1138,7 +1138,7 @@ packages/core/src/plugin/tool-input-repair.ts	TODO
 packages/core/src/plugin/update.ts	TODO		
 packages/core/src/plugin/vcs/git.ts	TODO		
 packages/core/src/plugin/vcs/hg.ts	TODO		
-packages/core/src/plugin/verbosity.ts	TODO		pure supportsVerbosity/openAIModelID/applyHook over resolved model info implemented in src/ai/verbosity.hpp,src/ai/verbosity.cpp; plugin context hook registration waits for plugin runtime
+packages/core/src/plugin/verbosity.ts	DONE	src/ai/verbosity.hpp,src/ai/verbosity.cpp,tests/ai/verbosity_test.cpp	supportsVerbosity/openAIModelID/applyHook cover upstream case (provider packages direct/managed, variants/settings overrides, request hook for context/compaction/generate/title); test row DONE; plugin context hook registration remains with plugin runtime
 packages/core/src/plugin/warming.ts	TODO		
 packages/core/src/plugin/websearch/exa.ts	TODO		
 packages/core/src/plugin/websearch/firecrawl.ts	TODO		
