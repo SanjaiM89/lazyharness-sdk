@@ -80,6 +80,7 @@ add_library(lazycode_schema STATIC
   provider_configured.cpp
   provider_credential_settings.cpp
   provider_openai_subscription.cpp
+  provider_modal.cpp
   provider_poe.cpp
   provider_sap_ai_core.cpp
   provider_sdk_factory.cpp
