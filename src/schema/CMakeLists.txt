@@ -92,6 +92,8 @@ add_library(lazycode_schema STATIC
   session_hook_message.cpp
   session_inbox.cpp
   session_message.cpp
+  session_recent_text.cpp
+  session_stored.cpp
   session_revert.cpp
   session_stats.cpp
   session_status_event.cpp

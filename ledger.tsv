@@ -1218,7 +1218,7 @@ packages/core/src/session/model-transport.ts	TODO
 packages/core/src/session/move.ts	TODO		
 packages/core/src/session/projector.ts	TODO		
 packages/core/src/session/prompt.ts	TODO		
-packages/core/src/session/recent-text.ts	TODO		
+packages/core/src/session/recent-text.ts	DONE	src/schema/session_recent_text.hpp,src/schema/session_recent_text.cpp	kept, messageToText for Info and stored User, UTF-16 code-point tool output truncation, tool content serialization; focused tests in tests/schema/session_recent_text_test.cpp
 packages/core/src/session/revert.ts	TODO		
 packages/core/src/session/run-coordinator.ts	TODO		
 packages/core/src/session/runner/index.ts	TODO		
@@ -1241,7 +1241,7 @@ packages/core/src/session/sql.ts	TODO
 packages/core/src/session/stats.ts	TODO		
 packages/core/src/session/stop-tree.ts	TODO		
 packages/core/src/session/store.ts	TODO		
-packages/core/src/session/stored.ts	TODO		
+packages/core/src/session/stored.ts	DONE	src/schema/session_stored.hpp,src/schema/session_stored.cpp	Ref/refHash/ref helpers, FileRef/File union, ToolFileRef, stored UserPayload and User codecs with media ref validation and focused tests in tests/schema/session_recent_text_test.cpp
 packages/core/src/session/subagent-completion.ts	DONE	src/ai/subagent_completion.hpp,src/ai/subagent_completion.cpp	text formatting, clean/truncate, background item lines, deliver result with synthetic report and notification ack; all six upstream cases ported
 packages/core/src/session/subagent-depth.ts	DONE	src/schema/subagent_depth.hpp,src/schema/subagent_depth.cpp	latest experimental config subagent_depth (default 2) with injected session lookup
 packages/core/src/session/subagent-job.ts	TODO		

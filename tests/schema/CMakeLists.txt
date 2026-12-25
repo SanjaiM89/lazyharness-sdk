@@ -43,6 +43,7 @@ add_executable(schema_tests
   pty_info_schema_test.cpp
   session_context_usage_test.cpp
   session_message_test.cpp
+  session_recent_text_test.cpp
   session_test.cpp
   session_transfer_test.cpp
   session_v1_test.cpp

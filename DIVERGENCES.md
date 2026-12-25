@@ -133,10 +133,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 
 - Upstream builds plain JavaScript objects, whose key order follows insertion.
   The port's `Json` is backed by `std::map`, so keys come out sorted. Provider
-  bodies and generated text (for example `openai-freeform.ts` option lines and
-  grammars) therefore list object keys in sorted order instead of the upstream
-  insertion order. Semantics are unchanged; exact-string comparisons against
-  upstream order are adapted in the tests.
+  bodies and generated text (for example `openai-freeform.ts` option lines,
+  grammars, and `session-recent-text.ts` tool-call inputs) therefore list
+  object keys in sorted order instead of the upstream insertion order.
+  Semantics are unchanged; exact-string comparisons against upstream order are
+  adapted in the tests.
 
 ## Surrogate sanitizing (`packages/ai/src/utils/sanitize.ts`)
 
