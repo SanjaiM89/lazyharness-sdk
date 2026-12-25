@@ -558,3 +558,24 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   truncating to 200 characters; non-ASCII bytes are replaced by spaces and
   collapse with any adjacent spaces. Document labels use the same sorted set
   bookkeeping passed by reference so collisions receive ` 2`, ` 3`, ... suffixes.
+
+## Gateway protocol wrapper (`packages/ai/src/protocols/utils/gateway-protocol.ts`)
+
+- `gatewayProtocol` is a header-only template over JSON-body protocols
+  (`Event` must be `schema::Json`); typed provider event protocols cannot use
+  it directly. `extend` was generalized so a patch may change the body, event
+  and parser-state types; a type-changing patch must supply `stream`/`from`
+  at runtime (the generic branch cannot enforce this at compile time when the
+  patch holds `std::optional` members).
+- Body merging is a shallow top-level object spread (`prepared.body` overrides
+  the inner body), matching upstream object spread; non-object bodies are
+  treated as empty objects before merging.
+- Gateway metadata extraction accepts only JSON objects for
+  `provider_metadata`, `gateway` and `choices[].delta`; malformed values are
+  ignored. A malformed element in `choices` drops the entire `choices` array,
+  matching the lenient upstream schema. `mergeJsonRecords` deep-merges nested
+  objects and returns nullopt when all sources are absent.
+- Metadata is attached to finish events only when the emitted batch contains a
+  `schema::Finish`; existing non-object `native` metadata is replaced by an
+  object holding `gateway`, and `{}` gateway metadata is still attached when
+  present.

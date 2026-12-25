@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 566 DONE, 1634 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+Ledger: 2202 rows — 567 DONE, 1633 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+- Gateway protocol wrapper (`src/ai/protocols/utils/gateway_protocol.hpp`, `tests/ai/gateway_protocol_test.cpp`, generalized `src/ai/route/protocol.hpp` extend): prepare/body shallow merge, metadata extraction from frame/response/choices with deep merge, finish-only native attachment, onHalt/event/terminal forwarding; 5 focused cases (47 assertions); source row DONE.
 - Bedrock media lowering (`src/ai/protocols/utils/bedrock_media.{hpp,cpp}`, `tests/ai/bedrock_media_test.cpp`): MIME routing to image/audio/video/document JSON blocks, inline base64 canonicalization, S3 audio/video sources, document label sanitization/truncation/uniqueness/rename notice; 4 focused cases (174 assertions); source row DONE.
 - Gemini generate/embed content utils (`src/ai/protocols/utils/gemini_generate_content.{hpp,cpp}`, `src/ai/protocols/utils/gemini_embed_content.{hpp,cpp}`, `tests/ai/gemini_content_test.cpp`): lenient modality counts, usage/native metadata, chunk decode/track, blocked/content-filter/incomplete errors, path/framing, tool media/media parts, embed content/config/usage and codecs; 11 focused cases (276 assertions); both source rows DONE.
 - Protocol media input (`src/ai/protocols/utils/media_input.{hpp,cpp}`, `tests/ai/media_input_test.cpp`): inline byte decoding/rejection, query validation/stringification, provider ref matching, decoded/image output assets, multipart FormData fields with overlay/reserved merging and repeated scalar arrays; 7 focused cases (111 assertions); source row DONE, upstream test row still TODO for image-edit/decision plain input (`ai.image.request`/`ai.decision.request`).
@@ -28,11 +29,7 @@ Ledger: 2202 rows — 566 DONE, 1634 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
   host-local date strings, location/machine environment blocks and temp-dir removal/restoration; all 4 upstream cases plus 3 focused cases pass; rows DONE.
 - Attribution provider plugins (`src/ai/provider_attribution.*`, `tests/ai/provider_attribution_test.cpp`): five rule-based header transforms, matching/stamping and partial plugin-ID registration; 18 focused cases pass; source plus five test rows DONE; full ProviderPlugins registry not ported.
 - Databricks provider plugin transforms (`src/ai/provider_databricks.*`, `tests/ai/provider_databricks_test.cpp`): integration env method, DATABRICKS_HOST normalization/template substitution and Claude model cacheFormat compatibility; both literal upstream cases pass and both rows DONE; plugin host registration/runtime remains unported.
-- Claude Agent accounts (`src/ai/claude_agent/claude/accounts.*`,
-  `tests/ai/claude_agent_accounts_test.cpp`): watch buffering/visibility and
-  error tracking, account selection/rotation, side-call and fork precedence,
-  credential bypass and persistence; 10 focused cases pass; source row DONE,
-  literal FakeClaude session integration test names remain TODO.
+- Claude Agent accounts (`src/ai/claude_agent/claude/accounts.*`, `tests/ai/claude_agent_accounts_test.cpp`): watch buffering/visibility and error tracking, account selection/rotation, side-call and fork precedence, credential bypass and persistence; 10 focused cases pass; source row DONE, FakeClaude session integration TODO.
 - Claude Agent fork (`src/ai/claude_agent/claude/fork.*`,
   `tests/ai/claude_agent_fork_test.cpp`): injected SDK callbacks verify
   the requested boundary and copied prefix, map fresh UUIDs and delete a

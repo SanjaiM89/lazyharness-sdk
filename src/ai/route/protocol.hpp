@@ -4,6 +4,7 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -94,34 +95,51 @@ Protocol<Body, Frame, Event, State, Request> make(Protocol<Body, Frame, Event, S
 }
 
 // What `extend` changes on a protocol. `from` receives the base builder with
-// the request un-flattened.
-template <class Body, class Frame, class Event, class State, class Request>
+// the request un-flattened. The final three parameters are the derived
+// protocol's types, defaulting to the inner protocol's.
+template <class InnerBody, class Frame, class InnerEvent, class InnerState, class Request,
+          class Body = InnerBody, class Event = InnerEvent, class State = InnerState>
 struct ExtendPatch {
   std::optional<schema::ProtocolID> id;
   std::vector<std::string> nativeKeys;
-  std::function<Effect<Body>(const Request &, const std::function<Effect<Body>(const Request &)> &)> from;
+  std::function<Effect<Body>(const Request &, const std::function<Effect<InnerBody>(const Request &)> &)> from;
   std::optional<ProtocolStream<Frame, Event, State, Request>> stream;
 };
 
 // Derives a protocol from an existing one: forwards every capability flag,
 // appends nativeKeys, and flattens tool namespaces at most once.
-template <class Body, class Frame, class Event, class State, class Request>
-Protocol<Body, Frame, Event, State, Request> extend(const Protocol<Body, Frame, Event, State, Request> &inner,
-                                                   const ExtendPatch<Body, Frame, Event, State, Request> &patch) {
+template <class InnerBody, class Frame, class InnerEvent, class InnerState, class Request,
+          class Body = InnerBody, class Event = InnerEvent, class State = InnerState>
+Protocol<Body, Frame, Event, State, Request>
+extend(const Protocol<InnerBody, Frame, InnerEvent, InnerState, Request> &inner,
+       const ExtendPatch<InnerBody, Frame, InnerEvent, InnerState, Request, Body, Event, State> &patch) {
   const auto base = inner.body.raw ? inner.body.raw : inner.body.from;
-  Protocol<Body, Frame, Event, State, Request> next = inner;
-  if (patch.id) next.id = *patch.id;
+  Protocol<Body, Frame, Event, State, Request> next;
+  next.id = patch.id ? *patch.id : inner.id;
+  next.nativeKeys = inner.nativeKeys;
   next.nativeKeys.insert(next.nativeKeys.end(), patch.nativeKeys.begin(), patch.nativeKeys.end());
+  next.supportsEffortUpdates = inner.supportsEffortUpdates;
+  next.toolUpdates = inner.toolUpdates;
+  next.asyncTools = inner.asyncTools;
+  next.namespaces = inner.namespaces;
+  next.sanitizer = inner.sanitizer;
+  next.nativeField = inner.nativeField;
   ProtocolBody<Body, Request> body;
   if (patch.from) {
     body.from = [fn = patch.from, base](const Request &request) -> Effect<Body> {
       co_return co_await fn(request, base);
     };
-  } else {
+  } else if constexpr (std::is_same_v<Body, InnerBody>) {
     body.from = base;
+  } else {
+    static_assert(sizeof(Body) == 0, "extend requires `from` when changing the body type");
   }
   next.body = std::move(body);
-  if (patch.stream) next.stream = *patch.stream;
+  if (patch.stream) {
+    next.stream = *patch.stream;
+  } else if constexpr (std::is_same_v<Event, InnerEvent> && std::is_same_v<State, InnerState>) {
+    next.stream = inner.stream;
+  }
   return make(next);
 }
 
