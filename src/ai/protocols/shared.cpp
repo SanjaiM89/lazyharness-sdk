@@ -295,9 +295,10 @@ std::string errorText(const Json &error) {
   return "Unknown stream error";
 }
 
-schema::AIError invalidRequest(const std::string &message) {
+schema::AIError invalidRequest(const std::string &message, std::optional<schema::Defect> cause) {
   schema::InvalidRequest reason;
   reason.message = message;
+  reason.cause = std::move(cause);
   return schema::AIError{reason, std::nullopt};
 }
 

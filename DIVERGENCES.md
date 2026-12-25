@@ -500,3 +500,26 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `readJson`) rather than Effect's tagged error channel. The `packages/core/src/filesystem.ts`
   FileSystem service row remains TODO because its Location/Environment/Search
   integration is unported.
+
+## Protocol media input (`packages/ai/src/protocols/utils/media-input.ts`)
+
+- `media_input` models the browser `FormData`/`Blob` pair locally
+  (`FormData::Part` holds either text or an owned `Blob` with optional
+  filename) because the route media layer has no multipart request body
+  abstraction yet. Upstream's `Blob` copies its `ArrayBuffer`; `blob()` copies
+  bytes the same way.
+- `appendFields` iterates the merged record in `schema::Json`'s sorted key
+  order, whereas upstream `Object.entries` preserves insertion order; part
+  ordering for fields from one record can differ. Scalar values are
+  stringified with JS `String(value)` semantics (booleans `true`/`false`,
+  integral floats without `.0`), while non-integral numeric formatting follows
+  nlohmann JSON output rather than exact ECMAScript `Number::toString` in
+  extreme cases. Non-scalar values use `encodeJson`.
+- `query` treats absent keys as omitted (`undefined` has no JSON
+  representation); `null` is not a scalar and is rejected like any other
+  non-scalar. When several keys are invalid, the reported key is the first in
+  sorted key order, not JS insertion order.
+- `Invalid` callbacks receive a `schema::Defect` with name `"Error"` for
+  base64 decode failures (`std::invalid_argument::what()` message), matching
+  the port's other error-cause constructions; error message text matches
+  upstream. `shared::invalidRequest` gained an optional cause parameter.

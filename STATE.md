@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 562 DONE, 1638 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+Ledger: 2202 rows — 563 DONE, 1637 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+- Protocol media input (`src/ai/protocols/utils/media_input.{hpp,cpp}`, `tests/ai/media_input_test.cpp`): inline byte decoding/rejection, query validation/stringification, provider ref matching, decoded/image output assets, multipart FormData fields with overlay/reserved merging and repeated scalar arrays; 7 focused cases (111 assertions); source row DONE, upstream test row still TODO for image-edit/decision plain input (`ai.image.request`/`ai.decision.request`).
 - Model setting inheritance (`src/ai/model_inherit.{hpp,cpp}`, `src/ai/provider_package_metadata.{hpp,cpp}`, focused tests): transcription wire-protocol map, Bedrock alias detection with package metadata, AWS settings omission (Alibaba keeps region), custom/unknown and Bedrock targets pass through; generated provider package metadata + aliases/auth helpers ported; 4 focused cases (66 assertions); `model/inherit.ts` DONE, loader rows TODO.
 - FSUtil core filesystem suite (`tests/util/core_filesystem_test.cpp`): all 26 literal upstream cases ported over `src/util/fs_util.*`; added injectable `Hooks::exists` and `Service::up` for the first-match spy case; test row DONE, `filesystem.ts` service row TODO.
 - MCP instructions (`src/schema/mcp_instructions.{hpp,cpp}`, focused tests): reachable-server filtering via direct/Code Mode catalog paths, entries/render and list-update deltas, removed guidance; all 5 literal upstream cases pass; source and test rows DONE.
@@ -84,14 +85,12 @@ Ledger: 2202 rows — 562 DONE, 1638 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - Media limits and bounding (`src/ai/media_limit.*`, `src/ai/model_request_media.*`, `tests/ai/media_limit_test.cpp`): count limits, hysteresis caps, inline budgets; five cases ported.
 - Drive manifest (`src/simulation/manifest.*`, `tests/simulation/manifest_test.cpp`): validation, defaults, env/registry; source and test rows DONE.
 - Client service discovery (`src/client/service*.{hpp,cpp}`, `tests/client/service_test.cpp`): versions, timing, decide, fallback, auth, probe; six rows DONE.
-- SDK logging (`src/sdk/logging.*`, `tests/sdk/logging_test.cpp`): structured logs and level layer; source and test rows DONE.
 - Simulation network (`src/simulation/backend/network.*`, `tests/simulation/network_test.cpp`): JSON routes, bounded log, unmatched errors; source and test rows DONE.
-- PTY tickets (`src/util/pty_ticket.*`, `tests/util/pty_ticket_test.cpp`): scoped one-time tickets with TTL; source and test rows DONE.
 - Earlier completed utilities/tests remain valid: canonicalJson, gatewayURL, lazy, token estimate, wildcard, error_summary, git executable, which, MIME, PTY protocol, OAuth page, shell/background result, config provider options, session usage, patch (44 cases), app, session system prompt, model parse, live text/tool metadata, session inbox plan/runner reach, codemode input blocks, provider gateway fingerprint, slug, PDF password (6), config markdown (13), x25519 (7), handoff signal, session environment, command registry, codemode fetch, fs_util, keyed mutex (3), database batch, config watch, client usage, logging/otlp/observability, layer node, worktree adopt.
 ## Active
-- None; next candidate: next self-contained instruction/config/schema source and test pair.
+- None; next candidate: Gemini generate/embed content utility helpers.
 ## Blocked
-- Full completion cannot fit one context: 1638 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1637 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

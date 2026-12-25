@@ -312,7 +312,7 @@ packages/ai/src/protocols/utils/google-adc.ts	TODO
 packages/ai/src/protocols/utils/image-sizing.ts	DONE	src/ai/protocols/utils/image_sizing.hpp,src/ai/protocols/utils/image_sizing.cpp	fit, nearest and exact over the media route identity
 packages/ai/src/protocols/utils/interactions-job.ts	TODO		
 packages/ai/src/protocols/utils/lifecycle.ts	DONE	src/ai/protocols/utils/lifecycle.hpp,src/ai/protocols/utils/lifecycle.cpp	
-packages/ai/src/protocols/utils/media-input.ts	TODO		
+packages/ai/src/protocols/utils/media-input.ts	DONE	src/ai/protocols/utils/media_input.hpp,src/ai/protocols/utils/media_input.cpp	inline bytes/query/reference/media output/multipart field helpers; focused tests added
 packages/ai/src/protocols/utils/mistral-tool-id.ts	DONE	src/ai/protocols/utils/mistral_tool_id.hpp,src/ai/protocols/utils/mistral_tool_id.cpp	
 packages/ai/src/protocols/utils/open-responses-options.ts	DONE	src/ai/protocols/utils/open_responses_options.hpp,src/ai/protocols/utils/open_responses_options.cpp	
 packages/ai/src/protocols/utils/partial-json-options.ts	DONE	src/ai/protocols/utils/partial_json_options.hpp	

@@ -155,7 +155,8 @@ std::string errorText(const std::exception_ptr &error);
 std::string errorText(const Json &error);
 
 // The canonical invalid-request constructor shared by protocol lowering.
-schema::AIError invalidRequest(const std::string &message);
+schema::AIError invalidRequest(const std::string &message,
+                               std::optional<schema::Defect> cause = std::nullopt);
 
 // For an operation the selected route does not implement.
 schema::AIError unsupportedOperation(const std::string &operation, const std::string &message,

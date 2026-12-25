@@ -33,6 +33,7 @@ add_executable(ai_tests
   image_sizing_test.cpp
   lifecycle_test.cpp
   loop_steps_test.cpp
+  media_input_test.cpp
   media_test.cpp
   mistral_tool_id_test.cpp
   openai_chat_test.cpp
