@@ -1005,7 +1005,7 @@ packages/core/src/mcp/stdio.ts	TODO
 packages/core/src/mcp/target.ts	TODO		
 packages/core/src/mime.ts	DONE	src/util/mime.hpp,src/util/mime.cpp	magic-byte detection, UTF-8 text fallback, base64 validation/sniffing, essence and audio/video types; relies on ai/utils/media_type compiled into lazycode_util
 packages/core/src/modal/models.ts	TODO		
-packages/core/src/model/inherit.ts	TODO		
+packages/core/src/model/inherit.ts	DONE	src/ai/model_inherit.hpp,src/ai/model_inherit.cpp,src/ai/provider_package_metadata.hpp,src/ai/provider_package_metadata.cpp	transcription wire-protocol entrypoint map and inheritedSettings Bedrock alias filtering (regional vs Alibaba region retention, custom target pass-through); focused tests added
 packages/core/src/model-resolver.ts	TODO		
 packages/core/src/model-retry.ts	DONE	src/ai/model_retry.hpp,src/ai/model_retry.cpp	retry policy state, unreachable/certificate detection, exponential backoff with jitter and retry-after, timeout cap, retry/retryOneShot templates
 packages/core/src/model.ts	TODO		
@@ -1154,8 +1154,8 @@ packages/core/src/project/icon.ts	TODO
 packages/core/src/project/schema.ts	TODO		
 packages/core/src/project/sql.ts	TODO		
 packages/core/src/project.ts	TODO		
-packages/core/src/provider-packages.generated.ts	TODO		
-packages/core/src/provider-packages.ts	TODO		
+packages/core/src/provider-packages.generated.ts	TODO		provider/api/auth table ported in src/ai/provider_package_metadata.*; dynamic module load entries remain unported
+packages/core/src/provider-packages.ts	TODO		pure aliases/get/usesAPIKeyAuth/oauthTokenKey ported in src/ai/provider_package_metadata.*; dynamic load remains unported
 packages/core/src/provider.ts	TODO		
 packages/core/src/pty/protocol.ts	DONE	src/util/pty_protocol.hpp,src/util/pty_protocol.cpp	control frame, UTF-8 frame decoding and chunked replay
 packages/core/src/pty/pty.bun.ts	TODO		

@@ -444,3 +444,18 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   headers and codecs. No new runtime code is needed for these rows; the
   existing schema test suites exercise the underlying codecs and identifier
   helpers.
+
+
+## Model setting inheritance and provider package metadata (`model/inherit.ts`, `provider-packages*.ts`)
+
+- `provider_package_metadata` ports the generated provider/api/auth table
+  (133 entries), legacy alias, keyless auth allowlist, OAuth token key rule,
+  and the `packageName` normalization from `aisdk-native.ts`. The dynamic
+  module-loading entries (`load`) from `provider-packages.ts` remain unported
+  because the provider package runtime does not exist yet; those ledger rows
+  stay TODO. `model_inherit` therefore provides the complete
+  `inheritedSettings` behavior on `schema::provider::Info/Settings` and the
+  `transcriptionEntrypoints` map. Bedrock settings are removed from the
+  provider settings' arbitrary `rest` map (none of those keys are named
+  schema fields); Alibaba keeps `region`, all other targets drop the full
+  regional AWS key set.

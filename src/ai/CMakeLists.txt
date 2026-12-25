@@ -3,7 +3,9 @@ add_library(lazycode_ai STATIC
   async_tools.cpp
   api_internal.cpp
   model.cpp
+  model_inherit.cpp
   oauth_redirect.cpp
+  provider_package_metadata.cpp
   protocols/anthropic_messages.cpp
   protocols/cohere_chat.cpp
   protocols/openai_embeddings.cpp
