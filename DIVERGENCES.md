@@ -241,3 +241,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   value), initialization/duplicate/empty-render failures are C++ exceptions with
   the upstream messages, and `Values` is a `std::map` of key to hash. Canonical
   JSON hashing uses the existing `canonicalJson`/SHA-256 implementation.
+
+## Reference instructions (`packages/core/src/reference/instructions.ts`)
+
+- Guidance is built from an injected `Service::list` callback or
+  `load(references)` adapter rather than the Effect Reference service; the live
+  `Reference.Service` runtime in `reference.ts` remains unported. Name sorting
+  uses stable bytewise `std::string` comparison instead of JS `localeCompare`
+  (identical for the ASCII reference names covered by upstream tests).

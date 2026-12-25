@@ -73,6 +73,7 @@ add_library(lazycode_schema STATIC
   push.cpp
   question.cpp
   reference.cpp
+  reference_instructions.cpp
   rpc.cpp
   server_event.cpp
   session_error.cpp

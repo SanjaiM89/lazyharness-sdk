@@ -1168,7 +1168,7 @@ packages/core/src/push/crypto.ts	TODO
 packages/core/src/push/list.ts	TODO		
 packages/core/src/push/sender.ts	TODO		
 packages/core/src/push/watcher.ts	TODO		
-packages/core/src/reference/instructions.ts	TODO		
+packages/core/src/reference/instructions.ts	DONE	src/schema/reference_instructions.hpp,src/schema/reference_instructions.cpp	reference guidance source and injected list Service: filter described references, sort by name, render available_references entries, listUpdate added/changed/removed, removed sentinel when empty; live Reference.Service runtime remains TODO in reference.ts; sorting is bytewise std::string vs localeCompare
 packages/core/src/reference.ts	TODO		
 packages/core/src/repository-cache.ts	TODO		
 packages/core/src/repository.ts	DONE	src/util/repository.hpp,src/util/repository.cpp	pure reference parsing: GitHub shorthand/github: prefix, host/path, scp, ssh/https/file URLs, unsafe host/segment rejection, branch validation, typed errors, cache path/identity/same; repository-cache runtime remains unported
@@ -1610,7 +1610,7 @@ packages/core/test/pty/ticket.test.ts	DONE	tests/util/pty_ticket_test.cpp	all fi
 packages/core/test/push-list.test.ts	TODO		
 packages/core/test/push-sender.test.ts	TODO		
 packages/core/test/push-watcher.test.ts	TODO		
-packages/core/test/reference-instructions.test.ts	TODO		
+packages/core/test/reference-instructions.test.ts	DONE	tests/schema/reference_instructions_test.cpp,tests/support/instructions_harness.hpp	all 4 literal upstream cases ported and passing (8 assertions) using readInitial/readUpdate harness from upstream test/lib/instructions.ts
 packages/core/test/reference.test.ts	TODO		
 packages/core/test/repository-cache.test.ts	TODO		
 packages/core/test/repository.test.ts	DONE	tests/util/repository_test.cpp	all 7 upstream cases ported and passing, including the parameterized unsafe-host loop
