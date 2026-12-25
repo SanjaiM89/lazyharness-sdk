@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 476 DONE, 1724 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 477 DONE, 1723 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Context usage classifier (`src/ai/context_usage_classify.{hpp,cpp}`,
+  `tests/ai/context_usage_classify_test.cpp`): token estimates, prompt density,
+  global agents paths, source buckets, tool/synthetic classification, system
+  update routing; 6 focused cases (DB runtime tests remain TODO).
 - Tool model policy (`src/ai/tool_model_policy.{hpp,cpp}`,
   `tests/ai/tool_model_policy_test.cpp`): full `modelTools` selection with
   GPT-5 patch rules, Code Mode hiding and websearch; five pure cases ported
@@ -92,7 +96,3 @@ passes; util/schema/ai/server suites pass.
 - `Model.parse` test row (`tests/schema/model_parse_test.cpp`): lenient
   `schema::model::parse` splits at the first slash; source `model.ts` stays
   TODO for its service layer.
-- Session system prompt (`src/util/session_system_prompt.{hpp,cpp}`,
-  `tests/util/session_system_prompt_test.cpp`): default prompt text inlined,
-  `make`/`render` append shell/write/edit guidance and replace
-  `${OPENCODE_TOOL_GUIDANCE}`. Source and test rows DONE.

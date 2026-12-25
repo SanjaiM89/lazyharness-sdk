@@ -1187,7 +1187,7 @@ packages/core/src/session/command.ts	TODO
 packages/core/src/session/compaction-background.ts	TODO		
 packages/core/src/session/compaction-subagents.ts	TODO		
 packages/core/src/session/compaction.ts	TODO		
-packages/core/src/session/context-usage-classify.ts	TODO		
+packages/core/src/session/context-usage-classify.ts	DONE	src/ai/context_usage_classify.hpp,src/ai/context_usage_classify.cpp	full classifier ported: estimateTokens, prompt density, global agents paths, source buckets, tool/synthetic classification, system update routing; focused tests added
 packages/core/src/session/context-usage.ts	TODO		
 packages/core/src/session/context.ts	TODO		
 packages/core/src/session/cwd-instructions.ts	TODO		
@@ -1626,7 +1626,7 @@ packages/core/test/session-compact.test.ts	TODO
 packages/core/test/session-compaction-transport.test.ts	TODO		
 packages/core/test/session-compaction.test.ts	TODO		
 packages/core/test/session-context-api.test.ts	TODO		
-packages/core/test/session-context-usage.test.ts	TODO		
+packages/core/test/session-context-usage.test.ts	TODO		DB-backed context usage tests still pending; classifier helpers are covered by tests/ai/context_usage_classify_test.cpp
 packages/core/test/session-create.test.ts	TODO		
 packages/core/test/session-cwd-instructions.test.ts	TODO		
 packages/core/test/session-cwd.test.ts	TODO		
