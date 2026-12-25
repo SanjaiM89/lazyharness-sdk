@@ -282,3 +282,16 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   JS `Map`, keeping the last credential per integration. Focused tests mirror
   the pure upstream `config/policy.test.ts` cases; the full test row remains
   TODO because its plugin/provider/credential runtime cases are unported.
+
+## Session helpers and Neon provider plugin (`packages/core/src/session/affinity.ts`, `packages/core/src/session/subagent-depth.ts`, `packages/core/src/automation/author.ts`, `packages/core/src/plugin/provider/neon.ts`)
+
+- `subagent_depth::reached` takes the config entries and an injected session
+  lookup instead of the Effect `Config` and `Session` services. The session
+  lookup returns `std::optional<session::Info>`, matching upstream's optional
+  parent lookup.
+- `automation_author::Invocation` mirrors `ReturnType<typeof Permission.invocation>`
+  using the port's `permission::Source`; the port source carries `messageID` and
+  `id` without upstream's `type: "tool"` discriminator.
+- The Neon plugin is a standalone catalog adapter (`applyIntegration`/
+  `applyPlugin` taking a `Catalog` of integrations) rather than a registered
+  plugin in a provider plugin host, which is still unported.

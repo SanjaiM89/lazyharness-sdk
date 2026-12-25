@@ -60,6 +60,7 @@ add_library(lazycode_ai STATIC
   providers/openai_compatible.cpp
   providers/xai.cpp
   provider_databricks.cpp
+  provider_neon.cpp
   provider_attribution.cpp
   providers/open_responses_options.cpp
   providers/openai_options.cpp

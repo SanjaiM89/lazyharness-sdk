@@ -98,6 +98,7 @@ add_library(lazycode_schema STATIC
   shell_persistent.cpp
   skill.cpp
   space.cpp
+  subagent_depth.cpp
   token_usage.cpp
   tool.cpp
   tool_runtime.cpp

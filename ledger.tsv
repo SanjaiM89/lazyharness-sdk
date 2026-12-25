@@ -723,7 +723,7 @@ packages/core/src/aisdk.ts	TODO
 packages/core/src/app.ts	DONE	src/util/app.hpp,src/util/app.cpp	App.Info/make/useragent/layer/configured/node; Effect Context service mapped to layer_node
 packages/core/src/artifact/sql.ts	TODO		
 packages/core/src/artifact.ts	TODO		
-packages/core/src/automation/author.ts	TODO		
+packages/core/src/automation/author.ts	DONE	src/schema/automation_author.hpp	Invocation mirrors Permission.invocation with permission::Source; matchesAuthor checks session id and current agent
 packages/core/src/automation/code.ts	TODO		
 packages/core/src/automation/event.ts	TODO		
 packages/core/src/automation/lifecycle.ts	TODO		
@@ -1109,7 +1109,7 @@ packages/core/src/plugin/provider/litellm.ts	TODO
 packages/core/src/plugin/provider/lmstudio.ts	TODO		
 packages/core/src/plugin/provider/local.ts	TODO		
 packages/core/src/plugin/provider/modal.ts	TODO		
-packages/core/src/plugin/provider/neon.ts	TODO		
+packages/core/src/plugin/provider/neon.ts	DONE	src/ai/provider_neon.hpp,src/ai/provider_neon.cpp	standalone catalog adapter updating the neon env method (NEON_AI_GATEWAY_TOKEN); plugin host registration not ported
 packages/core/src/plugin/provider/ollama.ts	TODO		
 packages/core/src/plugin/provider/openai-context-caps.ts	TODO		
 packages/core/src/plugin/provider/openai-subscription-models.ts	TODO		
@@ -1178,7 +1178,7 @@ packages/core/src/ripgrep/release.ts	TODO
 packages/core/src/ripgrep.ts	TODO		
 packages/core/src/rpc.ts	TODO		
 packages/core/src/schema.ts	TODO		
-packages/core/src/session/affinity.ts	TODO		
+packages/core/src/session/affinity.ts	DONE	src/schema/session_affinity.hpp	parentID, fork.sessionID, then own id
 packages/core/src/session/asset.ts	TODO		
 packages/core/src/session/background-result.ts	DONE	src/util/background_result.hpp,src/util/background_result.cpp	render helper
 packages/core/src/session/background.ts	TODO		
@@ -1243,7 +1243,7 @@ packages/core/src/session/stop-tree.ts	TODO
 packages/core/src/session/store.ts	TODO		
 packages/core/src/session/stored.ts	TODO		
 packages/core/src/session/subagent-completion.ts	DONE	src/ai/subagent_completion.hpp,src/ai/subagent_completion.cpp	text formatting, clean/truncate, background item lines, deliver result with synthetic report and notification ack; all six upstream cases ported
-packages/core/src/session/subagent-depth.ts	TODO		
+packages/core/src/session/subagent-depth.ts	DONE	src/schema/subagent_depth.hpp,src/schema/subagent_depth.cpp	latest experimental config subagent_depth (default 2) with injected session lookup
 packages/core/src/session/subagent-job.ts	TODO		
 packages/core/src/session/synthetic.ts	TODO		
 packages/core/src/session/system-prompt.ts	DONE	src/util/session_system_prompt.hpp,src/util/session_system_prompt.cpp	default prompt text inlined; render appends tool guidance and replaces placeholder

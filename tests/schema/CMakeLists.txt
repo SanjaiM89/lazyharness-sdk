@@ -27,6 +27,7 @@ add_executable(schema_tests
   model_test.cpp
   model_parse_test.cpp
   session_asset_test.cpp
+  session_helpers_test.cpp
   session_error_test.cpp
   session_event_test.cpp
   session_inbox_test.cpp
