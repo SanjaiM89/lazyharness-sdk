@@ -5,6 +5,7 @@ add_executable(util_tests
   util/base64_test.cpp
   util/binary_test.cpp
   util/bom_test.cpp
+  util/codemode_input_blocks_test.cpp
   util/config_provider_options_test.cpp
   util/core_util_test.cpp
   util/effect_flock_test.cpp

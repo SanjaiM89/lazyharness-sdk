@@ -741,7 +741,7 @@ packages/core/src/codemode/diffs.ts	TODO
 packages/core/src/codemode/execution.ts	TODO		
 packages/core/src/codemode/fetch.ts	TODO		
 packages/core/src/codemode/handoff-signal.ts	TODO		
-packages/core/src/codemode/input-blocks.ts	TODO		
+packages/core/src/codemode/input-blocks.ts	DONE	src/util/codemode_input_blocks.hpp,src/util/codemode_input_blocks.cpp	parse/explain and formatLocation ported; diagnostics use local Diagnostic/Location structs
 packages/core/src/codemode/instructions.ts	TODO		
 packages/core/src/codemode/job-run.ts	TODO		
 packages/core/src/codemode/job.ts	TODO		
@@ -1374,7 +1374,7 @@ packages/core/test/codemode/snapshot-sweep.test.ts	TODO
 packages/core/test/codemode-agents-e2e.test.ts	TODO		
 packages/core/test/codemode-execute-options.test.ts	TODO		
 packages/core/test/codemode-handoff-signal.test.ts	TODO		
-packages/core/test/codemode-input-blocks.test.ts	TODO		
+packages/core/test/codemode-input-blocks.test.ts	DONE	tests/util/codemode_input_blocks_test.cpp	both upstream explain cases plus parse/diagnostic coverage
 packages/core/test/codemode-script-diffs.test.ts	TODO		
 packages/core/test/codemode.test.ts	TODO		
 packages/core/test/command.test.ts	TODO		

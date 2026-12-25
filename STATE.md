@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 428 DONE, 1772 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 430 DONE, 1770 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Code Mode input blocks (`src/util/codemode_input_blocks.*`,
+  `tests/util/codemode_input_blocks_test.cpp`): block extraction, duplicate/
+  unclosed diagnostics, collision tracking and parse-error hints; source and
+  test rows DONE.
 - Inbox boundary plan and runner reach (`src/util/session_inbox_plan.*`,
   `src/util/session_runner_reach.*`, `tests/util/session_inbox_plan_test.cpp`):
   all 9 upstream plan cases plus the reach case; test row DONE, source rows
