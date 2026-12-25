@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 486 DONE, 1714 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 491 DONE, 1709 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Claude Agent helpers (`src/ai/claude_agent/{record,checkpoints,system_prompt,
+  usage}.{hpp,cpp}`, `request_kind.hpp`,
+  `tests/ai/claude_agent_helpers_test.cpp`): record storage round-trip and
+  removal, checkpoint IDs, system prompt presets, usage snapshots; 5 source
+  rows DONE with focused tests.
 - Claude Agent history sync (`src/ai/claude_agent/{prompt,fingerprint,decide,
   convert_to_claude_message,catch_up}.{hpp,cpp}`, `record.hpp`,
   `tests/ai/claude_agent_sync_test.cpp`): canonical message groups,
@@ -91,8 +96,3 @@ passes; util/schema/ai/server suites pass.
   `tests/fixtures/pdf/`): standard security handler owner/user checks for
   RC4, AES-128/256, R5/R6 hardening and public-key filter; source and test
   rows DONE.
-- Session slug helper (`src/util/slug.{hpp,cpp}`, `tests/util/slug_test.cpp`):
-  fixed adjective/noun lists and `create`; `util/slug.ts` source row DONE.
-- Provider gateway test row (`tests/util/provider_gateway_test.cpp`):
-  gatewayURL cases and `provider_gateway::fingerprint`; `gateway.ts` source
-  stays TODO for chatAuth/catalogModel.

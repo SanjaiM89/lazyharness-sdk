@@ -88,6 +88,10 @@ add_library(lazycode_ai STATIC
   claude_agent/decide.cpp
   claude_agent/convert_to_claude_message.cpp
   claude_agent/catch_up.cpp
+  claude_agent/record.cpp
+  claude_agent/checkpoints.cpp
+  claude_agent/system_prompt.cpp
+  claude_agent/usage.cpp
   tool_model_policy.cpp
   tool_updates.cpp
   utils/bytes.cpp
