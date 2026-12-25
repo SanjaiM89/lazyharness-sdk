@@ -14,6 +14,7 @@ add_executable(schema_tests
   config_entry_observer_test.cpp
   config_test.cpp
   codemode_agents_test.cpp
+  codemode_diffs_test.cpp
   codemode_api_test.cpp
   codemode_diagnostic_test.cpp
   codemode_snapshot_test.cpp

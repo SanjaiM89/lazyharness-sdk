@@ -798,3 +798,17 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   jsdiff dependency while preserving the exact equality check.
 - `fileDiff` returns the existing `schema::file_diff::Info` struct and honors
   the optional status argument (`modified` by default).
+
+## Code Mode diffs (`packages/core/src/codemode/diffs.ts`)
+
+- The collector is a synchronous C++ object with a `changed` callback in place
+  of the Effect `Service`/`changed` effect; `record`, `written`, `appended`,
+  `around`, and `changes` take the collector directly (nullable for the global
+  optional-service helpers). All ordering, budget, cap, no-op overwrite,
+  created-file line counting, and result-decoding behavior matches the
+  upstream literal cases.
+- `File.additions`, `File.deletions`, and `State.budget` use `double` to match
+  Effect `Schema.Number`; JSON encoding writes numbers directly and decoded
+  State files require a status, reject null optional fields, ignore extra
+  fields, and preserve absent optional keys. The diff counts supplied by
+  `tool_file_diff::fileDiff` are converted from `int64_t`.

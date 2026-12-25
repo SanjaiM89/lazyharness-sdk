@@ -737,7 +737,7 @@ packages/core/src/codemode/agents.ts	DONE	src/schema/codemode_agents.hpp,src/sch
 packages/core/src/codemode/api.ts	DONE	src/schema/codemode_api.hpp,src/schema/codemode_api.cpp,tests/schema/codemode_api_test.cpp	opencode:///api URI validation, WHATWG-compatible path dot/percent normalization and query preservation, unavailable/disabled messages; helper source DONE, service node/layer wiring pending
 packages/core/src/codemode/bun.ts	TODO		
 packages/core/src/codemode/catalog.ts	TODO		
-packages/core/src/codemode/diffs.ts	TODO		
+packages/core/src/codemode/diffs.ts	DONE	src/schema/codemode_diffs.hpp,src/schema/codemode_diffs.cpp	synchronous collector with MAX_PATCH_BYTES/MAX_FILES, budget drop counts, restored state, changes/written/appended/record/around helpers, File+State codecs; all five literal upstream cases pass; Effect Service/Layer wiring pending
 packages/core/src/codemode/execution.ts	TODO		
 packages/core/src/codemode/fetch.ts	TODO		idempotency predicate and display ported in src/util/codemode_fetch.*; fetch extension/redirects/opencode API await host and permission services
 packages/core/src/codemode/handoff-signal.ts	DONE	src/util/handoff_signal.hpp,src/util/handoff_signal.cpp	TTL/REFUSED and begin/clear/active handoff state with controllable clock
@@ -1361,7 +1361,7 @@ packages/core/test/bus.test.ts	TODO
 packages/core/test/catalog.test.ts	TODO		
 packages/core/test/codemode/agents.test.ts	TODO		
 packages/core/test/codemode/catalog.test.ts	TODO		
-packages/core/test/codemode/diffs.test.ts	TODO		
+packages/core/test/codemode/diffs.test.ts	DONE	tests/schema/codemode_diffs_test.cpp	all five literal upstream cases pass plus collector state save/restore/codec coverage; test DONE
 packages/core/test/codemode/durable.test.ts	TODO		
 packages/core/test/codemode/execute-durable.test.ts	TODO		
 packages/core/test/codemode/fetch.test.ts	DONE	tests/util/codemode_fetch_test.cpp	both upstream idempotency cases plus display coverage
