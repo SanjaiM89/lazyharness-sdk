@@ -1281,7 +1281,7 @@ packages/core/src/tool/plugin/codemode-agents.ts	TODO
 packages/core/src/tool/plugin/codemode-worker.ts	TODO		
 packages/core/src/tool/plugin/cross-session.ts	TODO		
 packages/core/src/tool/plugin/edit.ts	TODO		
-packages/core/src/tool/plugin/file-diff.ts	TODO		
+packages/core/src/tool/plugin/file-diff.ts	DONE	src/schema/tool_file_diff.hpp,src/schema/tool_file_diff.cpp	jsdiff 8.0.4 line tokenizer/Myers diff/structuredPatch/formatPatch and whole-file fast path with exact status default; literal 2916-pair corpus test plus status check pass; source DONE
 packages/core/src/tool/plugin/glob.ts	TODO		
 packages/core/src/tool/plugin/grep.ts	TODO		
 packages/core/src/tool/plugin/image-generate.ts	TODO		
@@ -1724,7 +1724,7 @@ packages/core/test/subagent-idle-e2e.test.ts	TODO
 packages/core/test/subagent-join-restart.test.ts	TODO		
 packages/core/test/subagent-lifetime.test.ts	TODO		
 packages/core/test/subagent-report.test.ts	TODO		
-packages/core/test/tool/file-diff.test.ts	TODO		
+packages/core/test/tool/file-diff.test.ts	DONE	tests/schema/tool_file_diff_test.cpp,tests/fixtures/file_diff_reference.json.zst	literal "gives the same patch and counts as diffing twice" case with zstd jsdiff 8.0.4 reference fixture (54 texts x 54 pairs); test DONE
 packages/core/test/tool-automation.test.ts	TODO		
 packages/core/test/tool-cancel.test.ts	TODO		
 packages/core/test/tool-cd.test.ts	TODO		

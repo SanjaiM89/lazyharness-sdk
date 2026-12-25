@@ -94,6 +94,7 @@ add_executable(schema_tests
   session_v1_test.cpp
   tui_event_test.cpp
   token_usage_test.cpp
+  tool_file_diff_test.cpp
   tool_test.cpp
   tool_search_test.cpp
   tool_todo_test.cpp
@@ -107,6 +108,6 @@ add_executable(schema_tests
   worktree_directory_test.cpp
 )
 target_link_libraries(schema_tests PRIVATE Catch2::Catch2WithMain lazycode_schema)
-target_compile_definitions(schema_tests PRIVATE SCHEMA_SRC_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../src/schema")
+target_compile_definitions(schema_tests PRIVATE SCHEMA_SRC_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../src/schema" TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../fixtures")
 
 add_test(NAME schema_tests COMMAND schema_tests)

@@ -781,3 +781,20 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   walked in `readdir` order, and output is sorted byte-wise by relative path.
   Upstream GUI integration tests (`plugin.test.ts`, `module.test.ts`) remain
   tracked separately until the plugin module/GUI bundle serving runtime exists.
+
+## Tool file diff (`packages/core/src/tool/plugin/file-diff.ts`)
+
+- The helper ports jsdiff 8.0.4's `LineDiff` tokenization, Myers path search,
+  `structuredPatch` default `context: 4`, and `formatPatch` default
+  `INCLUDE_HEADERS`. Inputs are byte strings: line separators and newline
+  slicing are ASCII-compatible with JS, while JS UTF-16 code-unit indexing
+  only matters for non-ASCII suffix slicing, which these patch paths do not
+  perform on arbitrary character offsets.
+- The upstream literal case compares against real `createTwoFilesPatch` and
+  `diffLines` 8.0.4 outputs. Those outputs for the upstream corpus (14 explicit
+  texts and 40 deterministic generated texts) are stored in
+  `tests/fixtures/file_diff_reference.json.zst` and decompressed by the test
+  through `util::codemode_zstd`; this keeps the production port free of a
+  jsdiff dependency while preserving the exact equality check.
+- `fileDiff` returns the existing `schema::file_diff::Info` struct and honors
+  the optional status argument (`modified` by default).
