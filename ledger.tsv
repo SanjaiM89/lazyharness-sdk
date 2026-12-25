@@ -1889,7 +1889,7 @@ packages/server/src/location.ts	TODO
 packages/server/src/media-uri.ts	DONE	src/server/media_uri.hpp,src/server/media_uri.cpp	experimental-media-uri capability header check
 packages/server/src/middleware/authorization.ts	TODO		
 packages/server/src/middleware/defect-response.ts	TODO		
-packages/server/src/middleware/etag.ts	TODO		
+packages/server/src/middleware/etag.ts	DONE	src/server/etag.hpp,src/server/etag.cpp,tests/server/etag_test.cpp	requestPathname/isJsonContentType/stripWeak/matchesIfNoneMatch/mergeVary/etagFor and apply decision helper (allowlisted GET/HEAD buffered JSON <=2MiB, skip existing ETag/content-encoding/no-store, weak If-None-Match 304, Vary merge); source helper DONE, HttpMiddleware wiring and 304 response/header emission pending
 packages/server/src/middleware/form-location.ts	TODO		
 packages/server/src/middleware/schema-error.ts	TODO		
 packages/server/src/middleware/session-location.ts	TODO		
@@ -1915,7 +1915,7 @@ packages/server/test/codemode-api.test.ts	TODO
 packages/server/test/config.test.ts	TODO		
 packages/server/test/cors.test.ts	DONE	tests/server/cors_test.cpp	all 2 cases
 packages/server/test/defect-response.test.ts	TODO		
-packages/server/test/etag.test.ts	TODO		
+packages/server/test/etag.test.ts	TODO		3 unit cases ported as focused Catch2 tests (141 assertions); live endpoint integration case remaining (gzip/304/CORS/event feed)
 packages/server/test/event-feed.test.ts	TODO		
 packages/server/test/fetch-option.test.ts	TODO		
 packages/server/test/fetch.test.ts	TODO		

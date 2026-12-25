@@ -1,6 +1,7 @@
 add_executable(server_tests
   auth_test.cpp
   cors_test.cpp
+  etag_test.cpp
   helpers_test.cpp
   options_test.cpp
   request_site_test.cpp

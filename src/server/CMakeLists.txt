@@ -2,6 +2,7 @@ add_library(lazycode_server STATIC
   auth.cpp
   content_headers.cpp
   cors.cpp
+  etag.cpp
   media_uri.cpp
   options.cpp
   pairing.cpp

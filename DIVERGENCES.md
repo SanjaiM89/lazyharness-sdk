@@ -685,3 +685,14 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   accepts broader date formats).
 - `signIn`, refresh, the command token cache and the Effect Service/Layer
   wiring remain unported runtime pieces.
+
+## ETag helper (`packages/server/src/middleware/etag.ts`)
+
+- Whitespace trimming and case folding in `apply`'s header helpers are ASCII
+  (matching HTTP field syntax); JS `String.prototype.trim`/`toLowerCase` also
+  handle non-ASCII whitespace and Unicode case mappings. Cache-Control
+  `no-store` matching mirrors the upstream regex for ASCII whitespace.
+- The pure helper models the response as status/headers/body kind plus bytes
+  and returns an `Applied` value; the actual `HttpMiddleware` wrapper,
+  304 empty-response construction and response header mutation remain to be
+  wired into the server runtime.
