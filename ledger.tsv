@@ -725,7 +725,7 @@ packages/core/src/artifact/sql.ts	TODO
 packages/core/src/artifact.ts	TODO		
 packages/core/src/automation/author.ts	DONE	src/schema/automation_author.hpp	Invocation mirrors Permission.invocation with permission::Source; matchesAuthor checks session id and current agent
 packages/core/src/automation/code.ts	TODO		
-packages/core/src/automation/event.ts	TODO		
+packages/core/src/automation/event.ts	DONE	src/schema/automation_event.hpp,src/schema/automation_event.cpp,tests/schema/automation_event_test.cpp	pure event input, description (Unicode Cc/Cf/whitespace collapse + UTF-16 bounded line truncation, first nonempty description/summary/title) and prompt fence/line-separator escaping; focused tests incl. literal pure upstream notice case; MCP check/follow Effect runtime and automation-event.test.ts Effect cases remain TODO
 packages/core/src/automation/lifecycle.ts	TODO		
 packages/core/src/automation/shell.ts	TODO		
 packages/core/src/automation/sql.ts	TODO		

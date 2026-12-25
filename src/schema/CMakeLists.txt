@@ -4,6 +4,7 @@ add_library(lazycode_schema STATIC
   builtins_instructions.cpp
   artifact.cpp
   automation.cpp
+  automation_event.cpp
   blob_store.cpp
   codemode_snapshot_file.cpp
   codemode_snapshots.cpp

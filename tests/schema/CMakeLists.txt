@@ -4,6 +4,7 @@ add_executable(schema_tests
   builtins_instructions_test.cpp
   artifact_test.cpp
   automation_test.cpp
+  automation_event_test.cpp
   blob_store_test.cpp
   compatibility_test.cpp
   config_model_test.cpp
