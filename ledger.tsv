@@ -1197,7 +1197,7 @@ packages/core/src/session/diff.ts	TODO
 packages/core/src/session/doorbell.ts	TODO		
 packages/core/src/session/environment.ts	DONE	src/util/session_environment.hpp,src/util/session_environment.cpp	in-memory per-session variables store with copy-on-set; global node wiring omitted
 packages/core/src/session/error.ts	TODO		
-packages/core/src/session/event.ts	TODO		
+packages/core/src/session/event.ts	DONE	src/schema/session_event.hpp,src/schema/session_event.cpp	re-export of @opencode/schema/session-event already ported under schema::session_event
 packages/core/src/session/execution/restart.ts	TODO		
 packages/core/src/session/execution/subagent-report.ts	TODO		
 packages/core/src/session/execution.ts	TODO		
@@ -1212,7 +1212,7 @@ packages/core/src/session/instructions.ts	TODO
 packages/core/src/session/interaction-settlement.ts	DONE	src/schema/interaction_settlement.hpp,src/schema/interaction_settlement.cpp	injected Form/Permission callbacks settle a session: cancel pending forms then reject pending permissions, ignore item errors, propagate lookup errors; missing form/permission service runtime remains
 packages/core/src/session/media-limit.ts	DONE	src/ai/media_limit.hpp,src/ai/media_limit.cpp,tests/ai/media_limit_test.cpp	parseMediaCountLimit wordings, count hysteresis, route-shared explicit caps, per-session halving/payload caps, clearSession
 packages/core/src/session/message-updater.ts	TODO		
-packages/core/src/session/message.ts	TODO		
+packages/core/src/session/message.ts	DONE	src/schema/session_message.hpp,src/schema/session_message.cpp	re-export of @opencode/schema/session-message already ported under schema::session_message
 packages/core/src/session/model-request.ts	TODO	src/ai/model_request_media.hpp,src/ai/model_request_media.cpp	media measureMedia/boundMedia/replaceMedia helpers ported for media-limit tests; full request service still TODO
 packages/core/src/session/model-transport.ts	TODO		
 packages/core/src/session/move.ts	TODO		
@@ -1230,7 +1230,7 @@ packages/core/src/session/runner/publish-stream-event.ts	TODO
 packages/core/src/session/runner/retry.ts	DONE	src/ai/session_runner_retry.hpp,src/ai/session_runner_retry.cpp	policy wrapper with hook event and delay normalization, session retry factories
 packages/core/src/session/runner/step.ts	TODO		
 packages/core/src/session/runner/to-llm-message.ts	TODO		
-packages/core/src/session/schema.ts	TODO		
+packages/core/src/session/schema.ts	DONE	src/schema/session.hpp,src/schema/session.cpp	re-export of @opencode/schema/session already ported: ID, Metadata, Event, Info, ListAnchor/ListFilter/ListCursor; aliases map to schema::session namespaces
 packages/core/src/session/search-build.ts	TODO		
 packages/core/src/session/search-index.ts	TODO		
 packages/core/src/session/search.ts	TODO		
@@ -2124,7 +2124,7 @@ packages/plugin/src/promise/tool.ts	TODO
 packages/plugin/src/promise/vcs.ts	TODO		
 packages/plugin/src/promise/websearch.ts	TODO		
 packages/plugin/src/promise/worktree.ts	TODO		
-packages/plugin/src/rpc.ts	TODO		
+packages/plugin/src/rpc.ts	DONE	src/schema/rpc.hpp,src/schema/rpc.cpp	re-export of @opencode/schema/rpc already ported under schema::rpc
 packages/plugin/src/runtime-modules.ts	TODO		
 packages/plugin/src/runtime.ts	TODO		
 packages/plugin/src/source.bun.ts	TODO		

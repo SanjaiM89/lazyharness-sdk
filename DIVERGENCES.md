@@ -433,3 +433,14 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   fields, including stored `metadata`, are preserved. Malformed non-object
   messages or content fields are left as-is rather than throwing. The hook
   registration path in `plugin/hooks.ts` remains unported.
+
+
+## Schema re-export shims (`session/schema.ts`, `session/message.ts`, `session/event.ts`, `plugin/rpc.ts`)
+
+- These TypeScript modules only re-export symbols from the shared schema
+  package. Their C++ equivalents are the already-ported `schema::session`
+  (`session.hpp/.cpp`, with `namespace event = session_event`),
+  `schema::session_message`, `schema::session_event`, and `schema::rpc`
+  headers and codecs. No new runtime code is needed for these rows; the
+  existing schema test suites exercise the underlying codecs and identifier
+  helpers.

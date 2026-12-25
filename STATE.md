@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 550 DONE, 1650 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+Ledger: 2202 rows — 554 DONE, 1646 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+- Schema re-export shims (`session/schema.ts`, `session/message.ts`, `session/event.ts`, `plugin/rpc.ts`): mapped to existing C++ `schema::session`, `schema::session_message`, `schema::session_event` and `schema::rpc` headers/codecs; four source rows DONE.
 - Session hook message (`src/schema/session_hook_message.{hpp,cpp}`, focused tests): toHook/fromHook rename native/providerMetadata on messages and content parts, preserve metadata/other fields, overwrite/prefer keys per own-property rules, round-trip; 5 focused cases (38 assertions); source row DONE, hook runtime TODO.
 - OAuth pasted redirect helper (`src/ai/oauth_redirect.{hpp,cpp}`, focused tests): trimmed URL parse, state query validation, error_description/error precedence, code check, submit received/failed callback adapter; 5 focused cases (56 assertions); source row DONE, loopback runtime TODO.
 - Claude context caps (`src/ai/provider_claude_context_caps.{hpp,cpp}`, focused tests): effective input window min/fallback, claude-family cap to 432k preserving input/output, non-Claude and absent models untouched; 3 focused cases (32 assertions); source row DONE.
@@ -86,12 +87,11 @@ Ledger: 2202 rows — 550 DONE, 1650 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - Simulation network (`src/simulation/backend/network.*`, `tests/simulation/network_test.cpp`): JSON routes, bounded log, unmatched errors; source and test rows DONE.
 - PTY tickets (`src/util/pty_ticket.*`, `tests/util/pty_ticket_test.cpp`): scoped one-time tickets with TTL; source and test rows DONE.
 - Earlier completed utilities/tests remain valid: canonicalJson, gatewayURL, lazy, token estimate, wildcard, error_summary, git executable, which, MIME, PTY protocol, OAuth page, shell/background result, config provider options, session usage, patch (44 cases), app, session system prompt, model parse, live text/tool metadata, session inbox plan/runner reach, codemode input blocks, provider gateway fingerprint, slug, PDF password (6), config markdown (13), x25519 (7), handoff signal, session environment, command registry, codemode fetch, fs_util, keyed mutex (3), database batch, config watch, client usage, logging/otlp/observability, layer node, worktree adopt.
-
 ## Active
 - None; next candidate: next self-contained instruction/config/schema source and test pair.
 
 ## Blocked
-- Full completion cannot fit one context: 1650 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1646 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.
