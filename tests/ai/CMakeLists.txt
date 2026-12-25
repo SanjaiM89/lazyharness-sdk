@@ -46,6 +46,7 @@ add_executable(ai_tests
   provider_error_test.cpp
   provider_test.cpp
   providers_test.cpp
+  request_encoding_test.cpp
   route_protocol_test.cpp
   shared_test.cpp
   text_test.cpp

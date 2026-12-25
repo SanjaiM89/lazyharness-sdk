@@ -50,6 +50,7 @@ struct JsonRequestParts {
   Json jsonBody;
   std::string bodyText;
   Headers headers;
+  std::optional<schema::RequestEncoding> encoding;
 };
 
 // The URL (endpoint plus request query), the overlaid body and its text, and
@@ -85,13 +86,13 @@ lazycode::Result<JsonRequestParts, schema::AIError> jsonParts(const JsonPartsInp
   authInput.headers = Headers(std::move(merged));
   const auto authorized = auth::toEffect(input.auth)(authInput);
   if (!authorized) return Outcome::err(authorized.error());
-  return Outcome::ok(JsonRequestParts{url, body.value().jsonBody, body.value().bodyText, authorized.value()});
+  return Outcome::ok(JsonRequestParts{url, body.value().jsonBody, body.value().bodyText, authorized.value(),
+                                      input.request.http ? input.request.http->encoding : std::nullopt});
 }
 
 // The executable POST for prepared parts: JSON content type after the caller's
-// headers, and the body text. Upstream compresses gzip/zstd bodies when the
-// runtime has zlib; the port has no zlib dependency, so it sends plain JSON
-// like a runtime without it.
+// headers, and the body. A `gzip` or `zstd` encoding compresses the body and
+// sets `content-encoding`; compression failures send plain JSON instead.
 executor::HttpRequest jsonPost(const JsonRequestParts &parts);
 
 // The full request preparation: parts, then the executable request.

@@ -107,4 +107,5 @@ add_library(lazycode_ai STATIC
 )
 
 target_include_directories(lazycode_ai PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
-target_link_libraries(lazycode_ai PUBLIC lazycode_schema)
+target_include_directories(lazycode_ai PRIVATE ${ZSTD_INCLUDE_DIR})
+target_link_libraries(lazycode_ai PUBLIC lazycode_schema ZLIB::ZLIB ${ZSTD_LIBRARY})

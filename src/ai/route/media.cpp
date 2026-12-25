@@ -220,6 +220,7 @@ lazycode::Result<EmbeddingRoute, schema::AIError> inlineRouteOf(const model::Mod
     parts.jsonBody = body.value;
     parts.bodyText = bodyText;
     parts.headers = authorized.value();
+    parts.encoding = mergedHttp ? mergedHttp->encoding : std::nullopt;
     const executor::HttpRequest httpRequest = send::jsonPost(parts);
 
     auto response = co_await send::run(execute, httpRequest, resolved.http);
