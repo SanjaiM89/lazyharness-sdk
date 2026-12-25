@@ -100,6 +100,7 @@ add_library(lazycode_schema STATIC
   mcp_event.cpp
   mcp_event_stream.cpp
   model.cpp
+  modal_models.cpp
   model_compatibility.cpp
   models_dev.cpp
   oauth_litellm.cpp

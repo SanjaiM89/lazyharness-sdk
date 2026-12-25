@@ -58,6 +58,7 @@ add_executable(schema_tests
   mcp_target_test.cpp
   permission_policy_test.cpp
   permission_v1_test.cpp
+  modal_models_test.cpp
   model_test.cpp
   model_parse_test.cpp
   oauth_litellm_test.cpp

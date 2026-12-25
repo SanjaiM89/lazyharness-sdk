@@ -696,3 +696,17 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   and returns an `Applied` value; the actual `HttpMiddleware` wrapper,
   304 empty-response construction and response header mutation remain to be
   wired into the server runtime.
+
+## Modal models (`packages/core/src/modal/models.ts`)
+
+- `derive` returns `std::map` ordered by model id rather than a JS `Map` in
+  remote arrival order; duplicate remote ids still let the later entry win.
+- `load`/`get` return `Result<..., std::string>` instead of Effect's typed
+  HTTP/schema/timeout failures. The 3 second timeout is applied to the
+  platform HTTP request; JSON decoding happens immediately after the response
+  and is not separately timed.
+- Pricing string conversion mirrors JS `Number()` for decimal, radix
+  (`0x`/`0b`/`0o`), empty and `Infinity` spellings before multiplying by
+  1,000,000 and checking finiteness. `limit` truncates toward zero like
+  `Math.trunc`, then falls back when negative or not finite; values beyond
+  `int64_t` range also fall back because the port stores integer limits.
