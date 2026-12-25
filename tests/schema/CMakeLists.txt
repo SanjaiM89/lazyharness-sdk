@@ -75,6 +75,7 @@ add_executable(schema_tests
   tool_search_test.cpp
   tool_todo_test.cpp
   v1_config_test.cpp
+  websearch_mcp_test.cpp
   v1_isolation_test.cpp
   vcs_test.cpp
   workspace_id_test.cpp

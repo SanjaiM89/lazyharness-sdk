@@ -1143,7 +1143,7 @@ packages/core/src/plugin/warming.ts	TODO
 packages/core/src/plugin/websearch/exa.ts	TODO		
 packages/core/src/plugin/websearch/firecrawl.ts	TODO		
 packages/core/src/plugin/websearch/index.ts	TODO		
-packages/core/src/plugin/websearch/mcp.ts	TODO		
+packages/core/src/plugin/websearch/mcp.ts	DONE	src/schema/websearch_mcp.hpp,src/schema/websearch_mcp.cpp,tests/schema/websearch_mcp_test.cpp	JSON/SSE JSON-RPC extraction, MCP tool status/error text, tools/call body, response cap/timeout messages and ToolError codec; helper source DONE, HTTP call/scope runtime wiring pending
 packages/core/src/plugin/websearch/parallel.ts	TODO		
 packages/core/src/plugin/websearch/perplexity.ts	TODO		
 packages/core/src/plugin/websearch/provider.ts	TODO		

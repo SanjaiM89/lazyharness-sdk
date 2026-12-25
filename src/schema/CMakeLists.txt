@@ -155,6 +155,7 @@ add_library(lazycode_schema STATIC
   vcs.cpp
   vcs_event.cpp
   websearch.cpp
+  websearch_mcp.cpp
   workspace.cpp
   workspace_event.cpp
   workspace_id.cpp
