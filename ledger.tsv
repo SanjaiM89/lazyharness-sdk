@@ -1030,7 +1030,7 @@ packages/core/src/persistent-pty/index.ts	TODO
 packages/core/src/persistent-pty/pty-binding.ts	TODO		
 packages/core/src/persistent-pty.ts	TODO		
 packages/core/src/plugin/agent.ts	TODO		
-packages/core/src/plugin/command.ts	TODO		
+packages/core/src/plugin/command.ts	TODO		pure append/render, MCP prompt text/name/argument/error helpers and install of built-in init/review plus MCP prompt commands implemented in src/util/command_plugin.hpp,src/util/command_plugin.cpp,src/util/command_templates.hpp; Bus/Mcp/Location plugin runtime registration waits for plugin runtime
 packages/core/src/plugin/fork-notice.ts	TODO		
 packages/core/src/plugin/goal.ts	TODO		
 packages/core/src/plugin/gui.ts	TODO		
@@ -1508,7 +1508,7 @@ packages/core/test/permission.test.ts	TODO
 packages/core/test/persistent-pty-daemon.test.ts	TODO		
 packages/core/test/persistent-pty-session.test.ts	TODO		
 packages/core/test/plugin/automation.test.ts	TODO		
-packages/core/test/plugin/command.test.ts	TODO		
+packages/core/test/plugin/command.test.ts	DONE	tests/util/command_plugin_test.cpp	both upstream cases exercise built-in init/review rendering and MCP prompt embedded text, missing required argument and rejected prompt errors through the registry install helper; plugin host wiring stays with the source row
 packages/core/test/plugin/go-refresh.test.ts	TODO		
 packages/core/test/plugin/goal-watchdog.test.ts	TODO		
 packages/core/test/plugin/goal.test.ts	TODO		

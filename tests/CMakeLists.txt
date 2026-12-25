@@ -9,6 +9,7 @@ add_executable(util_tests
   util/client_usage_test.cpp
   util/codemode_fetch_test.cpp
   util/command_test.cpp
+  util/command_plugin_test.cpp
   util/database_batch_test.cpp
   util/keyed_mutex_test.cpp
   util/config_markdown_test.cpp

@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 502 DONE, 1698 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 503 DONE, 1697 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Command plugin helpers (`src/util/command_plugin.*`,
+  `src/util/command_templates.hpp`, `tests/util/command_plugin_test.cpp`):
+  literal template rendering, MCP prompt command naming, argument/error
+  formatting and registry install for built-ins and MCP prompts; both upstream
+  cases pass; test row DONE, source row TODO for plugin runtime registration.
 - Verbosity plugin helpers (`src/ai/verbosity.*`, `tests/ai/verbosity_test.cpp`):
   model ID support rules, provider-package mapping and textVerbosity hook
   applied over resolved model info; upstream case passes; test row DONE,
@@ -91,8 +96,3 @@ passes; util/schema/ai/server suites pass.
   `tests/util/pty_ticket_test.cpp`): scoped one-time tickets with TTL; source and
   test rows DONE.
 - Server session errors (`src/server/handlers/session_error.{hpp,cpp}`,
-  `tests/server/session_error_test.cpp`): core error mapping and opaque
-  failure helpers with log records; source and test rows DONE.
-- Client usage (`src/util/client_usage.{hpp,cpp}`,
-  `tests/util/client_usage_test.cpp`): last assistant token usage with boundary
-  and compaction reset; source and test rows DONE.

@@ -13,6 +13,7 @@ add_library(lazycode_util STATIC
   util/client_usage.cpp
   util/codemode_fetch.cpp
   util/command.cpp
+  util/command_plugin.cpp
   util/database_batch.hpp
   util/keyed_mutex.cpp
   util/config_markdown.cpp
