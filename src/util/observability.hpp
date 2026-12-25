@@ -26,6 +26,15 @@ struct Layer {
   std::string minimumLogLevel;
 };
 
-Layer makeLayer(platform::HttpClient &client, const Options &options = {});
+// OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_EXPORTER_OTLP_HEADERS, used when
+// makeLayer is called without explicit options.
+Options optionsFromEnv();
+
+// Builds the layer with the environment endpoint/headers, like the upstream
+// zero-argument `layer()`.
+Layer makeLayer(platform::HttpClient &client);
+
+// Builds the layer from explicit options; absent endpoints stay local-only.
+Layer makeLayer(platform::HttpClient &client, const Options &options);
 
 }  // namespace lazycode::util::observability

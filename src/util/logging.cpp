@@ -12,7 +12,6 @@
 #include <cstring>
 #include <ctime>
 #include <filesystem>
-#include <fstream>
 #include <iostream>
 #include <memory>
 #include <mutex>
@@ -123,8 +122,17 @@ size_t lineStart(int fd, size_t from) {
 }
 
 struct FileWriter {
+  explicit FileWriter(const std::string &target) {
+    fd = ::open(target.c_str(), O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);
+  }
+  ~FileWriter() {
+    if (fd >= 0) ::close(fd);
+  }
+  FileWriter(const FileWriter &) = delete;
+  FileWriter &operator=(const FileWriter &) = delete;
+
   std::mutex mutex;
-  std::ofstream stream;
+  int fd = -1;
 };
 
 }  // namespace
@@ -171,13 +179,19 @@ std::string file(bool local, const std::string &channel) {
 Sink fileLogger(const std::string &target, const std::string &runId) {
   std::error_code ignored;
   fs::create_directories(fs::path(target).parent_path(), ignored);
-  auto writer = std::make_shared<FileWriter>();
-  writer->stream.open(target, std::ios::app);
+  auto writer = std::make_shared<FileWriter>(target);
   trim(target);
   return [writer, runId](const Record &record) {
     const std::lock_guard lock(writer->mutex);
-    if (!writer->stream) return;
-    writer->stream << format(record, runId) << '\n' << std::flush;
+    if (writer->fd < 0) return;
+    // One append write keeps concurrent runs' lines from interleaving.
+    const std::string line = format(record, runId) + "\n";
+    size_t offset = 0;
+    while (offset < line.size()) {
+      const ssize_t count = ::write(writer->fd, line.data() + offset, line.size() - offset);
+      if (count <= 0) break;
+      offset += static_cast<size_t>(count);
+    }
   };
 }
 

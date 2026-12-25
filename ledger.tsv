@@ -1415,7 +1415,7 @@ packages/core/test/effect/layer-node/compile-child.test.ts	TODO
 packages/core/test/effect/layer-node/layer-node-types.test.ts	TODO		
 packages/core/test/effect/layer-node/layer-node.test.ts	TODO		
 packages/core/test/effect/layer-node/node-build.test.ts	TODO		
-packages/core/test/effect/observability.test.ts	TODO		
+packages/core/test/effect/observability.test.ts	DONE	tests/util/observability_test.cpp	all 6 cases: resource attr decode/invalid/conflicts, invalid-endpoint local fallback via env layer, concurrent file logger lines, nested flatten; adds optionsFromEnv/one-arg makeLayer and atomic append
 packages/core/test/effect-app-node-platform.test.ts	TODO		
 packages/core/test/effect-simplification-types.test.ts	TODO		
 packages/core/test/environment.test.ts	TODO		

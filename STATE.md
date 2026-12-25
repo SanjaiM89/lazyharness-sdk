@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 492 DONE, 1708 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 493 DONE, 1707 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Observability test (`tests/util/observability_test.cpp`): all 6 core cases
+  for OTEL resource decoding/conflicts, invalid-endpoint local fallback,
+  concurrent file logger atomic lines and nested flatten; `optionsFromEnv()`
+  and env-default one-arg `makeLayer` added; test row DONE.
 - Client worktree test (`tests/client/worktree_test.cpp`): all 6 upstream
   cases for `Worktree.adopt` (superseded, previous/global, unrelated/workspace,
   Windows, aliases/escape) and durable `Resolved` decode without `adopted`;
@@ -92,7 +96,3 @@ passes; util/schema/ai/server suites pass.
   source and test rows DONE.
 - X25519 (`src/util/x25519.{hpp,cpp}`, `tests/util/x25519_test.cpp`):
   RFC 7748 scalarMult/derivePublicKey/sharedSecret; Node and workerd rows
-  plus test row DONE.
-- Markdown frontmatter (`src/util/config_markdown.{hpp,cpp}`,
-  `tests/util/config_markdown_test.cpp`): parse/parseOption/sanitize and
-  joinLegacyVariant with YAML frontmatter subset; source and test rows DONE.
