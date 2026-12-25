@@ -1251,7 +1251,7 @@ packages/core/src/session/thinking-signature.ts	TODO
 packages/core/src/session/title.ts	TODO		
 packages/core/src/session/to-session-error.ts	TODO		
 packages/core/src/session/transfer.ts	TODO		
-packages/core/src/session/usage.ts	TODO		
+packages/core/src/session/usage.ts	DONE	src/ai/session_usage.hpp,src/ai/session_usage.cpp	provider token conversion, tiered catalog fallback cost, context-sized tokens and recorded totals
 packages/core/src/session.ts	TODO		
 packages/core/src/shared-cache.ts	TODO		
 packages/core/src/shell/capture.ts	TODO		
@@ -1675,7 +1675,7 @@ packages/core/test/session-store.test.ts	TODO
 packages/core/test/session-system-prompt.test.ts	TODO		
 packages/core/test/session-title.test.ts	TODO		
 packages/core/test/session-tool-progress.test.ts	TODO		
-packages/core/test/session-usage.test.ts	TODO		
+packages/core/test/session-usage.test.ts	DONE	tests/ai/session_usage_test.cpp	all 3 cases
 packages/core/test/session-view.test.ts	TODO		
 packages/core/test/session-wait.test.ts	TODO		
 packages/core/test/shared-cache.test.ts	TODO		

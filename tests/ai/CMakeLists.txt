@@ -26,6 +26,7 @@ add_executable(ai_tests
   embedding_test.cpp
   claude_model_test.cpp
   cost_test.cpp
+  session_usage_test.cpp
   effort_updates_test.cpp
   image_sizing_test.cpp
   lifecycle_test.cpp
