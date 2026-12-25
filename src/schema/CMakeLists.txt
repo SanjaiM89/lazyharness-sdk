@@ -120,6 +120,13 @@ add_library(lazycode_schema STATIC
   token_usage.cpp
   tool.cpp
   tool_runtime.cpp
+  v1/config_agent.cpp
+  v1/config_command.cpp
+  v1/config_mcp.cpp
+  v1/config_migrate.cpp
+  v1/config_permission.cpp
+  v1/config_plugin.cpp
+  v1/config_provider.cpp
   v1/filesystem.cpp
   v1/legacy_event.cpp
   v1/permission.cpp

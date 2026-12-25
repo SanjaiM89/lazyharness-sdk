@@ -1318,14 +1318,14 @@ packages/core/src/util/slug.ts	DONE	src/util/slug.hpp,src/util/slug.cpp	adjectiv
 packages/core/src/util/token.ts	DONE	src/util/token.hpp,src/util/token.cpp	length / 4 rounded estimate
 packages/core/src/util/which.ts	DONE	src/util/which.hpp,src/util/which.cpp	POSIX PATH lookup; Windows PATHEXT and app execution alias handling omitted (Linux target)
 packages/core/src/util/wildcard.ts	DONE	src/util/wildcard.hpp,src/util/wildcard.cpp	* and ? wildcard matching with slash normalization and optional tail
-packages/core/src/v1/config/agent.ts	TODO		
-packages/core/src/v1/config/command.ts	TODO		
-packages/core/src/v1/config/mcp.ts	TODO		
-packages/core/src/v1/config/migrate.ts	TODO		
-packages/core/src/v1/config/permission.ts	TODO		
-packages/core/src/v1/config/plugin.ts	TODO		
+packages/core/src/v1/config/agent.ts	DONE	src/schema/v1/config_agent.hpp,src/schema/v1/config_agent.cpp	ordered decode/normalization folded option keys, tools-to-permission merge and steps fallback; tests/schema/v1_config_test.cpp
+packages/core/src/v1/config/command.ts	DONE	src/schema/v1/config_command.hpp,src/schema/v1/config_command.cpp	v1 command schema; tests/schema/v1_config_test.cpp
+packages/core/src/v1/config/mcp.ts	DONE	src/schema/v1/config_mcp.hpp,src/schema/v1/config_mcp.cpp	local/remote/OAuth schemas with positive timeouts; tests/schema/v1_config_test.cpp
+packages/core/src/v1/config/migrate.ts	DONE	src/schema/v1/config_migrate.hpp,src/schema/v1/config_migrate.cpp	agent, command, permission, MCP and provider migration helpers; tests/schema/v1_config_test.cpp
+packages/core/src/v1/config/permission.ts	DONE	src/schema/v1/config_permission.hpp,src/schema/v1/config_permission.cpp	ordered permission entries, rules and action-only validation; tests/schema/v1_config_test.cpp
+packages/core/src/v1/config/plugin.ts	DONE	src/schema/v1/config_plugin.hpp,src/schema/v1/config_plugin.cpp	string-or-entry plugin spec codec; tests/schema/v1_config_test.cpp
 packages/core/src/v1/config/provider-options.ts	DONE	src/util/config_provider_options.hpp,src/util/config_provider_options.cpp	provider/model/compatibleModel option overlays
-packages/core/src/v1/config/provider.ts	TODO		
+packages/core/src/v1/config/provider.ts	DONE	src/schema/v1/config_provider.hpp,src/schema/v1/config_provider.cpp	provider/model/options/variant v1 schemas; tests/schema/v1_config_test.cpp
 packages/core/src/variant.ts	TODO		
 packages/core/src/vcs/patch.ts	TODO		
 packages/core/src/vcs.ts	TODO		
