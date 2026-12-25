@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 441 DONE, 1759 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 443 DONE, 1757 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Session environment (`src/util/session_environment.{hpp,cpp}`,
+  `tests/util/session_environment_test.cpp`): per-session replacement
+  snapshots; source and test rows DONE.
 - Code Mode handoff signal (`src/util/handoff_signal.{hpp,cpp}`,
   `tests/util/handoff_signal_test.cpp`): TTL/REFUSED and begin/clear/active;
   source and test rows DONE.

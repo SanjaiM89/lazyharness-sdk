@@ -62,6 +62,7 @@ add_library(lazycode_util STATIC
   util/retry.cpp
   util/run_id.cpp
   util/runtime_import.cpp
+  util/session_environment.cpp
   util/shell_result.cpp
   util/slug.cpp
   util/sse.cpp

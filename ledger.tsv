@@ -1195,7 +1195,7 @@ packages/core/src/session/cwd-store.ts	TODO
 packages/core/src/session/cwd.ts	TODO		
 packages/core/src/session/diff.ts	TODO		
 packages/core/src/session/doorbell.ts	TODO		
-packages/core/src/session/environment.ts	TODO		
+packages/core/src/session/environment.ts	DONE	src/util/session_environment.hpp,src/util/session_environment.cpp	in-memory per-session variables store with copy-on-set; global node wiring omitted
 packages/core/src/session/error.ts	TODO		
 packages/core/src/session/event.ts	TODO		
 packages/core/src/session/execution/restart.ts	TODO		
@@ -1632,7 +1632,7 @@ packages/core/test/session-cwd-instructions.test.ts	TODO
 packages/core/test/session-cwd.test.ts	TODO		
 packages/core/test/session-decline-restart.test.ts	TODO		
 packages/core/test/session-diff.test.ts	TODO		
-packages/core/test/session-environment.test.ts	TODO		
+packages/core/test/session-environment.test.ts	DONE	tests/util/session_environment_test.cpp	upstream replacement/clear case plus snapshot-copy check
 packages/core/test/session-error.test.ts	TODO		
 packages/core/test/session-execution.test.ts	TODO		
 packages/core/test/session-generate.test.ts	TODO		
