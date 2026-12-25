@@ -1040,7 +1040,7 @@ packages/core/src/plugin/host.ts	TODO
 packages/core/src/plugin/identity.ts	TODO		
 packages/core/src/plugin/instance.ts	TODO		
 packages/core/src/plugin/internal.ts	TODO		
-packages/core/src/plugin/mcp-codemode-defaults.ts	TODO		
+packages/core/src/plugin/mcp-codemode-defaults.ts	TODO		pure defaults transform apply implemented in src/util/mcp_codemode_defaults.hpp,src/util/mcp_codemode_defaults.cpp; plugin hook registration waits for plugin runtime
 packages/core/src/plugin/mcp-skill.ts	TODO		
 packages/core/src/plugin/models-dev.ts	TODO		
 packages/core/src/plugin/module.ts	TODO		
@@ -1516,7 +1516,7 @@ packages/core/test/plugin/home-memory.test.ts	TODO
 packages/core/test/plugin/host-model.test.ts	TODO		
 packages/core/test/plugin/identity.test.ts	TODO		
 packages/core/test/plugin/internal-flag.test.ts	TODO		
-packages/core/test/plugin/mcp-codemode-defaults.test.ts	TODO		
+packages/core/test/plugin/mcp-codemode-defaults.test.ts	DONE	tests/util/mcp_codemode_defaults_test.cpp	all 15 server cases exercised through the pure apply transform (editor transform in upstream); plugin host wiring stays with the source row
 packages/core/test/plugin/models-dev.test.ts	TODO		
 packages/core/test/plugin/module.test.ts	TODO		
 packages/core/test/plugin/optimize.test.ts	TODO		

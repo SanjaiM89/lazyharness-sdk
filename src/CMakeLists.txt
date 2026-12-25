@@ -37,6 +37,7 @@ add_library(lazycode_util STATIC
   util/live_text.cpp
   util/live_tool_metadata.cpp
   util/media.cpp
+  util/mcp_codemode_defaults.cpp
   util/mime.cpp
   util/no_timeout_fetch.cpp
   util/npm.cpp

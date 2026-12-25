@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 498 DONE, 1702 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 499 DONE, 1701 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- MCP Code Mode defaults (`src/util/mcp_codemode_defaults.*`,
+  `tests/util/mcp_codemode_defaults_test.cpp`): pure server transform turning
+  off Code Mode for executor.sh/executor mcp and adding PostHog tools-mode
+  header unless codemode/mode is configured; all 15 upstream cases pass; test
+  row DONE, source row TODO for plugin hook registration.
 - Flag resolve (`src/schema/config/flag_resolve.*`,
   `tests/schema/flag_resolve_test.cpp`): pure `Flag.resolve` ported with
   OPENCODE_FLAGS parsing/wildcards, experimental document precedence, global
@@ -91,8 +96,3 @@ passes; util/schema/ai/server suites pass.
   row DONE (column count supplied explicitly instead of drizzle metadata).
 - Keyed mutex (`src/util/keyed_mutex.{hpp,cpp}`, `tests/util/keyed_mutex_test.cpp`):
   per-key async mutex with cancellation-aware waiter removal; source and test
-  rows DONE.
-- FSUtil failure hooks (`src/util/fs_util.{hpp,cpp}`, `tests/util/fs_util_test.cpp`):
-  injectable realPath/readFileString with PlatformError, EACCES/EPERM fallback and
-  EIO fatal; upstream fs-util test row DONE.
-- Code Mode fetch helper (`src/util/codemode_fetch.{hpp,cpp}`,
