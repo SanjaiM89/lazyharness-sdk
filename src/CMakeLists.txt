@@ -92,6 +92,7 @@ add_library(lazycode_util STATIC
   util/tracing.cpp
   util/uuid.cpp
   util/url.cpp
+  util/websocket_options.cpp
   util/which.cpp
   util/x25519.cpp
   util/wildcard.cpp

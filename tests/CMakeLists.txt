@@ -84,6 +84,7 @@ add_executable(util_tests
   util/text_boundary_test.cpp
   util/tracing_test.cpp
   util/uuid_test.cpp
+  util/websocket_options_test.cpp
   util/which_test.cpp
   util/x25519_test.cpp
 )
