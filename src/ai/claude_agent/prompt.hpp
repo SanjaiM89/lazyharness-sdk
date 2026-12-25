@@ -59,6 +59,8 @@ struct Part {
   std::string toolName;
   lazycode::schema::Json input;
   lazycode::schema::Json output;
+  // Provider-specific flags carried on a tool-result part.
+  std::optional<lazycode::schema::Json> providerOptions;
 };
 
 struct Message {

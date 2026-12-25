@@ -92,6 +92,8 @@ add_library(lazycode_ai STATIC
   claude_agent/checkpoints.cpp
   claude_agent/system_prompt.cpp
   claude_agent/usage.cpp
+  claude_agent/tools/names.cpp
+  claude_agent/tools/result.cpp
   tool_model_policy.cpp
   tool_updates.cpp
   utils/bytes.cpp

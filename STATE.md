@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 494 DONE, 1706 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 497 DONE, 1703 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Claude Agent tool bridge (`src/ai/claude_agent/tools/names.*`, `result.*`,
+  `tests/ai/claude_agent_tools_test.cpp`): name shortening/sanitizing with
+  lookup, tool result conversion to MCP + hook replacement, and tool-group
+  collection with media/abort/error flags; all 3 literal upstream cases pass;
+  names.ts, result.ts and tools.test.ts rows DONE.
 - LayerNode compile-child test (`tests/util/layer_node_child_test.cpp`): all 6
   upstream cases for tagged reachability, host globals/fresh locals, missing
   host errors, global replacement rejection and host replacements; test row DONE.
@@ -91,8 +96,3 @@ passes; util/schema/ai/server suites pass.
 - Command registry (`src/util/command.{hpp,cpp}`, `tests/util/command_test.cpp`):
   add/replace/get/list/execute, error mapping and parseArguments; source and
   test rows DONE.
-- Session environment (`src/util/session_environment.{hpp,cpp}`,
-  `tests/util/session_environment_test.cpp`): per-session replacement
-  snapshots; source and test rows DONE.
-- Code Mode handoff signal (`src/util/handoff_signal.{hpp,cpp}`,
-  `tests/util/handoff_signal_test.cpp`): TTL/REFUSED and begin/clear/active;

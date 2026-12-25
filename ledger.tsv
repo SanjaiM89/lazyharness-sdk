@@ -1085,9 +1085,9 @@ packages/core/src/plugin/provider/claude-agent/sync/decide.ts	DONE	src/ai/claude
 packages/core/src/plugin/provider/claude-agent/sync/fingerprint.ts	DONE	src/ai/claude_agent/prompt.hpp,src/ai/claude_agent/prompt.cpp,src/ai/claude_agent/fingerprint.hpp,src/ai/claude_agent/fingerprint.cpp	canonical SHA-256 message groups, user-note merge/sort with submitted-input checkpoints, tool media attachment, visibility filtering
 packages/core/src/plugin/provider/claude-agent/sync/record.ts	DONE	src/ai/claude_agent/record.hpp,src/ai/claude_agent/record.cpp	record key/decode/encode, storage make/get/set and folder-prefixed remove; focused in-memory storage tests
 packages/core/src/plugin/provider/claude-agent/tools/hooks.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/tools/names.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/tools/names.ts	DONE	src/ai/claude_agent/tools/names.hpp,src/ai/claude_agent/tools/names.cpp	PREFIX and shortName limit 64 total, sanitize unsafe UTF-16 units, 39-char prefix + 10 hex SHA-256 suffix, original lookup over offered tools
 packages/core/src/plugin/provider/claude-agent/tools/pending.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/tools/result.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/tools/result.ts	DONE	src/ai/claude_agent/tools/result.hpp,src/ai/claude_agent/tools/result.cpp	convert text/error/json/execution-denied/content outputs and files to MCP content plus hook replacement blocks; collect leading tool groups, attach media to last result, track toolError/toolAborted provider flags
 packages/core/src/plugin/provider/claude-agent/tools/server.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/websearch.ts	TODO		
 packages/core/src/plugin/provider/claude-context-caps.ts	TODO		
@@ -1537,7 +1537,7 @@ packages/core/test/plugin/provider/claude-agent/language-model/convert.test.ts	T
 packages/core/test/plugin/provider/claude-agent/language-model/error.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/plugin.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/sync/sync.test.ts	DONE	tests/ai/claude_agent_sync_test.cpp	all 7 literal upstream cases ported for history reconciliation, boundaries, decision kinds, fingerprint visibility, and catch-up conversion
-packages/core/test/plugin/provider/claude-agent/tools/tools.test.ts	TODO		
+packages/core/test/plugin/provider/claude-agent/tools/tools.test.ts	DONE	tests/ai/claude_agent_tools_test.cpp	all 3 literal cases: name round-trip/sanitize/unique/unknown, error/json conversion, tool media content blocks and hook replacement
 packages/core/test/plugin/provider/claude-agent/websearch.test.ts	TODO		
 packages/core/test/plugin/provider-amazon-bedrock.test.ts	TODO		
 packages/core/test/plugin/provider-azure.test.ts	TODO		
