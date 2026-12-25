@@ -1111,7 +1111,7 @@ packages/core/src/plugin/provider/local.ts	TODO
 packages/core/src/plugin/provider/modal.ts	TODO		
 packages/core/src/plugin/provider/neon.ts	DONE	src/ai/provider_neon.hpp,src/ai/provider_neon.cpp	standalone catalog adapter updating the neon env method (NEON_AI_GATEWAY_TOKEN); plugin host registration not ported
 packages/core/src/plugin/provider/ollama.ts	TODO		
-packages/core/src/plugin/provider/openai-context-caps.ts	TODO		
+packages/core/src/plugin/provider/openai-context-caps.ts	DONE	src/ai/provider_openai_context_caps.hpp,src/ai/provider_openai_context_caps.cpp	signed-in method set, versioned OpenAI cap (272k legacy/Astra, 500k newer), tiered standard input price-increase detection, catalog transform with Codex direct-key/third-party price rules; focused tests added; plugin host/model editor registration remains
 packages/core/src/plugin/provider/openai-subscription-models.ts	TODO		
 packages/core/src/plugin/provider/openai.ts	TODO		
 packages/core/src/plugin/provider/opencode-artifacts.ts	TODO		

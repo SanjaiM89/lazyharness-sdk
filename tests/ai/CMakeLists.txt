@@ -54,6 +54,7 @@ add_executable(ai_tests
   model_inherit_test.cpp
   oauth_redirect_test.cpp
   provider_claude_context_caps_test.cpp
+  provider_openai_context_caps_test.cpp
   provider_databricks_test.cpp
   provider_neon_test.cpp
   provider_prompt_cache_key_test.cpp

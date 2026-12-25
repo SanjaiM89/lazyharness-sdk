@@ -75,6 +75,7 @@ add_library(lazycode_ai STATIC
   providers/openai_compatible.cpp
   providers/xai.cpp
   provider_claude_context_caps.cpp
+  provider_openai_context_caps.cpp
   provider_databricks.cpp
   provider_neon.cpp
   provider_prompt_cache_key.cpp
