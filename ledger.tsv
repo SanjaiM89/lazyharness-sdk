@@ -1304,7 +1304,7 @@ packages/core/src/tool/plugin/websearch.ts	TODO
 packages/core/src/tool/plugin/write.ts	TODO		
 packages/core/src/tool/read-filesystem.ts	TODO		
 packages/core/src/tool/runtime.ts	TODO		
-packages/core/src/tool/search.ts	TODO		
+packages/core/src/tool/search.ts	DONE	src/schema/tool_search.hpp,src/schema/tool_search.cpp,tests/schema/tool_search_test.cpp	available refusal message, pathType NotFound-to-tool-error conversion, bounded limit+1 slicing/truncation and ManualClock timeout failure; focused tests; plugin/runtime tool-search.test.ts remains TODO due missing ripgrep/environment runtime
 packages/core/src/tool-output.ts	TODO		
 packages/core/src/tool.ts	TODO		
 packages/core/src/usage-limits.ts	TODO		

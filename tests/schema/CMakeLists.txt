@@ -63,6 +63,7 @@ add_executable(schema_tests
   tui_event_test.cpp
   token_usage_test.cpp
   tool_test.cpp
+  tool_search_test.cpp
   tool_todo_test.cpp
   v1_config_test.cpp
   v1_isolation_test.cpp
