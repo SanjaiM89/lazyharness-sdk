@@ -2,9 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 511 DONE, 1689 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 513 DONE, 1687 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
+- Databricks provider plugin transforms (`src/ai/provider_databricks.*`,
+  `tests/ai/provider_databricks_test.cpp`): integration env method,
+  DATABRICKS_HOST normalization/template substitution and Claude model
+  cacheFormat compatibility; both literal upstream cases pass and both rows
+  DONE; plugin host registration/runtime remains unported.
 - Claude Agent accounts (`src/ai/claude_agent/claude/accounts.*`,
   `tests/ai/claude_agent_accounts_test.cpp`): watch buffering/visibility and
   error tracking, account selection/rotation, side-call and fork precedence,

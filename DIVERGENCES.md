@@ -202,3 +202,13 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   and `Options` instead of Effect services and logging. The JS truthiness
   rules for credentials, session IDs and assistant `error` fields are matched,
   and storage read errors or session run failures propagate by exception.
+
+## Databricks provider plugin (`packages/core/src/plugin/provider/databricks.ts`)
+
+- The three plugin transforms operate on an injected `databricks::Catalog`
+  (providers, integrations, models) with an injectable environment lookup
+  instead of the Effect plugin host and provider/integration/model services.
+  Integration method replacement matches the upstream env-method rule
+  (`type` equality); model compatibility is kept as `schema::Json` so an
+  explicit `cacheFormat` overrides the `"anthropic"` default. Plugin host
+  registration and runtime dispatch are not yet ported.

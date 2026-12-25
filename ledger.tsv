@@ -1095,7 +1095,7 @@ packages/core/src/plugin/provider/cloudflare-ai-gateway.ts	TODO
 packages/core/src/plugin/provider/cloudflare-workers-ai.ts	TODO		
 packages/core/src/plugin/provider/configured.ts	TODO		
 packages/core/src/plugin/provider/credential-settings.ts	TODO		
-packages/core/src/plugin/provider/databricks.ts	TODO		
+packages/core/src/plugin/provider/databricks.ts	DONE	src/ai/provider_databricks.hpp,src/ai/provider_databricks.cpp	integration env method DATABRICKS_TOKEN, DATABRICKS_HOST scheme/trailing-slash normalization and baseURL template substitution, Databricks Claude anthropic cacheFormat compatibility; catalog transforms with injectable env; plugin host registration/runtime remains unported
 packages/core/src/plugin/provider/digitalocean.ts	TODO		
 packages/core/src/plugin/provider/discovery.ts	TODO		
 packages/core/src/plugin/provider/dynamic.ts	TODO		
@@ -1546,7 +1546,7 @@ packages/core/test/plugin/provider-cerebras.test.ts	TODO
 packages/core/test/plugin/provider-chatgpt.test.ts	TODO		
 packages/core/test/plugin/provider-cloudflare-ai-gateway.test.ts	TODO		
 packages/core/test/plugin/provider-cloudflare-workers-ai.test.ts	TODO		
-packages/core/test/plugin/provider-databricks.test.ts	TODO		
+packages/core/test/plugin/provider-databricks.test.ts	DONE	tests/ai/provider_databricks_test.cpp	both literal upstream cases plus host normalization, integration method, settings preservation and model compatibility edge tests pass
 packages/core/test/plugin/provider-digitalocean.test.ts	TODO		
 packages/core/test/plugin/provider-discovery.test.ts	TODO		
 packages/core/test/plugin/provider-dynamic.test.ts	TODO		
