@@ -10,6 +10,7 @@ add_library(lazycode_util STATIC
   util/bom.cpp
   util/clock.cpp
   util/codemode_input_blocks.cpp
+  util/codemode_fetch.cpp
   util/command.cpp
   util/config_markdown.cpp
   util/config_provider_options.cpp

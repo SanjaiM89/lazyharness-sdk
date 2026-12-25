@@ -739,7 +739,7 @@ packages/core/src/codemode/bun.ts	TODO
 packages/core/src/codemode/catalog.ts	TODO		
 packages/core/src/codemode/diffs.ts	TODO		
 packages/core/src/codemode/execution.ts	TODO		
-packages/core/src/codemode/fetch.ts	TODO		
+packages/core/src/codemode/fetch.ts	TODO		idempotency predicate and display ported in src/util/codemode_fetch.*; fetch extension/redirects/opencode API await host and permission services
 packages/core/src/codemode/handoff-signal.ts	DONE	src/util/handoff_signal.hpp,src/util/handoff_signal.cpp	TTL/REFUSED and begin/clear/active handoff state with controllable clock
 packages/core/src/codemode/input-blocks.ts	DONE	src/util/codemode_input_blocks.hpp,src/util/codemode_input_blocks.cpp	parse/explain and formatLocation ported; diagnostics use local Diagnostic/Location structs
 packages/core/src/codemode/instructions.ts	TODO		
@@ -1364,7 +1364,7 @@ packages/core/test/codemode/catalog.test.ts	TODO
 packages/core/test/codemode/diffs.test.ts	TODO		
 packages/core/test/codemode/durable.test.ts	TODO		
 packages/core/test/codemode/execute-durable.test.ts	TODO		
-packages/core/test/codemode/fetch.test.ts	TODO		
+packages/core/test/codemode/fetch.test.ts	DONE	tests/util/codemode_fetch_test.cpp	both upstream idempotency cases plus display coverage
 packages/core/test/codemode/idempotent.test.ts	TODO		
 packages/core/test/codemode/instructions.test.ts	TODO		
 packages/core/test/codemode/machine-paths.test.ts	TODO		
