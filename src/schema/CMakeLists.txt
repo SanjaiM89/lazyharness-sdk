@@ -70,6 +70,7 @@ add_library(lazycode_schema STATIC
   llm.cpp
   provider_configured.cpp
   provider_credential_settings.cpp
+  provider_sdk_factory.cpp
   location.cpp
   location_event.cpp
   lsp_event.cpp
