@@ -798,7 +798,7 @@ packages/core/src/database/drizzle/sqlite-core/effect/select.ts	TODO
 packages/core/src/database/drizzle/sqlite-core/effect/session.ts	TODO		
 packages/core/src/database/drizzle/sqlite-core/effect/update.ts	TODO		
 packages/core/src/database/drizzle.ts	TODO		
-packages/core/src/database/errors.ts	TODO		
+packages/core/src/database/errors.ts	DONE	src/schema/database_error.hpp,src/schema/database_error.cpp,src/schema/database_errors.hpp,src/schema/database_errors.cpp,src/schema/storage_failure.hpp,src/schema/storage_failure.cpp,tests/schema/database_errors_test.cpp	isUniqueViolation over portable SQL/query/Cause model using UniqueViolation tag or driver message markers plus Cause.squash; helper source DONE, Drizzle runtime adapters pending
 packages/core/src/database/migration/20260127222353_familiar_lady_ursula.ts	TODO		
 packages/core/src/database/migration/20260211171708_add_project_commands.ts	TODO		
 packages/core/src/database/migration/20260213144116_wakeful_the_professor.ts	TODO		
@@ -887,7 +887,7 @@ packages/core/src/database/schema.sql.ts	TODO
 packages/core/src/database/sqlite.bun.ts	TODO		
 packages/core/src/database/sqlite.node.ts	TODO		
 packages/core/src/database/sqlite.workerd.ts	TODO		
-packages/core/src/database/storage-failure.ts	TODO		
+packages/core/src/database/storage-failure.ts	DONE	src/schema/database_error.hpp,src/schema/database_error.cpp,src/schema/database_errors.hpp,src/schema/database_errors.cpp,src/schema/storage_failure.hpp,src/schema/storage_failure.cpp,tests/schema/database_errors_test.cpp	SQLite primary result-code mapping, fromSqlError and nested Cause message extraction skipping interrupts/non-SQL errors; helper source DONE, native SQLite/Effect runtime wiring and storage-failure.test.ts pending
 packages/core/src/database/v1-migration.bun.ts	TODO		
 packages/core/src/database/v1-migration.noop.ts	TODO		
 packages/core/src/database/v1-migration.ts	TODO		

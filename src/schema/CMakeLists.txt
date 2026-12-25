@@ -42,7 +42,10 @@ add_library(lazycode_schema STATIC
   connection.cpp
   console_access.cpp
   credential.cpp
+  database_error.cpp
+  database_errors.cpp
   database_path.cpp
+  storage_failure.cpp
   durable_event_manifest.cpp
   credential_legacy.cpp
   environment.cpp
