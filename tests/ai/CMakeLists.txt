@@ -57,6 +57,7 @@ add_executable(ai_tests
   claude_agent_sync_test.cpp
   claude_agent_helpers_test.cpp
   claude_agent_error_test.cpp
+  claude_agent_stream_test.cpp
   claude_agent_tools_test.cpp
   claude_agent_pending_hooks_test.cpp
   tool_model_policy_test.cpp
@@ -75,5 +76,6 @@ add_executable(ai_tests
 )
 target_link_libraries(ai_tests PRIVATE Catch2::Catch2WithMain lazycode_ai)
 target_include_directories(ai_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_compile_definitions(ai_tests PRIVATE TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../fixtures")
 
 add_test(NAME ai_tests COMMAND ai_tests)

@@ -2,10 +2,15 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 506 DONE, 1694 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 508 DONE, 1692 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
 ## Just finished
+- Claude Agent stream conversion (`src/ai/claude_agent/stream.{hpp,cpp}`,
+  `tests/ai/claude_agent_stream_test.cpp`, recording fixtures): metadata,
+  text/reasoning blocks, tool calls, usage/finish metadata, typed quota
+  errors; all 5 literal upstream error.test.ts cases pass; convert-claude-stream
+  source and error.test rows DONE.
 - Claude Agent terminal errors (`src/ai/claude_agent/error.{hpp,cpp}`,
   `tests/ai/claude_agent_error_test.cpp`): rate-limit/assistant
   diagnostics, login hint rewrite, 5xx retry messages, quota window body,

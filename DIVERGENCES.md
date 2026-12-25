@@ -157,3 +157,15 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 
 - Simulation routes return an awaitable MatchResult and Run::execute is a coroutine so the OpenAI backend can drain provider streams. Provider disconnects surface as network TransportError with the disconnect message.
 - The OpenAI simulation route accepts a Provider callback returning util::Stream of provider-neutral events; the full SimulatedProvider control service remains unported.
+
+## Claude Agent stream conversion (`packages/core/src/plugin/provider/claude-agent/language-model/convert-claude-stream.ts`)
+
+- Stream parts are a local `stream::Part` variant (`response-metadata`,
+  text/reasoning start/delta/end, `tool-call`, `finish`, `error`) with a
+  `stream::type` discriminator instead of `@ai-sdk/provider`'s
+  `LanguageModelV3StreamPart`. Limited failures carry `schema::AIError` with
+  `QuotaExceeded` (body and `retryAfterMs` included); other failures carry
+  `claude_agent::error::Failure`. Provider metadata uses
+  `{"claude-agent": {...}}` like upstream. Reset text formatting and the clock
+  are injectable via `error::Options`; defaults use local time and
+  `system_clock`.
