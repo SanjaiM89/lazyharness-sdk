@@ -765,7 +765,7 @@ packages/core/src/config/normalize.ts	TODO
 packages/core/src/config/plugin/agent.ts	TODO		
 packages/core/src/config/plugin/command.ts	TODO		
 packages/core/src/config/plugin/entry-observer.ts	TODO		
-packages/core/src/config/plugin/formatter.ts	TODO		
+packages/core/src/config/plugin/formatter.ts	DONE	src/schema/config_formatter_plugin.hpp,src/schema/config_formatter_plugin.cpp,tests/schema/config_formatter_plugin_test.cpp	formatter config resolve fold over documents (boolean reset, per-name field and environment merge); focused helper tests; Formatter.Service/plugin transform wiring remains pending
 packages/core/src/config/plugin/identity.ts	TODO		
 packages/core/src/config/plugin/instruction.ts	TODO		
 packages/core/src/config/plugin/mcp.ts	TODO		

@@ -7,6 +7,7 @@ add_executable(schema_tests
   automation_event_test.cpp
   blob_store_test.cpp
   compatibility_test.cpp
+  config_formatter_plugin_test.cpp
   config_model_test.cpp
   config_test.cpp
   codemode_diagnostic_test.cpp

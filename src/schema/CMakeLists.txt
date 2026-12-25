@@ -35,6 +35,7 @@ add_library(lazycode_schema STATIC
   config/watcher.cpp
   config/websearch.cpp
   config/worktree.cpp
+  config_formatter_plugin.cpp
   connection.cpp
   console_access.cpp
   credential.cpp
