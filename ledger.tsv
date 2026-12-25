@@ -1210,10 +1210,10 @@ packages/core/src/session/instruction-entry.ts	TODO
 packages/core/src/session/instruction-state.ts	TODO		
 packages/core/src/session/instructions.ts	TODO		
 packages/core/src/session/interaction-settlement.ts	TODO		
-packages/core/src/session/media-limit.ts	TODO		
+packages/core/src/session/media-limit.ts	DONE	src/ai/media_limit.hpp,src/ai/media_limit.cpp,tests/ai/media_limit_test.cpp	parseMediaCountLimit wordings, count hysteresis, route-shared explicit caps, per-session halving/payload caps, clearSession
 packages/core/src/session/message-updater.ts	TODO		
 packages/core/src/session/message.ts	TODO		
-packages/core/src/session/model-request.ts	TODO		
+packages/core/src/session/model-request.ts	TODO	src/ai/model_request_media.hpp,src/ai/model_request_media.cpp	media measureMedia/boundMedia/replaceMedia helpers ported for media-limit tests; full request service still TODO
 packages/core/src/session/model-transport.ts	TODO		
 packages/core/src/session/move.ts	TODO		
 packages/core/src/session/projector.ts	TODO		
@@ -1489,7 +1489,7 @@ packages/core/test/mcp/skills.test.ts	TODO
 packages/core/test/mcp/socket-client.test.ts	TODO		
 packages/core/test/mcp/stdio.test.ts	TODO		
 packages/core/test/mcp/tool.test.ts	TODO		
-packages/core/test/media-limit.test.ts	TODO		
+packages/core/test/media-limit.test.ts	DONE	tests/ai/media_limit_test.cpp,src/ai/model_request_media.hpp,src/ai/model_request_media.cpp	all five upstream cases ported with literal names; media bounding helpers extracted from model-request.ts
 packages/core/test/mime.test.ts	DONE	tests/util/mime_test.cpp	all 6 literal cases plus 13 parameterized cases
 packages/core/test/modal/models.test.ts	TODO		
 packages/core/test/model-free.test.ts	TODO		

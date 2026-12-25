@@ -63,6 +63,8 @@ add_library(lazycode_ai STATIC
   providers/openai_options.cpp
   cost.cpp
   session_usage.cpp
+  media_limit.cpp
+  model_request_media.cpp
   schema/errors.cpp
   schema/events.cpp
   schema/finish.cpp
