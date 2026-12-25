@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 468 DONE, 1732 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 470 DONE, 1730 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Drive manifest (`src/simulation/manifest.{hpp,cpp}`,
+  `tests/simulation/manifest_test.cpp`): validation, defaults, env/registry
+  resolution; source and test rows DONE.
 - Client service discovery (`src/client/service*.{hpp,cpp}`,
   `tests/client/service_test.cpp`): types, version matching, timing, decide,
   fallback, Basic auth header, decodeInfo, and probeResult; six rows DONE.

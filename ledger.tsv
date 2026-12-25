@@ -2188,13 +2188,13 @@ packages/simulation/src/frontend/renderer.ts	TODO
 packages/simulation/src/frontend/semantics.ts	TODO		
 packages/simulation/src/frontend/server.ts	TODO		
 packages/simulation/src/frontend/simulation.ts	TODO		
-packages/simulation/src/manifest.ts	TODO		
+packages/simulation/src/manifest.ts	DONE	src/simulation/manifest.hpp,src/simulation/manifest.cpp,tests/simulation/manifest_test.cpp	manifest schema validation, endpoint/instance/path rules, env+registry resolution with typed errors and defaults; Effect Config/FileSystem replaced by ResolveInput
 packages/simulation/src/protocol/index.ts	TODO		
 packages/simulation/src/recording.ts	TODO		
 packages/simulation/test/actions.test.ts	TODO		
 packages/simulation/test/control-server.test.ts	TODO		
 packages/simulation/test/frontend-server.test.ts	TODO		
-packages/simulation/test/manifest.test.ts	TODO		
+packages/simulation/test/manifest.test.ts	DONE	tests/simulation/manifest_test.cpp	all four upstream cases ported with literal names
 packages/simulation/test/network.test.ts	DONE	tests/simulation/network_test.cpp	upstream case ported with literal name plus route matching check
 packages/simulation/test/openai.test.ts	TODO		
 packages/simulation/test/protocol.test.ts	TODO		
