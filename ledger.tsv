@@ -2005,10 +2005,10 @@ packages/client/src/promise/service.ts	TODO
 packages/client/src/pty-handoff.ts	TODO		
 packages/client/src/rpc-runtime.ts	TODO		
 packages/client/src/service-contender.ts	TODO		
-packages/client/src/service-probe.ts	TODO		
-packages/client/src/service-timing.ts	TODO		
-packages/client/src/service-version.ts	TODO		
-packages/client/src/service.ts	TODO		
+packages/client/src/service-probe.ts	DONE	src/client/service_probe.hpp,src/client/service_probe.cpp,tests/client/service_test.cpp	decide/fallback/same/headers/decodeInfo plus HttpClient-based probeResult
+packages/client/src/service-timing.ts	DONE	src/client/service_timing.hpp,src/client/service_timing.cpp,tests/client/service_test.cpp	default timings; WeakMap override replaced by pointer-keyed table
+packages/client/src/service-version.ts	DONE	src/client/service_version.hpp,src/client/service_version.cpp,tests/client/service_test.cpp	exact/predicate version matching
+packages/client/src/service.ts	DONE	src/client/service.hpp,src/client/service.cpp,tests/client/service_test.cpp	service endpoint/info/options types and shutdown constants
 packages/client/src/shared-events.ts	TODO		
 packages/client/src/solid/connection.ts	TODO		
 packages/client/src/solid/data.ts	TODO		
@@ -2025,8 +2025,8 @@ packages/client/test/media.test.ts	TODO
 packages/client/test/promise-service.test.ts	TODO		
 packages/client/test/promise.test.ts	TODO		
 packages/client/test/service-contender-pool.test.ts	TODO		
-packages/client/test/service-decision.test.ts	TODO		
-packages/client/test/service-fallback.test.ts	TODO		
+packages/client/test/service-decision.test.ts	DONE	tests/client/service_test.cpp	all three upstream cases ported with literal names
+packages/client/test/service-fallback.test.ts	DONE	tests/client/service_test.cpp	all three upstream cases ported with literal names
 packages/client/test/service-reconnect.test.ts	TODO		
 packages/client/test/service.test.ts	TODO		
 packages/client/test/session-parent-create.test.ts	TODO		

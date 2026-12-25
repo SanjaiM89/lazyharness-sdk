@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 462 DONE, 1738 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 468 DONE, 1732 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Client service discovery (`src/client/service*.{hpp,cpp}`,
+  `tests/client/service_test.cpp`): types, version matching, timing, decide,
+  fallback, Basic auth header, decodeInfo, and probeResult; six rows DONE.
 - SDK logging (`src/sdk/logging.{hpp,cpp}`, `tests/sdk/logging_test.cpp`):
   structured log conversion and level layer; source and test rows DONE.
 - Simulation network (`src/simulation/backend/network.{hpp,cpp}`,
