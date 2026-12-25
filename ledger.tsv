@@ -1174,7 +1174,7 @@ packages/core/src/repository-cache.ts	TODO
 packages/core/src/repository.ts	DONE	src/util/repository.hpp,src/util/repository.cpp	pure reference parsing: GitHub shorthand/github: prefix, host/path, scp, ssh/https/file URLs, unsafe host/segment rejection, branch validation, typed errors, cache path/identity/same; repository-cache runtime remains unported
 packages/core/src/ripgrep/binary.ts	TODO		
 packages/core/src/ripgrep/bundled.ts	TODO		
-packages/core/src/ripgrep/release.ts	TODO		
+packages/core/src/ripgrep/release.ts	DONE	src/util/ripgrep_release.hpp,src/util/ripgrep_release.cpp,tests/util/ripgrep_release_test.cpp	pinned ripgrep 16.0.0 version/platform/extension/SHA-256 table and platform-aware extraction command helper (Windows System32 bsdtar with explicit systemRoot/windows path relative, POSIX tar/unzip); source helper DONE, binary downloader/verify/runtime and ripgrep.test.ts pending
 packages/core/src/ripgrep.ts	TODO		
 packages/core/src/rpc.ts	TODO		
 packages/core/src/schema.ts	TODO		

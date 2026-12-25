@@ -82,6 +82,7 @@ add_library(lazycode_util STATIC
   util/skill_scan.cpp
   util/repository.cpp
   util/run_id.cpp
+  util/ripgrep_release.cpp
   util/runtime_import.cpp
   util/session_environment.cpp
   util/shell_result.cpp

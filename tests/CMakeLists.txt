@@ -70,6 +70,7 @@ add_executable(util_tests
   util/qr_test.cpp
   util/retry_test.cpp
   util/repository_test.cpp
+  util/ripgrep_release_test.cpp
   util/session_environment_test.cpp
   util/shell_result_test.cpp
   util/skill_scan_test.cpp
