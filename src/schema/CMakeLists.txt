@@ -81,6 +81,7 @@ add_library(lazycode_schema STATIC
   persistent_pty.cpp
   plugin.cpp
   plugin_fork_notice.cpp
+  plugin_plan.cpp
   plugin_identity.cpp
   project.cpp
   prompt.cpp

@@ -1046,7 +1046,7 @@ packages/core/src/plugin/models-dev.ts	TODO
 packages/core/src/plugin/module.ts	TODO		
 packages/core/src/plugin/optimize.ts	TODO		
 packages/core/src/plugin/persistent.ts	TODO		
-packages/core/src/plugin/plan.ts	TODO		
+packages/core/src/plugin/plan.ts	DONE	src/schema/plugin_plan.hpp,src/schema/plugin_plan.cpp,tests/schema/plugin_plan_test.cpp	plan directory/enter-leave instructions, agent update (name/description/mode/permissions), blocked edit/write/patch tool error rewrite; all 6 literal upstream plugin/plan.test.ts cases ported via pure helpers; Effect plugin host registration remains
 packages/core/src/plugin/promise.ts	TODO		
 packages/core/src/plugin/provider/amazon-bedrock.ts	TODO		
 packages/core/src/plugin/provider/attribution.ts	DONE	src/ai/provider_attribution.hpp,src/ai/provider_attribution.cpp	pure rule matching and header stamping for kilo/zenmux/nvidia/cerebras/llmgateway over a provider catalog and configured-integration set; injectable catalog replaces plugin host/services; partial registeredPluginIds includes the five implemented plugins; ProviderPlugins registry and plugin host dispatch remain unported
@@ -1521,7 +1521,7 @@ packages/core/test/plugin/models-dev.test.ts	TODO
 packages/core/test/plugin/module.test.ts	TODO		
 packages/core/test/plugin/optimize.test.ts	TODO		
 packages/core/test/plugin/permission-assert.test.ts	TODO		
-packages/core/test/plugin/plan.test.ts	TODO		
+packages/core/test/plugin/plan.test.ts	DONE	tests/schema/plugin_plan_test.cpp	all 6 literal upstream cases ported: instructions, no directory creation, edit permissions, external directory allow, blocked failure rewrite, unrelated error preservation
 packages/core/test/plugin/promise-tool-cancel.test.ts	TODO		
 packages/core/test/plugin/promise-tool.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/claude/accounts.test.ts	TODO	tests/ai/claude_agent_query_options_test.cpp,tests/ai/claude_agent_accounts_test.cpp	Literal configDir/connectionEnv case ported in query-options tests; all rotation/watch scenarios covered by focused accounts tests; literal FakeClaude session integration test names remain pending

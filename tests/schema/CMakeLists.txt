@@ -23,6 +23,7 @@ add_executable(schema_tests
   identifier_test.cpp
   interaction_settlement_test.cpp
   plugin_fork_notice_test.cpp
+  plugin_plan_test.cpp
   plugin_identity_test.cpp
   reference_instructions_test.cpp
   skill_file_test.cpp
