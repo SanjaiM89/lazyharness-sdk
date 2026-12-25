@@ -911,7 +911,7 @@ packages/core/src/environment/host.ts	DONE	src/util/environment_host.hpp,src/uti
 packages/core/src/environment/index.ts	TODO		
 packages/core/src/environment/local.ts	TODO		
 packages/core/src/environment/memory.ts	TODO		
-packages/core/src/environment/path.ts	TODO		
+packages/core/src/environment/path.ts	DONE	src/schema/environment_path.hpp,src/schema/environment_path.cpp,src/util/media.hpp,tests/schema/environment_path_test.cpp	parse/typed/format/resource/isHomePath/resolvePrefixed/local with tagged error codecs; ported literal EnvironmentPath parse/local/typed/resolvePrefixed cases from environments.test.ts and machine-path.test.ts; runtime env/machine tests remain TODO
 packages/core/src/environment/workspace-connector.ts	TODO		
 packages/core/src/environments.ts	TODO		
 packages/core/src/event/sql.ts	TODO		

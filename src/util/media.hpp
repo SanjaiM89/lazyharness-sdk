@@ -23,6 +23,7 @@ class PathFlavor {
 
   [[nodiscard]] bool isWindows() const { return windows_; }
   [[nodiscard]] bool isAbsolute(std::string_view path) const;
+  [[nodiscard]] std::string normalize(std::string_view path) const;
   [[nodiscard]] std::string join(const std::vector<std::string> &parts) const;
   [[nodiscard]] std::string resolve(std::string_view from, std::string_view to) const;
   [[nodiscard]] std::string relative(std::string_view from, std::string_view to) const;
@@ -32,7 +33,6 @@ class PathFlavor {
   bool operator==(const PathFlavor &other) const { return windows_ == other.windows_; }
 
  private:
-  std::string normalize(std::string_view path) const;
   std::vector<std::string> split(std::string_view path) const;
   char separator() const { return windows_ ? '\\' : '/'; }
   bool isSeparator(char value) const;
