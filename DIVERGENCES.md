@@ -488,3 +488,15 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `McpInstructions.load`. The `Tool` registry snapshot, `Mcp.Service` runtime
   and Location node remain unported; the pure `Codec` for summaries is
   provided. Tool/namespace normalization matches `McpTool.namespace/name`.
+
+## Core filesystem test suite (`packages/core/test/filesystem/filesystem.test.ts`)
+
+- All 26 literal upstream cases run against the already-ported `src/util/fs_util.*`
+  helpers. `fs_util::Hooks` gained an injectable `exists` callback and `Service`
+  gained a member `up(options)` so the first-match spy case can observe existence
+  checks through the service, matching the upstream `FSUtil.layer` behavior; the
+  free `up` delegates to a default `Service`.
+- JSON failure is checked by catching `fs_util::FileSystemError` (with method
+  `readJson`) rather than Effect's tagged error channel. The `packages/core/src/filesystem.ts`
+  FileSystem service row remains TODO because its Location/Environment/Search
+  integration is unported.

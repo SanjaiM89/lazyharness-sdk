@@ -1,13 +1,13 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 561 DONE, 1639 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+Ledger: 2202 rows — 562 DONE, 1638 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
 - Model setting inheritance (`src/ai/model_inherit.{hpp,cpp}`, `src/ai/provider_package_metadata.{hpp,cpp}`, focused tests): transcription wire-protocol map, Bedrock alias detection with package metadata, AWS settings omission (Alibaba keeps region), custom/unknown and Bedrock targets pass through; generated provider package metadata + aliases/auth helpers ported; 4 focused cases (66 assertions); `model/inherit.ts` DONE, loader rows TODO.
+- FSUtil core filesystem suite (`tests/util/core_filesystem_test.cpp`): all 26 literal upstream cases ported over `src/util/fs_util.*`; added injectable `Hooks::exists` and `Service::up` for the first-match spy case; test row DONE, `filesystem.ts` service row TODO.
 - MCP instructions (`src/schema/mcp_instructions.{hpp,cpp}`, focused tests): reachable-server filtering via direct/Code Mode catalog paths, entries/render and list-update deltas, removed guidance; all 5 literal upstream cases pass; source and test rows DONE.
 - Skill instructions (`src/schema/skill_instructions.{hpp,cpp}`, `src/schema/skill.cpp`, focused tests): available-skill policy filtering, entries/render and list-update deltas, removed guidance; all 7 literal upstream cases pass; source and test rows DONE.
 - AI SDK native rewrite (`src/ai/aisdk_native.{hpp,cpp}`, focused tests): package/host routing, settings/headers/body overlays, Bedrock and OpenRouter translation, sdkSettings/nativeOptions; all 21 literal upstream cases plus 3 focused cases; source and test rows DONE.
 - Schema re-export shims (`session/schema.ts`, `session/message.ts`, `session/event.ts`, `plugin/rpc.ts`): mapped to existing C++ `schema::session`, `schema::session_message`, `schema::session_event` and `schema::rpc` headers/codecs; four source rows DONE.
 - Session hook message (`src/schema/session_hook_message.{hpp,cpp}`, focused tests): toHook/fromHook rename native/providerMetadata on messages and content parts, preserve metadata/other fields, overwrite/prefer keys per own-property rules, round-trip; 5 focused cases (38 assertions); source row DONE, hook runtime TODO.
-- OAuth pasted redirect helper (`src/ai/oauth_redirect.{hpp,cpp}`, focused tests): trimmed URL parse, state query validation, error_description/error precedence, code check, submit received/failed callback adapter; 5 focused cases (56 assertions); source row DONE, loopback runtime TODO.
 - Claude context caps (`src/ai/provider_claude_context_caps.{hpp,cpp}`, focused tests): effective input window min/fallback, claude-family cap to 432k preserving input/output, non-Claude and absent models untouched; 3 focused cases (32 assertions); source row DONE.
 - Plugin source directory (`src/util/plugin_source_directory.{hpp,cpp}`, focused tests): `plugin`/`plugins` discovery, source-file/directory filtering, symlink resolution, sorted targets, failed-read fallback; `fs_util::Service` gained injectable directory-entry/isFile hooks; 5 focused cases (11 assertions); source row DONE.
 - Session settlement, identity and fork-notice helpers (`src/schema/interaction_settlement.{hpp,cpp}`, `src/schema/plugin_identity.{hpp,cpp}`, `src/schema/plugin_fork_notice.{hpp,cpp}`, focused tests): ordered form cancel/permission reject settlement with ignored item errors and propagated lookups, exact model identity block, exact fork notice + synthetic payload; 10 focused cases (33 assertions); three source rows DONE.
@@ -91,7 +91,7 @@ Ledger: 2202 rows — 561 DONE, 1639 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 ## Active
 - None; next candidate: next self-contained instruction/config/schema source and test pair.
 ## Blocked
-- Full completion cannot fit one context: 1639 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1638 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

@@ -41,6 +41,17 @@ struct DirectoryEntry {
   bool operator==(const DirectoryEntry &) const = default;
 };
 
+enum class UpMode { all, first };
+enum class UpType { file, directory };
+
+struct UpOptions {
+  std::vector<std::string> targets;
+  std::string start;
+  std::optional<std::string> stop;
+  std::optional<UpMode> mode;
+  std::optional<UpType> type;
+};
+
 // Injectable filesystem operations for tests. Callbacks throw PlatformError on failure.
 struct Hooks {
   std::function<std::string(const std::string &)> realPath;
@@ -48,6 +59,7 @@ struct Hooks {
   std::function<bool(const std::string &)> isDir;
   std::function<std::vector<DirectoryEntry>(const std::string &)> readDirectoryEntries;
   std::function<bool(const std::string &)> isFile;
+  std::function<bool(const std::string &)> exists;
 };
 
 class Service {
@@ -72,6 +84,10 @@ class Service {
   // SymbolicLink entries rather than being followed.
   std::vector<DirectoryEntry> readDirectoryEntries(const std::string &path) const;
 
+  // Walks up from `start`, matching target paths against the injected
+  // directory, file, or existence checks.
+  std::vector<std::string> up(const UpOptions &options) const;
+
  private:
   Hooks hooks_;
 };
@@ -86,17 +102,6 @@ class FileSystemError : public std::runtime_error {
 
  private:
   std::string method_;
-};
-
-enum class UpMode { all, first };
-enum class UpType { file, directory };
-
-struct UpOptions {
-  std::vector<std::string> targets;
-  std::string start;
-  std::optional<std::string> stop;
-  std::optional<UpMode> mode;
-  std::optional<UpType> type;
 };
 
 bool existsSafe(const std::string &path);

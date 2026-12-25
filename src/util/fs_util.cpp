@@ -252,7 +252,7 @@ std::vector<DirectoryEntry> Service::readDirectoryEntries(const std::string &pat
 
 std::string resolve(const std::string &path) { return Service().resolve(path); }
 
-std::vector<std::string> up(const UpOptions &options) {
+std::vector<std::string> Service::up(const UpOptions &options) const {
   std::vector<std::string> result;
   std::string current = options.start;
   while (true) {
@@ -260,7 +260,8 @@ std::vector<std::string> up(const UpOptions &options) {
       const std::string search = joinPath(current, target);
       const bool found = options.type == UpType::file ? isFile(search)
                            : options.type == UpType::directory ? isDir(search)
-                                                                : pathExists(search);
+                                                                : hooks_.exists ? hooks_.exists(search)
+                                                                                : existsSafe(search);
       if (found) {
         result.push_back(search);
         if (options.mode == UpMode::first) return result;
@@ -273,6 +274,8 @@ std::vector<std::string> up(const UpOptions &options) {
   }
   return result;
 }
+
+std::vector<std::string> up(const UpOptions &options) { return Service().up(options); }
 
 std::vector<std::string> findUp(const std::string &target, const std::string &start,
                                 std::optional<std::string> stop) {

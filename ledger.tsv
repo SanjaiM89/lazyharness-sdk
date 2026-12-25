@@ -1426,7 +1426,7 @@ packages/core/test/file-access.test.ts	TODO
 packages/core/test/file-mutation.test.ts	TODO		
 packages/core/test/file-write.test.ts	TODO		
 packages/core/test/filesystem/file-watch.test.ts	TODO		
-packages/core/test/filesystem/filesystem.test.ts	TODO		
+packages/core/test/filesystem/filesystem.test.ts	DONE	tests/util/core_filesystem_test.cpp	tests FSUtil already ported in src/util/fs_util.*; FileSystem service row still TODO
 packages/core/test/filesystem/location-watcher-policy.test.ts	TODO		
 packages/core/test/filesystem/search.test.ts	TODO		
 packages/core/test/filesystem/watcher.test.ts	TODO		
