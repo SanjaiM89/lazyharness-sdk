@@ -103,6 +103,8 @@ add_library(lazycode_ai STATIC
   tool_history.cpp
   context_usage_classify.cpp
   subagent_completion.cpp
+  compaction_background.cpp
+  compaction_subagents.cpp
   model_retry.cpp
   session_runner_retry.cpp
   claude_agent/prompt.cpp

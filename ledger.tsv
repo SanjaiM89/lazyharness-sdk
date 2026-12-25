@@ -1184,8 +1184,8 @@ packages/core/src/session/background-result.ts	DONE	src/util/background_result.h
 packages/core/src/session/background.ts	TODO		
 packages/core/src/session/blob.ts	TODO		
 packages/core/src/session/command.ts	TODO		
-packages/core/src/session/compaction-background.ts	TODO		
-packages/core/src/session/compaction-subagents.ts	TODO		
+packages/core/src/session/compaction-background.ts	DONE	src/ai/compaction_background.hpp,src/ai/compaction_background.cpp,tests/ai/session_compaction_lists_test.cpp	collect/format plus MAX, MAX_COMMAND_CHARS and NOTE: own-session filtering, shell clean/truncate, video projection, 20-item cap, metadata decode and <background-work> rendering; helper source DONE, live Job.runningBackground/runner wiring and session-compaction/runner-message runtime tests pending
+packages/core/src/session/compaction-subagents.ts	DONE	src/ai/compaction_subagents.hpp,src/ai/compaction_subagents.cpp,tests/ai/session_compaction_lists_test.cpp	formatEntry/format plus MAX, MAX_IDLE, MAX_TITLE_CHARS and NOTE: strict Entry array decode with ses id/running-idle validation and <subagents> rendering; helper source DONE, collect SessionStore/Job/SessionBackground orchestration and runtime tests pending
 packages/core/src/session/compaction.ts	TODO		
 packages/core/src/session/context-usage-classify.ts	DONE	src/ai/context_usage_classify.hpp,src/ai/context_usage_classify.cpp	full classifier ported: estimateTokens, prompt density, global agents paths, source buckets, tool/synthetic classification, system update routing; focused tests added
 packages/core/src/session/context-usage.ts	TODO		
