@@ -196,6 +196,10 @@ std::optional<std::string> Service::readFileStringSafe(const std::string &path) 
   }
 }
 
+bool Service::isDir(const std::string &path) const {
+  return hooks_.isDir ? hooks_.isDir(path) : fs_util::isDir(path);
+}
+
 std::string resolve(const std::string &path) { return Service().resolve(path); }
 
 std::vector<std::string> up(const UpOptions &options) {

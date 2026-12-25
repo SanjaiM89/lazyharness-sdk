@@ -919,7 +919,7 @@ packages/core/src/event-logger.ts	TODO
 packages/core/src/experimental/browser-tunnel.ts	TODO		
 packages/core/src/file-access.ts	TODO		
 packages/core/src/file-mutation.ts	TODO		
-packages/core/src/file-retention.ts	TODO		
+packages/core/src/file-retention.ts	DONE	src/util/file_retention.hpp,src/util/file_retention.cpp	cleanup with injected mtime/remove callbacks, cutoff, stat/remove errors ignored; sequential rather than concurrency 8
 packages/core/src/file-write.ts	TODO		
 packages/core/src/filesystem/error.ts	TODO		
 packages/core/src/filesystem/fff.bun.ts	TODO		
@@ -929,7 +929,7 @@ packages/core/src/filesystem/fff.workerd.ts	TODO
 packages/core/src/filesystem/file-watch.ts	TODO		
 packages/core/src/filesystem/location-watcher-policy.ts	TODO		
 packages/core/src/filesystem/location-watcher.ts	TODO		
-packages/core/src/filesystem/protected.ts	TODO		
+packages/core/src/filesystem/protected.ts	DONE	src/util/filesystem_protected.hpp,src/util/filesystem_protected.cpp	isHome via lexical path.resolve and ordered platform skip names (vector preserves upstream spread order)
 packages/core/src/filesystem/search.ts	TODO		
 packages/core/src/filesystem/watcher-binding.ts	TODO		
 packages/core/src/filesystem/watcher.ts	TODO		
@@ -1269,7 +1269,7 @@ packages/core/src/space/sql.ts	TODO
 packages/core/src/space.ts	TODO		
 packages/core/src/state.ts	TODO		
 packages/core/src/tool/html-markdown.ts	TODO		
-packages/core/src/tool/http-body.ts	TODO		
+packages/core/src/tool/http-body.ts	DONE	src/util/http_body.hpp,src/util/http_body.cpp	parseInt-style content-length gate, streamed chunk bound, empty chunks ignored, tooLarge callback result
 packages/core/src/tool/mcp.ts	TODO		
 packages/core/src/tool/model-policy.ts	DONE	src/ai/tool_model_policy.hpp,src/ai/tool_model_policy.cpp	full modelTools policy ported; five pure modelTools cases pass
 packages/core/src/tool/plugin/artifact.ts	TODO		
@@ -1338,7 +1338,7 @@ packages/core/src/workspace/driver.ts	TODO
 packages/core/src/workspace/provider.ts	TODO		
 packages/core/src/workspace/sql.ts	TODO		
 packages/core/src/workspace.ts	TODO		
-packages/core/src/worktree/directory.ts	TODO		
+packages/core/src/worktree/directory.ts	DONE	src/schema/worktree_directory.hpp,src/schema/worktree_directory.cpp	canonical(fs, input) resolves and requires a directory; DirectoryUnavailableError keeps input path
 packages/core/src/worktree/git.ts	TODO		
 packages/core/src/worktree/sql.ts	TODO		
 packages/core/src/worktree/strategies.ts	TODO		

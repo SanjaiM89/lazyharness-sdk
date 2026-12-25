@@ -36,6 +36,7 @@ class PlatformError : public std::runtime_error {
 struct Hooks {
   std::function<std::string(const std::string &)> realPath;
   std::function<std::string(const std::string &)> readFileString;
+  std::function<bool(const std::string &)> isDir;
 };
 
 class Service {
@@ -49,6 +50,9 @@ class Service {
 
   // Reads a file, treating missing files and access denials as absent.
   std::optional<std::string> readFileStringSafe(const std::string &path) const;
+
+  // Whether the path is a directory, following symlinks.
+  bool isDir(const std::string &path) const;
 
  private:
   Hooks hooks_;

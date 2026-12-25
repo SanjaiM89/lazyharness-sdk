@@ -29,6 +29,9 @@ add_executable(util_tests
   util/http_stream_test.cpp
   util/flock_test.cpp
   util/fs_util_test.cpp
+  util/file_retention_test.cpp
+  util/filesystem_protected_test.cpp
+  util/http_body_test.cpp
   util/glob_test.cpp
   util/go_models_test.cpp
   util/layer_node_test.cpp

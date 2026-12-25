@@ -295,3 +295,24 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - The Neon plugin is a standalone catalog adapter (`applyIntegration`/
   `applyPlugin` taking a `Catalog` of integrations) rather than a registered
   plugin in a provider plugin host, which is still unported.
+
+## Worktree directory, protected paths, file retention and bounded HTTP bodies (`packages/core/src/worktree/directory.ts`, `packages/core/src/filesystem/protected.ts`, `packages/core/src/file-retention.ts`, `packages/core/src/tool/http-body.ts`)
+
+- `worktree_directory::canonical` returns `Result<AbsolutePath, DirectoryUnavailableError>`
+  and takes the port's `fs_util::Service`, which now exposes an injectable
+  `isDir` hook alongside `resolve`. `DirectoryUnavailableError` is a plain
+  struct (tag string matches upstream) keeping the original input path.
+- `filesystem_protected::names` returns an ordered `std::vector<std::string>`
+  preserving the upstream insertion order used when spreading into search
+  excludes, instead of `ReadonlySet`. `isHomeIn` exposes the explicit
+  home/working-directory helper used by tests; `isHome` reads `HOME` and the
+  process working directory.
+- `file_retention::cleanup` takes injected mtime/remove callbacks plus explicit
+  retention and current time in milliseconds, and processes files sequentially
+  rather than with upstream concurrency 8. Stat/remove failures are ignored
+  exactly as upstream `orElseSucceed`/`ignore`.
+- `http_body::collectBoundedResponseBody` takes the raw content-length header
+  and a pull-based chunk callback, returning `Result<std::string, std::string>`
+  with the `tooLarge()` message as the error. Header parsing mirrors
+  `Number.parseInt(..., 10)` + safe-integer/non-negative gating; allocation
+  growth details are not observable and are not reproduced.

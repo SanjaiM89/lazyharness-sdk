@@ -115,6 +115,7 @@ add_library(lazycode_schema STATIC
   workspace_event.cpp
   workspace_id.cpp
   worktree.cpp
+  worktree_directory.cpp
   worktree_event.cpp
 )
 

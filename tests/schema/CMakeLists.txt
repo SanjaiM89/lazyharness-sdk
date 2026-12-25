@@ -46,6 +46,7 @@ add_executable(schema_tests
   vcs_test.cpp
   workspace_id_test.cpp
   worktree_test.cpp
+  worktree_directory_test.cpp
 )
 target_link_libraries(schema_tests PRIVATE Catch2::Catch2WithMain lazycode_schema)
 target_compile_definitions(schema_tests PRIVATE SCHEMA_SRC_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../src/schema")

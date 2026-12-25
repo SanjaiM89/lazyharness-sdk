@@ -2,9 +2,10 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 534 DONE, 1666 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 538 DONE, 1662 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
+- Worktree directory, protected paths, file retention and bounded HTTP bodies (`src/schema/worktree_directory.{hpp,cpp}`, `src/util/filesystem_protected.{hpp,cpp}`, `src/util/file_retention.{hpp,cpp}`, `src/util/http_body.{hpp,cpp}`, focused tests): canonical directory resolution with error, home/protected names, mtime retention cleanup, bounded response collection; 12 focused cases; four source rows DONE.
 - Session helpers and Neon plugin (`src/schema/session_affinity.hpp`, `src/schema/automation_author.hpp`, `src/schema/subagent_depth.{hpp,cpp}`, `src/ai/provider_neon.{hpp,cpp}`, focused tests): affinity lookup, author matching, subagent depth walk, Neon env method transform; 6 focused cases; four source rows DONE.
 - Permission and managed policy (`src/schema/permission_policy.{hpp,cpp}`, `src/schema/managed_policy.{hpp,cpp}`, `tests/schema/permission_policy_test.cpp`): path/machine/workspace case rules, explicit actions, layered rule evaluation, reachable effects, config statement precedence/messages, tool/auto/opaque and save decisions, integration resources/accounts; 13 focused cases; both source rows DONE, `config/policy.test.ts` TODO for plugin runtime.
 - Instructions engine (`src/schema/instructions.{hpp,cpp}`, `tests/schema/instructions_test.cpp`): typed sources, combine/read/diff, rendering, SHA-256 hashing and list diff/update; all 14 upstream cases pass; rows DONE.
@@ -87,7 +88,7 @@ passes; util/schema/ai/server/client suites pass.
 - None; next candidate: next self-contained instruction/config/schema source and test pair.
 
 ## Blocked
-- Full completion cannot fit one context: 1666 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1662 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

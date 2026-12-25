@@ -65,6 +65,9 @@ add_library(lazycode_util STATIC
   util/pdf.cpp
   util/qr.cpp
   util/fs_util.cpp
+  util/file_retention.cpp
+  util/filesystem_protected.cpp
+  util/http_body.cpp
   util/glob.cpp
   util/heap_snapshot.cpp
   util/process.cpp
