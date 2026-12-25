@@ -1253,7 +1253,7 @@ packages/core/src/session/to-session-error.ts	TODO
 packages/core/src/session/transfer.ts	TODO		
 packages/core/src/session/usage.ts	DONE	src/ai/session_usage.hpp,src/ai/session_usage.cpp	provider token conversion, tiered catalog fallback cost, context-sized tokens and recorded totals
 packages/core/src/session.ts	TODO		
-packages/core/src/shared-cache.ts	TODO		
+packages/core/src/shared-cache.ts	DONE	src/util/shared_cache.hpp,src/util/shared_cache.cpp,tests/util/shared_cache_test.cpp	default 10-minute interval, sha256 first-16 fingerprint helper and transient timeout/transport/retry-status classification; source helper DONE, entries/TTL/join/retry/shared Effect service node runtime pending
 packages/core/src/shell/capture.ts	TODO		
 packages/core/src/shell/parse.ts	TODO		
 packages/core/src/shell/permissions.ts	TODO		

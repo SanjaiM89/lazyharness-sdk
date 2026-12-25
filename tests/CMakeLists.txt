@@ -65,6 +65,7 @@ add_executable(util_tests
   util/pdf_test.cpp
   util/plugin_source_directory_test.cpp
   util/provider_gateway_test.cpp
+  util/shared_cache_test.cpp
   util/process_test.cpp
   util/process_signal_test.cpp
   util/qr_test.cpp

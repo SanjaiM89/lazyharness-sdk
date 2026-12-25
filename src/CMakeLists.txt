@@ -52,6 +52,7 @@ add_library(lazycode_util STATIC
   util/observability.cpp
   util/open.cpp
   util/otlp.cpp
+  util/shared_cache.cpp
   util/session_mention.cpp
   util/session_title_fallback.cpp
   util/session_turn.cpp
