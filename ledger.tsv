@@ -1040,7 +1040,7 @@ packages/core/src/plugin/host.ts	TODO
 packages/core/src/plugin/identity.ts	DONE	src/schema/plugin_identity.hpp,src/schema/plugin_identity.cpp	renders the structured model identity block; plugin session context/compaction/generate hook registration remains
 packages/core/src/plugin/instance.ts	TODO		
 packages/core/src/plugin/internal.ts	TODO		
-packages/core/src/plugin/mcp-codemode-defaults.ts	TODO		pure defaults transform apply implemented in src/util/mcp_codemode_defaults.hpp,src/util/mcp_codemode_defaults.cpp; plugin hook registration waits for plugin runtime
+packages/core/src/plugin/mcp-codemode-defaults.ts	DONE	src/util/mcp_codemode_defaults.hpp,src/util/mcp_codemode_defaults.cpp	pure Code Mode defaults transform for executor, Cloudflare and PostHog MCP servers implemented; plugin host registration remains pending
 packages/core/src/plugin/mcp-skill.ts	TODO		
 packages/core/src/plugin/models-dev.ts	TODO		
 packages/core/src/plugin/module.ts	TODO		
