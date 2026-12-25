@@ -470,3 +470,12 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   order for headers such as `X-Provider-API-Keys` is not preserved. Header
   merging is case-insensitive as upstream and preserves the later entry's
   casing.
+
+## Skill instructions (`packages/core/src/skill/instructions.ts`)
+
+- The guidance source builder and `Skill.available(skills, policy)` filtering
+  are ported directly. The `SkillInstructions.Service` is represented by an
+  injected `Service` whose `list` callback supplies skills; the Location-scoped
+  Skill state service/node remains unported. Skill entries are sorted by ID
+  using byte order, matching `localeCompare` for the lowercase IDs used by
+  skills.

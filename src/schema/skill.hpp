@@ -9,6 +9,10 @@
 #include "schema/codec.hpp"
 #include "schema/event.hpp"
 
+namespace lazycode::schema::permission_policy {
+struct Policy;
+}
+
 namespace lazycode::schema::skill {
 
 using ID = std::string;
@@ -47,6 +51,10 @@ struct EmbeddedSource {
 };
 
 using Source = std::variant<DirectorySource, UrlSource, EmbeddedSource>;
+
+// Skills the policy does not deny, in source order.
+std::vector<Info> available(const std::vector<Info> &skills,
+                            const permission_policy::Policy &policy);
 
 // Sources compare by their location, not by every carried field.
 bool equals(const Source &a, const Source &b);

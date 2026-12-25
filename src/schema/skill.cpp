@@ -1,6 +1,18 @@
 #include "schema/skill.hpp"
 
+#include "schema/permission_policy.hpp"
+
 namespace lazycode::schema::skill {
+
+std::vector<Info> available(const std::vector<Info> &skills, const permission_policy::Policy &policy) {
+  std::vector<Info> result;
+  for (const Info &skill : skills) {
+    if (permission_policy::evaluate(policy, "skill", skill.id).effect != permission::Effect::deny) {
+      result.push_back(skill);
+    }
+  }
+  return result;
+}
 
 bool equals(const Source &a, const Source &b) {
   if (a.index() != b.index()) return false;

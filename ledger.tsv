@@ -1262,7 +1262,7 @@ packages/core/src/shell/scan.ts	TODO
 packages/core/src/shell/select.ts	TODO		
 packages/core/src/shell.ts	TODO		
 packages/core/src/skill/discovery.ts	TODO		
-packages/core/src/skill/instructions.ts	TODO		
+packages/core/src/skill/instructions.ts	DONE	src/schema/skill_instructions.hpp,src/schema/skill_instructions.cpp,src/schema/skill.cpp	skill guidance render/update and policy-filtered load; focused tests added
 packages/core/src/skill.ts	TODO		
 packages/core/src/snapshot.ts	TODO		
 packages/core/src/space/sql.ts	TODO		
@@ -1706,7 +1706,7 @@ packages/core/test/shell-scan/powershell-syntax.test.ts	TODO
 packages/core/test/shell-scan/redirect.test.ts	TODO		
 packages/core/test/shell-scan/scan.test.ts	TODO		
 packages/core/test/shell.test.ts	TODO		
-packages/core/test/skill/instructions.test.ts	TODO		
+packages/core/test/skill/instructions.test.ts	DONE	tests/schema/skill_instructions_test.cpp	
 packages/core/test/skill-discovery.test.ts	TODO		
 packages/core/test/skill.test.ts	TODO		
 packages/core/test/snapshot.test.ts	TODO		
