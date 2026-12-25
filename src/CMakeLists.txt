@@ -70,6 +70,7 @@ add_library(lazycode_util STATIC
   util/process.cpp
   util/process_signal.cpp
   util/retry.cpp
+  util/repository.cpp
   util/run_id.cpp
   util/runtime_import.cpp
   util/session_environment.cpp

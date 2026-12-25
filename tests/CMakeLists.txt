@@ -59,6 +59,7 @@ add_executable(util_tests
   util/process_signal_test.cpp
   util/qr_test.cpp
   util/retry_test.cpp
+  util/repository_test.cpp
   util/session_environment_test.cpp
   util/shell_result_test.cpp
   util/slug_test.cpp
