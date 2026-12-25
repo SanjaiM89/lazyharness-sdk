@@ -1128,7 +1128,7 @@ packages/core/src/plugin/provider/snowflake-cortex.ts	TODO
 packages/core/src/plugin/provider/vllm.ts	TODO		
 packages/core/src/plugin/provider/xai.ts	TODO		
 packages/core/src/plugin/provider.ts	TODO		
-packages/core/src/plugin/sdk.ts	TODO		
+packages/core/src/plugin/sdk.ts	DONE	src/schema/plugin_sdk_store.hpp,src/schema/plugin_sdk_store.cpp,tests/schema/plugin_sdk_store_test.cpp	host-global plugin store: registration stamps next numeric revision and SDK source, replaces by id in place preserving insertion order, returns snapshots, publishes Updated after registration via injected callback even when publish throws, ephemeral sdk.plugin.updated event definition; helper source DONE, Bus/Effect Layer/AppNode runtime wiring pending
 packages/core/src/plugin/service.ts	TODO		
 packages/core/src/plugin/skill/opencode/api.ts	TODO		
 packages/core/src/plugin/skill.ts	TODO		
