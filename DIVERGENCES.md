@@ -935,3 +935,30 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   output, inheriting its sorted-key and number-format divergences documented
   above. The unit tests cover the 15 literal upstream cases through a pure
   `run` adapter; `tool-input-repair-integration.test.ts` remains TODO.
+
+## Tool output (`packages/core/src/tool-output.ts`)
+
+- `src/schema/tool_output.{hpp,cpp}` ports the constants, pure helpers
+  (`fileName`, `textOf`, `splitCharacter`, `formatSize`, `keepEnds`,
+  `cutNote`, `newlinesIn`, `truncateText`) and a synchronous State-backed
+  `Service` rooted at `<dataRoot>/tool-output`. Filesystem operations, the
+  millisecond clock and save warnings are injectable (`Fs`, `Hooks`); defaults
+  use `std::filesystem`/`util::fs_util` and the system clock. Filesystem
+  failures throw exceptions and save failures are reduced to their first line
+  with `E[A-Z]+: ...` text matching the upstream preview regex.
+- Upstream Effect `Layer`/AppNode/FSUtil/Global wiring and the forked cleanup
+  fiber are not wired here. `Sweeper` models the cleanup layer synchronously:
+  it runs the startup sweep, arms one hourly sleep only while retained files
+  remain, coalesces wakes like the capacity-one sliding queue, and advances
+  only through explicit `advance(milliseconds)` calls. `Service` starts its
+  sweeper in the constructor; the Effect runtime still needs to connect shell
+  and plugin callers and the real timer.
+- `truncate` returns a normalized `Result` value, so upstream identity
+  assertions (`toBe` on skipped outputs) are represented by value equality;
+  metadata with a `truncated` key (including null/false) is returned unchanged.
+  Cleanup returns the count internally and lists only `tool_` + 12 lowercase
+  hex entries by mtime older than seven days, using the same retention helper.
+- The 14 literal `tool-output.test.ts` cases run against real temporary files
+  through the synchronous store/sweeper adapter; TestClock and `trackSleeps`
+  assertions map to initial pending/total counts, save arming, one-hour
+  advance cleanup, and no extra sleeps on later advances.

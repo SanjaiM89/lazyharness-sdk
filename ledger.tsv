@@ -1305,7 +1305,7 @@ packages/core/src/tool/plugin/write.ts	TODO
 packages/core/src/tool/read-filesystem.ts	TODO		
 packages/core/src/tool/runtime.ts	TODO		
 packages/core/src/tool/search.ts	DONE	src/schema/tool_search.hpp,src/schema/tool_search.cpp,tests/schema/tool_search_test.cpp	available refusal message, pathType NotFound-to-tool-error conversion, bounded limit+1 slicing/truncation and ManualClock timeout failure; focused tests; plugin/runtime tool-search.test.ts remains TODO due missing ripgrep/environment runtime
-packages/core/src/tool-output.ts	TODO		
+packages/core/src/tool-output.ts	DONE	src/schema/tool_output.hpp,src/schema/tool_output.cpp,tests/schema/tool_output_test.cpp	synchronous State-backed output store and truncation/save/cleanup service plus pure helpers: UTF-8 boundary splitting, formatSize, keepEnds/newlinesIn/cutNote, textOf/truncateText, JS countLines and trailing line-break handling, Node-like save failure messages, truncation metadata/content replacement, expiry cleanup and capacity-one hourly sweeper adapter; injectable Fs/clock/warning hooks with filesystem defaults; 14 literal upstream cases plus 4 focused cases; Effect AppNode/FSUtil/Global layers, cleanup fiber and shell/plugin callers remain runtime wiring pending
 packages/core/src/tool.ts	TODO		
 packages/core/src/usage-limits.ts	TODO		
 packages/core/src/util/canonical-json.ts	DONE	src/util/canonical_json.hpp,src/util/canonical_json.cpp	sorted keys and compact JSON (integral float formatting normalized)
@@ -1737,7 +1737,7 @@ packages/core/test/tool-machine.test.ts	TODO
 packages/core/test/tool-media-target-environment.test.ts	TODO		
 packages/core/test/tool-model-policy.test.ts	TODO	tests/ai/tool_model_policy_test.cpp	five pure modelTools cases ported with literal names; runtime SessionContext/Code Mode integration cases still pending
 packages/core/test/tool-opencode.test.ts	TODO		
-packages/core/test/tool-output.test.ts	TODO		
+packages/core/test/tool-output.test.ts	DONE	tests/schema/tool_output_test.cpp	all 14 literal upstream cases ported over a temporary-directory store and synchronous sweeper/clock adapter, covering stores, UTF-8/JSON/small-limit/CRLF/part-join/metadata/fit/cleanup timer behavior and keepEnds; 4 focused helper cases for formatSize/cutNote, fileName, splitCharacter prefixes/invalid bytes and textOf/truncateText; 152 assertions in 18 cases; Effect Layer/TestClock runtime wiring and tool callers remain pending
 packages/core/test/tool-patch-target-environment.test.ts	TODO		
 packages/core/test/tool-patch.test.ts	TODO		
 packages/core/test/tool-question.test.ts	TODO		
