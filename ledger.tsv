@@ -1191,8 +1191,8 @@ packages/core/src/session/context-usage-classify.ts	DONE	src/ai/context_usage_cl
 packages/core/src/session/context-usage.ts	TODO		
 packages/core/src/session/context.ts	TODO		
 packages/core/src/session/cwd-instructions.ts	TODO		
-packages/core/src/session/cwd-store.ts	TODO		
-packages/core/src/session/cwd.ts	TODO		
+packages/core/src/session/cwd-store.ts	DONE	src/schema/session_cwd.hpp,src/schema/session_cwd.cpp,tests/schema/session_cwd_test.cpp	readStored/writeStored strip, validate and preserve experimental $opencode_experimental_cwd metadata; helper source DONE, Database read/write runtime pending
+packages/core/src/session/cwd.ts	DONE	src/schema/session_cwd.hpp,src/schema/session_cwd.cpp,tests/schema/session_cwd_test.cpp	format/describe environment-qualified cwd plus re-exported stored read/write helpers; pure helper source DONE, Database/Flag/Environment/Environments make/current runtime and session-cwd.test.ts pending
 packages/core/src/session/diff.ts	TODO		
 packages/core/src/session/doorbell.ts	TODO		
 packages/core/src/session/environment.ts	DONE	src/util/session_environment.hpp,src/util/session_environment.cpp	in-memory per-session variables store with copy-on-set; global node wiring omitted
