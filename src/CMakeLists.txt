@@ -12,6 +12,7 @@ add_library(lazycode_util STATIC
   util/codemode_input_blocks.cpp
   util/codemode_fetch.cpp
   util/command.cpp
+  util/database_batch.hpp
   util/keyed_mutex.cpp
   util/config_markdown.cpp
   util/config_provider_options.cpp

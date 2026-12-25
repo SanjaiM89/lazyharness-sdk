@@ -784,7 +784,7 @@ packages/core/src/config.ts	TODO
 packages/core/src/console-access.ts	TODO		
 packages/core/src/credential/sql.ts	TODO		
 packages/core/src/credential.ts	TODO		
-packages/core/src/database/batch.ts	TODO		
+packages/core/src/database/batch.ts	DONE	src/util/database_batch.hpp,tests/util/database_batch_test.cpp	batches/insertBatches under the 100-parameter limit; drizzle table metadata replaced by an explicit column count
 packages/core/src/database/database.ts	TODO		
 packages/core/src/database/drizzle/effect-sqlite/driver.ts	TODO		
 packages/core/src/database/drizzle/effect-sqlite/session.ts	TODO		

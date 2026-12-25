@@ -8,6 +8,7 @@ add_executable(util_tests
   util/codemode_input_blocks_test.cpp
   util/codemode_fetch_test.cpp
   util/command_test.cpp
+  util/database_batch_test.cpp
   util/keyed_mutex_test.cpp
   util/config_markdown_test.cpp
   util/config_provider_options_test.cpp
