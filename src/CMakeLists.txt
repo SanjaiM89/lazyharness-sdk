@@ -93,6 +93,7 @@ add_library(lazycode_util STATIC
   util/x25519.cpp
   util/wildcard.cpp
   ai/utils/media_type.cpp
+  platform/file_ops.cpp
   platform/http_client.cpp
   platform/opener_linux.cpp
   platform/spawner_linux.cpp

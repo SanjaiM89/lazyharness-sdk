@@ -747,9 +747,9 @@ packages/core/src/codemode/job-run.ts	TODO
 packages/core/src/codemode/job.ts	TODO		
 packages/core/src/codemode/path.ts	TODO		
 packages/core/src/codemode/repl.ts	TODO		
-packages/core/src/codemode/snapshot-file.ts	TODO		
+packages/core/src/codemode/snapshot-file.ts	DONE	src/schema/codemode_snapshot_file.hpp,src/schema/codemode_snapshot_file.cpp,src/platform/file_ops.hpp,src/platform/file_ops.cpp	File-backed snapshot store: magic/version/length header, atomic private writes, damaged-file discard, safe run ID checks, retention/grace sweep with injectable clock; focused tests in tests/schema/codemode_snapshot_test.cpp
 packages/core/src/codemode/snapshot-sweep.ts	TODO		
-packages/core/src/codemode/snapshots.ts	TODO		
+packages/core/src/codemode/snapshots.ts	DONE	src/schema/codemode_snapshots.hpp,src/schema/codemode_snapshots.cpp	Header/Defect/TooLargeError/WriteError codecs with computed messages, lazy sweep options and in-memory store; focused tests in tests/schema/codemode_snapshot_test.cpp
 packages/core/src/codemode/sql.ts	TODO		
 packages/core/src/codemode/tool.ts	TODO		
 packages/core/src/codemode/warmup.ts	TODO		
@@ -1369,7 +1369,7 @@ packages/core/test/codemode/idempotent.test.ts	TODO
 packages/core/test/codemode/instructions.test.ts	TODO		
 packages/core/test/codemode/machine-paths.test.ts	TODO		
 packages/core/test/codemode/repl.test.ts	TODO		
-packages/core/test/codemode/snapshot-file.test.ts	TODO		
+packages/core/test/codemode/snapshot-file.test.ts	DONE	tests/schema/codemode_snapshot_test.cpp	
 packages/core/test/codemode/snapshot-sweep.test.ts	TODO		
 packages/core/test/codemode-agents-e2e.test.ts	TODO		
 packages/core/test/codemode-execute-options.test.ts	TODO		

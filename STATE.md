@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 580 DONE, 1620 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2579 assertions in 284 cases; full ai_tests 7784 assertions in 1001 cases.
+Ledger: 2202 rows — 583 DONE, 1617 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2729 assertions in 305 cases; full ai_tests 7784 assertions in 1001 cases.
+- Code Mode snapshots (`src/schema/codemode_snapshots.{hpp,cpp}`, `src/schema/codemode_snapshot_file.{hpp,cpp}`, `src/platform/file_ops.{hpp,cpp}`, `tests/schema/codemode_snapshot_test.cpp`): Header/Defect/TooLargeError/WriteError codecs, in-memory store, file store with magic/version/length header, atomic private writes, damaged-file discard, safe run IDs and retention/grace sweep; all 20 literal snapshot-file cases plus codec case pass; two source and one test rows DONE.
 - MCP target parsing (`src/schema/mcp_target.{hpp,cpp}`, `src/util/url.{hpp,cpp}`, `tests/schema/mcp_target_test.cpp`): local/remote target parsing and OAuth URL validation, withProtocol, dialUrl boundary table (Google/Zoho/Dropbox/Wolfram/LaunchDarkly/loopback), withoutDialParams; JS-like URL hostname/origin/pathname/searchParams; 4 focused cases (69 assertions); source row DONE.
 - Core tagged errors (`src/schema/{filesystem_error,mcp_errors,session_errors}.{hpp,cpp}`, `tests/schema/core_errors_test.cpp`): FileSystem.UnavailableError, MCP auth/config/connect/lifecycle/skill errors, all 17 Session errors with ID validation, structured step error and computed messages; 6 focused cases (74 assertions); three source rows DONE.
 - Session stored schemas and recent text (`src/schema/session_stored.{hpp,cpp}`, `src/schema/session_recent_text.{hpp,cpp}`, `tests/schema/session_recent_text_test.cpp`): media ref helpers, FileRef/File union, ToolFileRef, stored UserPayload/User codecs, kept/messageToText for Info and stored User, UTF-16 code-point tool output truncation, tool content serialization; 11 focused cases (84 assertions); both source rows DONE.
@@ -68,8 +69,6 @@ Ledger: 2202 rows — 580 DONE, 1620 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
   plain-JSON fallback, encoding wired through embedding/media route; linked
   zlib/zstd; all 3 literal upstream request-encoding cases pass; send.ts source
   and test rows DONE.
-- Command plugin helpers (`src/util/command_plugin.*`,
-  `src/util/command_templates.hpp`, `tests/util/command_plugin_test.cpp`): literal templates, MCP prompt naming, errors, registry install; 2 upstream cases pass; test row DONE, source TODO for plugin runtime.
 - Verbosity plugin helpers (`src/ai/verbosity.*`, `tests/ai/verbosity_test.cpp`): model support rules, package mapping, textVerbosity hook; upstream case passes; test row DONE, source TODO for plugin hook registration.
 - Claude Agent pending tools and hooks (`src/ai/claude_agent/tools/pending.*`, `hooks.*`, `tests/ai/claude_agent_pending_hooks_test.cpp`): awaitable call manager, Pre/Post hooks, cancellation; source rows DONE with focused tests.
 - MCP Code Mode defaults (`src/util/mcp_codemode_defaults.*`, `tests/util/mcp_codemode_defaults_test.cpp`): executor rules and PostHog header; 15 upstream cases pass; test row DONE, source TODO for plugin hook registration.
@@ -91,7 +90,7 @@ Ledger: 2202 rows — 580 DONE, 1620 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 ## Active
 - None; next candidate: inspect remaining standalone core helpers (location-watcher-policy, formatter, state) and AI protocol utilities.
 ## Blocked
-- Full completion cannot fit one context: 1620 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1617 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

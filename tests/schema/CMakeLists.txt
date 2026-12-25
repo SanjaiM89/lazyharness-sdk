@@ -8,6 +8,7 @@ add_executable(schema_tests
   compatibility_test.cpp
   config_model_test.cpp
   config_test.cpp
+  codemode_snapshot_test.cpp
   contract_hygiene_test.cpp
   core_errors_test.cpp
   credential_legacy_test.cpp
