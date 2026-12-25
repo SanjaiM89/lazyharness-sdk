@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 499 DONE, 1701 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 501 DONE, 1699 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Claude Agent pending tools and hooks (`src/ai/claude_agent/tools/pending.*`,
+  `hooks.*`, `tests/ai/claude_agent_pending_hooks_test.cpp`): awaitable
+  call manager with PreToolUse IDs, PostToolUse replacements and clear
+  cancellation; both source rows DONE with focused tests.
 - MCP Code Mode defaults (`src/util/mcp_codemode_defaults.*`,
   `tests/util/mcp_codemode_defaults_test.cpp`): pure server transform turning
   off Code Mode for executor.sh/executor mcp and adding PostHog tools-mode
@@ -92,7 +96,3 @@ passes; util/schema/ai/server suites pass.
   `tests/util/config_watch_test.cpp`): inputs predicate and plan targets; source
   and test rows DONE.
 - Database batching (`src/util/database_batch.hpp`,
-  `tests/util/database_batch_test.cpp`): parameter-limit batching helper; source
-  row DONE (column count supplied explicitly instead of drizzle metadata).
-- Keyed mutex (`src/util/keyed_mutex.{hpp,cpp}`, `tests/util/keyed_mutex_test.cpp`):
-  per-key async mutex with cancellation-aware waiter removal; source and test
