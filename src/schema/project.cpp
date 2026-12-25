@@ -143,4 +143,20 @@ Json Codec<proj::UpdateInput>::encode(const proj::UpdateInput &value) {
   return out;
 }
 
+proj::Vcs Codec<proj::Vcs>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  proj::Vcs out;
+  out.type = fields.required<std::string>("type");
+  if (!proj::isValidVcs(out.type)) fields.fail("type", "expected a vcs name");
+  out.store = fields.required<std::string>("store");
+  return out;
+}
+
+Json Codec<proj::Vcs>::encode(const proj::Vcs &value) {
+  Json out = Json::object();
+  out["type"] = value.type;
+  out["store"] = value.store;
+  return out;
+}
+
 }  // namespace lazycode::schema

@@ -1151,7 +1151,7 @@ packages/core/src/plugin/websearch/tavily.ts	DONE	src/schema/websearch_providers
 packages/core/src/plugin/websearch/tinyfish.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	TinyFish initialize/initialized bodies, headers/session, arguments and lenient result parser; helper source DONE, plugin registration/HTTP runtime pending
 packages/core/src/plugin.ts	TODO		
 packages/core/src/project/icon.ts	TODO		
-packages/core/src/project/schema.ts	TODO		
+packages/core/src/project/schema.ts	DONE	src/schema/project.hpp,src/schema/project.cpp,tests/schema/project_schema_test.cpp	re-export of @opencode/schema/project ID/Current/Info/UpdateInput/Event already ported; adds core Vcs struct {type,store} with Project.Vcs pattern validation
 packages/core/src/project/sql.ts	TODO		
 packages/core/src/project.ts	TODO		
 packages/core/src/provider-packages.generated.ts	TODO		provider/api/auth table ported in src/ai/provider_package_metadata.*; dynamic module load entries remain unported
@@ -1177,7 +1177,7 @@ packages/core/src/ripgrep/bundled.ts	TODO
 packages/core/src/ripgrep/release.ts	DONE	src/util/ripgrep_release.hpp,src/util/ripgrep_release.cpp,tests/util/ripgrep_release_test.cpp	pinned ripgrep 16.0.0 version/platform/extension/SHA-256 table and platform-aware extraction command helper (Windows System32 bsdtar with explicit systemRoot/windows path relative, POSIX tar/unzip); source helper DONE, binary downloader/verify/runtime and ripgrep.test.ts pending
 packages/core/src/ripgrep.ts	TODO		
 packages/core/src/rpc.ts	TODO		
-packages/core/src/schema.ts	TODO		
+packages/core/src/schema.ts	DONE	src/schema/helpers.hpp,src/schema/helpers.cpp	type-only re-exports: AbsolutePath/DateTimeUtcFromMillis/RelativePath alias schema::schema types, NonNegativeInt/PositiveInt alias int64_t with validation helpers, optional maps to ObjectDecoder::optional, statics methods live on structs; DeepMutable has no C++ runtime analogue
 packages/core/src/session/affinity.ts	DONE	src/schema/session_affinity.hpp	parentID, fork.sessionID, then own id
 packages/core/src/session/asset.ts	TODO		
 packages/core/src/session/background-result.ts	DONE	src/util/background_result.hpp,src/util/background_result.cpp	render helper

@@ -73,6 +73,14 @@ struct UpdateInput {
   bool operator==(const UpdateInput &) const = default;
 };
 
+// Core `project/schema.ts` struct pairing the VCS driver name with its store path.
+struct Vcs {
+  std::string type;
+  AbsolutePath store;
+
+  bool operator==(const Vcs &) const = default;
+};
+
 namespace events {
 
 const event::Definition &Updated();
@@ -112,6 +120,12 @@ template <>
 struct Codec<project::UpdateInput> {
   static project::UpdateInput decode(const Json &value);
   static Json encode(const project::UpdateInput &value);
+};
+
+template <>
+struct Codec<project::Vcs> {
+  static project::Vcs decode(const Json &value);
+  static Json encode(const project::Vcs &value);
 };
 
 }  // namespace lazycode::schema

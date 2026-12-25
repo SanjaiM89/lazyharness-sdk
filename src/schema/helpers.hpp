@@ -14,6 +14,11 @@ using AbsolutePath = std::string;
 // encodes it back; the wire value is the number.
 using DateTimeUtcFromMillis = double;
 
+// Upstream `PositiveInt` / `NonNegativeInt` are refined integers; C++ callers
+// validate with these helpers at decode boundaries.
+using PositiveInt = int64_t;
+using NonNegativeInt = int64_t;
+
 bool isPositiveInt(int64_t value);
 bool isNonNegativeInt(int64_t value);
 
