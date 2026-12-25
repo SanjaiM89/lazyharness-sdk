@@ -755,7 +755,7 @@ packages/core/src/codemode/tool.ts	TODO
 packages/core/src/codemode/warmup.ts	TODO		
 packages/core/src/codemode/zstd.bun.ts	TODO		
 packages/core/src/codemode/zstd.ts	TODO		
-packages/core/src/command.ts	TODO		
+packages/core/src/command.ts	DONE	src/util/command.hpp,src/util/command.cpp	registry get/list/execute/transform, error mapping and parseArguments; bus publish and global node wiring omitted
 packages/core/src/config/discovery.ts	TODO		
 packages/core/src/config/host.bun.ts	TODO		
 packages/core/src/config/host.ts	TODO		
@@ -1377,7 +1377,7 @@ packages/core/test/codemode-handoff-signal.test.ts	DONE	tests/util/handoff_signa
 packages/core/test/codemode-input-blocks.test.ts	DONE	tests/util/codemode_input_blocks_test.cpp	both upstream explain cases plus parse/diagnostic coverage
 packages/core/test/codemode-script-diffs.test.ts	TODO		
 packages/core/test/codemode.test.ts	TODO		
-packages/core/test/command.test.ts	TODO		
+packages/core/test/command.test.ts	DONE	tests/util/command_test.cpp	three upstream cases plus NotFoundError and parseArguments coverage
 packages/core/test/config/agent.test.ts	TODO		
 packages/core/test/config/command-subagent.test.ts	TODO		
 packages/core/test/config/command.test.ts	TODO		
