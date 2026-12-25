@@ -305,8 +305,8 @@ packages/ai/src/protocols/utils/bedrock-media.ts	TODO
 packages/ai/src/protocols/utils/cache.ts	DONE	src/ai/protocols/utils/cache.hpp,src/ai/protocols/utils/cache.cpp	
 packages/ai/src/protocols/utils/claude-model.ts	DONE	src/ai/protocols/utils/claude_model.hpp,src/ai/protocols/utils/claude_model.cpp	
 packages/ai/src/protocols/utils/gateway-protocol.ts	TODO		
-packages/ai/src/protocols/utils/gemini-embed-content.ts	TODO		
-packages/ai/src/protocols/utils/gemini-generate-content.ts	TODO		
+packages/ai/src/protocols/utils/gemini-embed-content.ts	DONE	src/ai/protocols/utils/gemini_embed_content.hpp,src/ai/protocols/utils/gemini_embed_content.cpp	content/config/usage helpers and Values/UsageMetadata codecs; focused tests added
+packages/ai/src/protocols/utils/gemini-generate-content.ts	DONE	src/ai/protocols/utils/gemini_generate_content.hpp,src/ai/protocols/utils/gemini_generate_content.cpp	chunk decode/track/blocked/stopped/usage/native metadata/path/framing/tool media/media parts and SafetySetting/UsageMetadata codecs; focused tests added
 packages/ai/src/protocols/utils/gemini-json-schema.ts	DONE	src/ai/protocols/utils/gemini_json_schema.hpp,src/ai/protocols/utils/gemini_json_schema.cpp	
 packages/ai/src/protocols/utils/google-adc.ts	TODO		
 packages/ai/src/protocols/utils/image-sizing.ts	DONE	src/ai/protocols/utils/image_sizing.hpp,src/ai/protocols/utils/image_sizing.cpp	fit, nearest and exact over the media route identity

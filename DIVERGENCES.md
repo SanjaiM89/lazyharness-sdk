@@ -523,3 +523,20 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   base64 decode failures (`std::invalid_argument::what()` message), matching
   the port's other error-cause constructions; error message text matches
   upstream. `shared::invalidRequest` gained an optional cause parameter.
+
+## Gemini generate/embed content (`packages/ai/src/protocols/utils/gemini-generate-content.ts`, `gemini-embed-content.ts`)
+
+- Upstream's `chunk(part)` schema factory is replaced by the decode-only
+  `decodeChunk<Part>(Json)` template, plus the `Chunk<Part>` struct; there is
+  no separate encode path because no caller encodes a Gemini chunk.
+- `UsageMetadata` keeps unknown fields in `rest`, and `nativeMetadata` only
+  emits `finishReason`/`modelVersion`/`responseId` when present (JSON cannot
+  represent JS `undefined` properties). Usage `native.google` is the decoded
+  metadata re-encoded with `rest`; malformed/absent lenient fields are omitted.
+- `SafetySetting` fields are plain strings, accepting the documented values
+  and any provider-defined string at runtime.
+- Embedding `Content.parts` stores JSON part objects (`{"text":...}` or the
+  `mediaPart` `fileData`/`inlineData` object), matching the wire shape since
+  embed content is built directly as JSON.
+- `route::media_protocol::Mode` (`generate`/`stream`) was added to the port's
+  media-protocol header for `path`/`frames`.

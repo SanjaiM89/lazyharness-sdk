@@ -16,6 +16,8 @@ add_library(lazycode_ai STATIC
   protocols/shared.cpp
   protocols/utils/bedrock_cache.cpp
   protocols/utils/gemini_json_schema.cpp
+  protocols/utils/gemini_embed_content.cpp
+  protocols/utils/gemini_generate_content.cpp
   protocols/utils/cache.cpp
   protocols/utils/claude_model.cpp
   protocols/utils/image_sizing.cpp

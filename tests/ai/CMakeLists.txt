@@ -17,6 +17,7 @@ add_executable(ai_tests
   framing_test.cpp
   generation_test.cpp
   gemini_json_schema_test.cpp
+  gemini_content_test.cpp
   bedrock_cache_test.cpp
   cache_policy_test.cpp
   cache_test.cpp

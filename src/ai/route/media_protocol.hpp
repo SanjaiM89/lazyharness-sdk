@@ -14,6 +14,10 @@
 // failure helpers media protocols build their errors with.
 namespace lazycode::ai::route::media_protocol {
 
+// One generate call or one streamed call. Media protocols share the wire
+// chunk shape between the two; only framing differs.
+enum class Mode { generate, stream };
+
 struct Identity {
   std::string id;
   std::string name;
