@@ -61,6 +61,8 @@ add_library(lazycode_schema STATIC
   location_event.cpp
   lsp_event.cpp
   machine.cpp
+  machine_identity.cpp
+  machine_join.cpp
   managed_policy.cpp
   mcp.cpp
   mcp_errors.cpp

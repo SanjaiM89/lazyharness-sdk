@@ -27,6 +27,7 @@ add_executable(schema_tests
   skill_instructions_test.cpp
   instructions_test.cpp
   legacy_event_test.cpp
+  machine_join_test.cpp
   mcp_test.cpp
   mcp_instructions_test.cpp
   mcp_target_test.cpp

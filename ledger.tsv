@@ -974,12 +974,12 @@ packages/core/src/location-services.ts	TODO
 packages/core/src/location.ts	TODO		
 packages/core/src/machine/driver.ts	TODO		
 packages/core/src/machine/frames.ts	TODO		
-packages/core/src/machine/identity.ts	TODO		
+packages/core/src/machine/identity.ts	DONE	src/schema/machine_identity.hpp,src/schema/machine_identity.cpp,src/util/base64.hpp,src/util/base64.cpp,src/platform/file_ops.hpp,src/platform/file_ops.cpp	Ed25519 fromSeed/verify over OpenSSL, Identity.InvalidKey tagged error/codec, lazy success-cached node service creating private 32-byte home-key with mode checks and retry after failure, KV base64url seed service; Effect Global/KV layers remain runtime wiring in tests/schema/machine_join_test.cpp
 packages/core/src/machine/index.ts	TODO		
 packages/core/src/machine/instructions.ts	TODO		
 packages/core/src/machine/iroh-binding.ts	TODO		
 packages/core/src/machine/iroh.ts	TODO		
-packages/core/src/machine/join.ts	TODO		
+packages/core/src/machine/join.ts	DONE	src/schema/machine_join.hpp,src/schema/machine_join.cpp,src/util/base64.hpp,src/util/base64.cpp	canonical unpadded base64url wire encoding/decoding, ocjoin_ prefix and 4096 max length, v/key/expiry validation, ordered wire JSON, reach entries filtered to usable InviteReach, encode/encodedLength/decode; focused tests in tests/schema/machine_join_test.cpp
 packages/core/src/machine/link.ts	TODO		
 packages/core/src/machine/machines.ts	TODO		
 packages/core/src/machine/mux.ts	TODO		
@@ -1460,7 +1460,7 @@ packages/core/test/location.test.ts	TODO
 packages/core/test/logging.test.ts	DONE	tests/util/logging_test.cpp	both cases added to existing logging test file
 packages/core/test/machine-frames.test.ts	TODO		
 packages/core/test/machine-instructions.test.ts	TODO		
-packages/core/test/machine-join.test.ts	TODO		
+packages/core/test/machine-join.test.ts	DONE	tests/schema/machine_join_test.cpp	
 packages/core/test/machine-link.test.ts	TODO		
 packages/core/test/machine-mux.test.ts	TODO		
 packages/core/test/machine-noise-workerd.test.ts	TODO		
