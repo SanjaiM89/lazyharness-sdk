@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 458 DONE, 1742 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 460 DONE, 1740 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Simulation network (`src/simulation/backend/network.{hpp,cpp}`,
+  `tests/simulation/network_test.cpp`): JSON routes, bounded request log,
+  unmatched destination errors; source and test rows DONE.
 - PTY tickets (`src/util/pty_ticket.{hpp,cpp}`,
   `tests/util/pty_ticket_test.cpp`): scoped one-time tickets with TTL; source and
   test rows DONE.

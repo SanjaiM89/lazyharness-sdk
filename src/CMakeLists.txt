@@ -94,4 +94,5 @@ target_link_libraries(lazycode_util PUBLIC nlohmann_json::nlohmann_json OpenSSL:
 add_subdirectory(ai)
 add_subdirectory(protocol)
 add_subdirectory(server)
+add_subdirectory(simulation)
 add_subdirectory(schema)
