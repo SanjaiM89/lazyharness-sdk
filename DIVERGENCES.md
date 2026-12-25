@@ -592,3 +592,32 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - The upstream `embedding.test.ts` and provider media-entrypoint rows remain
   TODO because the Google/Vertex provider facades and Vertex `:predict`
   embedding models are not yet ported.
+
+## Z.AI and Alibaba Messages/Chat dialects (`zai-messages.ts`, `alibaba-messages.ts`, `zai-chat.ts`, `alibaba-chat.ts`)
+
+- Option decoding uses the port's `ObjectDecoder` with explicit object-shape
+  checks for nested records; unknown fields are ignored and JSON `null` is
+  rejected for optional fields, matching the upstream Effect schemas'
+  rejection of `null` in optional slots. The runtime-open `knownString`
+  fields accept any string.
+- Dialect builders erase a base body field when the corresponding upstream
+  option is `undefined` (for example `thinking`, `tool_stream`,
+  `response_format`, `thinking_budget`, `search_options`) because spreading an
+  explicitly `undefined` value overwrites the base property and JSON
+  serialization drops it. Messages dialects remove `thinking` from the native
+  request before invoking the Anthropic base builder.
+- Integral numeric wire values (`budget_tokens`, `thinking_budget`, `top_k`)
+  are emitted as JSON integers so `dump()` matches JavaScript's
+  number-to-string output for whole numbers.
+- Z.AI Chat's GLM version check and Alibaba's `qwen` model-ID check fold case
+  and compare digits with ASCII-only rules; non-ASCII characters pass through
+  without Unicode case folding.
+- `utils::cache::cacheControl()` exposes the fresh four-breakpoint budget as a
+  callable matching OpenAI Chat's `LoweringOptions::cacheControl`; callers
+  construct it per request so budgets do not leak across requests.
+- Focused tests cover the dialect option validation, body mapping and
+  erasure, Messages thinking budgets, Chat cache/audio lowering, capability
+  lookup, API metadata and unknown-native-key merging; no literal upstream
+  protocol test file exists for these four modules, so the source rows are
+  marked DONE with focused tests while provider/recorded integration rows
+  remain TODO.

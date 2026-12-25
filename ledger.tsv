@@ -250,9 +250,9 @@ packages/ai/src/promise-provider.ts	TODO
 packages/ai/src/promise-schema.ts	TODO		
 packages/ai/src/promise-websocket-source.ts	TODO		
 packages/ai/src/promise-websocket.ts	TODO		
-packages/ai/src/protocols/alibaba-chat.ts	TODO		
+packages/ai/src/protocols/alibaba-chat.ts	DONE	src/ai/protocols/alibaba_chat.hpp,src/ai/protocols/alibaba_chat.cpp,src/ai/protocols/utils/cache.hpp,src/ai/protocols/utils/cache.cpp	dialect lowering/validation, capability-by-model QWEN cache, API and cache/audio lowering; focused tests in tests/ai/zai_alibaba_test.cpp
 packages/ai/src/protocols/alibaba-images.ts	TODO		
-packages/ai/src/protocols/alibaba-messages.ts	TODO		
+packages/ai/src/protocols/alibaba-messages.ts	DONE	src/ai/protocols/alibaba_messages.hpp,src/ai/protocols/alibaba_messages.cpp	dialect thinking budget precedence/fitting over base max_tokens, validation and native merge; focused tests in tests/ai/zai_alibaba_test.cpp
 packages/ai/src/protocols/alibaba-responses.ts	TODO		
 packages/ai/src/protocols/anthropic-messages.ts	DONE	src/ai/protocols/anthropic_messages.hpp,src/ai/protocols/anthropic_messages.cpp	body lowering, typed options, cache breakpoints, message/media lowering, SSE decode, full stream parser, protocol/api/compatibleApi
 packages/ai/src/protocols/assemblyai-transcription.ts	TODO		
@@ -329,9 +329,9 @@ packages/ai/src/protocols/xai-images.ts	TODO
 packages/ai/src/protocols/xai-responses.ts	TODO		
 packages/ai/src/protocols/xai-speech.ts	TODO		
 packages/ai/src/protocols/xai-video.ts	TODO		
-packages/ai/src/protocols/zai-chat.ts	TODO		
+packages/ai/src/protocols/zai-chat.ts	DONE	src/ai/protocols/zai_chat.hpp,src/ai/protocols/zai_chat.cpp	dialect lowering/validation, GLM tool_stream detection, compatibility/capabilities/API; focused tests in tests/ai/zai_alibaba_test.cpp
 packages/ai/src/protocols/zai-images.ts	TODO		
-packages/ai/src/protocols/zai-messages.ts	TODO		
+packages/ai/src/protocols/zai-messages.ts	DONE	src/ai/protocols/zai_messages.hpp,src/ai/protocols/zai_messages.cpp	dialect thinking lowering without Anthropic budget, validation and native merge; focused tests in tests/ai/zai_alibaba_test.cpp
 packages/ai/src/provider-error.ts	DONE	src/ai/provider_error.hpp,src/ai/provider_error.cpp	
 packages/ai/src/provider-package.ts	DONE	src/ai/provider_package.hpp	type-only; generic parameter lists collapse to concrete types
 packages/ai/src/provider.ts	DONE	src/ai/provider.hpp,src/ai/provider.cpp	declaration, catalog decode, entrypoint, credentials, base URL, binding

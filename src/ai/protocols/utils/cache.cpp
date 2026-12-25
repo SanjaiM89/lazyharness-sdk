@@ -1,5 +1,6 @@
 #include "ai/protocols/utils/cache.hpp"
 
+#include <memory>
 #include <string>
 
 namespace lazycode::ai::protocols::utils::cache {
@@ -25,6 +26,11 @@ std::optional<CacheControl> CacheControlBudget::operator()(
     const std::optional<lazycode::ai::schema::CacheHint> &cache) {
   if (!cache.has_value() || !take(breakpoints_)) return std::nullopt;
   return CacheControl{"ephemeral", cache->ttl};
+}
+
+CacheControlFn cacheControl() {
+  auto budget = std::make_shared<CacheControlBudget>();
+  return [budget](const std::optional<lazycode::ai::schema::CacheHint> &cache) { return (*budget)(cache); };
 }
 
 lazycode::schema::Json openAIRequestTTL(const std::optional<lazycode::ai::schema::CacheTTL> &ttl) {

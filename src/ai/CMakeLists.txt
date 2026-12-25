@@ -7,6 +7,8 @@ add_library(lazycode_ai STATIC
   model_inherit.cpp
   oauth_redirect.cpp
   provider_package_metadata.cpp
+  protocols/alibaba_chat.cpp
+  protocols/alibaba_messages.cpp
   protocols/anthropic_messages.cpp
   protocols/cohere_chat.cpp
   protocols/google_embed_content.cpp
@@ -15,6 +17,8 @@ add_library(lazycode_ai STATIC
   protocols/meta_messages.cpp
   protocols/openai_chat.cpp
   protocols/openai_freeform.cpp
+  protocols/zai_chat.cpp
+  protocols/zai_messages.cpp
   protocols/shared.cpp
   protocols/utils/bedrock_cache.cpp
   protocols/utils/bedrock_media.cpp

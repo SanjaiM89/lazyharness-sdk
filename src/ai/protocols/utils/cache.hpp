@@ -46,6 +46,11 @@ class CacheControlBudget {
   Breakpoints breakpoints_ = newBreakpoints();
 };
 
+// A fresh four-breakpoint marker budget, as a function for one request.
+using CacheControlFn =
+    std::function<std::optional<CacheControl>(const std::optional<lazycode::ai::schema::CacheHint> &)>;
+CacheControlFn cacheControl();
+
 // OpenAI's request-level lifetime. `prompt_cache_retention` takes only "24h"
 // (or "in_memory") and is the only control before GPT-5.6; every other
 // lifetime goes to `prompt_cache_options.ttl`, which GPT-5.6+, Kimi and

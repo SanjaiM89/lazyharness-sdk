@@ -90,6 +90,7 @@ add_executable(ai_tests
   tool_stream_test.cpp
   tool_updates_test.cpp
   gateway_protocol_test.cpp
+  zai_alibaba_test.cpp
   utils_test.cpp
 )
 target_link_libraries(ai_tests PRIVATE Catch2::Catch2WithMain lazycode_ai)

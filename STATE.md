@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 569 DONE, 1631 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
+Ledger: 2202 rows — 573 DONE, 1627 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full ai_tests 7503 assertions in 996 cases.
+- Z.AI/Alibaba Messages and Chat dialects (`src/ai/protocols/{zai,alibaba}_{messages,chat}.{hpp,cpp}`, `tests/ai/zai_alibaba_test.cpp`, callable `utils::cache::cacheControl`): typed option validation, base-field erasure, thinking budgets/precedence, GLM tool-stream detection, compatibility/capabilities/API metadata, cache/audio lowering and unknown-native merging; 10 focused cases (203 assertions); four source rows DONE.
 - Google/Vertex embedding protocols (`src/ai/protocols/google_embed_content.*`, `src/ai/protocols/google_vertex_embed_content.*`, `tests/ai/google_embedding_test.cpp`): batchEmbedContents and embedContent bodies, config/native merging, usage/native metadata, error mapping and maxValues; 7 focused cases (39 assertions); both source rows DONE.
 - Gateway protocol wrapper (`src/ai/protocols/utils/gateway_protocol.hpp`, `tests/ai/gateway_protocol_test.cpp`, generalized `src/ai/route/protocol.hpp` extend): prepare/body shallow merge, metadata extraction from frame/response/choices with deep merge, finish-only native attachment, onHalt/event/terminal forwarding; 5 focused cases (47 assertions); source row DONE.
 - Bedrock media lowering (`src/ai/protocols/utils/bedrock_media.{hpp,cpp}`, `tests/ai/bedrock_media_test.cpp`): MIME routing to image/audio/video/document JSON blocks, inline base64 canonicalization, S3 audio/video sources, document label sanitization/truncation/uniqueness/rename notice; 4 focused cases (174 assertions); source row DONE.
@@ -89,7 +90,7 @@ Ledger: 2202 rows — 569 DONE, 1631 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 ## Active
 - None; next candidate: inspect remaining standalone AI protocol/tool helpers (speech-stream, bedrock-auth, responses-hosted-tools).
 ## Blocked
-- Full completion cannot fit one context: 1634 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1627 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.
