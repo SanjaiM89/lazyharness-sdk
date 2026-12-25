@@ -2043,7 +2043,7 @@ packages/client/test/solid-pty-protocol.test.ts	TODO
 packages/client/test/solid-pty.test.ts	TODO		
 packages/client/test/solid-refresh.test.ts	TODO		
 packages/client/test/solid-usage.test.ts	DONE	tests/util/client_usage_test.cpp	both upstream cases ported with literal names
-packages/client/test/worktree.test.ts	TODO		
+packages/client/test/worktree.test.ts	DONE	tests/client/worktree_test.cpp	all 6 upstream cases: adopt rules, Windows case, alias normalization, durable Resolved decode without adopted; runs against schema/worktree
 packages/codemode/src/codemode/codemode.ts	TODO		
 packages/codemode/src/codemode/diagnostic.ts	TODO		
 packages/codemode/src/codemode/extension.ts	TODO		

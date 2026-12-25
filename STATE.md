@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 491 DONE, 1709 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 492 DONE, 1708 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Client worktree test (`tests/client/worktree_test.cpp`): all 6 upstream
+  cases for `Worktree.adopt` (superseded, previous/global, unrelated/workspace,
+  Windows, aliases/escape) and durable `Resolved` decode without `adopted`;
+  client test row DONE, linked with `lazycode_schema`.
 - Claude Agent helpers (`src/ai/claude_agent/{record,checkpoints,system_prompt,
   usage}.{hpp,cpp}`, `request_kind.hpp`,
   `tests/ai/claude_agent_helpers_test.cpp`): record storage round-trip and
@@ -92,7 +96,3 @@ passes; util/schema/ai/server suites pass.
 - Markdown frontmatter (`src/util/config_markdown.{hpp,cpp}`,
   `tests/util/config_markdown_test.cpp`): parse/parseOption/sanitize and
   joinLegacyVariant with YAML frontmatter subset; source and test rows DONE.
-- PDF password detection (`src/util/pdf.{hpp,cpp}`, `tests/util/pdf_test.cpp`,
-  `tests/fixtures/pdf/`): standard security handler owner/user checks for
-  RC4, AES-128/256, R5/R6 hardening and public-key filter; source and test
-  rows DONE.
