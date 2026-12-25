@@ -733,7 +733,7 @@ packages/core/src/automation.ts	TODO
 packages/core/src/blob-store/sql.ts	TODO		
 packages/core/src/blob-store.ts	TODO		
 packages/core/src/bus.ts	TODO		
-packages/core/src/codemode/agents.ts	TODO		
+packages/core/src/codemode/agents.ts	DONE	src/schema/codemode_agents.hpp,src/schema/codemode_agents.cpp,tests/schema/codemode_agents_test.cpp	METADATA_KEY/OUTPUT_TOOL, sessionMarker strict childID/structured/kind/runID/schema/wrapped/closed parsing, open/release/openWorkerIDs registry, durable closed state and closedMetadata, isWorkerSession, stopping counters, CallError codec, CodeMode guide/llm-only instructions source with transition/removal and display rows; helper source DONE, Effect Service/CodeMode extension, compile/output/check JSON Schema validation and agent()/llm() runtime pending; agents.test.ts row TODO
 packages/core/src/codemode/api.ts	DONE	src/schema/codemode_api.hpp,src/schema/codemode_api.cpp,tests/schema/codemode_api_test.cpp	opencode:///api URI validation, WHATWG-compatible path dot/percent normalization and query preservation, unavailable/disabled messages; helper source DONE, service node/layer wiring pending
 packages/core/src/codemode/bun.ts	TODO		
 packages/core/src/codemode/catalog.ts	TODO		
