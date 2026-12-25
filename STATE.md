@@ -1,9 +1,9 @@
 # State
 
 Current milestone: M2 (AI runtime and provider slice).
+Ledger: 2202 rows — 548 DONE, 1652 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
 
-Ledger: 2202 rows — 547 DONE, 1653 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass.
-
+- Claude context caps (`src/ai/provider_claude_context_caps.{hpp,cpp}`, focused tests): effective input window min/fallback, claude-family cap to 432k preserving input/output, non-Claude and absent models untouched; 3 focused cases (32 assertions); source row DONE.
 - Plugin source directory (`src/util/plugin_source_directory.{hpp,cpp}`, focused tests): `plugin`/`plugins` discovery, source-file/directory filtering, symlink resolution, sorted targets, failed-read fallback; `fs_util::Service` gained injectable directory-entry/isFile hooks; 5 focused cases (11 assertions); source row DONE.
 - Session settlement, identity and fork-notice helpers (`src/schema/interaction_settlement.{hpp,cpp}`, `src/schema/plugin_identity.{hpp,cpp}`, `src/schema/plugin_fork_notice.{hpp,cpp}`, focused tests): ordered form cancel/permission reject settlement with ignored item errors and propagated lookups, exact model identity block, exact fork notice + synthetic payload; 10 focused cases (33 assertions); three source rows DONE.
 - LiteLLM OAuth, prompt-cache-key and thinking-signature helpers (`src/schema/oauth_litellm.{hpp,cpp}`, `src/ai/provider_prompt_cache_key.{hpp,cpp}`, `src/ai/thinking_signature.{hpp,cpp}`, focused tests): strict sign-in metadata decode and proxy token acceptance, 12-provider cache-key transform, per-route signature memory; 14 focused cases (120 assertions) including 2 literal LiteLLM cases; three source rows DONE.
@@ -91,7 +91,7 @@ Ledger: 2202 rows — 547 DONE, 1653 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - None; next candidate: next self-contained instruction/config/schema source and test pair.
 
 ## Blocked
-- Full completion cannot fit one context: 1653 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1652 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

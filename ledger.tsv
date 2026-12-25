@@ -1090,7 +1090,7 @@ packages/core/src/plugin/provider/claude-agent/tools/pending.ts	DONE	src/ai/clau
 packages/core/src/plugin/provider/claude-agent/tools/result.ts	DONE	src/ai/claude_agent/tools/result.hpp,src/ai/claude_agent/tools/result.cpp	convert text/error/json/execution-denied/content outputs and files to MCP content plus hook replacement blocks; collect leading tool groups, attach media to last result, track toolError/toolAborted provider flags
 packages/core/src/plugin/provider/claude-agent/tools/server.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/websearch.ts	TODO		
-packages/core/src/plugin/provider/claude-context-caps.ts	TODO		
+packages/core/src/plugin/provider/claude-context-caps.ts	DONE	src/ai/provider_claude_context_caps.hpp,src/ai/provider_claude_context_caps.cpp	inputWindow limit helper and model catalog transform capping claude* families above 432000 context while preserving input/output and leaving other or absent models untouched; plugin host/model editor registration remains
 packages/core/src/plugin/provider/cloudflare-ai-gateway.ts	TODO		
 packages/core/src/plugin/provider/cloudflare-workers-ai.ts	TODO		
 packages/core/src/plugin/provider/configured.ts	TODO		

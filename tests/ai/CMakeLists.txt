@@ -46,6 +46,7 @@ add_executable(ai_tests
   provider_error_test.cpp
   provider_test.cpp
   providers_test.cpp
+  provider_claude_context_caps_test.cpp
   provider_databricks_test.cpp
   provider_neon_test.cpp
   provider_prompt_cache_key_test.cpp

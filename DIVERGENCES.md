@@ -389,3 +389,17 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   their path is a source suffix and resolves to a file, or when they resolve
   to a directory. Path joining uses `std::filesystem::path` for the Linux
   target. The plugin config source observer/consumer runtime remains unported.
+
+
+## Claude context caps (`packages/core/src/plugin/provider/claude-context-caps.ts`)
+
+- `provider_plugin::claude_context_caps` works on an adapter catalog
+  (`provider id -> model id -> schema::model::Info`) rather than the live
+  provider model editor. It implements the exact cap: only `family` strings
+  starting with `claude` whose effective input window exceeds 432000 get
+  `limit.context = 432000`, preserving input/output limits. Existing entries
+  are mutated in place, so absent/removed models are never recreated.
+- `inputWindow` mirrors the JavaScript truthiness fallback for zero/missing
+  values (min when both are nonzero, otherwise the nonzero one). The plugin
+  host and model editor registration remain unported, so the upstream
+  provider-openai-context-caps integration test row stays open.
