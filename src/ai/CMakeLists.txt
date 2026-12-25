@@ -13,6 +13,7 @@ add_library(lazycode_ai STATIC
   protocols/cohere_chat.cpp
   protocols/google_embed_content.cpp
   protocols/google_vertex_embed_content.cpp
+  protocols/google_vertex_predict_embeddings.cpp
   protocols/openai_embeddings.cpp
   protocols/meta_messages.cpp
   protocols/openai_chat.cpp

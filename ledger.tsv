@@ -276,7 +276,7 @@ packages/ai/src/protocols/google-interactions.ts	TODO
 packages/ai/src/protocols/google-speech.ts	TODO		
 packages/ai/src/protocols/google-transcription.ts	TODO		
 packages/ai/src/protocols/google-vertex-embed-content.ts	DONE	src/ai/protocols/google_vertex_embed_content.hpp,src/ai/protocols/google_vertex_embed_content.cpp	embedContent request/response protocol, embedContentConfig merging, usage/truncated/native metadata, maxValues=1; focused tests added
-packages/ai/src/protocols/google-vertex-predict-embeddings.ts	TODO		
+packages/ai/src/protocols/google-vertex-predict-embeddings.ts	DONE	src/ai/protocols/google_vertex_predict_embeddings.hpp,src/ai/protocols/google_vertex_predict_embeddings.cpp	text-only validation, instance/parameter lowering with host body merge, prediction/statistics decoding, usage/native metadata, endpoint models path and maxValues=250; focused tests in tests/ai/google_embedding_test.cpp
 packages/ai/src/protocols/meta-images.ts	TODO		
 packages/ai/src/protocols/meta-messages.ts	DONE	src/ai/protocols/meta_messages.hpp,src/ai/protocols/meta_messages.cpp	Meta wrapper over Anthropic Messages: hoists tool-result videos, lowers meta web_search
 packages/ai/src/protocols/meta-responses.ts	TODO		

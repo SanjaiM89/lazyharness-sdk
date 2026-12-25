@@ -17,6 +17,7 @@
 #include "ai/model.hpp"
 #include "ai/protocols/google_embed_content.hpp"
 #include "ai/protocols/google_vertex_embed_content.hpp"
+#include "ai/protocols/google_vertex_predict_embeddings.hpp"
 #include "ai/route/auth.hpp"
 #include "ai/route/executor.hpp"
 #include "ai/route/executor_service.hpp"
@@ -306,4 +307,170 @@ TEST_CASE("vertex embedContent rejects malformed truncated and embedding fields"
   REQUIRE(schema::tag(response.error().reason) == "InvalidOutput");
   REQUIRE(response.error().message() == "Google Vertex embedContent returned an invalid response");
   REQUIRE(std::get<schema::InvalidOutput>(response.error().reason).body == raw);
+}
+
+TEST_CASE("vertex predict embeds text instances with task/title options and merges host body",
+          "[google-embedding]") {
+  const model::Model value = boundModel(
+      api::withEmbedding(lazycode::ai::protocols::google_vertex_predict_embeddings::api(), fixtureSettings()),
+      "vertex", "text-embedding-005");
+  executor::Execute execute =
+      [](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+         const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    REQUIRE(request.url == "https://embedding.test/v1beta/models/text-embedding-005:predict");
+    const Json body = Json::parse(request.body.value_or(""));
+    const Json expected = Json::parse(R"({
+      "instances": [
+        {"content": "first", "task_type": "RETRIEVAL_DOCUMENT", "title": "Doc"},
+        {"content": "second", "task_type": "RETRIEVAL_DOCUMENT", "title": "Doc"}
+      ],
+      "parameters": {"outputDimensionality": 128, "autoTruncate": false},
+      "extra": true
+    })");
+    REQUIRE(body == expected);
+    const Json response = Json::parse(R"({
+      "predictions": [
+        {"embeddings": {"values": [0.1, 0.2],
+          "statistics": {"token_count": 4, "truncated": false, "custom": "kept"}}},
+        {"embeddings": {"values": [0.3], "statistics": {"token_count": 6}}}
+      ],
+      "metadata": {"billableCharacterCount": 11, "nested": {"a": 1}}
+    })");
+    co_return ResponseResult::ok(
+        makeResponse(request, 200, {{"content-type", "application/json"}}, response.dump()));
+  };
+
+  auto input = embeddingInput(value, {std::string("first"), std::string("second")});
+  input.dimensions = 128;
+  input.inputType = std::string("document");
+  input.native = schema::NativeOptions{{"title", "Doc"}, {"autoTruncate", true}};
+  input.http = schema::RequestHttpOptions{};
+  input.http->body = Json{{"parameters", Json{{"autoTruncate", false}}}, {"extra", true}};
+  auto response = runAwaitable(ec::generate(ec::make(execute), input));
+  REQUIRE(response);
+  REQUIRE(response.value().embeddings == std::vector<std::vector<double>>{{0.1, 0.2}, {0.3}});
+  REQUIRE(response.value().usage == std::optional<schema::Usage>(schema::Usage{.inputTokens = 10}));
+  const Json expectedNative = Json::parse(R"({
+    "vertex": {
+      "statistics": [
+        {"token_count": 4, "truncated": false, "custom": "kept"},
+        {"token_count": 6}
+      ],
+      "metadata": {"billableCharacterCount": 11, "nested": {"a": 1}}
+    }
+  })");
+  REQUIRE(response.value().native == std::optional<schema::NativeMetadata>(expectedNative));
+}
+
+TEST_CASE("vertex predict rejects media values as Unsupported", "[google-embedding]") {
+  const model::Model value = boundModel(
+      api::withEmbedding(lazycode::ai::protocols::google_vertex_predict_embeddings::api(), fixtureSettings()),
+      "vertex", "text-embedding-005");
+  executor::Execute execute =
+      [](const executor::HttpRequest &, const executor::HttpMiddleware &,
+         const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    FAIL("media values must fail before sending");
+    co_return ResponseResult::ok(executor::HttpResponse{});
+  };
+  auto response = runAwaitable(ec::generate(
+      ec::make(execute), embeddingInput(value, {std::string("ok"), media::base64("AQID", "image/png")})));
+  REQUIRE_FALSE(response);
+  REQUIRE(schema::tag(response.error().reason) == "Unsupported");
+  const auto &reason = std::get<schema::Unsupported>(response.error().reason);
+  REQUIRE(reason.operation == "embedding.media");
+  REQUIRE(reason.provider == "vertex");
+  REQUIRE(reason.route == "google-vertex-predict-embeddings");
+  REQUIRE(reason.message ==
+          "text-embedding-005 on Vertex :predict embeds text only; use gemini-embedding-2 for media values");
+}
+
+TEST_CASE("vertex predict uses endpoint paths, taskType override, and omits missing usage", "[google-embedding]") {
+  const model::Model value = boundModel(
+      api::withEmbedding(lazycode::ai::protocols::google_vertex_predict_embeddings::api(), fixtureSettings()),
+      "vertex", "endpoints/12345");
+  executor::Execute execute =
+      [](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+         const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    REQUIRE(request.url == "https://embedding.test/v1beta/endpoints/12345:predict");
+    const Json expected = Json::parse(R"({
+      "instances": [
+        {"content": "query", "task_type": "CODE_RETRIEVAL_QUERY", "title": "Title"}
+      ]
+    })");
+    REQUIRE(Json::parse(request.body.value_or("")) == expected);
+    const Json response = Json::parse(R"({
+      "predictions": [{"embeddings": {"values": [7]}}]
+    })");
+    co_return ResponseResult::ok(
+        makeResponse(request, 200, {{"content-type", "application/json"}}, response.dump()));
+  };
+
+  auto input = embeddingInput(value, {std::string("query")});
+  input.inputType = std::string("query");
+  input.native = schema::NativeOptions{{"taskType", "CODE_RETRIEVAL_QUERY"}, {"title", "Title"}};
+  auto response = runAwaitable(ec::generate(ec::make(execute), input));
+  REQUIRE(response);
+  REQUIRE(response.value().embeddings == std::vector<std::vector<double>>{{7}});
+  REQUIRE_FALSE(response.value().usage.has_value());
+  REQUIRE(response.value().native ==
+          std::optional<schema::NativeMetadata>(Json{{"vertex", Json{{"statistics", Json::array({Json::object()})}}}}));
+}
+
+TEST_CASE("vertex predict fails InvalidOutput on malformed responses and preserves body", "[google-embedding]") {
+  const model::Model value = boundModel(
+      api::withEmbedding(lazycode::ai::protocols::google_vertex_predict_embeddings::api(), fixtureSettings()),
+      "vertex", "text-embedding-005");
+  const std::string raw = R"({"predictions": [{"embeddings": {"values": [1, "bad"]}}]})";
+  executor::Execute execute =
+      [&](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+          const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    co_return ResponseResult::ok(
+        makeResponse(request, 200, {{"content-type", "application/json"}}, raw));
+  };
+  auto response = runAwaitable(ec::generate(ec::make(execute), embeddingInput(value, {std::string("x")})));
+  REQUIRE_FALSE(response);
+  REQUIRE(schema::tag(response.error().reason) == "InvalidOutput");
+  REQUIRE(response.error().message() == "Google Vertex text embeddings returned an invalid response");
+  const auto &reason = std::get<schema::InvalidOutput>(response.error().reason);
+  REQUIRE(reason.route == "google-vertex-predict-embeddings");
+  REQUIRE(reason.body == raw);
+}
+
+TEST_CASE("vertex predict splits more than 250 values and joins native responses", "[google-embedding]") {
+  const model::Model value = boundModel(
+      api::withEmbedding(lazycode::ai::protocols::google_vertex_predict_embeddings::api(), fixtureSettings()),
+      "vertex", "text-embedding-005");
+  std::vector<std::size_t> sizes;
+  executor::Execute execute =
+      [&](const executor::HttpRequest &request, const executor::HttpMiddleware &,
+          const executor::ExecuteOptions &) -> asio::awaitable<ResponseResult> {
+    const Json body = Json::parse(request.body.value_or(""));
+    const auto &instances = body.at("instances");
+    sizes.push_back(instances.size());
+    Json predictions = Json::array();
+    for (const auto &entry : instances) {
+      REQUIRE(entry.at("task_type") == "RETRIEVAL_QUERY");
+      predictions.push_back(Json{
+          {"embeddings", Json{{"values", Json::array({std::stod(entry.at("content").get<std::string>())})},
+                              {"statistics", Json{{"token_count", 1}}}}}});
+    }
+    const Json response = Json{{"predictions", predictions}};
+    co_return ResponseResult::ok(
+        makeResponse(request, 200, {{"content-type", "application/json"}}, response.dump()));
+  };
+
+  std::vector<embedding::ValueInput> values;
+  for (int index = 0; index < 251; ++index) values.push_back(std::to_string(index));
+  auto input = embeddingInput(value, std::move(values));
+  input.inputType = std::string("query");
+  auto response = runAwaitable(ec::generate(ec::make(execute), input));
+  REQUIRE(response);
+  std::sort(sizes.begin(), sizes.end());
+  REQUIRE(sizes == std::vector<std::size_t>{1, 250});
+  REQUIRE(response.value().embeddings.size() == 251);
+  REQUIRE(response.value().usage == std::optional<schema::Usage>(schema::Usage{.inputTokens = 251}));
+  REQUIRE(response.value().native.has_value());
+  const auto &responses = response.value().native->at("vertex").at("responses");
+  REQUIRE(responses.size() == 2);
+  REQUIRE(responses[0].at("statistics").size() + responses[1].at("statistics").size() == 251);
 }

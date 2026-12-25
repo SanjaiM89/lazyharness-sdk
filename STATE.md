@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 573 DONE, 1627 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full ai_tests 7503 assertions in 996 cases.
+Ledger: 2202 rows — 574 DONE, 1626 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full ai_tests 7784 assertions in 1001 cases.
+- Vertex text embeddings `:predict` protocol (`src/ai/protocols/google_vertex_predict_embeddings.{hpp,cpp}`, `tests/ai/google_embedding_test.cpp`): text-only Unsupported rejection, per-instance taskType/title and inputType mapping, dimensions/parameters native override, host body deep merge, prediction statistics/metadata into usage/native, endpoint paths, maxValues=250; 5 focused cases; source row DONE.
 - Z.AI/Alibaba Messages and Chat dialects (`src/ai/protocols/{zai,alibaba}_{messages,chat}.{hpp,cpp}`, `tests/ai/zai_alibaba_test.cpp`, callable `utils::cache::cacheControl`): typed option validation, base-field erasure, thinking budgets/precedence, GLM tool-stream detection, compatibility/capabilities/API metadata, cache/audio lowering and unknown-native merging; 10 focused cases (203 assertions); four source rows DONE.
 - Google/Vertex embedding protocols (`src/ai/protocols/google_embed_content.*`, `src/ai/protocols/google_vertex_embed_content.*`, `tests/ai/google_embedding_test.cpp`): batchEmbedContents and embedContent bodies, config/native merging, usage/native metadata, error mapping and maxValues; 7 focused cases (39 assertions); both source rows DONE.
 - Gateway protocol wrapper (`src/ai/protocols/utils/gateway_protocol.hpp`, `tests/ai/gateway_protocol_test.cpp`, generalized `src/ai/route/protocol.hpp` extend): prepare/body shallow merge, metadata extraction from frame/response/choices with deep merge, finish-only native attachment, onHalt/event/terminal forwarding; 5 focused cases (47 assertions); source row DONE.
@@ -90,7 +91,7 @@ Ledger: 2202 rows — 573 DONE, 1627 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 ## Active
 - None; next candidate: inspect remaining standalone AI protocol/tool helpers (speech-stream, bedrock-auth, responses-hosted-tools).
 ## Blocked
-- Full completion cannot fit one context: 1627 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1626 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.
