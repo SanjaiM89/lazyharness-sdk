@@ -37,6 +37,7 @@ add_library(lazycode_util STATIC
   util/session_mention.cpp
   util/session_title_fallback.cpp
   util/session_turn.cpp
+  util/session_system_prompt.cpp
   util/teardown.cpp
   util/app.cpp
   util/patch.cpp

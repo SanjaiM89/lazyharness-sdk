@@ -1246,7 +1246,7 @@ packages/core/src/session/subagent-completion.ts	TODO
 packages/core/src/session/subagent-depth.ts	TODO		
 packages/core/src/session/subagent-job.ts	TODO		
 packages/core/src/session/synthetic.ts	TODO		
-packages/core/src/session/system-prompt.ts	TODO		
+packages/core/src/session/system-prompt.ts	DONE	src/util/session_system_prompt.hpp,src/util/session_system_prompt.cpp	default prompt text inlined; render appends tool guidance and replaces placeholder
 packages/core/src/session/thinking-signature.ts	TODO		
 packages/core/src/session/title.ts	TODO		
 packages/core/src/session/to-session-error.ts	TODO		
@@ -1672,7 +1672,7 @@ packages/core/test/session-stats.test.ts	TODO
 packages/core/test/session-step-duplicate-tool-id.test.ts	TODO		
 packages/core/test/session-step.test.ts	TODO		
 packages/core/test/session-store.test.ts	TODO		
-packages/core/test/session-system-prompt.test.ts	TODO		
+packages/core/test/session-system-prompt.test.ts	DONE	tests/util/session_system_prompt_test.cpp	upstream case plus extra guidance ordering checks
 packages/core/test/session-title.test.ts	TODO		
 packages/core/test/session-tool-progress.test.ts	TODO		
 packages/core/test/session-usage.test.ts	DONE	tests/ai/session_usage_test.cpp	all 3 cases
