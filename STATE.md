@@ -9,10 +9,6 @@ passes; util/schema/ai/server/client suites pass.
 - Repository parsing (`src/util/repository.{hpp,cpp}`, `tests/util/repository_test.cpp`): GitHub/host/scp/URL/file references, validation, cache paths; all 7 upstream cases pass; rows DONE.
 - Reference guidance (`src/schema/reference_instructions.{hpp,cpp}`, `tests/schema/reference_instructions_test.cpp`, `tests/support/instructions_harness.hpp`):
   injected reference list, description filter/name sort, entries and list updates; all 4 upstream cases (8 assertions) pass; rows DONE.
-- Repository parsing (`src/util/repository.{hpp,cpp}`,
-  `tests/util/repository_test.cpp`): GitHub shorthand, host/path, scp and
-  URL/file references, safe hosts/segments, branch validation, cache paths
-  and identities; all 7 upstream cases pass; source and test rows DONE.
 - Attribution provider plugins (`src/ai/provider_attribution.*`,
   `tests/ai/provider_attribution_test.cpp`): five rule-based header transforms,
   matching/stamping and partial plugin-ID registration; 18 focused cases pass; source plus five test rows DONE; full ProviderPlugins registry not ported.
