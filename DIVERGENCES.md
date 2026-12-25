@@ -655,3 +655,10 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - Token key trimming and whitespace rejection use ASCII whitespace rather
   than JS Unicode `trim()`/`\S`; callback query parsing and authorize URL
   encoding reuse `util::Url`.
+
+## OpenAI subscription model helpers (`packages/core/src/plugin/provider/openai-subscription-models.ts`)
+
+- `listed` is a `std::map` of own keys rather than a JS object record, so
+  prototype-named base ids do not resolve; duplicate slug entries keep the
+  last value as `Object.fromEntries` does, and tier id sorting is bytewise
+  rather than UTF-16 `toSorted()` (duplicates are retained).
