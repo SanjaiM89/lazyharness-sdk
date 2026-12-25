@@ -2179,8 +2179,8 @@ packages/sdk/test/transport.test.ts	TODO
 packages/sdk/test/workerd.test.ts	TODO		
 packages/sdk/test/worktree.test.ts	TODO		
 packages/simulation/src/backend/index.ts	TODO		
-packages/simulation/src/backend/network.ts	DONE	src/simulation/backend/network.hpp,src/simulation/backend/network.cpp,tests/simulation/network_test.cpp	route table, JSON static routes, request log bounded to 1000, and fail-loud unmatched transport; Effect HttpClient replaced by direct execute returning Result
-packages/simulation/src/backend/openai.ts	TODO		
+packages/simulation/src/backend/network.ts	DONE	src/simulation/backend/network.hpp,src/simulation/backend/network.cpp,tests/simulation/network_test.cpp	route table, JSON static routes, request log bounded to 1000, and fail-loud unmatched transport; async awaitable route execution supports streamed providers
+packages/simulation/src/backend/openai.ts	DONE	src/simulation/backend/openai.hpp,src/simulation/backend/openai.cpp,tests/simulation/openai_test.cpp	OpenAI chat SSE route for all provider-neutral events incl tool calls/raw/finish; SimulatedProvider stream dependency is a Provider callback and provider disconnects surface as transport errors
 packages/simulation/src/backend/simulated-provider.ts	TODO		
 packages/simulation/src/control-server.ts	TODO		
 packages/simulation/src/frontend/actions.ts	TODO		
@@ -2196,7 +2196,7 @@ packages/simulation/test/control-server.test.ts	TODO
 packages/simulation/test/frontend-server.test.ts	TODO		
 packages/simulation/test/manifest.test.ts	DONE	tests/simulation/manifest_test.cpp	all four upstream cases ported with literal names
 packages/simulation/test/network.test.ts	DONE	tests/simulation/network_test.cpp	upstream case ported with literal name plus route matching check
-packages/simulation/test/openai.test.ts	TODO		
+packages/simulation/test/openai.test.ts	DONE	tests/simulation/openai_test.cpp	all three upstream cases ported with literal names
 packages/simulation/test/protocol.test.ts	TODO		
 packages/simulation/test/recording.test.ts	TODO		
 packages/simulation/test/simulated-provider.test.ts	TODO		

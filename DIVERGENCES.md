@@ -152,3 +152,8 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   one pure C++ `scalarMult`; wrong-length inputs throw `std::range_error`
   (JavaScript's `RangeError`) and `sharedSecret` returns `std::nullopt` for
   wrong lengths.
+
+## Simulation network and OpenAI backend
+
+- Simulation routes return an awaitable MatchResult and Run::execute is a coroutine so the OpenAI backend can drain provider streams. Provider disconnects surface as network TransportError with the disconnect message.
+- The OpenAI simulation route accepts a Provider callback returning util::Stream of provider-neutral events; the full SimulatedProvider control service remains unported.

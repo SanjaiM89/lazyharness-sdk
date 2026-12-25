@@ -85,39 +85,42 @@ std::optional<Url> Url::parse(const std::string &input) {
 
 Route json(std::string method, std::string url, Json body) {
   return Route{[method = std::move(method), url = std::move(url), body = std::move(body)](
-                   const Request &request, const Url &requestUrl) -> std::optional<Response> {
-    if (request.method != method) return std::nullopt;
-    if (requestUrl.origin() + requestUrl.pathname() != url) return std::nullopt;
+                   const Request &request, const Url &requestUrl) -> asio::awaitable<MatchResult> {
+    if (request.method != method) co_return MatchResult::pass();
+    if (requestUrl.origin() + requestUrl.pathname() != url) co_return MatchResult::pass();
     Response response;
     response.status = 200;
     response.headers["content-type"] = "application/json";
     response.body = body.dump();
-    return response;
+    co_return MatchResult::ok(std::move(response));
   }};
 }
 
 Run::Run(std::vector<Route> routes, Clock clock) : routes_(std::move(routes)), clock_(clock ? std::move(clock) : Clock(wallClock)) {}
 
-Result<Response, TransportError> Run::execute(const Request &request) {
+asio::awaitable<Result<Response, TransportError>> Run::execute(const Request &request) {
   const std::optional<Url> url = Url::parse(request.url);
-  std::optional<Response> matched;
+  MatchResult matched;
   if (url) {
     for (const auto &route : routes_) {
-      matched = route.match(request, *url);
-      if (matched) break;
+      matched = co_await route.match(request, *url);
+      if (matched.matched) break;
     }
   }
   LogEntry entry;
   entry.time = clock_();
   entry.method = request.method;
   entry.url = url ? url->toString() : request.url;
-  entry.matched = matched.has_value();
+  entry.matched = matched.matched;
   log_.push_back(std::move(entry));
   if (log_.size() > LOG_LIMIT) {
     log_.erase(log_.begin(), log_.begin() + static_cast<std::ptrdiff_t>(log_.size() - LOG_LIMIT));
   }
-  if (matched) return Result<Response, TransportError>::ok(std::move(*matched));
-  return Result<Response, TransportError>::err(TransportError{
+  if (matched.matched) {
+    if (matched.error) co_return Result<Response, TransportError>::err(std::move(*matched.error));
+    co_return Result<Response, TransportError>::ok(std::move(*matched.response));
+  }
+  co_return Result<Response, TransportError>::err(TransportError{
       "Simulation denied unregistered network destination: " + request.method + " " + (url ? url->toString() : request.url)});
 }
 

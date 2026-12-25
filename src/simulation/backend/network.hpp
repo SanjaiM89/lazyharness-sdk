@@ -1,10 +1,13 @@
 #pragma once
 
+#include <asio.hpp>
+
 #include <cstddef>
 #include <functional>
 #include <map>
 #include <optional>
 #include <string>
+#include <variant>
 #include <vector>
 
 #include "protocol/simulation.hpp"
@@ -52,10 +55,32 @@ struct TransportError {
   bool operator==(const TransportError &) const = default;
 };
 
-// A route claims a request by returning a response, or passes by returning
-// nullopt.
+// The outcome of matching one route: pass, answer with a response, or fail
+// with a transport error.
+struct MatchResult {
+  bool matched = false;
+  std::optional<Response> response;
+  std::optional<TransportError> error;
+
+  static MatchResult pass() { return MatchResult{}; }
+  static MatchResult ok(Response value) {
+    MatchResult out;
+    out.matched = true;
+    out.response = std::move(value);
+    return out;
+  }
+  static MatchResult fail(TransportError value) {
+    MatchResult out;
+    out.matched = true;
+    out.error = std::move(value);
+    return out;
+  }
+};
+
+// A route claims a request by returning a response or error, or passes by
+// returning MatchResult::pass().
 struct Route {
-  std::function<std::optional<Response>(const Request &, const Url &url)> match;
+  std::function<asio::awaitable<MatchResult>(const Request &, const Url &url)> match;
 };
 
 // Static JSON route: exact method + origin/path match answered with a fixed body.
@@ -71,7 +96,7 @@ class Run {
 
   explicit Run(std::vector<Route> routes = {}, Clock clock = {});
 
-  Result<Response, TransportError> execute(const Request &request);
+  asio::awaitable<Result<Response, TransportError>> execute(const Request &request);
   const std::vector<LogEntry> &log() const { return log_; }
 
  private:

@@ -1,5 +1,6 @@
 add_library(lazycode_simulation STATIC
   backend/network.cpp
+  backend/openai.cpp
   manifest.cpp
 )
 target_include_directories(lazycode_simulation PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)

@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 472 DONE, 1728 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 474 DONE, 1726 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Simulation OpenAI route (`src/simulation/backend/openai.{hpp,cpp}`,
+  `tests/simulation/openai_test.cpp`): provider-neutral events to OpenAI Chat SSE;
+  simulation routes/run are now awaitable so streamed providers integrate.
 - Media limits and media bounding (`src/ai/media_limit.{hpp,cpp}`,
   `src/ai/model_request_media.{hpp,cpp}`, `tests/ai/media_limit_test.cpp`):
   count-limit parsing, hysteresis caps, inline byte budgets; five cases ported.
