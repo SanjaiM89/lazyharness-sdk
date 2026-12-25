@@ -1048,7 +1048,7 @@ packages/core/src/plugin/optimize.ts	TODO
 packages/core/src/plugin/persistent.ts	TODO		
 packages/core/src/plugin/plan.ts	DONE	src/schema/plugin_plan.hpp,src/schema/plugin_plan.cpp,tests/schema/plugin_plan_test.cpp	plan directory/enter-leave instructions, agent update (name/description/mode/permissions), blocked edit/write/patch tool error rewrite; all 6 literal upstream plugin/plan.test.ts cases ported via pure helpers; Effect plugin host registration remains
 packages/core/src/plugin/promise.ts	TODO		
-packages/core/src/plugin/provider/amazon-bedrock.ts	TODO		
+packages/core/src/plugin/provider/amazon-bedrock.ts	DONE	src/schema/provider_amazon_bedrock.hpp,src/schema/provider_amazon_bedrock.cpp,tests/schema/provider_amazon_bedrock_test.cpp	AWS config/credentials section profile scanning, profile form field with descriptions/options, and provider transform helper (Bedrock package prefix, login profile merge for Bedrock integration, ambient chain activation, region default, endpoint to baseURL migration); source helper DONE, integration editor methods/credential settings/plugin Effect runtime pending
 packages/core/src/plugin/provider/attribution.ts	DONE	src/ai/provider_attribution.hpp,src/ai/provider_attribution.cpp	pure rule matching and header stamping for kilo/zenmux/nvidia/cerebras/llmgateway over a provider catalog and configured-integration set; injectable catalog replaces plugin host/services; partial registeredPluginIds includes the five implemented plugins; ProviderPlugins registry and plugin host dispatch remain unported
 packages/core/src/plugin/provider/azure.ts	TODO		
 packages/core/src/plugin/provider/bifrost.ts	TODO		

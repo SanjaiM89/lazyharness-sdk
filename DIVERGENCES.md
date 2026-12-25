@@ -643,3 +643,9 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   whose environment value is `undefined`. The C++ helper omits absent
   environment keys from the returned JSON object because JSON has no
   `undefined`; present values, including empty strings, are retained.
+
+## Amazon Bedrock profile helpers (`packages/core/src/plugin/provider/amazon-bedrock.ts`)
+
+- Profile names are trimmed with ASCII whitespace and sorted bytewise rather
+  than JS Unicode `trim()` plus UTF-16 `toSorted()`; upstream fixtures use
+  ASCII profile names.

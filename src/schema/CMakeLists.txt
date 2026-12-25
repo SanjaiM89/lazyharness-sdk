@@ -73,6 +73,7 @@ add_library(lazycode_schema STATIC
   job.cpp
   job_recovery.cpp
   llm.cpp
+  provider_amazon_bedrock.cpp
   provider_cloudflare.cpp
   provider_configured.cpp
   provider_credential_settings.cpp
