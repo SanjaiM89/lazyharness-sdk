@@ -175,3 +175,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - Connection headers are held in a `std::map`, so `ANTHROPIC_CUSTOM_HEADERS`
   lists names in sorted order instead of JavaScript insertion order. Header
   semantics are unchanged.
+
+## Config variable substitution (`packages/core/src/config/variable.ts`)
+
+- JSON/JSONC validation uses a small local parser (comments, trailing commas,
+  strict JSON string escapes) rather than `jsonc-parser`. Missing-file warnings
+  are delivered through the `Options::warn` callback instead of Effect logging,
+  and input/output are synchronous strings. File reader, process environment
+  and home directory are injectable for tests.
