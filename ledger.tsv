@@ -764,7 +764,7 @@ packages/core/src/config/markdown.ts	DONE	src/util/config_markdown.hpp,src/util/
 packages/core/src/config/normalize.ts	TODO		
 packages/core/src/config/plugin/agent.ts	TODO		
 packages/core/src/config/plugin/command.ts	TODO		
-packages/core/src/config/plugin/entry-observer.ts	TODO		
+packages/core/src/config/plugin/entry-observer.ts	DONE	src/schema/config/entry_observer.hpp,src/schema/config/entry_observer.cpp,tests/schema/config_entry_observer_test.cpp,src/util/fs_util.cpp	isDirectorySource directory-entry matching using path.join normalization and FSUtil.contains (contains now resolves relative paths lexically like Node path.relative); source helper DONE, observe/observeSources Effect EventDomain/PubSub/debounce runtime pending
 packages/core/src/config/plugin/formatter.ts	DONE	src/schema/config_formatter_plugin.hpp,src/schema/config_formatter_plugin.cpp,tests/schema/config_formatter_plugin_test.cpp	formatter config resolve fold over documents (boolean reset, per-name field and environment merge); focused helper tests; Formatter.Service/plugin transform wiring remains pending
 packages/core/src/config/plugin/identity.ts	TODO		
 packages/core/src/config/plugin/instruction.ts	TODO		

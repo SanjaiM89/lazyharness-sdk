@@ -369,12 +369,17 @@ std::vector<std::string> ignoreGlobs() {
 }
 
 bool contains(const std::string &parent, const std::string &child) {
+  // Node path.relative resolves both paths against the working directory and
+  // compares them lexically.
   std::error_code error;
-  const fs::path relative = fs::relative(child, parent, error);
+  const fs::path base = fs::absolute(parent, error).lexically_normal();
   if (error) return false;
+  const fs::path target = fs::absolute(child, error).lexically_normal();
+  if (error) return false;
+  const fs::path relative = target.lexically_relative(base);
+  if (relative.empty()) return false;
   const std::string text = relative.generic_string();
-  return text.empty() || text == "." ||
-         (!relative.is_absolute() && text != ".." && !text.starts_with("../"));
+  return text == "." || (!relative.is_absolute() && text != ".." && !text.starts_with("../"));
 }
 
 bool overlaps(const std::string &a, const std::string &b) { return contains(a, b) || contains(b, a); }

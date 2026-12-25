@@ -662,3 +662,9 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   prototype-named base ids do not resolve; duplicate slug entries keep the
   last value as `Object.fromEntries` does, and tier id sorting is bytewise
   rather than UTF-16 `toSorted()` (duplicates are retained).
+
+## Config entry observer helper (`packages/core/src/config/plugin/entry-observer.ts`)
+
+- Directory source matching joins POSIX paths with `/` and compares via the
+  lexical absolute `fs_util::contains` (Node `path.relative` semantics);
+  Windows path variants are not modeled on the Linux target.
