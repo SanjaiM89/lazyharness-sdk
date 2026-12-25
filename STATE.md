@@ -2,10 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 427 DONE, 1773 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 428 DONE, 1772 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Inbox boundary plan and runner reach (`src/util/session_inbox_plan.*`,
+  `src/util/session_runner_reach.*`, `tests/util/session_inbox_plan_test.cpp`):
+  all 9 upstream plan cases plus the reach case; test row DONE, source rows
+  stay TODO for the DB/service layer.
 - Live session overlays (`src/util/live_text.*`, `src/util/live_tool_metadata.*`,
   `tests/util/live_{text,tool_metadata}_test.cpp`): ephemeral streamed text and
   running tool metadata overlay helpers; source and test rows DONE.

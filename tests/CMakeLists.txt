@@ -49,6 +49,7 @@ add_executable(util_tests
   util/session_title_fallback_test.cpp
   util/session_turn_test.cpp
   util/session_system_prompt_test.cpp
+  util/session_inbox_plan_test.cpp
   util/sse_test.cpp
   util/stream_test.cpp
   util/text_boundary_test.cpp

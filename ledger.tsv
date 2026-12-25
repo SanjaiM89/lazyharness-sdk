@@ -1636,7 +1636,7 @@ packages/core/test/session-environment.test.ts	TODO
 packages/core/test/session-error.test.ts	TODO		
 packages/core/test/session-execution.test.ts	TODO		
 packages/core/test/session-generate.test.ts	TODO		
-packages/core/test/session-inbox-plan.test.ts	TODO		
+packages/core/test/session-inbox-plan.test.ts	DONE	tests/util/session_inbox_plan_test.cpp	all 9 plan cases plus reach case; uses src/util/session_inbox_plan.* and session_runner_reach.*; source rows inbox.ts and runner/index.ts stay TODO for DB/service layer
 packages/core/test/session-instructions.test.ts	TODO		
 packages/core/test/session-list.test.ts	TODO		
 packages/core/test/session-live-text.test.ts	DONE	tests/util/live_text_test.cpp	both upstream cases plus append-without-set check
