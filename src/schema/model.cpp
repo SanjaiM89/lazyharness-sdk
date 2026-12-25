@@ -25,6 +25,12 @@ Ref parseRef(const std::string &input) {
   return Ref{id, providerID, variant};
 }
 
+Parsed parse(const std::string &input) {
+  const size_t index = input.find('/');
+  if (index == std::string::npos) return Parsed{input, ""};
+  return Parsed{input.substr(0, index), input.substr(index + 1)};
+}
+
 std::string_view toString(RealtimeAuth value) {
   switch (value) {
     case RealtimeAuth::ephemeral: return "ephemeral";

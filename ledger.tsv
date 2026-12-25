@@ -1495,7 +1495,7 @@ packages/core/test/modal/models.test.ts	TODO
 packages/core/test/model-free.test.ts	TODO		
 packages/core/test/model-plugins.test.ts	TODO		
 packages/core/test/model-resolver.test.ts	TODO		
-packages/core/test/model.test.ts	TODO		
+packages/core/test/model.test.ts	DONE	tests/schema/model_parse_test.cpp	all 3 parameterized cases; added lenient schema::model::parse; model.ts source stays TODO
 packages/core/test/models.test.ts	TODO		
 packages/core/test/network-guard.test.ts	TODO		
 packages/core/test/npm-config.test.ts	DONE	tests/util/npm_config_test.cpp	

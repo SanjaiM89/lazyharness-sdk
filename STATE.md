@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 422 DONE, 1778 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 423 DONE, 1777 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- `Model.parse` test row (`tests/schema/model_parse_test.cpp`): lenient
+  `schema::model::parse` splits at the first slash; source `model.ts` stays
+  TODO for its service layer.
 - Session system prompt (`src/util/session_system_prompt.{hpp,cpp}`,
   `tests/util/session_system_prompt_test.cpp`): default prompt text inlined,
   `make`/`render` append shell/write/edit guidance and replace

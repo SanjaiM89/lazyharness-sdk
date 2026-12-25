@@ -34,6 +34,17 @@ struct Ref {
 // Throws std::invalid_argument on a malformed reference.
 Ref parseRef(const std::string &input);
 
+// Lenient split used by Model.parse: the first slash separates provider and
+// model; no slash yields an empty model id.
+struct Parsed {
+  std::string providerID;
+  ID modelID;
+
+  bool operator==(const Parsed &) const = default;
+};
+
+Parsed parse(const std::string &input);
+
 struct Settings {
   std::optional<provider::Compaction> compaction;
   std::optional<provider::Cache> cache;

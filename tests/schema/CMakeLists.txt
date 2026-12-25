@@ -19,6 +19,7 @@ add_executable(schema_tests
   mcp_test.cpp
   permission_v1_test.cpp
   model_test.cpp
+  model_parse_test.cpp
   session_asset_test.cpp
   session_error_test.cpp
   session_event_test.cpp
