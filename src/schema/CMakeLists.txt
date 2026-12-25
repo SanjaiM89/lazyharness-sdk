@@ -63,6 +63,7 @@ add_library(lazycode_schema STATIC
   filesystem_error.cpp
   form.cpp
   formatter.cpp
+  formatter_builtins.cpp
   go_refusal.cpp
   identity.cpp
   generate.cpp

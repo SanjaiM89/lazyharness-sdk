@@ -36,6 +36,7 @@ add_executable(schema_tests
   flag_store_test.cpp
   form_test.cpp
   formatter_test.cpp
+  formatter_builtins_test.cpp
   generate_test.cpp
   go_refusal_test.cpp
   identity_test.cpp

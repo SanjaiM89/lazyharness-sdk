@@ -900,3 +900,16 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - `$FILE` replacement mirrors JavaScript `String.prototype.replace` with a
   string pattern: only the first occurrence in each argument is replaced and
   `$` patterns in the replacement path are expanded.
+
+## Formatter builtins (`packages/core/src/formatter/builtins.ts`)
+
+- `src/schema/formatter_builtins.{hpp,cpp}` ports `make(input)` with the same
+  26 entries, order, extensions, `BUN_BE_BUN=1` environments and resolution
+  rules. `findUp`, `readJson`, `readText`, `npmWhich`, process probes and
+  executable lookup are synchronous injected callbacks (`std::optional` for
+  missing Effect options); defaults use `util::fs_util` and `util::which`.
+  Exceptions from callbacks behave like Effect failures and disable that
+  formatter, while process probes use the effect-option behavior.
+- Upstream's async `Npm.which` and `AppProcess.run` layers are not wired here;
+  `ConfigFormatterPlugin` integration will supply them alongside the Formatter
+  service. `formatter.test.ts` runtime cases remain TODO.
