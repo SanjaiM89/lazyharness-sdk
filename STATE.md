@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 430 DONE, 1770 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 431 DONE, 1769 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Provider gateway test row (`tests/util/provider_gateway_test.cpp`):
+  gatewayURL cases and `provider_gateway::fingerprint`; `gateway.ts` source
+  stays TODO for chatAuth/catalogModel.
 - Code Mode input blocks (`src/util/codemode_input_blocks.*`,
   `tests/util/codemode_input_blocks_test.cpp`): block extraction, duplicate/
   unclosed diagnostics, collision tracking and parse-error hints; source and

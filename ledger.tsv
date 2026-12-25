@@ -1550,7 +1550,7 @@ packages/core/test/plugin/provider-databricks.test.ts	TODO
 packages/core/test/plugin/provider-digitalocean.test.ts	TODO		
 packages/core/test/plugin/provider-discovery.test.ts	TODO		
 packages/core/test/plugin/provider-dynamic.test.ts	TODO		
-packages/core/test/plugin/provider-gateway.test.ts	TODO		
+packages/core/test/plugin/provider-gateway.test.ts	DONE	tests/util/provider_gateway_test.cpp	gatewayURL cases plus fingerprint helper in src/util/provider_gateway.*; gateway.ts source stays TODO for chatAuth/catalogModel
 packages/core/test/plugin/provider-github-copilot.test.ts	TODO		
 packages/core/test/plugin/provider-gitlab-oauth.test.ts	TODO		
 packages/core/test/plugin/provider-gitlab.test.ts	TODO		
