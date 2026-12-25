@@ -1140,15 +1140,15 @@ packages/core/src/plugin/vcs/git.ts	TODO
 packages/core/src/plugin/vcs/hg.ts	TODO		
 packages/core/src/plugin/verbosity.ts	DONE	src/ai/verbosity.hpp,src/ai/verbosity.cpp,tests/ai/verbosity_test.cpp	supportsVerbosity/openAIModelID/applyHook cover upstream case (provider packages direct/managed, variants/settings overrides, request hook for context/compaction/generate/title); test row DONE; plugin context hook registration remains with plugin runtime
 packages/core/src/plugin/warming.ts	TODO		
-packages/core/src/plugin/websearch/exa.ts	TODO		
-packages/core/src/plugin/websearch/firecrawl.ts	TODO		
-packages/core/src/plugin/websearch/index.ts	TODO		
+packages/core/src/plugin/websearch/exa.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	Exa MCP URL with exaApiKey encoding, MCP arguments and text block result parser; helper source DONE, plugin registration/HTTP runtime pending
+packages/core/src/plugin/websearch/firecrawl.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	Firecrawl headers keyless/keyed, MCP arguments and lenient JSON result parser; helper source DONE, plugin registration/HTTP runtime pending
+packages/core/src/plugin/websearch/index.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	Ordered built-in provider definitions; plugin array runtime wiring pending
 packages/core/src/plugin/websearch/mcp.ts	DONE	src/schema/websearch_mcp.hpp,src/schema/websearch_mcp.cpp,tests/schema/websearch_mcp_test.cpp	JSON/SSE JSON-RPC extraction, MCP tool status/error text, tools/call body, response cap/timeout messages and ToolError codec; helper source DONE, HTTP call/scope runtime wiring pending
-packages/core/src/plugin/websearch/parallel.ts	TODO		
-packages/core/src/plugin/websearch/perplexity.ts	TODO		
-packages/core/src/plugin/websearch/provider.ts	TODO		
-packages/core/src/plugin/websearch/tavily.ts	TODO		
-packages/core/src/plugin/websearch/tinyfish.ts	TODO		
+packages/core/src/plugin/websearch/parallel.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	Parallel headers, MCP arguments and structuredContent output decoder/parser; helper source DONE, plugin registration/HTTP runtime pending
+packages/core/src/plugin/websearch/perplexity.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	Perplexity key-only definition/error, headers/body and response parser; helper source DONE, plugin registration/HTTP runtime pending
+packages/core/src/plugin/websearch/provider.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	Built-in provider definitions, isKey and requires-key message; helper source DONE, Effect plugin/register wiring pending
+packages/core/src/plugin/websearch/tavily.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	Tavily keyless/keyed headers, body and response parser; helper source DONE, plugin registration/HTTP runtime pending
+packages/core/src/plugin/websearch/tinyfish.ts	DONE	src/schema/websearch_providers.hpp,src/schema/websearch_providers.cpp,tests/schema/websearch_providers_test.cpp	TinyFish initialize/initialized bodies, headers/session, arguments and lenient result parser; helper source DONE, plugin registration/HTTP runtime pending
 packages/core/src/plugin.ts	TODO		
 packages/core/src/project/icon.ts	TODO		
 packages/core/src/project/schema.ts	TODO		
