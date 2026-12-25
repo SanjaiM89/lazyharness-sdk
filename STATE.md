@@ -1,6 +1,7 @@
 # State
 Current milestone: M2 (AI runtime and provider slice).
-Ledger: 2202 rows — 586 DONE, 1614 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2826 assertions in 322 cases; full ai_tests 7784 assertions in 1001 cases.
+Ledger: 2202 rows — 591 DONE, 1609 TODO, 2 EXCLUDED. `python3 tools/gate.py check` passes; util/schema/ai/server/client suites pass; full schema_tests 2905 assertions in 325 cases; full util_tests 4487 assertions in 488 cases (3 skipped); full ai_tests 7784 assertions in 1001 cases.
+- Core host, connection and scan helpers (`src/util/config_host.{hpp,cpp}`, `src/util/environment_host.{hpp,cpp}`, `src/util/skill_scan.{hpp,cpp}`, `src/schema/mcp_event_stream.{hpp,cpp}`, `src/schema/connection.{hpp,cpp}`, FSUtil `Service::stat`, focused tests): registry Config parsing and spawner query, effective-user name, local execution plane availability, connection key identity, MCP event-stream errors and capped jittered reopen schedule, depth-6 skill scan with SKILL.md precedence and symlink hooks; five source rows DONE.
 - Machine join and identity (`src/schema/machine_join.{hpp,cpp}`, `src/schema/machine_identity.{hpp,cpp}`, strict base64url in `src/util/base64.*`, `tests/schema/machine_join_test.cpp`): ordered ocjoin_ wire encode/decode with 4096 cap and reach filtering; Ed25519 fromSeed/verify over OpenSSL, InvalidKey codec, node home-key creation/mode checks/retry, KV seed service; all 15 literal machine-join.test.ts cases pass; both source and test rows DONE.
 - Code Mode snapshots (`src/schema/codemode_snapshots.{hpp,cpp}`, `src/schema/codemode_snapshot_file.{hpp,cpp}`, `src/platform/file_ops.{hpp,cpp}`, `tests/schema/codemode_snapshot_test.cpp`): Header/Defect/TooLargeError/WriteError codecs, in-memory store, file store with magic/version/length header, atomic private writes, damaged-file discard, safe run IDs and retention/grace sweep; all 20 literal snapshot-file cases plus codec case pass; two source and one test rows DONE.
 - MCP target parsing (`src/schema/mcp_target.{hpp,cpp}`, `src/util/url.{hpp,cpp}`, `tests/schema/mcp_target_test.cpp`): local/remote target parsing and OAuth URL validation, withProtocol, dialUrl boundary table (Google/Zoho/Dropbox/Wolfram/LaunchDarkly/loopback), withoutDialParams; JS-like URL hostname/origin/pathname/searchParams; 4 focused cases (69 assertions); source row DONE.
@@ -29,8 +30,6 @@ Ledger: 2202 rows — 586 DONE, 1614 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - Permission and managed policy (`src/schema/permission_policy.{hpp,cpp}`, `src/schema/managed_policy.{hpp,cpp}`, `tests/schema/permission_policy_test.cpp`): path/machine/workspace case rules, explicit actions, layered rule evaluation, reachable effects, config statement precedence/messages, tool/auto/opaque and save decisions, integration resources/accounts; 13 focused cases; both source rows DONE, `config/policy.test.ts` TODO for plugin runtime.
 - Instructions engine (`src/schema/instructions.{hpp,cpp}`, `tests/schema/instructions_test.cpp`): typed sources, combine/read/diff, rendering, SHA-256 hashing and list diff/update; all 14 upstream cases pass; rows DONE.
 - Repository parsing (`src/util/repository.{hpp,cpp}`, `tests/util/repository_test.cpp`): GitHub/host/scp/URL/file references, validation, cache paths; all 7 upstream cases pass; rows DONE.
-- Reference guidance (`src/schema/reference_instructions.{hpp,cpp}`, `tests/schema/reference_instructions_test.cpp`, `tests/support/instructions_harness.hpp`):
-  injected reference list, description filter/name sort, entries and list updates; all 4 upstream cases (8 assertions) pass; rows DONE.
 - Agent instructions (`src/schema/agent_instructions.{hpp,cpp}`, `tests/schema/agent_instructions_test.cpp`):
   exact starting/changed/switched/withdrawn texts, structured selected/unselected handling and silent same-agent removal; 4 focused cases (24 assertions) pass; source row DONE.
 - Builtin instructions (`src/schema/builtins_instructions.{hpp,cpp}`, `tests/schema/builtins_instructions_test.cpp`):
@@ -88,9 +87,9 @@ Ledger: 2202 rows — 586 DONE, 1614 TODO, 2 EXCLUDED. `python3 tools/gate.py ch
 - Simulation network (`src/simulation/backend/network.*`, `tests/simulation/network_test.cpp`): JSON routes, bounded log, unmatched errors; source and test rows DONE.
 - Earlier completed utilities/tests remain valid: canonicalJson, gatewayURL, lazy, token estimate, wildcard, error_summary, git executable, which, MIME, PTY protocol, OAuth page, shell/background result, config provider options, session usage, patch (44 cases), app, session system prompt, model parse, live text/tool metadata, session inbox plan/runner reach, codemode input blocks, provider gateway fingerprint, slug, PDF password (6), config markdown (13), x25519 (7), handoff signal, session environment, command registry, codemode fetch, fs_util, keyed mutex (3), database batch, config watch, client usage, logging/otlp/observability, layer node, worktree adopt.
 ## Active
-- None; next candidate: standalone core helpers (skill-scan, integration/connection, config host) and AI protocol utilities.
+- None; next candidate: v1 config schemas/migrations and remaining standalone core helpers.
 ## Blocked
-- Full completion cannot fit one context: 1614 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
+- Full completion cannot fit one context: 1609 TODO rows remain across core/server/plugin/client/sdk/codemode/simulation/AI.
 - Claude Agent runtime/integration blocked on ClaudeSession/ClaudeStatus/ClaudeAccounts, FakeClaude/FakeIO, recordings, convert-claude-stream, toSessionError/error classes.
 - OpenAI/xAI/Azure full behavior blocked on unported Responses/Images/Speech/Transcription/Decisions protocols and options.
 - No image/speech/transcription/decision/media-model/media-client stack; `api-media`, `media-outcomes`, provider image tests blocked.

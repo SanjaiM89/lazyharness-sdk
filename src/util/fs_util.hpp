@@ -60,6 +60,7 @@ struct Hooks {
   std::function<std::vector<DirectoryEntry>(const std::string &)> readDirectoryEntries;
   std::function<bool(const std::string &)> isFile;
   std::function<bool(const std::string &)> exists;
+  std::function<DirectoryEntry::Type(const std::string &)> stat;
 };
 
 class Service {
@@ -83,6 +84,10 @@ class Service {
   // Lists immediate children with lstat-style types, so symlinks remain
   // SymbolicLink entries rather than being followed.
   std::vector<DirectoryEntry> readDirectoryEntries(const std::string &path) const;
+
+  // Reports the type at `path`, following symlinks, and throws PlatformError
+  // when the path cannot be stat'd.
+  DirectoryEntry::Type stat(const std::string &path) const;
 
   // Walks up from `start`, matching target paths against the injected
   // directory, file, or existence checks.

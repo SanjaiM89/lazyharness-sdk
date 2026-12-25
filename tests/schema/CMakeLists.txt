@@ -9,6 +9,7 @@ add_executable(schema_tests
   config_model_test.cpp
   config_test.cpp
   codemode_snapshot_test.cpp
+  connection_key_test.cpp
   contract_hygiene_test.cpp
   core_errors_test.cpp
   credential_legacy_test.cpp
@@ -28,6 +29,7 @@ add_executable(schema_tests
   instructions_test.cpp
   legacy_event_test.cpp
   machine_join_test.cpp
+  mcp_event_stream_test.cpp
   mcp_test.cpp
   mcp_instructions_test.cpp
   mcp_target_test.cpp

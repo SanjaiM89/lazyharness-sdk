@@ -21,6 +21,22 @@ Method methodFromString(const std::string &value) {
 
 }  // namespace
 
+std::optional<std::string> key(const Info &connection) {
+  if (const auto *credential = std::get_if<CredentialInfo>(&connection)) {
+    return "credential:" + credential->id;
+  }
+  return "env:" + std::get<EnvInfo>(connection).name;
+}
+
+std::optional<std::string> key(const CredentialInfo &connection) { return "credential:" + connection.id; }
+
+std::optional<std::string> key(const EnvInfo &connection) { return "env:" + connection.name; }
+
+std::optional<std::string> key(const std::optional<Info> &connection) {
+  if (!connection) return std::nullopt;
+  return key(*connection);
+}
+
 }  // namespace lazycode::schema::connection
 
 namespace lazycode::schema {

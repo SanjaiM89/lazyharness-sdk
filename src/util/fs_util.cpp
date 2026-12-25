@@ -187,6 +187,16 @@ PlatformError platformError(const char *method, const std::string &path, const s
   return PlatformError("Unknown", error.message(), method, path);
 }
 
+DirectoryEntry::Type defaultStat(const std::string &path) {
+  std::error_code error;
+  const fs::file_status status = fs::status(path, error);
+  if (error) throw platformError("stat", path, error);
+  if (fs::is_regular_file(status)) return DirectoryEntry::Type::File;
+  if (fs::is_directory(status)) return DirectoryEntry::Type::Directory;
+  if (fs::is_symlink(status)) return DirectoryEntry::Type::SymbolicLink;
+  return DirectoryEntry::Type::Other;
+}
+
 std::vector<DirectoryEntry> defaultReadDirectoryEntries(const std::string &path) {
   std::error_code error;
   fs::directory_iterator iterator(path, error);
@@ -248,6 +258,11 @@ bool Service::isFile(const std::string &path) const {
 std::vector<DirectoryEntry> Service::readDirectoryEntries(const std::string &path) const {
   if (hooks_.readDirectoryEntries) return hooks_.readDirectoryEntries(path);
   return defaultReadDirectoryEntries(path);
+}
+
+DirectoryEntry::Type Service::stat(const std::string &path) const {
+  if (hooks_.stat) return hooks_.stat(path);
+  return defaultStat(path);
 }
 
 std::string resolve(const std::string &path) { return Service().resolve(path); }

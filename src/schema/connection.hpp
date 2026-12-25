@@ -46,6 +46,13 @@ struct EnvInfo {
 
 using Info = std::variant<CredentialInfo, EnvInfo>;
 
+// Identity of an access choice; labels and refreshed token values do not
+// identify a new connection.
+std::optional<std::string> key(const Info &connection);
+std::optional<std::string> key(const CredentialInfo &connection);
+std::optional<std::string> key(const EnvInfo &connection);
+std::optional<std::string> key(const std::optional<Info> &connection);
+
 }  // namespace lazycode::schema::connection
 
 namespace lazycode::schema {

@@ -12,6 +12,7 @@ add_executable(util_tests
   util/command_plugin_test.cpp
   util/database_batch_test.cpp
   util/keyed_mutex_test.cpp
+  util/config_host_test.cpp
   util/config_markdown_test.cpp
   util/config_variable_test.cpp
   util/config_watch_test.cpp
@@ -19,6 +20,7 @@ add_executable(util_tests
   util/core_util_test.cpp
   util/effect_flock_test.cpp
   util/encode_test.cpp
+  util/environment_host_test.cpp
   util/error_summary_test.cpp
   util/git_executable_test.cpp
   util/execute_output_test.cpp
@@ -69,6 +71,7 @@ add_executable(util_tests
   util/repository_test.cpp
   util/session_environment_test.cpp
   util/shell_result_test.cpp
+  util/skill_scan_test.cpp
   util/slug_test.cpp
   util/runtime_import_test.cpp
   util/session_mention_test.cpp

@@ -758,7 +758,7 @@ packages/core/src/codemode/zstd.ts	TODO
 packages/core/src/command.ts	DONE	src/util/command.hpp,src/util/command.cpp	registry get/list/execute/transform, error mapping and parseArguments; bus publish and global node wiring omitted
 packages/core/src/config/discovery.ts	TODO		
 packages/core/src/config/host.bun.ts	TODO		
-packages/core/src/config/host.ts	TODO		
+packages/core/src/config/host.ts	DONE	src/util/config_host.hpp,src/util/config_host.cpp	represents the Node build: default C:\\Windows directory, effective-user account name from getpwuid_r never USER, reg.exe query output parser preserving embedded CRLF while trimming trailing JS whitespace, and spawner-backed registryConfig mapping exit code 1 to absent policy and missing Config values to an error; focused tests in tests/util/config_host_test.cpp
 packages/core/src/config/integration.ts	TODO		
 packages/core/src/config/markdown.ts	DONE	src/util/config_markdown.hpp,src/util/config_markdown.cpp	parse/parseOption/sanitize/joinLegacyVariant with YAML frontmatter subset and flow scanner
 packages/core/src/config/normalize.ts	TODO		
@@ -775,7 +775,7 @@ packages/core/src/config/plugin/provider.ts	TODO
 packages/core/src/config/plugin/reference.ts	TODO		
 packages/core/src/config/plugin/session-search.ts	TODO		
 packages/core/src/config/plugin/skill-file.ts	TODO		
-packages/core/src/config/plugin/skill-scan.ts	TODO		
+packages/core/src/config/plugin/skill-scan.ts	DONE	src/util/skill_scan.hpp,src/util/skill_scan.cpp,src/util/fs_util.hpp,src/util/fs_util.cpp	export ignore patterns, breadth-first directory scan up to MAX_DEPTH 6 with hidden/ignored directory skipping, symlink stat following via new FSUtil Service::stat hook, SKILL.md root precedence, root-level markdown discovery only, error readDirectoryEntries fallback and sorted result; focused tests in tests/util/skill_scan_test.cpp
 packages/core/src/config/plugin/skill.ts	TODO		
 packages/core/src/config/plugin/source.ts	TODO		
 packages/core/src/config/variable.ts	DONE	src/util/config_variable.hpp,src/util/config_variable.cpp	substituteEnv with JSONC-aware escaping and substitute with {file:} expansion, comment skipping, reference tracking, warning callback and injectable reader/env/home
@@ -907,7 +907,7 @@ packages/core/src/env-secret/sql.ts	TODO
 packages/core/src/environment/driver.ts	TODO		
 packages/core/src/environment/exec-defaults.ts	TODO		
 packages/core/src/environment/files.ts	TODO		
-packages/core/src/environment/host.ts	TODO		
+packages/core/src/environment/host.ts	DONE	src/util/environment_host.hpp,src/util/environment_host.cpp	Interface.available, unavailableSpawner returning typed PlatformError with location has no execution plane message, unavailableLayer false and global node providing available=true; focused tests in tests/util/environment_host_test.cpp
 packages/core/src/environment/index.ts	TODO		
 packages/core/src/environment/local.ts	TODO		
 packages/core/src/environment/memory.ts	TODO		
@@ -958,7 +958,7 @@ packages/core/src/instructions/agent.ts	DONE	src/schema/agent_instructions.hpp,s
 packages/core/src/instructions/builtins.ts	DONE	src/schema/builtins_instructions.hpp,src/schema/builtins_instructions.cpp	builtin instruction sources: local Date.toDateString date strings, location/cwd/machine environment blocks, temp-dir preference and remote-machine removal/restoration; injected clock/environment/temp facts and location+git adapter; live Location/Global/DateTime wiring remains unported
 packages/core/src/instructions/index.ts	DONE	src/schema/instructions.hpp,src/schema/instructions.cpp	generic instruction source engine: typed make codecs, combine/read/diff, initial/update rendering, canonical JSON SHA-256 hashing, hash-delta apply, diffByKey/listUpdate; sync reads sequential and Values is std::map; placed in schema library to avoid util/schema dependency cycle
 packages/core/src/integration/access.ts	TODO		
-packages/core/src/integration/connection.ts	TODO		
+packages/core/src/integration/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	Connection schema re-exports already ported, plus key() identity helper for credential/id, env/name and undefined connections; focused tests in tests/schema/connection_key_test.cpp
 packages/core/src/integration.ts	TODO		
 packages/core/src/job/list.ts	TODO		
 packages/core/src/job/recovery.ts	TODO		
@@ -993,7 +993,7 @@ packages/core/src/managed-policy.ts	DONE	src/schema/managed_policy.hpp,src/schem
 packages/core/src/mcp/client.ts	TODO		
 packages/core/src/mcp/connection.ts	TODO		
 packages/core/src/mcp/errors.ts	DONE	src/schema/mcp_errors.hpp,src/schema/mcp_errors.cpp	NeedsAuth/InvalidConfig/Connect/SessionExpired/RequestInterrupted/ReplyLost/SkillMismatch tagged error codecs, refusal/check literals, computed messages; focused tests in tests/schema/core_errors_test.cpp
-packages/core/src/mcp/event-stream.ts	TODO		
+packages/core/src/mcp/event-stream.ts	DONE	src/schema/mcp_event_stream.hpp,src/schema/mcp_event_stream.cpp	capped exponential reopen backoff 1s..30s with configurable jitter and reset, EventStreamRejectedError and EventStreamTerminatedError tagged codecs with optional Json data; focused tests in tests/schema/mcp_event_stream_test.cpp
 packages/core/src/mcp/index.ts	TODO		
 packages/core/src/mcp/instructions.ts	DONE	src/schema/mcp_instructions.hpp,src/schema/mcp_instructions.cpp	MCP guidance render/update, server visibility filtering and catalog path checks; focused tests added
 packages/core/src/mcp/lifecycle.ts	TODO		

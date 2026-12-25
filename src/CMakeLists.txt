@@ -19,8 +19,10 @@ add_library(lazycode_util STATIC
   util/config_markdown.cpp
   util/config_variable.cpp
   util/config_watch.cpp
+  util/config_host.cpp
   util/config_provider_options.cpp
   util/duration.cpp
+  util/environment_host.cpp
   util/effect_flock.cpp
   util/error_summary.cpp
   util/gateway_url.cpp
@@ -76,6 +78,7 @@ add_library(lazycode_util STATIC
   util/process.cpp
   util/process_signal.cpp
   util/retry.cpp
+  util/skill_scan.cpp
   util/repository.cpp
   util/run_id.cpp
   util/runtime_import.cpp
