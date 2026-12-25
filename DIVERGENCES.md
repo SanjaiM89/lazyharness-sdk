@@ -192,3 +192,13 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   bodies compare by `schema::Json` value equality instead of JavaScript's
   insertion-order `JSON.stringify`; verification errors propagate as
   `std::runtime_error` after awaiting fork cleanup.
+
+## Claude Agent accounts (`packages/core/src/plugin/provider/claude-agent/claude/accounts.ts`)
+
+- `accounts::Request` carries the fields account rotation uses (`sessionID`,
+  `sourceID`, `connection`, `emit`); the full `ClaudeSessions` request and
+  runtime are not yet ported. Session execution, key/value storage, error
+  driver options and the retry log callback are injected through interfaces
+  and `Options` instead of Effect services and logging. The JS truthiness
+  rules for credentials, session IDs and assistant `error` fields are matched,
+  and storage read errors or session run failures propagate by exception.

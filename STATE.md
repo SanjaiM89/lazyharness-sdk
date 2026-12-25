@@ -2,9 +2,14 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 510 DONE, 1690 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 511 DONE, 1689 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
+- Claude Agent accounts (`src/ai/claude_agent/claude/accounts.*`,
+  `tests/ai/claude_agent_accounts_test.cpp`): watch buffering/visibility and
+  error tracking, account selection/rotation, side-call and fork precedence,
+  credential bypass and persistence; 10 focused cases pass; source row DONE,
+  literal FakeClaude session integration test names remain TODO.
 - Claude Agent fork (`src/ai/claude_agent/claude/fork.*`,
   `tests/ai/claude_agent_fork_test.cpp`): injected SDK callbacks verify
   the requested boundary and copied prefix, map fresh UUIDs and delete a

@@ -97,6 +97,7 @@ add_library(lazycode_ai STATIC
   claude_agent/claude/probe.cpp
   claude_agent/claude/query_options.cpp
   claude_agent/claude/fork.cpp
+  claude_agent/claude/accounts.cpp
   claude_agent/tools/names.cpp
   claude_agent/tools/result.cpp
   claude_agent/tools/pending.cpp

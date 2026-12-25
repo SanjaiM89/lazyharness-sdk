@@ -1054,7 +1054,7 @@ packages/core/src/plugin/provider/azure.ts	TODO
 packages/core/src/plugin/provider/bifrost.ts	TODO		
 packages/core/src/plugin/provider/chatgpt.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/aisdk.ts	TODO		
-packages/core/src/plugin/provider/claude-agent/claude/accounts.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/claude/accounts.ts	DONE	src/ai/claude_agent/claude/accounts.hpp,src/ai/claude_agent/claude/accounts.cpp	watch buffering/visible/error state machine and account selection/rotation over injected async Sessions/Storage, error options and retry logger; 10 focused cases in tests/ai/claude_agent_accounts_test.cpp; ClaudeSessions runtime request wiring remains
 packages/core/src/plugin/provider/claude-agent/claude/agent-sdk.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/agent-sdk.workerd.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/claude-folder-worker.ts	TODO		
@@ -1524,7 +1524,7 @@ packages/core/test/plugin/permission-assert.test.ts	TODO
 packages/core/test/plugin/plan.test.ts	TODO		
 packages/core/test/plugin/promise-tool-cancel.test.ts	TODO		
 packages/core/test/plugin/promise-tool.test.ts	TODO		
-packages/core/test/plugin/provider/claude-agent/claude/accounts.test.ts	TODO	tests/ai/claude_agent_query_options_test.cpp	Literal configDir/connectionEnv case ported with focused query-options tests; remaining FakeClaude account rotation cases pending
+packages/core/test/plugin/provider/claude-agent/claude/accounts.test.ts	TODO	tests/ai/claude_agent_query_options_test.cpp,tests/ai/claude_agent_accounts_test.cpp	Literal configDir/connectionEnv case ported in query-options tests; all rotation/watch scenarios covered by focused accounts tests; literal FakeClaude session integration test names remain pending
 packages/core/test/plugin/provider/claude-agent/claude/branches.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/claude/probe.test.ts	TODO	tests/ai/claude_agent_probe_test.cpp	Both literal pure cases pass plus focused helper tests; 4 FakeClaude/TestClock Effect cases pending
 packages/core/test/plugin/provider/claude-agent/claude/recorder.test.ts	TODO		
