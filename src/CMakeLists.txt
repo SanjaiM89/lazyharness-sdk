@@ -70,6 +70,7 @@ add_library(lazycode_util STATIC
   util/tracing.cpp
   util/uuid.cpp
   util/which.cpp
+  util/x25519.cpp
   util/wildcard.cpp
   ai/utils/media_type.cpp
   platform/http_client.cpp

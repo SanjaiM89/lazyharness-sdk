@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 436 DONE, 1764 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 439 DONE, 1761 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- X25519 (`src/util/x25519.{hpp,cpp}`, `tests/util/x25519_test.cpp`):
+  RFC 7748 scalarMult/derivePublicKey/sharedSecret; Node and workerd rows
+  plus test row DONE.
 - Markdown frontmatter (`src/util/config_markdown.{hpp,cpp}`,
   `tests/util/config_markdown_test.cpp`): parse/parseOption/sanitize and
   joinLegacyVariant with YAML frontmatter subset; source and test rows DONE.

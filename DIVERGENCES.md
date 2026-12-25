@@ -145,3 +145,10 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   not part of the JSON tree, so their codecs leave them untouched; unchanged
   JSON subtrees compare equal but are not reference-shared because `Json` is a
   value type.
+
+## X25519 (`packages/core/src/machine/x25519*.ts`)
+
+- The Node `node:crypto` and workerd plain-JS implementations collapse into
+  one pure C++ `scalarMult`; wrong-length inputs throw `std::range_error`
+  (JavaScript's `RangeError`) and `sharedSecret` returns `std::nullopt` for
+  wrong lengths.

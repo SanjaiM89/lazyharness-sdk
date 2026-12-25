@@ -61,6 +61,7 @@ add_executable(util_tests
   util/tracing_test.cpp
   util/uuid_test.cpp
   util/which_test.cpp
+  util/x25519_test.cpp
 )
 target_include_directories(util_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(util_tests PRIVATE Catch2::Catch2WithMain lazycode_util)

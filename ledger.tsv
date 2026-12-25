@@ -987,8 +987,8 @@ packages/core/src/machine/noise.ts	TODO
 packages/core/src/machine/sql.ts	TODO		
 packages/core/src/machine/wire.ts	TODO		
 packages/core/src/machine/worker-client.ts	TODO		
-packages/core/src/machine/x25519.ts	TODO		
-packages/core/src/machine/x25519.workerd.ts	TODO		
+packages/core/src/machine/x25519.ts	DONE	src/util/x25519.hpp,src/util/x25519.cpp	derivePublicKey/sharedSecret; one C++ implementation replaces the Node/workerd split
+packages/core/src/machine/x25519.workerd.ts	DONE	src/util/x25519.hpp,src/util/x25519.cpp	RFC 7748 scalar mult with clamping, low-order zero result and input copy
 packages/core/src/managed-policy.ts	TODO		
 packages/core/src/mcp/client.ts	TODO		
 packages/core/src/mcp/connection.ts	TODO		
@@ -1466,7 +1466,7 @@ packages/core/test/machine-mux.test.ts	TODO
 packages/core/test/machine-noise-workerd.test.ts	TODO		
 packages/core/test/machine-noise.test.ts	TODO		
 packages/core/test/machine-path.test.ts	TODO		
-packages/core/test/machine-x25519.test.ts	TODO		
+packages/core/test/machine-x25519.test.ts	DONE	tests/util/x25519_test.cpp	all seven upstream cases; runtime agreement checked against OpenSSL EVP
 packages/core/test/machine.test.ts	TODO		
 packages/core/test/machines.test.ts	TODO		
 packages/core/test/mcp/app.test.ts	TODO		
