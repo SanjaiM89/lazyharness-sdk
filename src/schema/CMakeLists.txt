@@ -63,6 +63,7 @@ add_library(lazycode_schema STATIC
   job.cpp
   job_recovery.cpp
   llm.cpp
+  provider_configured.cpp
   location.cpp
   location_event.cpp
   lsp_event.cpp

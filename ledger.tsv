@@ -1093,7 +1093,7 @@ packages/core/src/plugin/provider/claude-agent/websearch.ts	TODO
 packages/core/src/plugin/provider/claude-context-caps.ts	DONE	src/ai/provider_claude_context_caps.hpp,src/ai/provider_claude_context_caps.cpp	inputWindow limit helper and model catalog transform capping claude* families above 432000 context while preserving input/output and leaving other or absent models untouched; plugin host/model editor registration remains
 packages/core/src/plugin/provider/cloudflare-ai-gateway.ts	TODO		
 packages/core/src/plugin/provider/cloudflare-workers-ai.ts	TODO		
-packages/core/src/plugin/provider/configured.ts	TODO		
+packages/core/src/plugin/provider/configured.ts	DONE	src/schema/provider_configured.hpp,src/schema/provider_configured.cpp,tests/schema/provider_configured_test.cpp	foldSettings deep merge, configuredAPIKey, foldProvider headers/env/canonical/discovery/identity/package; focused helper tests; configuredSettings Provider.Service/Config.Service wiring remains pending
 packages/core/src/plugin/provider/credential-settings.ts	TODO		
 packages/core/src/plugin/provider/databricks.ts	DONE	src/ai/provider_databricks.hpp,src/ai/provider_databricks.cpp	integration env method DATABRICKS_TOKEN, DATABRICKS_HOST scheme/trailing-slash normalization and baseURL template substitution, Databricks Claude anthropic cacheFormat compatibility; catalog transforms with injectable env; plugin host registration/runtime remains unported
 packages/core/src/plugin/provider/digitalocean.ts	TODO		
