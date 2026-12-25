@@ -969,7 +969,7 @@ packages/core/src/kv/sql.ts	TODO
 packages/core/src/kv.ts	TODO		
 packages/core/src/location-activity.ts	TODO		
 packages/core/src/location-lifecycle.ts	TODO		
-packages/core/src/location-service-map.ts	TODO		
+packages/core/src/location-service-map.ts	DONE	src/schema/location_service_map.hpp,src/schema/location_service_map.cpp,tests/schema/location_service_map_test.cpp	canonical uses Node-compatible posix/win32 normalize + root trailing-separator rule (host-platform overload); settle template runs all builds and returns first failure/logs count; focused differential-based tests; Effect LayerMap/service/scope wiring pending
 packages/core/src/location-services.ts	TODO		
 packages/core/src/location.ts	TODO		
 packages/core/src/machine/driver.ts	TODO		

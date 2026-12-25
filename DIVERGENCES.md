@@ -835,3 +835,20 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   uses JS-compatible JSON serialization). The two upstream FastCheck property
   tests run over 300 deterministic seeded traces each rather than FastCheck's
   random runners.
+
+## Location service map (`packages/core/src/location-service-map.ts`)
+
+- `src/schema/location_service_map.{hpp,cpp}` ports `canonical(ref, win32Host)`
+  with a direct implementation of Node's `path.posix.normalize` /
+  `path.win32.normalize` and `path.parse(...).root` trailing-separator rule,
+  including UNC, device-root and CVE-2024-36139 behavior. The one-argument
+  overload uses the host platform like upstream's `process.platform` check.
+  Outputs were differential-checked against Node for 3,025 path inputs in both
+  POSIX and Win32 modes.
+- `settle` is a header template over callbacks returning `Result<void,E>`.
+  Builds run sequentially in the caller's context (upstream runs them
+  unbounded-concurrently in scopes) and `logInfo(count)` replaces
+  `Effect.logInfo("location services reloaded", { count })` on success. Every
+  build still runs before the first failure is returned.
+- The Effect `LayerMap`/service implementation, private instances, `onBoot` and
+  scope lifecycle remain runtime wiring and are not part of this helper.
