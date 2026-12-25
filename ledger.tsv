@@ -999,7 +999,7 @@ packages/core/src/mcp/instructions.ts	DONE	src/schema/mcp_instructions.hpp,src/s
 packages/core/src/mcp/lifecycle.ts	TODO		
 packages/core/src/mcp/oauth.ts	TODO		
 packages/core/src/mcp/pool.ts	TODO		
-packages/core/src/mcp/resilience.ts	TODO		
+packages/core/src/mcp/resilience.ts	DONE	src/schema/mcp_resilience.hpp,src/schema/mcp_resilience.cpp	reconnect and six-step cold-start retry schedules, listing-relevant savedKey hashing (remote/local field selection, canonical JSON + sha256), and Saved tool/instruction/skill codecs; focused tests added; DB prune and MCP runtime wiring remain
 packages/core/src/mcp/socket-client.ts	TODO		
 packages/core/src/mcp/stdio.ts	TODO		
 packages/core/src/mcp/target.ts	DONE	src/schema/mcp_target.hpp,src/schema/mcp_target.cpp,src/util/url.hpp,src/util/url.cpp	Config-to-target parsing for local/remote MCP servers, OAuth redirect/metadata URL validation, withProtocol, dialUrl and withoutDialParams with JS-style URL helpers; focused tests in tests/schema/mcp_target_test.cpp

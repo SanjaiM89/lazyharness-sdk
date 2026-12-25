@@ -31,6 +31,7 @@ add_executable(schema_tests
   legacy_event_test.cpp
   machine_join_test.cpp
   mcp_event_stream_test.cpp
+  mcp_resilience_test.cpp
   mcp_test.cpp
   mcp_instructions_test.cpp
   mcp_target_test.cpp
