@@ -5,6 +5,11 @@ Current milestone: M2 (AI runtime and provider slice).
 Ledger: 2202 rows — 508 DONE, 1692 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server/client suites pass.
 
+- Claude Code probe helpers (`src/ai/claude_agent/claude/probe.*`,
+  `tests/ai/claude_agent_probe_test.cpp`): version compatibility gating,
+  context discovery support, context-window validation, login detection and
+  login messages; both literal upstream pure cases and focused edge tests pass;
+  run/discoverContext still TODO.
 ## Just finished
 - Claude Agent stream conversion (`src/ai/claude_agent/stream.{hpp,cpp}`,
   `tests/ai/claude_agent_stream_test.cpp`, recording fixtures): metadata,
