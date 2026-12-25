@@ -1267,7 +1267,7 @@ packages/core/src/skill.ts	TODO
 packages/core/src/snapshot.ts	TODO		
 packages/core/src/space/sql.ts	TODO		
 packages/core/src/space.ts	TODO		
-packages/core/src/state.ts	TODO		
+packages/core/src/state.ts	DONE	src/schema/state.hpp	header-only generic State/Editor store with lazy replay, transform/dispose, batch/shutdown, group failure detach+refresh, changes projection, inherit, reconcile and synchronous Interrupted/BatchFailure adapters; all 31 literal state/group cases and two 300-trace replay properties pass; Effect fibers/Scope wiring pending
 packages/core/src/tool/html-markdown.ts	TODO		
 packages/core/src/tool/http-body.ts	DONE	src/util/http_body.hpp,src/util/http_body.cpp	parseInt-style content-length gate, streamed chunk bound, empty chunks ignored, tooLarge callback result
 packages/core/src/tool/mcp.ts	TODO		
@@ -1715,9 +1715,9 @@ packages/core/test/sqlite-bundle.test.ts	TODO
 packages/core/test/sqlite-interrupt.test.ts	TODO		
 packages/core/test/sqlite-node.test.ts	TODO		
 packages/core/test/sqlite-workerd.test.ts	TODO		
-packages/core/test/state-group.test.ts	TODO		
-packages/core/test/state-replay.test.ts	TODO		
-packages/core/test/state.test.ts	TODO		
+packages/core/test/state-group.test.ts	DONE	tests/schema/state_test.cpp	all four literal upstream cases pass; test DONE
+packages/core/test/state-replay.test.ts	DONE	tests/schema/state_replay_test.cpp	both literal property cases pass over 300 deterministic seeded traces each in place of FastCheck; test DONE
+packages/core/test/state.test.ts	DONE	tests/schema/state_test.cpp	all 27 literal upstream cases pass using synchronous Interrupted/BatchFailure adapters for fiber interruption and observer cancellation; test DONE
 packages/core/test/storage-failure.test.ts	TODO		
 packages/core/test/subagent-completion.test.ts	DONE	tests/ai/subagent_completion_test.cpp	all 6 literal upstream cases plus clean/truncate/line coverage
 packages/core/test/subagent-idle-e2e.test.ts	TODO		

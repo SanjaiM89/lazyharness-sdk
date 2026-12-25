@@ -15,6 +15,8 @@ add_executable(schema_tests
   config_test.cpp
   codemode_agents_test.cpp
   codemode_diffs_test.cpp
+  state_test.cpp
+  state_replay_test.cpp
   codemode_api_test.cpp
   codemode_diagnostic_test.cpp
   codemode_snapshot_test.cpp

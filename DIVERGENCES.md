@@ -812,3 +812,26 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   State files require a status, reject null optional fields, ignore extra
   fields, and preserve absent optional keys. The diff counts supplied by
   `tool_file_diff::fileDiff` are converted from `int64_t`.
+
+## Core State (`packages/core/src/state.ts`)
+
+- `src/schema/state.hpp` is a header-only synchronous port. `get()` returns a
+  `std::shared_ptr<const State>` so earlier retained values stay valid across
+  later rebuilds (upstream values are immutable snapshots too). Transforms are
+  replayed in registration order with an `Editor&` shared across callbacks in
+  each rebuild.
+- Effect batches, shutdown, groups, `inherit`, and `changes` are synchronous
+  callables/callbacks. Group `report` receives `(Failure, refresh)` where
+  `refresh` runs the unique affected-State notifications. `reconcile` takes the
+  owning root's closed flag plus a fork function returning a
+  `ReconcileResult` (success/failure/interrupted).
+- Fiber interruption is modeled with the `Interrupted` exception: it is thrown
+  by test/runtime adapters during a notification or batch body, commits already
+  registered transforms, stops remaining observers, and never rolls back.
+  Ordinary body/observer failures aggregate in `BatchFailure`. The optional
+  `Registration*` out-parameter on `transform` models a Scope finalizer capturing
+  the registration when notification is interrupted before `transform` returns.
+- `changes` compares caller-supplied serialized projection strings (the caller
+  uses JS-compatible JSON serialization). The two upstream FastCheck property
+  tests run over 300 deterministic seeded traces each rather than FastCheck's
+  random runners.
