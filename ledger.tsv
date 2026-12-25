@@ -1205,7 +1205,7 @@ packages/core/src/session/generate.ts	TODO
 packages/core/src/session/history.ts	TODO		
 packages/core/src/session/hook-message.ts	DONE	src/schema/session_hook_message.hpp,src/schema/session_hook_message.cpp	toHook/fromHook JSON message and content-part native/providerMetadata rename preserving other fields and metadata; focused tests added; hook registration/runtime remains unported
 packages/core/src/session/inbox.ts	TODO		
-packages/core/src/session/info.ts	TODO		
+packages/core/src/session/info.ts	DONE	src/schema/session_info.hpp,src/schema/session_info.cpp,tests/schema/session_info_test.cpp	fromRow over typed session_v2 Row columns: title/parent/fork pairs, model default variant, tokens, location workspace/subpath, SessionCwdStore metadata strip, permissions, persisted revert normalization/throw, outcome and times; helper source DONE, DB SessionStore row decoding/wiring and session-cwd/session-projector runtime tests pending
 packages/core/src/session/instruction-entry.ts	TODO		
 packages/core/src/session/instruction-state.ts	TODO		
 packages/core/src/session/instructions.ts	TODO		
