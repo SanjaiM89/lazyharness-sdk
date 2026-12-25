@@ -22,6 +22,7 @@ add_library(lazycode_util STATIC
   util/flock.cpp
   util/global.cpp
   util/global_roots.cpp
+  util/handoff_signal.cpp
   util/go_models.cpp
   util/hash.cpp
   util/js_text.cpp

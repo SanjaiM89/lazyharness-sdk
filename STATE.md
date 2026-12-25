@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 439 DONE, 1761 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 441 DONE, 1759 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Code Mode handoff signal (`src/util/handoff_signal.{hpp,cpp}`,
+  `tests/util/handoff_signal_test.cpp`): TTL/REFUSED and begin/clear/active;
+  source and test rows DONE.
 - X25519 (`src/util/x25519.{hpp,cpp}`, `tests/util/x25519_test.cpp`):
   RFC 7748 scalarMult/derivePublicKey/sharedSecret; Node and workerd rows
   plus test row DONE.

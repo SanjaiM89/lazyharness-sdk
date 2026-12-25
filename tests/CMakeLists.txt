@@ -16,6 +16,7 @@ add_executable(util_tests
   util/execute_output_test.cpp
   util/global_roots_test.cpp
   util/global_test.cpp
+  util/handoff_signal_test.cpp
   util/heap_snapshot_test.cpp
   util/http_stream_test.cpp
   util/flock_test.cpp
