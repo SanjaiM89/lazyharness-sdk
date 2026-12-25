@@ -63,9 +63,25 @@ using RecordingFinish = std::string;
 
 const RpcGroup &rpcs();
 
+// One terminal-surface request: a JSON-RPC envelope with a surface method.
+struct Request {
+  std::optional<Id> id;
+  std::string method;
+
+  bool operator==(const Request &) const = default;
+};
+
+Request decodeRequest(const Json &value);
+
 }  // namespace lazycode::protocol::simulation::terminal
 
 namespace lazycode::schema {
+
+template <>
+struct Codec<lazycode::protocol::simulation::terminal::Request> {
+  static lazycode::protocol::simulation::terminal::Request decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::terminal::Request &value);
+};
 
 template <>
 struct Codec<lazycode::protocol::simulation::terminal::CapturedImage> {

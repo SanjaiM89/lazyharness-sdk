@@ -2,10 +2,13 @@
 
 Current milestone: M2 (AI runtime and provider slice).
 
-Ledger: 2202 rows — 474 DONE, 1726 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
+Ledger: 2202 rows — 475 DONE, 1725 TODO, 2 EXCLUDED. `python3 tools/gate.py check`
 passes; util/schema/ai/server suites pass.
 
 ## Just finished
+- Simulation protocol suite (`tests/protocol/simulation_protocol_test.cpp`):
+  all 17 cases for JSON-RPC outcomes, backend notifications, handshake, surfaces,
+  semantic snapshots, and tool lifecycle; fixed response oneOf + capability order.
 - Simulation OpenAI route (`src/simulation/backend/openai.{hpp,cpp}`,
   `tests/simulation/openai_test.cpp`): provider-neutral events to OpenAI Chat SSE;
   simulation routes/run are now awaitable so streamed providers integrate.

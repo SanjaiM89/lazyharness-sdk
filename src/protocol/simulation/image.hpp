@@ -42,9 +42,25 @@ struct FinishRecordingResponse {
 
 const RpcGroup &rpcs();
 
+// One image-surface request: a JSON-RPC envelope with a surface method.
+struct Request {
+  std::optional<Id> id;
+  std::string method;
+
+  bool operator==(const Request &) const = default;
+};
+
+Request decodeRequest(const Json &value);
+
 }  // namespace lazycode::protocol::simulation::image
 
 namespace lazycode::schema {
+
+template <>
+struct Codec<lazycode::protocol::simulation::image::Request> {
+  static lazycode::protocol::simulation::image::Request decode(const Json &value);
+  static Json encode(const lazycode::protocol::simulation::image::Request &value);
+};
 
 template <>
 struct Codec<lazycode::protocol::simulation::image::CapturedFrame> {

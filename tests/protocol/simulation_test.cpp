@@ -66,7 +66,7 @@ TEST_CASE("handshake dispatch answers or reports why not", "[protocol-simulation
   REQUIRE(response->protocolVersion == 1);
   REQUIRE(response->role == handshake::EndpointRole::ui);
   REQUIRE(response->server.name == "sim-server");
-  REQUIRE(response->capabilities == std::vector<std::string>{"ui.state", "ui.type"});
+  REQUIRE(response->capabilities == std::vector<std::string>{"ui.type", "ui.state"});
   REQUIRE(!response->surface);
 
   handshake::Params wrongRole = params;

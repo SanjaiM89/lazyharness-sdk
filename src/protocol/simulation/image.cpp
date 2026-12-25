@@ -23,9 +23,41 @@ const RpcGroup &rpcs() {
 
 }  // namespace lazycode::protocol::simulation::image
 
+namespace lazycode::protocol::simulation::image {
+
+Request decodeRequest(const Json &value) {
+  return lazycode::schema::decodeValue<Request>(value);
+}
+
+}  // namespace lazycode::protocol::simulation::image
+
 namespace lazycode::schema {
 
 using namespace lazycode::protocol::simulation::image;
+
+Request Codec<Request>::decode(const Json &value) {
+  ObjectDecoder fields(value);
+  const std::string version = fields.required<std::string>("jsonrpc");
+  if (version != "2.0") fields.fail("jsonrpc", "expected 2.0");
+  Request out;
+  if (fields.has("id")) {
+    const Json id = fields.value()["id"];
+    if (!lazycode::protocol::simulation::json_rpc::isValidId(id)) fields.fail("id", "expected a string, number or null");
+    out.id = id;
+  }
+  out.method = fields.required<std::string>("method");
+  if (out.method != "ui.captureImage" && out.method != std::string(FINISH_RECORDING_METHOD))
+    fields.fail("method", "unknown image method");
+  return out;
+}
+
+Json Codec<Request>::encode(const Request &value) {
+  Json out = Json::object();
+  out["jsonrpc"] = "2.0";
+  if (value.id) out["id"] = *value.id;
+  out["method"] = value.method;
+  return out;
+}
 
 CapturedFrame Codec<CapturedFrame>::decode(const Json &value) {
   ObjectDecoder fields(value);

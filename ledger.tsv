@@ -2197,6 +2197,6 @@ packages/simulation/test/frontend-server.test.ts	TODO
 packages/simulation/test/manifest.test.ts	DONE	tests/simulation/manifest_test.cpp	all four upstream cases ported with literal names
 packages/simulation/test/network.test.ts	DONE	tests/simulation/network_test.cpp	upstream case ported with literal name plus route matching check
 packages/simulation/test/openai.test.ts	DONE	tests/simulation/openai_test.cpp	all three upstream cases ported with literal names
-packages/simulation/test/protocol.test.ts	TODO		
+packages/simulation/test/protocol.test.ts	DONE	tests/protocol/simulation_protocol_test.cpp,src/protocol/simulation.hpp,src/protocol/simulation.cpp,src/protocol/simulation/image.hpp,src/protocol/simulation/image.cpp,src/protocol/simulation/terminal.hpp,src/protocol/simulation/terminal.cpp	all 17 upstream cases ported with literal names; JSON-RPC one-outcome validation, handshake capability order, and image/terminal Request codecs added
 packages/simulation/test/recording.test.ts	TODO		
 packages/simulation/test/simulated-provider.test.ts	TODO		

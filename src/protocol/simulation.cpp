@@ -51,7 +51,11 @@ lazycode::Result<Response, DispatchError> dispatch(const DispatchAction &action,
     return Result::err(UnsupportedProtocolError{std::move(offered), {PROTOCOL_VERSION},
                                                 "No mutually supported simulation protocol version"});
   }
-  const std::set<std::string> installed(action.capabilities.begin(), action.capabilities.end());
+  std::set<std::string> installed;
+  std::vector<Capability> advertised;
+  for (const Capability &capability : action.capabilities) {
+    if (installed.insert(capability).second) advertised.push_back(capability);
+  }
   std::vector<Capability> missing;
   for (const Capability &capability : params.requiredCapabilities) {
     if (!installed.contains(capability)) missing.push_back(capability);
@@ -69,7 +73,7 @@ lazycode::Result<Response, DispatchError> dispatch(const DispatchAction &action,
   response.protocolVersion = PROTOCOL_VERSION;
   response.role = action.role;
   response.server = action.server;
-  response.capabilities.assign(installed.begin(), installed.end());
+  response.capabilities = std::move(advertised);
   response.surface = action.surface;
   return Result::ok(std::move(response));
 }
@@ -120,7 +124,10 @@ lazycode::protocol::simulation::json_rpc::Response Codec<lazycode::protocol::sim
   if (version != "2.0") fields.fail("jsonrpc", "expected 2.0");
   const Json id = fields.value()["id"];
   if (!lazycode::protocol::simulation::json_rpc::isValidId(id)) fields.fail("id", "expected a string, number or null");
-  if (fields.has("error")) {
+  const bool hasError = fields.has("error");
+  const bool hasResult = fields.has("result");
+  if (hasError && hasResult) fields.fail("error", "responses cannot contain both result and error");
+  if (hasError) {
     ObjectDecoder errorFields(fields.value()["error"], "error");
     ErrorObject error;
     error.code = errorFields.required<double>("code");
@@ -128,7 +135,7 @@ lazycode::protocol::simulation::json_rpc::Response Codec<lazycode::protocol::sim
     if (errorFields.has("data")) error.data = errorFields.value()["data"];
     return Response{FailureResponse{id, std::move(error)}};
   }
-  if (!fields.has("result")) fields.fail("result", "missing required property");
+  if (!hasResult) fields.fail("result", "missing required property");
   return Response{SuccessResponse{id, fields.value()["result"]}};
 }
 
