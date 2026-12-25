@@ -65,6 +65,7 @@ add_library(lazycode_util STATIC
   util/pty_ticket.cpp
   util/path.cpp
   util/pdf.cpp
+  util/plugin_source_directory.cpp
   util/qr.cpp
   util/fs_util.cpp
   util/file_retention.cpp

@@ -32,11 +32,22 @@ class PlatformError : public std::runtime_error {
   std::string path_;
 };
 
+struct DirectoryEntry {
+  enum class Type { File, Directory, SymbolicLink, Other };
+
+  std::string name;
+  Type type = Type::Other;
+
+  bool operator==(const DirectoryEntry &) const = default;
+};
+
 // Injectable filesystem operations for tests. Callbacks throw PlatformError on failure.
 struct Hooks {
   std::function<std::string(const std::string &)> realPath;
   std::function<std::string(const std::string &)> readFileString;
   std::function<bool(const std::string &)> isDir;
+  std::function<std::vector<DirectoryEntry>(const std::string &)> readDirectoryEntries;
+  std::function<bool(const std::string &)> isFile;
 };
 
 class Service {
@@ -53,6 +64,13 @@ class Service {
 
   // Whether the path is a directory, following symlinks.
   bool isDir(const std::string &path) const;
+
+  // Whether the path is a regular file, following symlinks.
+  bool isFile(const std::string &path) const;
+
+  // Lists immediate children with lstat-style types, so symlinks remain
+  // SymbolicLink entries rather than being followed.
+  std::vector<DirectoryEntry> readDirectoryEntries(const std::string &path) const;
 
  private:
   Hooks hooks_;

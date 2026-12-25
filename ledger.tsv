@@ -1132,7 +1132,7 @@ packages/core/src/plugin/sdk.ts	TODO
 packages/core/src/plugin/service.ts	TODO		
 packages/core/src/plugin/skill/opencode/api.ts	TODO		
 packages/core/src/plugin/skill.ts	TODO		
-packages/core/src/plugin/source-directory.ts	TODO		
+packages/core/src/plugin/source-directory.ts	DONE	src/util/plugin_source_directory.hpp,src/util/plugin_source_directory.cpp,src/util/fs_util.hpp,src/util/fs_util.cpp	injected fs discovery over plugin/plugins: source .ts/.js files, directories, symlinks resolved via isFile/isDir, lexicographic target ordering, failed reads empty; plugin config source consumer remains unported
 packages/core/src/plugin/supervisor.ts	TODO		
 packages/core/src/plugin/tool-input-repair.ts	TODO		
 packages/core/src/plugin/update.ts	TODO		

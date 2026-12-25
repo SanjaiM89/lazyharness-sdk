@@ -374,3 +374,18 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - `plugin_fork_notice` exposes the exact notice text and a payload builder for
   the synthetic `msg_fork_notice_<sessionID>` message. The session fork hook
   that submits the message remains unported.
+
+
+## Plugin source directory (`packages/core/src/plugin/source-directory.ts`)
+
+- `fs_util::Service` now exposes `readDirectoryEntries` and `isFile` in
+  addition to the existing hooks. Default directory listing uses
+  `std::filesystem::directory_iterator` with `symlink_status`, preserving
+  `SymbolicLink` entries instead of following them; hook failures throw
+  `PlatformError` like the other injectable filesystem operations.
+- `util::plugin_source_directory::discover` follows upstream: failed listings
+  become empty, targets are sorted before filtering, regular `.ts`/`.js`
+  files and all directories are included, and symlinks are included only when
+  their path is a source suffix and resolves to a file, or when they resolve
+  to a directory. Path joining uses `std::filesystem::path` for the Linux
+  target. The plugin config source observer/consumer runtime remains unported.

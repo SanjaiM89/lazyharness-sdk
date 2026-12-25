@@ -174,6 +174,47 @@ std::string lexicalResolve(const std::string &path) {
   return fs::path(absolute).lexically_normal().string();
 }
 
+PlatformError platformError(const char *method, const std::string &path, const std::error_code &error) {
+  if (error == std::errc::no_such_file_or_directory) {
+    return PlatformError("NotFound", "ENOENT", method, path);
+  }
+  if (error == std::errc::permission_denied) {
+    return PlatformError("PermissionDenied", "EACCES", method, path);
+  }
+  if (error == std::errc::operation_not_permitted) {
+    return PlatformError("Unknown", "EPERM", method, path);
+  }
+  return PlatformError("Unknown", error.message(), method, path);
+}
+
+std::vector<DirectoryEntry> defaultReadDirectoryEntries(const std::string &path) {
+  std::error_code error;
+  fs::directory_iterator iterator(path, error);
+  if (error) throw platformError("readDirectoryEntries", path, error);
+
+  std::vector<DirectoryEntry> entries;
+  const fs::directory_iterator end;
+  while (iterator != end) {
+    const fs::directory_entry &item = *iterator;
+    std::error_code statusError;
+    const fs::file_status status = item.symlink_status(statusError);
+    DirectoryEntry::Type type = DirectoryEntry::Type::Other;
+    if (!statusError) {
+      if (fs::is_regular_file(status)) {
+        type = DirectoryEntry::Type::File;
+      } else if (fs::is_directory(status)) {
+        type = DirectoryEntry::Type::Directory;
+      } else if (fs::is_symlink(status)) {
+        type = DirectoryEntry::Type::SymbolicLink;
+      }
+    }
+    entries.push_back(DirectoryEntry{.name = item.path().filename().string(), .type = type});
+    iterator.increment(error);
+    if (error) throw platformError("readDirectoryEntries", path, error);
+  }
+  return entries;
+}
+
 }  // namespace
 
 std::string Service::resolve(const std::string &input) const {
@@ -198,6 +239,15 @@ std::optional<std::string> Service::readFileStringSafe(const std::string &path) 
 
 bool Service::isDir(const std::string &path) const {
   return hooks_.isDir ? hooks_.isDir(path) : fs_util::isDir(path);
+}
+
+bool Service::isFile(const std::string &path) const {
+  return hooks_.isFile ? hooks_.isFile(path) : fs_util::isFile(path);
+}
+
+std::vector<DirectoryEntry> Service::readDirectoryEntries(const std::string &path) const {
+  if (hooks_.readDirectoryEntries) return hooks_.readDirectoryEntries(path);
+  return defaultReadDirectoryEntries(path);
 }
 
 std::string resolve(const std::string &path) { return Service().resolve(path); }
