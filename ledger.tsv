@@ -1106,11 +1106,11 @@ packages/core/src/plugin/provider/google-ai-plan.ts	TODO
 packages/core/src/plugin/provider/google-vertex.ts	TODO		
 packages/core/src/plugin/provider/kong.ts	TODO		
 packages/core/src/plugin/provider/litellm.ts	TODO		
-packages/core/src/plugin/provider/lmstudio.ts	TODO		
-packages/core/src/plugin/provider/local.ts	TODO		
+packages/core/src/plugin/provider/lmstudio.ts	DONE	src/schema/local_providers.hpp,src/schema/local_providers.cpp,tests/schema/local_providers_test.cpp	strict LM Studio /api/v1/models decode, llm/decision non-empty-key filter and sorted listing, LocalModel mapping (display-name fallback, family/type/tools/vision, loaded-instance min context or max_context_length); source helper DONE, createLocalProviderPlugin/HTTP polling/registration runtime pending
+packages/core/src/plugin/provider/local.ts	DONE	src/schema/local_providers.hpp,src/schema/local_providers.cpp,tests/schema/local_providers_test.cpp	configured source helper: folds provider settings, derives baseURL/apiKey/explicit and suffix-stripped http/https endpoint base/root; source helper DONE, Effect plugin factory/HTTP client/discovery cache/locks/polling/integration/provider refresh runtime pending
 packages/core/src/plugin/provider/modal.ts	TODO		
 packages/core/src/plugin/provider/neon.ts	DONE	src/ai/provider_neon.hpp,src/ai/provider_neon.cpp	standalone catalog adapter updating the neon env method (NEON_AI_GATEWAY_TOKEN); plugin host registration not ported
-packages/core/src/plugin/provider/ollama.ts	TODO		
+packages/core/src/plugin/provider/ollama.ts	DONE	src/schema/local_providers.hpp,src/schema/local_providers.cpp,tests/schema/local_providers_test.cpp	strict Ollama /api/tags and /api/show decode, non-empty-model filter and sorted listing, show request body and LocalModel metadata mapping (name/family/tools/vision/model_info context); source helper DONE, show cache/HTTP discovery/concurrency/polling/plugin runtime pending
 packages/core/src/plugin/provider/openai-context-caps.ts	DONE	src/ai/provider_openai_context_caps.hpp,src/ai/provider_openai_context_caps.cpp	signed-in method set, versioned OpenAI cap (272k legacy/Astra, 500k newer), tiered standard input price-increase detection, catalog transform with Codex direct-key/third-party price rules; focused tests added; plugin host/model editor registration remains
 packages/core/src/plugin/provider/openai-subscription-models.ts	TODO		
 packages/core/src/plugin/provider/openai.ts	TODO		
@@ -1125,7 +1125,7 @@ packages/core/src/plugin/provider/refresh.ts	TODO
 packages/core/src/plugin/provider/sap-ai-core.ts	TODO		
 packages/core/src/plugin/provider/sdk-factory.ts	DONE	src/schema/provider_sdk_factory.hpp,src/schema/provider_sdk_factory.cpp,tests/schema/provider_sdk_factory_test.cpp	installSpec official @ai-sdk/* ai-v6 tag rule plus full load pipeline behind injectable add/resolve/import callbacks and ordered create* export selection; helper source DONE, Npm/dynamic-JS module wiring pending
 packages/core/src/plugin/provider/snowflake-cortex.ts	TODO		
-packages/core/src/plugin/provider/vllm.ts	TODO		
+packages/core/src/plugin/provider/vllm.ts	DONE	src/schema/local_providers.hpp,src/schema/local_providers.cpp,tests/schema/local_providers_test.cpp	strict vLLM /v1/models decode, vllm-owned non-empty-id filter and sorted listing, LocalModel id/context mapping; source helper DONE, plugin runtime/health polling pending
 packages/core/src/plugin/provider/xai.ts	TODO		
 packages/core/src/plugin/provider.ts	TODO		
 packages/core/src/plugin/sdk.ts	DONE	src/schema/plugin_sdk_store.hpp,src/schema/plugin_sdk_store.cpp,tests/schema/plugin_sdk_store_test.cpp	host-global plugin store: registration stamps next numeric revision and SDK source, replaces by id in place preserving insertion order, returns snapshots, publishes Updated after registration via injected callback even when publish throws, ephemeral sdk.plugin.updated event definition; helper source DONE, Bus/Effect Layer/AppNode runtime wiring pending

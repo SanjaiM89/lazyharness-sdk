@@ -622,3 +622,16 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   protocol test file exists for these four modules, so the source rows are
   marked DONE with focused tests while provider/recorded integration rows
   remain TODO.
+
+## Local provider discovery (`packages/core/src/plugin/provider/{local,lmstudio,vllm,ollama}.ts`)
+
+- Discovery listings sort with stable bytewise `std::string` comparison
+  instead of JS `localeCompare` (identical for the lowercase keys/IDs in the
+  upstream fixtures; mixed-case ordering can differ from a locale collation).
+- `LocalModel.context` is `std::optional<int64_t>`: null and absent both map
+  to no context, and a positive Ollama `model_info` numeric value is truncated
+  to an integer. Ollama scans `model_info` keys in `Json`'s sorted order
+  rather than JSON insertion order when several `.context_length` keys exist.
+- `configured` validates http/https URLs with the `util::Url` WHATWG subset;
+  endpoint roots omit URL userinfo, and special-scheme URLs without `//` are
+  not repaired into absolute URLs.
