@@ -169,3 +169,9 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `{"claude-agent": {...}}` like upstream. Reset text formatting and the clock
   are injectable via `error::Options`; defaults use local time and
   `system_clock`.
+
+## Claude Code query options (`packages/core/src/plugin/provider/claude-agent/claude/query-options.ts`)
+
+- Connection headers are held in a `std::map`, so `ANTHROPIC_CUSTOM_HEADERS`
+  lists names in sorted order instead of JavaScript insertion order. Header
+  semantics are unchanged.

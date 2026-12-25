@@ -1061,7 +1061,7 @@ packages/core/src/plugin/provider/claude-agent/claude/claude-folder-worker.ts	TO
 packages/core/src/plugin/provider/claude-agent/claude/fork.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/io.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/probe.ts	TODO	src/ai/claude_agent/claude/probe.hpp,src/ai/claude_agent/claude/probe.cpp	Pure helpers ported (atLeast, versionError, supportsContext, contextWindow validation, isLoggedIn, loginMessage); run/discoverContext need FakeClaude/SDK session harness
-packages/core/src/plugin/provider/claude-agent/claude/query-options.ts	TODO		
+packages/core/src/plugin/provider/claude-agent/claude/query-options.ts	TODO	src/ai/claude_agent/claude/query_options.hpp,src/ai/claude_agent/claude/query_options.cpp	Pure helpers ported (isolationEnv, connectionEnv, configDirs, withoutDefaultFolder); base/session need ClaudeIO, ToolServer and PendingTools runtime
 packages/core/src/plugin/provider/claude-agent/claude/sdk.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/session.ts	TODO		
 packages/core/src/plugin/provider/claude-agent/claude/sessions.ts	TODO		
@@ -1524,7 +1524,7 @@ packages/core/test/plugin/permission-assert.test.ts	TODO
 packages/core/test/plugin/plan.test.ts	TODO		
 packages/core/test/plugin/promise-tool-cancel.test.ts	TODO		
 packages/core/test/plugin/promise-tool.test.ts	TODO		
-packages/core/test/plugin/provider/claude-agent/claude/accounts.test.ts	TODO		
+packages/core/test/plugin/provider/claude-agent/claude/accounts.test.ts	TODO	tests/ai/claude_agent_query_options_test.cpp	Literal configDir/connectionEnv case ported with focused query-options tests; remaining FakeClaude account rotation cases pending
 packages/core/test/plugin/provider/claude-agent/claude/branches.test.ts	TODO		
 packages/core/test/plugin/provider/claude-agent/claude/probe.test.ts	TODO	tests/ai/claude_agent_probe_test.cpp	Both literal pure cases pass plus focused helper tests; 4 FakeClaude/TestClock Effect cases pending
 packages/core/test/plugin/provider/claude-agent/claude/recorder.test.ts	TODO		
