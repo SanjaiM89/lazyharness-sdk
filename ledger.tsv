@@ -927,7 +927,7 @@ packages/core/src/filesystem/fff.node.ts	TODO
 packages/core/src/filesystem/fff.ts	TODO		
 packages/core/src/filesystem/fff.workerd.ts	TODO		
 packages/core/src/filesystem/file-watch.ts	TODO		
-packages/core/src/filesystem/location-watcher-policy.ts	TODO		
+packages/core/src/filesystem/location-watcher-policy.ts	DONE	src/schema/location_watcher_policy.hpp,src/schema/location_watcher_policy.cpp,tests/schema/location_watcher_policy_test.cpp	synchronous Policy store: lazy replay of transforms in registration order, Editor add/list, idempotent registration disposal, coalesced batch notifications with fresh reads, nested batches, reentrant latest-current listener delivery, observer disposal and reload; source helper DONE, State/Effect Scope and app-node service wiring pending
 packages/core/src/filesystem/location-watcher.ts	TODO		
 packages/core/src/filesystem/protected.ts	DONE	src/util/filesystem_protected.hpp,src/util/filesystem_protected.cpp	isHome via lexical path.resolve and ordered platform skip names (vector preserves upstream spread order)
 packages/core/src/filesystem/search.ts	TODO		
@@ -1427,7 +1427,7 @@ packages/core/test/file-mutation.test.ts	TODO
 packages/core/test/file-write.test.ts	TODO		
 packages/core/test/filesystem/file-watch.test.ts	TODO		
 packages/core/test/filesystem/filesystem.test.ts	DONE	tests/util/core_filesystem_test.cpp	tests FSUtil already ported in src/util/fs_util.*; FileSystem service row still TODO
-packages/core/test/filesystem/location-watcher-policy.test.ts	TODO		
+packages/core/test/filesystem/location-watcher-policy.test.ts	DONE	tests/schema/location_watcher_policy_test.cpp	both literal upstream cases ported: batched registrations/disposals notify once after batch and reentrant observer registration exposes latest policy to later observers
 packages/core/test/filesystem/search.test.ts	TODO		
 packages/core/test/filesystem/watcher.test.ts	TODO		
 packages/core/test/flag.test.ts	TODO		all pure Flag.resolve cases (build defaults, opt-in/local-only, overrides, experimental/all_flags precedence) ported in tests/schema/flag_resolve_test.cpp; Effect Flag.enabled service/stream cases remain

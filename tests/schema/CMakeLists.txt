@@ -50,6 +50,7 @@ add_executable(schema_tests
   instructions_test.cpp
   legacy_event_test.cpp
   local_providers_test.cpp
+  location_watcher_policy_test.cpp
   machine_instructions_test.cpp
   machine_join_test.cpp
   mcp_event_stream_test.cpp

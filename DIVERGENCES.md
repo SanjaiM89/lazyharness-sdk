@@ -747,3 +747,18 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   focused tests cover the upstream model-selection expectations through
   `apply`/`applyRules`; the ten literal Effect hook test cases stay tracked as
   pending until the plugin host runtime exists.
+
+## Location watcher policy (`packages/core/src/filesystem/location-watcher-policy.ts`)
+
+- The port exposes a synchronous `Policy` whose `transform`, `observe`, `batch`,
+  and `reload` operations use `std::function` callbacks and a
+  `Registration::dispose()` method instead of Effect scopes and `State` runtime
+  effects. Nested batches join the active batch; pending notifications coalesce
+  to one state notification and run after the outermost batch work completes.
+  Observer notification snapshots the listener registrations, skips listeners
+  disposed during the cycle, and reads `current()` per listener so reentrant
+  transforms reach later listeners. If batch work throws, pending notifications
+  still run before the exception is rethrown.
+- The app-node service layer and watcher integration remain unported runtime
+  wiring; the two literal upstream policy cases pass through this synchronous
+  policy API.
