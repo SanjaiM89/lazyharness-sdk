@@ -34,6 +34,7 @@ add_library(lazycode_schema STATIC
   config/websearch.cpp
   config/worktree.cpp
   connection.cpp
+  console_access.cpp
   credential.cpp
   durable_event_manifest.cpp
   credential_legacy.cpp

@@ -781,7 +781,7 @@ packages/core/src/config/plugin/source.ts	TODO
 packages/core/src/config/variable.ts	DONE	src/util/config_variable.hpp,src/util/config_variable.cpp	substituteEnv with JSONC-aware escaping and substitute with {file:} expansion, comment skipping, reference tracking, warning callback and injectable reader/env/home
 packages/core/src/config/watch.ts	DONE	src/util/config_watch.hpp,src/util/config_watch.cpp,tests/util/config_watch_test.cpp	inputs predicate and watch plan ported; Sources mirrors ConfigDiscovery.Sources locally while discovery service remains TODO
 packages/core/src/config.ts	TODO		
-packages/core/src/console-access.ts	TODO		
+packages/core/src/console-access.ts	DONE	src/schema/console_access.hpp,src/schema/console_access.cpp,tests/schema/console_access_test.cpp	defaultServer/server retired-host rewrite, key/oauth headers with workspace orgID, Accept/JSON/byte request descriptor builder, and readable JSON problem decode; focused tests; HttpClient runtime and usage-limits Effect row remain TODO
 packages/core/src/credential/sql.ts	TODO		
 packages/core/src/credential.ts	TODO		
 packages/core/src/database/batch.ts	DONE	src/util/database_batch.hpp,tests/util/database_batch_test.cpp	batches/insertBatches under the 100-parameter limit; drizzle table metadata replaced by an explicit column count

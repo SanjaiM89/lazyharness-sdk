@@ -11,6 +11,7 @@ add_executable(schema_tests
   config_test.cpp
   codemode_snapshot_test.cpp
   connection_key_test.cpp
+  console_access_test.cpp
   contract_hygiene_test.cpp
   core_errors_test.cpp
   credential_legacy_test.cpp
