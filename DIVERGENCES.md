@@ -221,3 +221,12 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   `registeredPluginIds()` lists only the five attribution plugins implemented
   so far; the complete upstream `ProviderPlugins` registry (provider.ts) and
   plugin host dispatch are not yet ported.
+
+## Repository parsing (`packages/core/src/repository.ts`)
+
+- Reference parsing lives in `util/repository` with typed C++ exception
+  classes instead of Effect tagged errors, and `parse` returns
+  `std::optional<Reference>`. URL parsing implements the subset Node's `URL`
+  provides for these git reference forms (authority/userinfo/port, file paths,
+  percent-decoded hosts); cache paths use `std::filesystem::path`. The
+  `RepositoryCache` service remains unported.

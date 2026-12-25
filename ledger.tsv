@@ -1171,7 +1171,7 @@ packages/core/src/push/watcher.ts	TODO
 packages/core/src/reference/instructions.ts	TODO		
 packages/core/src/reference.ts	TODO		
 packages/core/src/repository-cache.ts	TODO		
-packages/core/src/repository.ts	TODO		
+packages/core/src/repository.ts	DONE	src/util/repository.hpp,src/util/repository.cpp	pure reference parsing: GitHub shorthand/github: prefix, host/path, scp, ssh/https/file URLs, unsafe host/segment rejection, branch validation, typed errors, cache path/identity/same; repository-cache runtime remains unported
 packages/core/src/ripgrep/binary.ts	TODO		
 packages/core/src/ripgrep/bundled.ts	TODO		
 packages/core/src/ripgrep/release.ts	TODO		
@@ -1613,7 +1613,7 @@ packages/core/test/push-watcher.test.ts	TODO
 packages/core/test/reference-instructions.test.ts	TODO		
 packages/core/test/reference.test.ts	TODO		
 packages/core/test/repository-cache.test.ts	TODO		
-packages/core/test/repository.test.ts	TODO		
+packages/core/test/repository.test.ts	DONE	tests/util/repository_test.cpp	all 7 upstream cases ported and passing, including the parameterized unsafe-host loop
 packages/core/test/ripgrep.test.ts	TODO		
 packages/core/test/rpc-handler-errors.test.ts	TODO		
 packages/core/test/session-activation.test.ts	TODO		
