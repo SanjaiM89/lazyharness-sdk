@@ -1135,7 +1135,7 @@ packages/core/src/plugin/skill.ts	TODO
 packages/core/src/plugin/source-directory.ts	DONE	src/util/plugin_source_directory.hpp,src/util/plugin_source_directory.cpp,src/util/fs_util.hpp,src/util/fs_util.cpp	injected fs discovery over plugin/plugins: source .ts/.js files, directories, symlinks resolved via isFile/isDir, lexicographic target ordering, failed reads empty; plugin config source consumer remains unported
 packages/core/src/plugin/supervisor.ts	TODO		
 packages/core/src/plugin/tool-input-repair.ts	TODO		
-packages/core/src/plugin/update.ts	TODO		
+packages/core/src/plugin/update.ts	DONE	src/schema/plugin_update.hpp,src/schema/plugin_update.cpp,tests/schema/plugin_update_test.cpp	interval 86400000; per-target keyed-mutex check/update, cycle-fresh status cache, refresh bypass, failure warning preserving previous value, change/interval listeners via injected callbacks, updating/final notifications with status clear on success; focused async tests; scoped timer/Stream/PubSub/Effect Layer wiring pending
 packages/core/src/plugin/vcs/git.ts	TODO		
 packages/core/src/plugin/vcs/hg.ts	TODO		
 packages/core/src/plugin/verbosity.ts	DONE	src/ai/verbosity.hpp,src/ai/verbosity.cpp,tests/ai/verbosity_test.cpp	supportsVerbosity/openAIModelID/applyHook cover upstream case (provider packages direct/managed, variants/settings overrides, request hook for context/compaction/generate/title); test row DONE; plugin context hook registration remains with plugin runtime

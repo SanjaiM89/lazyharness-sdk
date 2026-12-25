@@ -48,6 +48,7 @@ add_executable(schema_tests
   plugin_identity_test.cpp
   plugin_instance_store_test.cpp
   plugin_sdk_store_test.cpp
+  plugin_update_test.cpp
   project_schema_test.cpp
   reference_instructions_test.cpp
   skill_file_test.cpp

@@ -865,3 +865,19 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - The literal `event-logger.test.ts` case runs against an in-test FakeBus and
   actual schema event definitions for payload shapes; the full
   Bus/Database/AppNode/Effect Logger runtime integration remains TODO.
+
+## Plugin update (`packages/core/src/plugin/update.ts`)
+
+- `src/schema/plugin_update.{hpp,cpp}` is an async helper using the ported
+  `util::keyed_mutex::KeyedMutex` and injected npm `check`/`update` callbacks.
+  `tick()` models one elapsed 24-hour interval and emits the incremented cycle
+  to an injected interval listener; the scoped timer and unsupported-service
+  gate remain runtime wiring. Change/interval `PubSub` streams are represented
+  by injected listeners and optional warning callback in place of Effect's
+  `logWarning("failed to check plugin update", { target, cause })`.
+- `check` catches callback failures/exceptions, logs the warning, and keeps the
+  previous outdated value, matching `Effect.option` plus fallback. `update`
+  catches callback failures the same way and always publishes the final
+  `updating=false` change, clearing cached status before that notification only
+  on success. Stream fan-out, scoped timer, and `Effect` service layering remain
+  TODO.
