@@ -12,6 +12,7 @@ add_library(lazycode_util STATIC
   util/codemode_input_blocks.cpp
   util/client_usage.cpp
   util/codemode_fetch.cpp
+  util/codemode_path.cpp
   util/codemode_zstd.cpp
   util/command.cpp
   util/command_plugin.cpp

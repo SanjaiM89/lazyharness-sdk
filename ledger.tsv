@@ -745,7 +745,7 @@ packages/core/src/codemode/input-blocks.ts	DONE	src/util/codemode_input_blocks.h
 packages/core/src/codemode/instructions.ts	DONE	src/schema/codemode_instructions.hpp,src/schema/codemode_instructions.cpp,tests/schema/codemode_instructions_test.cpp	render/update/make with empty/removed notices, block-delta grouping, gone/unlisted namespace handling, replacement threshold and instructions engine Definition integration; all 6 literal instructions.test.ts cases pass; Effect Instructions layer wiring pending
 packages/core/src/codemode/job-run.ts	TODO		
 packages/core/src/codemode/job.ts	TODO		
-packages/core/src/codemode/path.ts	TODO		
+packages/core/src/codemode/path.ts	DONE	src/util/codemode_path.hpp,src/util/codemode_path.cpp,tests/util/codemode_path_test.cpp	pure working-context resolution and host/posix/win32 flavor resolve/relative over PathFlavor; Effect Extension/global path runtime and machine-paths.test.ts remain TODO
 packages/core/src/codemode/repl.ts	TODO		
 packages/core/src/codemode/snapshot-file.ts	DONE	src/schema/codemode_snapshot_file.hpp,src/schema/codemode_snapshot_file.cpp,src/platform/file_ops.hpp,src/platform/file_ops.cpp	File-backed snapshot store: magic/version/length header, atomic private writes, damaged-file discard, safe run ID checks, retention/grace sweep with injectable clock; focused tests in tests/schema/codemode_snapshot_test.cpp
 packages/core/src/codemode/snapshot-sweep.ts	TODO		

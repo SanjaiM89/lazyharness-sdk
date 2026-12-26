@@ -8,6 +8,7 @@ add_executable(util_tests
   util/codemode_input_blocks_test.cpp
   util/client_usage_test.cpp
   util/codemode_fetch_test.cpp
+  util/codemode_path_test.cpp
   util/codemode_zstd_test.cpp
   util/command_test.cpp
   util/command_plugin_test.cpp
