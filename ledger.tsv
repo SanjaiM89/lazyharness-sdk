@@ -736,13 +736,13 @@ packages/core/src/bus.ts	TODO
 packages/core/src/codemode/agents.ts	DONE	src/schema/codemode_agents.hpp,src/schema/codemode_agents.cpp,tests/schema/codemode_agents_test.cpp	METADATA_KEY/OUTPUT_TOOL, sessionMarker strict childID/structured/kind/runID/schema/wrapped/closed parsing, open/release/openWorkerIDs registry, durable closed state and closedMetadata, isWorkerSession, stopping counters, CallError codec, CodeMode guide/llm-only instructions source with transition/removal and display rows; helper source DONE, Effect Service/CodeMode extension, compile/output/check JSON Schema validation and agent()/llm() runtime pending; agents.test.ts row TODO
 packages/core/src/codemode/api.ts	DONE	src/schema/codemode_api.hpp,src/schema/codemode_api.cpp,tests/schema/codemode_api_test.cpp	opencode:///api URI validation, WHATWG-compatible path dot/percent normalization and query preservation, unavailable/disabled messages; helper source DONE, service node/layer wiring pending
 packages/core/src/codemode/bun.ts	TODO		
-packages/core/src/codemode/catalog.ts	TODO		
+packages/core/src/codemode/catalog.ts	DONE	src/schema/codemode_catalog.hpp,src/schema/codemode_catalog.cpp,tests/schema/codemode_catalog_test.cpp	complete header with exact Effect-derived search signature, sorted tool/pinned listings, sentence descriptions, 2000-token other-tools budget and more suffix, folded namespace markers and legacy read-only decode transform; Block/Catalog codecs encode rendered layout; all 13 literal catalog.test.ts cases including seeded fuzz pass; Effect SchemaGetter/layer wiring and live Tool.Service catalog snapshot pending
 packages/core/src/codemode/diffs.ts	DONE	src/schema/codemode_diffs.hpp,src/schema/codemode_diffs.cpp	synchronous collector with MAX_PATCH_BYTES/MAX_FILES, budget drop counts, restored state, changes/written/appended/record/around helpers, File+State codecs; all five literal upstream cases pass; Effect Service/Layer wiring pending
 packages/core/src/codemode/execution.ts	TODO		
 packages/core/src/codemode/fetch.ts	TODO		idempotency predicate and display ported in src/util/codemode_fetch.*; fetch extension/redirects/opencode API await host and permission services
 packages/core/src/codemode/handoff-signal.ts	DONE	src/util/handoff_signal.hpp,src/util/handoff_signal.cpp	TTL/REFUSED and begin/clear/active handoff state with controllable clock
 packages/core/src/codemode/input-blocks.ts	DONE	src/util/codemode_input_blocks.hpp,src/util/codemode_input_blocks.cpp	parse/explain and formatLocation ported; diagnostics use local Diagnostic/Location structs
-packages/core/src/codemode/instructions.ts	TODO		
+packages/core/src/codemode/instructions.ts	DONE	src/schema/codemode_instructions.hpp,src/schema/codemode_instructions.cpp,tests/schema/codemode_instructions_test.cpp	render/update/make with empty/removed notices, block-delta grouping, gone/unlisted namespace handling, replacement threshold and instructions engine Definition integration; all 6 literal instructions.test.ts cases pass; Effect Instructions layer wiring pending
 packages/core/src/codemode/job-run.ts	TODO		
 packages/core/src/codemode/job.ts	TODO		
 packages/core/src/codemode/path.ts	TODO		
@@ -1360,13 +1360,13 @@ packages/core/test/bus-unpersisted.test.ts	TODO
 packages/core/test/bus.test.ts	TODO		
 packages/core/test/catalog.test.ts	TODO		
 packages/core/test/codemode/agents.test.ts	TODO		
-packages/core/test/codemode/catalog.test.ts	TODO		
+packages/core/test/codemode/catalog.test.ts	DONE	tests/schema/codemode_catalog_test.cpp,tests/support/codemode_catalog_harness.hpp	all 13 literal upstream cases including the 300-seed x 25-step fuzz catalog update test pass with exact names (329532 assertions in 13 cases)
 packages/core/test/codemode/diffs.test.ts	DONE	tests/schema/codemode_diffs_test.cpp	all five literal upstream cases pass plus collector state save/restore/codec coverage; test DONE
 packages/core/test/codemode/durable.test.ts	TODO		
 packages/core/test/codemode/execute-durable.test.ts	TODO		
 packages/core/test/codemode/fetch.test.ts	DONE	tests/util/codemode_fetch_test.cpp	both upstream idempotency cases plus display coverage
 packages/core/test/codemode/idempotent.test.ts	TODO		
-packages/core/test/codemode/instructions.test.ts	TODO		
+packages/core/test/codemode/instructions.test.ts	DONE	tests/schema/codemode_instructions_test.cpp,tests/support/codemode_catalog_harness.hpp	all 6 literal upstream cases pass (19 assertions); registration-order snapshot case uses canonical CodeModeCatalog inventory adapter because live Tool.Service snapshot wiring is pending
 packages/core/test/codemode/machine-paths.test.ts	TODO		
 packages/core/test/codemode/repl.test.ts	TODO		
 packages/core/test/codemode/snapshot-file.test.ts	DONE	tests/schema/codemode_snapshot_test.cpp	

@@ -962,3 +962,11 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
   through the synchronous store/sweeper adapter; TestClock and `trackSleeps`
   assertions map to initial pending/total counts, save arming, one-hour
   advance cleanup, and no extra sleeps on later advances.
+
+## Code Mode catalog and instructions (`packages/core/src/codemode/catalog.ts`, `instructions.ts`)
+
+- `src/schema/codemode_catalog.{hpp,cpp}` and `src/schema/codemode_instructions.{hpp,cpp}` port catalog building, the sorted listings, folded namespace markers, the 2,000-token `other` budget, block/catalog codecs, legacy catalog decoding, render/update, and the `make` instruction definition. The header embeds the exact search signature computed from the upstream Effect 4.1.0 schema; no trailing newline follows the signature.
+- Catalog decoding tries the rendered `{header, blocks}` layout first and falls back to the legacy `{total, namespaces}` layout, converting it with the same read-only transform as upstream. Encoding always emits the rendered layout, matching upstream where the legacy layout is not encodable.
+- `update` chooses between a delta and a full replacement using `std::string::size()` (UTF-8 bytes). Upstream compares JavaScript UTF-16 code-unit lengths, so for non-ASCII tool descriptions the replacement threshold can differ slightly; model-facing catalog content is predominantly ASCII and all upstream cases match.
+- The instruction source is wired through the synchronous C++ instructions engine (`util::instructions::Definition`). Upstream's Effect `Instructions` layer and branded Effect Schema runtime are not ported; callers use the same `read`/`diff`/`renderInitial`/`renderUpdate` flow directly.
+- The final `instructions.test.ts` case ("stores a canonical sorted snapshot...") runs against a canonical inventory adapter instead of the live `Tool.Service` snapshot because the Tool service/AppNode layer is still unported; registration-order independence is verified at the catalog-inventory level.

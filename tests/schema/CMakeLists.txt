@@ -102,6 +102,8 @@ add_executable(schema_tests
   session_v1_test.cpp
   tui_event_test.cpp
   token_usage_test.cpp
+  codemode_catalog_test.cpp
+  codemode_instructions_test.cpp
   tool_file_diff_test.cpp
   tool_input_repair_test.cpp
   tool_output_test.cpp
