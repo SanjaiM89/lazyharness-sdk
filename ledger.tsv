@@ -2070,7 +2070,7 @@ packages/codemode/test/signature.test.ts	TODO
 packages/codemode/test/stdlib.test.ts	TODO		
 packages/codemode/test/suspend.test.ts	TODO		
 packages/codemode/test/tool-paths.test.ts	TODO		
-packages/plugin/src/app.ts	TODO		
+packages/plugin/src/app.ts	DONE	src/schema/plugin_contracts.hpp	type-only; App contract mapped to struct
 packages/plugin/src/effect/agent.ts	TODO		
 packages/plugin/src/effect/aisdk.ts	TODO		
 packages/plugin/src/effect/artifact.ts	TODO		
@@ -2097,7 +2097,7 @@ packages/plugin/src/effect/websearch.ts	TODO
 packages/plugin/src/effect/worktree.ts	TODO		
 packages/plugin/src/host.ts	TODO		
 packages/plugin/src/message.ts	TODO		
-packages/plugin/src/options.ts	TODO		
+packages/plugin/src/options.ts	DONE	src/schema/plugin_contracts.hpp	type-only; PluginOptions maps to string-keyed JSON record
 packages/plugin/src/permission.ts	DONE	src/schema/plugin_permission.hpp,src/schema/plugin_permission.cpp,tests/schema/plugin_permission_test.cpp	AssertInput struct and strict codec over Permission.Request fields plus optional agent; focused tests; promise adapter runtime remains TODO
 packages/plugin/src/promise/adapter.ts	TODO		
 packages/plugin/src/promise/agent.ts	TODO		
@@ -2131,12 +2131,12 @@ packages/plugin/src/source.bun.ts	TODO
 packages/plugin/src/source.node.ts	TODO		
 packages/plugin/src/source.package.ts	TODO		
 packages/plugin/src/source.ts	TODO		
-packages/plugin/src/storage.ts	TODO		
+packages/plugin/src/storage.ts	DONE	src/schema/plugin_contracts.hpp	type-only; StorageEntry/ScanOptions/ScanResult contracts mapped to structs
 packages/plugin/src/tui/context.ts	TODO		
 packages/plugin/src/tui/index.ts	TODO		
 packages/plugin/src/tui/plugin.ts	TODO		
 packages/plugin/src/tui/solid.ts	TODO		
-packages/plugin/src/worktree.ts	TODO		
+packages/plugin/src/worktree.ts	DONE	src/schema/plugin_contracts.hpp	type-only; worktree create/remove/result/entry contracts mapped to structs and entry-kind enum
 packages/plugin/test/host.test.ts	TODO		
 packages/sdk/src/contracts.ts	TODO		
 packages/sdk/src/effect/index.ts	TODO		
