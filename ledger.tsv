@@ -364,7 +364,7 @@ packages/ai/src/providers/cartesia.ts	TODO
 packages/ai/src/providers/cerebras.ts	DONE	src/ai/providers/cerebras.hpp,src/ai/providers/cerebras.cpp	native Chat Completions host with max_tokens, reasoning field and cache affinity
 packages/ai/src/providers/cloudflare-ai-gateway/decisions.ts	TODO		
 packages/ai/src/providers/cloudflare-ai-gateway.ts	TODO		
-packages/ai/src/providers/cloudflare-shared.ts	TODO		
+packages/ai/src/providers/cloudflare-shared.ts	DONE	src/ai/providers/cloudflare_shared.hpp,src/ai/providers/cloudflare_shared.cpp,tests/ai/cloudflare_shared_test.cpp	accountId/baseURL/runBaseURL validation and URL derivation, gateway/workers auth env vars, workersAI/gateway compatibility; 2 focused cases (35 assertions); provider cloudflare.test.ts remains TODO
 packages/ai/src/providers/cloudflare-workers-ai/decisions.ts	TODO		
 packages/ai/src/providers/cloudflare-workers-ai/images.ts	TODO		
 packages/ai/src/providers/cloudflare-workers-ai.ts	TODO		

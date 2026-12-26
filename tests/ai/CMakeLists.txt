@@ -70,6 +70,7 @@ add_executable(ai_tests
   session_compaction_lists_test.cpp
   session_runner_retry_test.cpp
   claude_agent_sync_test.cpp
+  cloudflare_shared_test.cpp
   claude_agent_helpers_test.cpp
   claude_agent_instructions_test.cpp
   claude_agent_error_test.cpp

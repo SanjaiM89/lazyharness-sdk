@@ -1036,3 +1036,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Fireworks provider (`packages/ai/src/providers/fireworks.ts`, `fireworks/embeddings.ts`)
 
 - `ai/providers/fireworks.{hpp,cpp}` ports the native Fireworks Chat Completions host (OpenAI Chat protocol with cache affinity enabled) and the OpenAI Embeddings API on the shared `https://api.fireworks.ai/inference/v1` base URL with `FIREWORKS_API_KEY` auth. `embeddingsModel` selects the named `openai-embeddings` API like the package entrypoint. Custom `baseURL`, headers, body and provider native options flow through the existing provider settings builder. Focused tests cover the declaration and models; the full `native-providers.test.ts` and `media-entrypoints.test.ts` suites remain TODO pending the other provider entrypoints.
+
+## Cloudflare shared provider helpers (`packages/ai/src/providers/cloudflare-shared.ts`)
+
+- `ai/providers/cloudflare_shared.{hpp,cpp}` ports `accountId`, `baseURL`, `runBaseURL`, the gateway/workers auth environment variable lists, `workersAICompatibility` and `gatewayCompatibility`. Missing account/base URLs return the upstream `ProviderConfiguration` AI error messages; `accountId` is percent-encoded like JavaScript `encodeURIComponent`; `runBaseURL` trims trailing slashes and requires `/ai/v1` before replacing it with `/ai/run`. Focused tests cover success/error paths and compatibility selection; the full `provider/cloudflare.test.ts` suite remains TODO pending the Cloudflare protocols and gateway provider ports.
