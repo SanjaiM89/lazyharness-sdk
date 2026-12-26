@@ -1292,7 +1292,7 @@ packages/core/src/tool/plugin/opencode.ts	TODO
 packages/core/src/tool/plugin/patch.ts	TODO		
 packages/core/src/tool/plugin/question.ts	TODO		
 packages/core/src/tool/plugin/read.ts	TODO		
-packages/core/src/tool/plugin/session-interrupt.ts	TODO		
+packages/core/src/tool/plugin/session-interrupt.ts	DONE	src/schema/tool_session_interrupt.hpp,src/schema/tool_session_interrupt.cpp,tests/schema/tool_session_interrupt_test.cpp	interrupt metadata/schema/Input codec, caller/ancestor guard, recursive cancel/interrupt/list stop tree with wrapped NotFound ToolFailure; 4 focused cases (27 assertions); plugin host/Session/Job runtime and internal-flag registration remain TODO
 packages/core/src/tool/plugin/session-search.ts	TODO		
 packages/core/src/tool/plugin/shell.ts	TODO		
 packages/core/src/tool/plugin/skill.ts	TODO		

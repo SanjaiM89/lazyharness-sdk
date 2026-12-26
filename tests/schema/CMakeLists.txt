@@ -121,6 +121,7 @@ add_executable(schema_tests
   tool_output_test.cpp
   tool_test.cpp
   tool_search_test.cpp
+  tool_session_interrupt_test.cpp
   tool_todo_test.cpp
   v1_config_test.cpp
   websearch_mcp_test.cpp
