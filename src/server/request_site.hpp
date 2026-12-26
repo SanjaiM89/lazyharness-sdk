@@ -4,6 +4,7 @@
 #include <optional>
 #include <string>
 
+#include "schema/codec.hpp"
 #include "server/cors.hpp"
 
 namespace lazycode::server::request_site {
@@ -19,5 +20,15 @@ struct RequestSiteRequest {
 // allowed CORS origin. Clients that send no Sec-Fetch headers (CLI, TUI, SDK,
 // mobile) and same-origin or typed-in requests pass.
 bool rejected(const RequestSiteRequest &request, const CorsOptions &options = {});
+
+struct MiddlewareResponse {
+  int status = 403;
+  schema::Json body;
+};
+
+// The HTTP middleware transform: no response means pass the request through to
+// the app; otherwise return the JSON 403 rejection.
+std::optional<MiddlewareResponse> middleware(const RequestSiteRequest &request,
+                                             const CorsOptions &options = {});
 
 }  // namespace lazycode::server::request_site

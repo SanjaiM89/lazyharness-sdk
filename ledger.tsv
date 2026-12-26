@@ -1898,7 +1898,7 @@ packages/server/src/pairing.ts	DONE	src/server/pairing.hpp,src/server/pairing.cp
 packages/server/src/process.ts	TODO		
 packages/server/src/range.ts	DONE	src/server/range.hpp,src/server/range.cpp	single byte-range parsing with suffix ranges and unsatisfiable results
 packages/server/src/remote-access.ts	DONE	src/server/remote_access.hpp,src/server/remote_access.cpp,tests/server/remote_access_test.cpp	remotePeer loopback classification and experimental.server.pair denial message over config/managed documents; HTTP middleware, ServerAuth/pairedRequest wiring, config service read and remote-access.test.ts live cases remain TODO
-packages/server/src/request-site.ts	TODO	src/server/request_site.hpp,src/server/request_site.cpp	rejected() implemented and pure test ported; HTTP middleware wrapper awaits server runtime
+packages/server/src/request-site.ts	DONE	src/server/request_site.hpp,src/server/request_site.cpp,tests/server/request_site_test.cpp	rejected() URL/header classification and middleware() 403 ForbiddenError JSON transform; focused pure cases added; HTTP server wiring and live request-site.test.ts integration remain TODO
 packages/server/src/request-tracing.ts	DONE	src/server/request_tracing.hpp,src/server/request_tracing.cpp,tests/server/request_tracing_test.cpp	re-exports util tracing withoutParentSpan and defines REDACTED_URL_PARAMS: Effect 4.1.0 default redacted URL names plus auth_token and machine file ticket; 2 focused cases; test row remains TODO because its Effect tracer and live server-process cases await tracing/HTTP runtime
 packages/server/src/routes.ts	TODO		
 packages/server/src/server-info.ts	DONE	src/server/server_info.hpp,src/server/server_info.cpp	connectionURLs with loopback/interfaces and getifaddrs default

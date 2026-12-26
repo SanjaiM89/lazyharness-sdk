@@ -117,4 +117,12 @@ bool rejected(const RequestSiteRequest &request, const CorsOptions &options) {
   return !isAllowedRequestOrigin(*origin, headerValue(request.headers, "host"), options);
 }
 
+std::optional<MiddlewareResponse> middleware(const RequestSiteRequest &request,
+                                             const CorsOptions &options) {
+  if (!rejected(request, options)) return std::nullopt;
+  return MiddlewareResponse{403,
+                            schema::Json{{"_tag", "ForbiddenError"},
+                                         {"message", "Cross-site requests to the API are not allowed"}}};
+}
+
 }  // namespace lazycode::server::request_site

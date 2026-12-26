@@ -8,6 +8,7 @@
 namespace {
 
 using lazycode::server::request_site::RequestSiteRequest;
+using lazycode::server::request_site::middleware;
 using lazycode::server::request_site::rejected;
 
 const std::map<std::string, std::string> kCrossSiteNav = {
@@ -33,4 +34,28 @@ TEST_CASE(
   REQUIRE(check("/api/fs/read/../../../api/experimental/artifacts/art_1/view/"));
   REQUIRE_FALSE(check("//a:b/api/info"));
   REQUIRE_FALSE(check("/api/experimental/artifacts/art_1/view/"));
+}
+
+TEST_CASE("RequestSite middleware returns the 403 JSON rejection only for rejected requests",
+          "[server][request-site]") {
+  const RequestSiteRequest blocked{"/api/fs/read/page.html", kCrossSiteNav};
+  const auto response = middleware(blocked);
+  REQUIRE(response.has_value());
+  CHECK(response->status == 403);
+  CHECK(response->body == lazycode::schema::Json{{"_tag", "ForbiddenError"},
+                                      {"message", "Cross-site requests to the API are not allowed"}});
+
+  const std::map<std::string, std::string> sameOriginNav = {
+      {"sec-fetch-site", "same-origin"},
+      {"sec-fetch-mode", "navigate"},
+      {"sec-fetch-dest", "document"},
+  };
+  CHECK_FALSE(middleware(RequestSiteRequest{"/api/fs/read/page.html", sameOriginNav}).has_value());
+  CHECK_FALSE(middleware(RequestSiteRequest{"/api/fs/read/page.html", {}}).has_value());
+  const std::map<std::string, std::string> allowedCors = {
+      {"sec-fetch-site", "cross-site"},
+      {"sec-fetch-mode", "cors"},
+      {"origin", "http://localhost:3000"},
+  };
+  CHECK_FALSE(middleware(RequestSiteRequest{"/api/fs/read/page.html", allowedCors}).has_value());
 }
