@@ -1183,7 +1183,7 @@ packages/core/src/session/asset.ts	TODO
 packages/core/src/session/background-result.ts	DONE	src/util/background_result.hpp,src/util/background_result.cpp	render helper
 packages/core/src/session/background.ts	TODO		
 packages/core/src/session/blob.ts	TODO		
-packages/core/src/session/command.ts	TODO		
+packages/core/src/session/command.ts	DONE	src/schema/session_command.hpp,src/schema/session_command.cpp,tests/schema/session_command_test.cpp	execute adapter awaits activation then delegates to command registry with session prompt, attachments and delivery default steer; Instance/Plugin Effect context and session services wiring pending; focused tests added; indirectly exercised by runtime session tests which remain TODO
 packages/core/src/session/compaction-background.ts	DONE	src/ai/compaction_background.hpp,src/ai/compaction_background.cpp,tests/ai/session_compaction_lists_test.cpp	collect/format plus MAX, MAX_COMMAND_CHARS and NOTE: own-session filtering, shell clean/truncate, video projection, 20-item cap, metadata decode and <background-work> rendering; helper source DONE, live Job.runningBackground/runner wiring and session-compaction/runner-message runtime tests pending
 packages/core/src/session/compaction-subagents.ts	DONE	src/ai/compaction_subagents.hpp,src/ai/compaction_subagents.cpp,tests/ai/session_compaction_lists_test.cpp	formatEntry/format plus MAX, MAX_IDLE, MAX_TITLE_CHARS and NOTE: strict Entry array decode with ses id/running-idle validation and <subagents> rendering; helper source DONE, collect SessionStore/Job/SessionBackground orchestration and runtime tests pending
 packages/core/src/session/compaction.ts	TODO		

@@ -96,6 +96,7 @@ add_executable(schema_tests
   persistent_pty_test.cpp
   pty_info_schema_test.cpp
   session_context_usage_test.cpp
+  session_command_test.cpp
   session_cwd_test.cpp
   session_info_test.cpp
   session_message_test.cpp
