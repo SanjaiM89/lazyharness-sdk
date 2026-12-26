@@ -8,6 +8,7 @@ add_executable(schema_tests
   blob_store_test.cpp
   compatibility_test.cpp
   config_agent_plugin_test.cpp
+  config_command_plugin_test.cpp
   config_formatter_plugin_test.cpp
   config_identity_plugin_test.cpp
   config_integration_test.cpp

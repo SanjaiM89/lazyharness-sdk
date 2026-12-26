@@ -44,6 +44,7 @@ add_library(lazycode_schema STATIC
   config/websearch.cpp
   config/worktree.cpp
   config_agent_plugin.cpp
+  config_command_plugin.cpp
   config_formatter_plugin.cpp
   config_identity_plugin.cpp
   config_mcp_plugin.cpp
