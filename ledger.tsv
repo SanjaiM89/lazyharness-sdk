@@ -971,7 +971,7 @@ packages/core/src/location-activity.ts	TODO
 packages/core/src/location-lifecycle.ts	TODO		
 packages/core/src/location-service-map.ts	DONE	src/schema/location_service_map.hpp,src/schema/location_service_map.cpp,tests/schema/location_service_map_test.cpp	canonical uses Node-compatible posix/win32 normalize + root trailing-separator rule (host-platform overload); settle template runs all builds and returns first failure/logs count; focused differential-based tests; Effect LayerMap/service/scope wiring pending
 packages/core/src/location-services.ts	TODO		
-packages/core/src/location.ts	TODO		
+packages/core/src/location.ts	DONE	src/schema/location_binding.hpp,src/schema/location_binding.cpp,tests/schema/location_binding_test.cpp	bind helper over injected EnvironmentHost.available/FSUtil.isDir/Project.resolve: local/remote persist rules, Location info and optional VCS; AppNode/LayerNode location binding runtime and location.test.ts TODO
 packages/core/src/machine/driver.ts	TODO		
 packages/core/src/machine/frames.ts	TODO		
 packages/core/src/machine/identity.ts	DONE	src/schema/machine_identity.hpp,src/schema/machine_identity.cpp,src/util/base64.hpp,src/util/base64.cpp,src/platform/file_ops.hpp,src/platform/file_ops.cpp	Ed25519 fromSeed/verify over OpenSSL, Identity.InvalidKey tagged error/codec, lazy success-cached node service creating private 32-byte home-key with mode checks and retry after failure, KV base64url seed service; Effect Global/KV layers remain runtime wiring in tests/schema/machine_join_test.cpp

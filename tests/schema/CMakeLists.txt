@@ -61,6 +61,7 @@ add_executable(schema_tests
   instructions_test.cpp
   legacy_event_test.cpp
   local_providers_test.cpp
+  location_binding_test.cpp
   location_watcher_policy_test.cpp
   location_service_map_test.cpp
   machine_instructions_test.cpp

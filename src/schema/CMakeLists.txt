@@ -94,6 +94,7 @@ add_library(lazycode_schema STATIC
   provider_sap_ai_core.cpp
   provider_sdk_factory.cpp
   location.cpp
+  location_binding.cpp
   location_service_map.cpp
   local_providers.cpp
   location_watcher_policy.cpp

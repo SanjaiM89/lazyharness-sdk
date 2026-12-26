@@ -1003,3 +1003,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Session skill (`packages/core/src/session/skill.ts`)
 
 - `session_skill::get` ports the adapter callback flow: await plugin activation, resolve the session's `Skill.Service`, look up the skill, return `Session.SkillNotFoundError` naming the requested ID when absent, and otherwise copy the skill with `instructions(skill.id)` replacing `content`. Because the upstream `Skill.LoadError` schema/runtime is not yet ported, an instructions failure is carried as the upstream error message string in the result variant; `Instance` location context and plugin activation runtime wiring are pending. `session-skill.test.ts` remains TODO.
+
+## Location binding (`packages/core/src/location.ts`)
+
+- `location_binding::bind(ref, services)` ports the Location layer body with injected `EnvironmentHost.available`, `FSUtil.isDir`, and `Project.resolve(directory, { persist, local })`: local is true only without a workspace ID on an available host, persist is true for workspace locations or when the local directory exists, and the result carries the resolved project ref plus optional `Project.Vcs`. Upstream's `makeLocationNode`/`LayerNode` dependency graph and project/fs services are runtime wiring not yet ported, so `location.test.ts` remains TODO; focused tests cover both upstream scenarios and the local persist matrix.
