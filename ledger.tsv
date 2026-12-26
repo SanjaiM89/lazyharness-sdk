@@ -1332,7 +1332,7 @@ packages/core/src/vcs.ts	TODO
 packages/core/src/video-generation.ts	TODO		
 packages/core/src/voice.ts	TODO		
 packages/core/src/websearch.ts	TODO		
-packages/core/src/wellknown/plugin.ts	TODO		
+packages/core/src/wellknown/plugin.ts	DONE	src/schema/wellknown_plugin.hpp,src/schema/wellknown_plugin.cpp,tests/schema/wellknown_plugin_test.cpp	integration transform helper: entries with auth name integration from URL origin hostname and method.update login command; Effect reload/Bus subscription and wellknown snapshot runtime pending; no upstream plugin test file, wellknown.test.ts TODO
 packages/core/src/wellknown.ts	TODO		
 packages/core/src/workspace/driver.ts	TODO		
 packages/core/src/workspace/provider.ts	TODO		

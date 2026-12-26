@@ -192,6 +192,7 @@ add_library(lazycode_schema STATIC
   vcs.cpp
   vcs_event.cpp
   websearch.cpp
+  wellknown_plugin.cpp
   websearch_mcp.cpp
   websearch_providers.cpp
   workspace.cpp

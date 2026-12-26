@@ -985,3 +985,8 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 
 - `request_tracing::redactedUrlParams()` carries the Effect 4.1.0 `UrlParams.CurrentRedactedNames` defaults in upstream order followed by `auth_token` and the protocol machine-file `ticket` query name; `AUTH_TOKEN_QUERY` is defined beside it in the absence of the server authorization middleware. `withoutParentSpan` is re-exported from `util/tracing`, whose thread-local `SpanContext` is the C++ analog of Effect's `Tracer.ParentSpan` context entry.
 - The upstream test file's two cases exercise Effect's HTTP tracer middleware and a live `ServerProcess`; neither the tracing middleware nor server process runtime exists here yet, so the test row remains TODO while focused constants/helper cases verify this row.
+
+## WellKnown plugin (`packages/core/src/wellknown/plugin.ts`)
+
+- `wellknown_plugin::apply(entries, editor)` preserves the upstream integration transform: for each wellknown snapshot entry with `manifest.auth`, it updates the integration name to `new URL(entry.origin).hostname` and then calls `method.update` with the login command method built from `auth.command`. `originHostname()` mirrors WHATWG hostname rules (lowercased, port and userinfo dropped, IPv6 brackets kept) and throws `std::invalid_argument` where `new URL` would throw.
+- The Effect plugin body's `WellKnown.Service` fetch, integration transform registration, and `Bus` subscription that reloads the integration on `WellKnown.Event.Updated` are runtime wiring not yet ported; the helper receives entries directly. There is no upstream plugin-specific test file, so focused tests in `wellknown_plugin_test.cpp` cover the helper while `wellknown.test.ts` remains TODO.
