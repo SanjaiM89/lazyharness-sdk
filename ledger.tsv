@@ -1245,7 +1245,7 @@ packages/core/src/session/stored.ts	DONE	src/schema/session_stored.hpp,src/schem
 packages/core/src/session/subagent-completion.ts	DONE	src/ai/subagent_completion.hpp,src/ai/subagent_completion.cpp	text formatting, clean/truncate, background item lines, deliver result with synthetic report and notification ack; all six upstream cases ported
 packages/core/src/session/subagent-depth.ts	DONE	src/schema/subagent_depth.hpp,src/schema/subagent_depth.cpp	latest experimental config subagent_depth (default 2) with injected session lookup
 packages/core/src/session/subagent-job.ts	TODO		
-packages/core/src/session/synthetic.ts	TODO		
+packages/core/src/session/synthetic.ts	DONE	src/schema/session_synthetic.hpp,src/schema/session_synthetic.cpp,tests/schema/session_synthetic_test.cpp	make adapter over injected store/inbox/poke callbacks: session lookup, fresh/explicit msg id, steer default, wake true unless resume false, lifecycle conflict to SyntheticConflictError, mismatch guard and conditional poke unless revert; session-prompt.test.ts runtime cases TODO
 packages/core/src/session/system-prompt.ts	DONE	src/util/session_system_prompt.hpp,src/util/session_system_prompt.cpp	default prompt text inlined; render appends tool guidance and replaces placeholder
 packages/core/src/session/thinking-signature.ts	DONE	src/ai/thinking_signature.hpp,src/ai/thinking_signature.cpp	per-route signature rejection memory, apply learns requireSignature unless compatibility decides, preserves other fields
 packages/core/src/session/title.ts	TODO		

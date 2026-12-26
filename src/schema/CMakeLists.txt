@@ -161,6 +161,7 @@ add_library(lazycode_schema STATIC
   session_context_usage.cpp
   session_command.cpp
   session_skill.cpp
+  session_synthetic.cpp
   session_cwd.cpp
   session_info.cpp
   session_legacy.cpp
