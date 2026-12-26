@@ -28,6 +28,7 @@ add_library(lazycode_schema STATIC
   config/flag_store.cpp
   config/formatter.cpp
   config/identity.cpp
+  config/integration.cpp
   config/lsp.cpp
   config/mcp.cpp
   config/media.cpp
