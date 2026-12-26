@@ -1236,7 +1236,7 @@ packages/core/src/session/search-index.ts	TODO
 packages/core/src/session/search.ts	TODO		
 packages/core/src/session/session.ts	TODO		
 packages/core/src/session/shell.ts	TODO		
-packages/core/src/session/skill.ts	TODO		
+packages/core/src/session/skill.ts	DONE	src/schema/session_skill.hpp,src/schema/session_skill.cpp,tests/schema/session_skill_test.cpp	get helper awaits activation, resolves Skill.Service, returns SkillNotFoundError or spreads instructions(skill.id) into content; LoadError carried as message string because skill.ts LoadError schema/runtime unported; Instance context and Skill service wiring pending; session-skill.test.ts TODO
 packages/core/src/session/sql.ts	TODO		
 packages/core/src/session/stats.ts	TODO		
 packages/core/src/session/stop-tree.ts	TODO		

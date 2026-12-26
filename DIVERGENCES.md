@@ -999,3 +999,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Session command (`packages/core/src/session/command.ts`)
 
 - `session_command::execute` ports the adapter: it awaits plugin activation, then executes the named command through `util::command::Registry` with the session ID, prompt text/attachments, and the upstream delivery default `steer`. Effect `Instance.Service` provisioning and the `Plugin`/`Command` service layers remain runtime wiring; focused tests cover invocation construction, activation order, delivery override, and error propagation. Upstream has no dedicated `session/command.ts` test file; session runtime tests remain TODO.
+
+## Session skill (`packages/core/src/session/skill.ts`)
+
+- `session_skill::get` ports the adapter callback flow: await plugin activation, resolve the session's `Skill.Service`, look up the skill, return `Session.SkillNotFoundError` naming the requested ID when absent, and otherwise copy the skill with `instructions(skill.id)` replacing `content`. Because the upstream `Skill.LoadError` schema/runtime is not yet ported, an instructions failure is carried as the upstream error message string in the result variant; `Instance` location context and plugin activation runtime wiring are pending. `session-skill.test.ts` remains TODO.
