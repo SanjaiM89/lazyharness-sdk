@@ -1083,3 +1083,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Remote access (`packages/server/src/remote-access.ts`)
 
 - `src/server/remote_access.{hpp,cpp}` ports the pure pieces of `RemoteAccess`: `remotePeer` treats missing, `127.*`, `::1` and `::ffff:127.*` addresses as local and all other peers as remote; `deniedMessage` reads the last matching (earliest-loaded) `experimental.server.pair` statement on resource `*` and formats `${message}: remote access is turned off` for a deny. The overloads accept either `config::Entry` documents or the managed-policy `Document` adapter for organization-owned policies. The Effect service `make`, `HttpRouter.middleware` wiring with `ServerAuth`/`pairedRequest`, `ServerProcess.remoteAccessDenied`, and the live `remote-access.test.ts` cases remain TODO. Focused pure tests are in `tests/server/remote_access_test.cpp`.
+
+## Simulation protocol barrel (`packages/simulation/src/protocol/index.ts`)
+
+- This module only re-exports `@opencode/protocol/simulation` (core RPC/namespace types plus `Terminal` and `Image`). All exported names are already ported in `src/protocol/simulation.hpp`, `src/protocol/simulation/terminal.hpp` and `src/protocol/simulation/image.hpp`, so no additional code is required. The corresponding protocol test row is DONE with all 17 literal upstream cases.

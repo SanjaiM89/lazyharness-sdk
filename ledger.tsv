@@ -2189,7 +2189,7 @@ packages/simulation/src/frontend/semantics.ts	TODO
 packages/simulation/src/frontend/server.ts	TODO		
 packages/simulation/src/frontend/simulation.ts	TODO		
 packages/simulation/src/manifest.ts	DONE	src/simulation/manifest.hpp,src/simulation/manifest.cpp,tests/simulation/manifest_test.cpp	manifest schema validation, endpoint/instance/path rules, env+registry resolution with typed errors and defaults; Effect Config/FileSystem replaced by ResolveInput
-packages/simulation/src/protocol/index.ts	TODO		
+packages/simulation/src/protocol/index.ts	DONE	src/protocol/simulation.hpp,src/protocol/simulation/terminal.hpp,src/protocol/simulation/image.hpp	barrel re-export of protocol simulation namespaces/types fully mapped to existing ported headers; no runtime code
 packages/simulation/src/recording.ts	TODO		
 packages/simulation/test/actions.test.ts	TODO		
 packages/simulation/test/control-server.test.ts	TODO		
