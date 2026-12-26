@@ -23,18 +23,18 @@ struct Support {
 
 // Reasoning controls in models.dev v2's shape, where `default` is the
 // provider default rather than a variant.
-std::vector<Support> supports(const schema::config::provider::Reasoning &reasoning);
+std::vector<Support> supports(const ::lazycode::schema::config::provider::Reasoning &reasoning);
 
 // Spells the variants for a model's protocol. When supports is omitted it
 // defaults to a single effort control.
-std::vector<schema::model::Variant> resolve(const schema::model::Info &model,
+std::vector<::lazycode::schema::model::Variant> resolve(const ::lazycode::schema::model::Info &model,
                                             const std::vector<Support> &supports);
 
-inline std::vector<schema::model::Variant> resolve(const schema::model::Info &model) {
+inline std::vector<::lazycode::schema::model::Variant> resolve(const ::lazycode::schema::model::Info &model) {
   return resolve(model, {Support{.type = Support::Type::effort}});
 }
 
 // The persistent Responses reasoning variant.
-schema::model::Variant persistent();
+::lazycode::schema::model::Variant persistent();
 
 }  // namespace lazycode::ai::variant

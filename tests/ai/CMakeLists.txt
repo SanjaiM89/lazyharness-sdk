@@ -53,6 +53,7 @@ add_executable(ai_tests
   providers_test.cpp
   model_inherit_test.cpp
   variant_test.cpp
+  config_provider_plugin_test.cpp
   oauth_redirect_test.cpp
   provider_claude_context_caps_test.cpp
   provider_openai_context_caps_test.cpp
