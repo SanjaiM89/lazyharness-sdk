@@ -2190,7 +2190,7 @@ packages/simulation/src/frontend/server.ts	TODO
 packages/simulation/src/frontend/simulation.ts	TODO		
 packages/simulation/src/manifest.ts	DONE	src/simulation/manifest.hpp,src/simulation/manifest.cpp,tests/simulation/manifest_test.cpp	manifest schema validation, endpoint/instance/path rules, env+registry resolution with typed errors and defaults; Effect Config/FileSystem replaced by ResolveInput
 packages/simulation/src/protocol/index.ts	DONE	src/protocol/simulation.hpp,src/protocol/simulation/terminal.hpp,src/protocol/simulation/image.hpp	barrel re-export of protocol simulation namespaces/types fully mapped to existing ported headers; no runtime code
-packages/simulation/src/recording.ts	TODO		
+packages/simulation/src/recording.ts	DONE	src/simulation/recording.hpp,src/simulation/recording.cpp,tests/simulation/recording_test.cpp	header/output/resize/pointer schemas and codecs, pointer sidecar path, Timeline JSONL writer with injectable monotonic clock, idempotent finish, stream-failure join; two literal upstream cases plus failure/round-trip coverage; renderer-dependent cases remain TODO
 packages/simulation/test/actions.test.ts	TODO		
 packages/simulation/test/control-server.test.ts	TODO		
 packages/simulation/test/frontend-server.test.ts	TODO		
@@ -2198,5 +2198,5 @@ packages/simulation/test/manifest.test.ts	DONE	tests/simulation/manifest_test.cp
 packages/simulation/test/network.test.ts	DONE	tests/simulation/network_test.cpp	upstream case ported with literal name plus route matching check
 packages/simulation/test/openai.test.ts	DONE	tests/simulation/openai_test.cpp	all three upstream cases ported with literal names
 packages/simulation/test/protocol.test.ts	DONE	tests/protocol/simulation_protocol_test.cpp,src/protocol/simulation.hpp,src/protocol/simulation.cpp,src/protocol/simulation/image.hpp,src/protocol/simulation/image.cpp,src/protocol/simulation/terminal.hpp,src/protocol/simulation/terminal.cpp	all 17 upstream cases ported with literal names; JSON-RPC one-outcome validation, handshake capability order, and image/terminal Request codecs added
-packages/simulation/test/recording.test.ts	TODO		
+packages/simulation/test/recording.test.ts	TODO	tests/simulation/recording_test.cpp	two literal timeline cases and pointer failure case ported (4 focused cases, 55 assertions); output-failure twin and renderer restoration/matches live text cases await SimulationRenderer runtime
 packages/simulation/test/simulated-provider.test.ts	TODO		

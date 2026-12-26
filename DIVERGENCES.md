@@ -1167,3 +1167,15 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 - `normalize(const Json&)` and `normalize(const OrderedJson&)` share the same pipeline; only map iteration/encoding order can differ for unordered inputs.
 - The upstream Effect Schema `Arbitrary` property check (100 randomized `Config.Info` round-trips) is represented by a fixed JSON-round-trip case, so the `packages/core/test/config/normalization.test.ts` ledger row stays TODO. All 44 literal upstream `test(...)` names and the four `test.each` groups (consolidated into eight extra Catch2 cases) are ported and pass in `tests/schema/config_normalize_test.cpp`.
 - `ObjectDecoder` now rejects non-object JSON rather than treating scalars as empty structs; this is stricter and aligns with the upstream `Schema.Struct` behavior, and required the warming/experimental scalar-input handling in `src/schema/config/warming.cpp` and `src/schema/config/experimental.cpp` to encode canonical duration strings and reject scalar video/image values as normalization expects.
+
+## Simulation recording
+
+`recording::Timeline` replaces the Node `Writable`/`WriteStream` pipeline with
+synchronous `std::ofstream` writes and an injectable millisecond clock. Writes are
+serialized immediately instead of being buffered by the stream, so the traced
+per-chunk timestamps are captured at the `write` call; `finish()` remains
+idempotent and returns the same path or first stream failure. The sidecar failure
+path is exercised by a directory at the sidecar path; the symmetric output-stream
+failure is tracked through the same failure field but is not injectable for tests.
+JSONL key order matches upstream through `nlohmann::ordered_json`, and integral
+timestamps/dimensions serialize as integers rather than floating point numbers.
