@@ -61,6 +61,7 @@ add_executable(schema_tests
   plugin_update_test.cpp
   project_schema_test.cpp
   reference_instructions_test.cpp
+  skill_core_test.cpp
   skill_file_test.cpp
   skill_instructions_test.cpp
   instructions_test.cpp

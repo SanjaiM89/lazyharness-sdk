@@ -1261,9 +1261,9 @@ packages/core/src/shell/result.ts	DONE	src/util/shell_result.hpp,src/util/shell_
 packages/core/src/shell/scan.ts	TODO		
 packages/core/src/shell/select.ts	TODO		
 packages/core/src/shell.ts	TODO		
-packages/core/src/skill/discovery.ts	TODO		
+packages/core/src/skill/discovery.ts	DONE	src/schema/skill_discovery.hpp,src/schema/skill_discovery.cpp,tests/schema/skill_core_test.cpp	isSafeSegment and isSafeRelativePath with percent decoding, URL.canParse-equivalent scheme rejection, POSIX/Win32 absolute checks and segment safety; Effect pull HTTP/cache/download/staging/rename runtime remains TODO
 packages/core/src/skill/instructions.ts	DONE	src/schema/skill_instructions.hpp,src/schema/skill_instructions.cpp,src/schema/skill.cpp	skill guidance render/update and policy-filtered load; focused tests added
-packages/core/src/skill.ts	TODO		
+packages/core/src/skill.ts	DONE	src/schema/skill_core.hpp,src/schema/skill_core.cpp,tests/schema/skill_core_test.cpp	DirectorySource/UrlSource/EmbeddedSource/Info/Event re-exports already in schema/skill, uri/isUri/locate/manifest/parseFilePath/parseAddress/toModelOutput and prepare with virtual files or injectable/default disk scan; Skill Service State/editor registration/lazy content/files/read/resolve/approval/instructions runtime and bus updates remain TODO
 packages/core/src/snapshot.ts	TODO		
 packages/core/src/space/sql.ts	TODO		
 packages/core/src/space.ts	TODO		
@@ -1707,8 +1707,8 @@ packages/core/test/shell-scan/redirect.test.ts	TODO
 packages/core/test/shell-scan/scan.test.ts	TODO		
 packages/core/test/shell.test.ts	TODO		
 packages/core/test/skill/instructions.test.ts	DONE	tests/schema/skill_instructions_test.cpp	
-packages/core/test/skill-discovery.test.ts	TODO		
-packages/core/test/skill.test.ts	TODO		
+packages/core/test/skill-discovery.test.ts	TODO	tests/schema/skill_core_test.cpp	safe segment/relative path helpers covered; Effect pull HTTP/cache/download runtime cases remain TODO
+packages/core/test/skill.test.ts	TODO	tests/schema/skill_core_test.cpp	literal parseAddress/parseFilePath cases plus location/model output/prepare helpers ported; Skill Service runtime, lazy loading, policy filtering and bus update cases remain TODO
 packages/core/test/snapshot.test.ts	TODO		
 packages/core/test/space.test.ts	TODO		
 packages/core/test/sqlite-bundle.test.ts	TODO		
