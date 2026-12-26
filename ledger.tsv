@@ -1327,7 +1327,7 @@ packages/core/src/v1/config/plugin.ts	DONE	src/schema/v1/config_plugin.hpp,src/s
 packages/core/src/v1/config/provider-options.ts	DONE	src/util/config_provider_options.hpp,src/util/config_provider_options.cpp	provider/model/compatibleModel option overlays
 packages/core/src/v1/config/provider.ts	DONE	src/schema/v1/config_provider.hpp,src/schema/v1/config_provider.cpp	provider/model/options/variant v1 schemas; tests/schema/v1_config_test.cpp
 packages/core/src/variant.ts	TODO		
-packages/core/src/vcs/patch.ts	TODO		
+packages/core/src/vcs/patch.ts	DONE	src/schema/vcs_patch.hpp,src/schema/vcs_patch.cpp,tests/schema/vcs_patch_test.cpp,src/schema/tool_file_diff.hpp,src/schema/tool_file_diff.cpp	context/byte constants, empty/add/delete jsdiff zero-context patches, countPatch filtering +++/--- headers, quoted path and path-token parsing, fileFromDiffPath/fileFromGitHeader/fileFromPatchChunk, splitGitPatch truncation, ordered chunksByFile with fallback/concatenation; focused tests; git/hg/vcs caller runtime and git.test.ts patch assertions still pending
 packages/core/src/vcs.ts	TODO		
 packages/core/src/video-generation.ts	TODO		
 packages/core/src/voice.ts	TODO		

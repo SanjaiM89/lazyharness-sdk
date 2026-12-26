@@ -12,8 +12,6 @@
 namespace lazycode::schema::tool_file_diff {
 namespace {
 
-constexpr int kContextLines = 4;
-
 std::vector<std::string> tokenize(const std::string &value) {
   std::vector<std::string> linesAndNewlines;
   std::size_t start = 0;
@@ -247,25 +245,11 @@ std::vector<std::string> splitLines(const std::string &text) {
   return result;
 }
 
-std::vector<std::string> contextLines(const std::vector<std::string> &lines, std::size_t start) {
+std::vector<std::string> suffixContext(const std::vector<std::string> &lines, std::size_t start) {
   std::vector<std::string> result;
   for (std::size_t i = start; i < lines.size(); ++i) result.push_back(" " + lines[i]);
   return result;
 }
-
-struct Hunk {
-  int oldStart = 0;
-  int oldLines = 0;
-  int newStart = 0;
-  int newLines = 0;
-  std::vector<std::string> lines;
-};
-
-struct StructuredPatch {
-  std::string oldFileName;
-  std::string newFileName;
-  std::vector<Hunk> hunks;
-};
 
 struct DiffEntry {
   bool added = false;
@@ -273,8 +257,11 @@ struct DiffEntry {
   std::vector<std::string> lines;
 };
 
+}  // namespace
+
 StructuredPatch structuredPatch(const std::string &oldFileName, const std::string &newFileName,
-                                const std::string &oldStr, const std::string &newStr) {
+                                const std::string &oldStr, const std::string &newStr,
+                                int contextLines) {
   LineDiffer differ;
   std::vector<DiffPart> parts = differ.diff(oldStr, newStr);
   std::vector<DiffEntry> diff;
@@ -300,11 +287,11 @@ StructuredPatch structuredPatch(const std::string &oldFileName, const std::strin
         newRangeStart = newLine;
         if (i > 0) {
           const std::vector<std::string> &previous = diff[i - 1].lines;
-          if (kContextLines > 0) {
-            const std::size_t start = previous.size() > static_cast<std::size_t>(kContextLines)
-                                          ? previous.size() - static_cast<std::size_t>(kContextLines)
+          if (contextLines > 0) {
+            const std::size_t start = previous.size() > static_cast<std::size_t>(contextLines)
+                                          ? previous.size() - static_cast<std::size_t>(contextLines)
                                           : 0;
-            curRange = contextLines(previous, start);
+            curRange = suffixContext(previous, start);
           } else {
             curRange.clear();
           }
@@ -321,11 +308,11 @@ StructuredPatch structuredPatch(const std::string &oldFileName, const std::strin
       }
     } else {
       if (oldRangeStart != 0) {
-        if (lines.size() <= static_cast<std::size_t>(kContextLines * 2) &&
+        if (lines.size() <= static_cast<std::size_t>(contextLines * 2) &&
             i < static_cast<int>(diff.size()) - 2) {
           for (const std::string &line : lines) curRange.push_back(" " + line);
         } else {
-          const int contextSize = std::min(static_cast<int>(lines.size()), kContextLines);
+          const int contextSize = std::min(static_cast<int>(lines.size()), contextLines);
           for (int j = 0; j < contextSize; ++j) curRange.push_back(" " + lines[static_cast<std::size_t>(j)]);
           hunks.push_back(Hunk{oldRangeStart, oldLine - oldRangeStart + contextSize, newRangeStart,
                                newLine - newRangeStart + contextSize, curRange});
@@ -354,7 +341,9 @@ StructuredPatch structuredPatch(const std::string &oldFileName, const std::strin
   return StructuredPatch{oldFileName, newFileName, std::move(hunks)};
 }
 
-std::string formatPatch(const StructuredPatch &patch) {
+namespace {
+
+std::string formatPatchImpl(const StructuredPatch &patch) {
   std::vector<std::string> lines;
   if (patch.oldFileName == patch.newFileName) lines.push_back("Index: " + patch.oldFileName);
   lines.push_back(std::string(67, '='));
@@ -404,6 +393,8 @@ file_diff::Info whole(const std::string &file, const std::string &before, const 
 }
 
 }  // namespace
+
+std::string formatPatch(const StructuredPatch &patch) { return formatPatchImpl(patch); }
 
 file_diff::Info fileDiff(const std::string &file, const std::string &before, const std::string &after,
                          file_diff::Status status) {

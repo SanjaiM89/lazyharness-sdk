@@ -1023,3 +1023,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Plugin contract types (`packages/plugin/src/{app,options,storage,worktree}.ts`)
 
 - `schema/plugin_contracts.hpp` maps the type-only plugin-facing records: `App{name,version,channel}`, `PluginOptions` as a string-keyed JSON record, storage `StorageEntry`/`StorageScanOptions`/`StorageScanResult` with `limit` kept as `double` for JavaScript number semantics, and worktree create/remove/result/entry records with a `WorktreeEntryType` enum replacing the `"root" | "worktree"` literal union. The promise/effect adapter and domain runtime implementations remain TODO; no upstream test file targets these standalone type declarations.
+
+## VCS patch helpers (`packages/core/src/vcs/patch.ts`)
+
+- `schema/vcs_patch.{hpp,cpp}` ports the constants, `Patch`, `emptyPatch`/`addPatch`/`deletePatch` via the existing jsdiff-compatible `tool_file_diff::structuredPatch`/`formatPatch` now parameterized by context lines (0 for these builders, 4 default for `fileDiff`), `countPatch` header filtering, `parseQuotedPath`/`parsePathToken`, `fileFromDiffPath`/`fileFromGitHeader`/`fileFromPatchChunk`, `splitGitPatch` (dropping the trailing chunk when truncated), and `chunksByFile`. `FileChunks` preserves JavaScript Map insertion order with `entries`, `get` (optional) and `contains`. Git/VCS caller runtime and the patch-related assertions inside `git.test.ts` remain TODO; focused tests cover the pure helpers.

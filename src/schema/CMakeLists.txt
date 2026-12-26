@@ -178,6 +178,7 @@ add_library(lazycode_schema STATIC
   token_usage.cpp
   tool.cpp
   tool_file_diff.cpp
+  vcs_patch.cpp
   tool_input_repair.cpp
   tool_output.cpp
   tool_search.cpp
