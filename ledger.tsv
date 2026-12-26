@@ -773,7 +773,7 @@ packages/core/src/config/plugin/observers.ts	TODO
 packages/core/src/config/plugin/policy.ts	TODO		
 packages/core/src/config/plugin/provider.ts	TODO		
 packages/core/src/config/plugin/reference.ts	DONE	src/schema/config_reference_plugin.hpp,src/schema/config_reference_plugin.cpp,tests/schema/config_reference_plugin_test.cpp	reference alias validation, local/git source resolution and POSIX local path resolution across documents; focused helper tests; Reference.Service/plugin transform wiring remains pending
-packages/core/src/config/plugin/session-search.ts	TODO		
+packages/core/src/config/plugin/session-search.ts	DONE	src/schema/config_session_search_plugin.hpp,src/schema/config_session_search_plugin.cpp,tests/schema/config_session_search_plugin_test.cpp	opencode.config.session-search plugin helper: applies sqlite_fts at load and after published Flag.changes batches that name sqlite_fts, ignoring unrelated batches; focused tests plus both literal upstream config/session-search.test.ts cases through flag_store adapter; Effect plugin host/Stream wiring pending
 packages/core/src/config/plugin/skill-file.ts	DONE	src/schema/skill_file.hpp,src/schema/skill_file.cpp,src/util/config_markdown.hpp,src/util/config_markdown.cpp	SkillFile.parse frontmatter validation, ids from flat/nested paths, disable-model-invocation and metadata autoinvoke booleans, markdown skip/issue results; tests/schema/skill_file_test.cpp (includes the two literal SkillFile.parse cases); config_markdown gained nested block mappings/sequences and delimiter newline content boundary; test/config/skill.test.ts remains TODO for plugin runtime
 packages/core/src/config/plugin/skill-scan.ts	DONE	src/util/skill_scan.hpp,src/util/skill_scan.cpp,src/util/fs_util.hpp,src/util/fs_util.cpp	export ignore patterns, breadth-first directory scan up to MAX_DEPTH 6 with hidden/ignored directory skipping, symlink stat following via new FSUtil Service::stat hook, SKILL.md root precedence, root-level markdown discovery only, error readDirectoryEntries fallback and sorted result; focused tests in tests/util/skill_scan_test.cpp
 packages/core/src/config/plugin/skill.ts	TODO		
@@ -1394,7 +1394,7 @@ packages/core/test/config/policy.test.ts	TODO
 packages/core/test/config/provider-options.test.ts	DONE	tests/util/config_provider_options_test.cpp	all 3 cases
 packages/core/test/config/provider.test.ts	TODO		
 packages/core/test/config/reload.test.ts	TODO		
-packages/core/test/config/session-search.test.ts	TODO		
+packages/core/test/config/session-search.test.ts	DONE	tests/schema/config_session_search_plugin_test.cpp	all 2 literal upstream cases pass (config/plugin session-search.ts source row also DONE); test harness adapts Config.Test/Bus/Flag.Service/PluginHost via config::flag_store::Store, preserving unchanged-refresh no-op behavior
 packages/core/test/config/shell.test.ts	TODO		
 packages/core/test/config/skill.test.ts	TODO		
 packages/core/test/config/snapshot.test.ts	TODO		
