@@ -762,7 +762,7 @@ packages/core/src/config/host.ts	DONE	src/util/config_host.hpp,src/util/config_h
 packages/core/src/config/integration.ts	DONE	src/schema/config/integration.hpp,src/schema/config/integration.cpp,tests/schema/config_integration_test.cpp	Remote allow-list decode with lenient fields, policy unknown action/effect filter and legacy normalization, per-agent field/rule filtering, make/result/suppliers and Document/WellKnownDocument codecs; Config Service integration loading/overlay and runtime wiring remain TODO
 packages/core/src/config/markdown.ts	DONE	src/util/config_markdown.hpp,src/util/config_markdown.cpp	parse/parseOption/sanitize/joinLegacyVariant with YAML frontmatter subset and flow scanner
 packages/core/src/config/normalize.ts	TODO		
-packages/core/src/config/plugin/agent.ts	TODO		
+packages/core/src/config/plugin/agent.ts	DONE	src/schema/config_agent_plugin.hpp,src/schema/config_agent_plugin.cpp,tests/schema/config_agent_plugin_test.cpp	legacySources/sourceDirectories/nativeKeys, path-action expansion, discover (injectable/default scanner with ignore globs), markdown decode with V1 migration/native split/name derivation/color drop/media tool rename/primary mode; Effect Config/FSUtil/Global/ConfigEntryObserver and agent editor plugin runtime remain TODO
 packages/core/src/config/plugin/command.ts	TODO		
 packages/core/src/config/plugin/entry-observer.ts	DONE	src/schema/config/entry_observer.hpp,src/schema/config/entry_observer.cpp,tests/schema/config_entry_observer_test.cpp,src/util/fs_util.cpp	isDirectorySource directory-entry matching using path.join normalization and FSUtil.contains (contains now resolves relative paths lexically like Node path.relative); source helper DONE, observe/observeSources Effect EventDomain/PubSub/debounce runtime pending
 packages/core/src/config/plugin/formatter.ts	DONE	src/schema/config_formatter_plugin.hpp,src/schema/config_formatter_plugin.cpp,tests/schema/config_formatter_plugin_test.cpp	formatter config resolve fold over documents (boolean reset, per-name field and environment merge); focused helper tests; Formatter.Service/plugin transform wiring remains pending
@@ -1378,7 +1378,7 @@ packages/core/test/codemode-input-blocks.test.ts	DONE	tests/util/codemode_input_
 packages/core/test/codemode-script-diffs.test.ts	TODO		
 packages/core/test/codemode.test.ts	TODO		
 packages/core/test/command.test.ts	DONE	tests/util/command_test.cpp	three upstream cases plus NotFoundError and parseArguments coverage
-packages/core/test/config/agent.test.ts	TODO		
+packages/core/test/config/agent.test.ts	TODO	tests/schema/config_agent_plugin_test.cpp	pure markdown/native/legacy/discovery cases ported; runtime Agent/Config/ConfigEntryObserver/Bus/source-reload cases remain TODO
 packages/core/test/config/command-subagent.test.ts	TODO		
 packages/core/test/config/command.test.ts	TODO		
 packages/core/test/config/compaction.test.ts	TODO		
