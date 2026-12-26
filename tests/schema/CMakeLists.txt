@@ -85,6 +85,7 @@ add_executable(schema_tests
   provider_configured_test.cpp
   provider_credential_settings_test.cpp
   provider_openai_subscription_test.cpp
+  provider_openrouter_test.cpp
   provider_modal_test.cpp
   provider_poe_test.cpp
   provider_sap_ai_core_test.cpp

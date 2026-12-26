@@ -1117,7 +1117,7 @@ packages/core/src/plugin/provider/openai.ts	TODO
 packages/core/src/plugin/provider/opencode-artifacts.ts	TODO		
 packages/core/src/plugin/provider/opencode-watches.ts	TODO		
 packages/core/src/plugin/provider/opencode.ts	TODO		
-packages/core/src/plugin/provider/openrouter.ts	TODO		
+packages/core/src/plugin/provider/openrouter.ts	DONE	src/schema/provider_openrouter.hpp,src/schema/provider_openrouter.cpp,tests/schema/provider_openrouter_test.cpp	resolveBaseURL/configKey/modelsKey, user-models GET request and tolerant id decode, referer header transform and allowed-model filtering; 3 focused cases (37 assertions); plugin host/SharedCache/HTTP/config subscription runtime and provider-openrouter.test.ts remain TODO
 packages/core/src/plugin/provider/poe.ts	DONE	src/schema/provider_poe.hpp,src/schema/provider_poe.cpp,tests/schema/provider_poe_test.cpp	Poe OAuth callback state/issuer/error/code validation, cancelled-page predicate, lenient token JSON decoding/trim/expiry validation and expiry calculation, token exchange error redaction, authorize URL query order; source helper DONE, OAuth loopback/HTTP/credential/plugin Effect runtime pending
 packages/core/src/plugin/provider/portkey.ts	TODO		
 packages/core/src/plugin/provider/prompt-cache-key.ts	DONE	src/ai/provider_prompt_cache_key.hpp,src/ai/provider_prompt_cache_key.cpp	catalog transform for 12 audited providers setting supportsPromptCacheKey while preserving compatibility; plugin host registration remains
