@@ -112,6 +112,7 @@ add_library(lazycode_schema STATIC
   machine_identity.cpp
   machine_instructions.cpp
   machine_join.cpp
+  machine_frames.cpp
   managed_policy.cpp
   mcp.cpp
   mcp_errors.cpp

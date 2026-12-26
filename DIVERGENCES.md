@@ -1179,3 +1179,12 @@ path is exercised by a directory at the sidecar path; the symmetric output-strea
 failure is tracked through the same failure field but is not injectable for tests.
 JSONL key order matches upstream through `nlohmann::ordered_json`, and integral
 timestamps/dimensions serialize as integers rather than floating point numbers.
+
+## Machine frames
+
+`machine::frames::read`, `write`, and `rekeying` expose the pure framing and
+rekey-counting logic over injectable carriers and ciphers. `open()` (outbox
+prioritization, scoped writer fiber, stream teardown) is not ported here and
+awaits the link runtime. Carrier/cipher failures are returned as error strings;
+`write` folds any carrier or encrypt failure into `"SendFailed"` because the
+upstream effect already terminates the link on the first failed send.

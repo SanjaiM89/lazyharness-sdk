@@ -973,7 +973,7 @@ packages/core/src/location-service-map.ts	DONE	src/schema/location_service_map.h
 packages/core/src/location-services.ts	TODO		
 packages/core/src/location.ts	DONE	src/schema/location_binding.hpp,src/schema/location_binding.cpp,tests/schema/location_binding_test.cpp	bind helper over injected EnvironmentHost.available/FSUtil.isDir/Project.resolve: local/remote persist rules, Location info and optional VCS; AppNode/LayerNode location binding runtime and location.test.ts TODO
 packages/core/src/machine/driver.ts	TODO		
-packages/core/src/machine/frames.ts	TODO		
+packages/core/src/machine/frames.ts	DONE	src/schema/machine_frames.hpp,src/schema/machine_frames.cpp,tests/schema/machine_frames_test.cpp	frame constants, continues(), read/write over injectable Carrier/SendCipher/ReceiveCipher with BadFrame/TooLong/MAX_MESSAGE limits, and rekeying counts; focused tests; open()/outbox/codec streaming and Link/Machines runtime wiring remain TODO
 packages/core/src/machine/identity.ts	DONE	src/schema/machine_identity.hpp,src/schema/machine_identity.cpp,src/util/base64.hpp,src/util/base64.cpp,src/platform/file_ops.hpp,src/platform/file_ops.cpp	Ed25519 fromSeed/verify over OpenSSL, Identity.InvalidKey tagged error/codec, lazy success-cached node service creating private 32-byte home-key with mode checks and retry after failure, KV base64url seed service; Effect Global/KV layers remain runtime wiring in tests/schema/machine_join_test.cpp
 packages/core/src/machine/index.ts	TODO		
 packages/core/src/machine/instructions.ts	DONE	src/schema/machine_instructions.hpp,src/schema/machine_instructions.cpp,tests/schema/machine_instructions_test.cpp	machine instruction rendering, delta updates, first-usable restatement and core/machines/v2 source; literal guidance/delta text tested; MachineInstructions service/node wiring remains pending
@@ -1458,7 +1458,7 @@ packages/core/test/location-retain.test.ts	TODO
 packages/core/test/location-services.test.ts	TODO		
 packages/core/test/location.test.ts	TODO		
 packages/core/test/logging.test.ts	DONE	tests/util/logging_test.cpp	both cases added to existing logging test file
-packages/core/test/machine-frames.test.ts	TODO		
+packages/core/test/machine-frames.test.ts	TODO	tests/schema/machine_frames_test.cpp	pure framing/rekeying focused cases added; real Noise/link/worker integration scenarios await Link/Machines/Database runtime
 packages/core/test/machine-instructions.test.ts	TODO		
 packages/core/test/machine-join.test.ts	DONE	tests/schema/machine_join_test.cpp	
 packages/core/test/machine-link.test.ts	TODO		
