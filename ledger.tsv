@@ -1981,7 +1981,7 @@ packages/server/test/voice.test.ts	TODO
 packages/server/test/workerd-machine-link.test.ts	TODO		
 packages/server/test/workerd.test.ts	TODO		
 packages/server/test/worktree.test.ts	TODO		
-packages/client/src/contract.ts	TODO		
+packages/client/src/contract.ts	DONE	src/client/contract.hpp	type-only barrel re-export mapped to protocol/client.hpp clientApi/clientNamespace/groupNames/omit sets
 packages/client/src/effect/api/api.ts	TODO		
 packages/client/src/effect/api.ts	TODO		
 packages/client/src/effect/client.ts	TODO		
@@ -2138,10 +2138,10 @@ packages/plugin/src/tui/plugin.ts	TODO
 packages/plugin/src/tui/solid.ts	TODO		
 packages/plugin/src/worktree.ts	DONE	src/schema/plugin_contracts.hpp	type-only; worktree create/remove/result/entry contracts mapped to structs and entry-kind enum
 packages/plugin/test/host.test.ts	TODO		
-packages/sdk/src/contracts.ts	TODO		
+packages/sdk/src/contracts.ts	DONE	src/sdk/contracts.hpp	type-only schema contract barrel mapped to matching schema headers/namespaces; compile coverage in sdk contracts test
 packages/sdk/src/effect/index.ts	TODO		
 packages/sdk/src/effect/opencode.ts	TODO		
-packages/sdk/src/effect/tool.ts	TODO		
+packages/sdk/src/effect/tool.ts	DONE	src/sdk/effect/tool.hpp	type-only barrel mapped to schema/tool.hpp errors and schema/tool_runtime.hpp Context/Info; compile coverage in sdk contracts test
 packages/sdk/src/effect/workerd.ts	TODO		
 packages/sdk/src/environment/effect.ts	TODO		
 packages/sdk/src/environment/index.ts	TODO		
@@ -2163,7 +2163,7 @@ packages/sdk/src/internal/promise.ts	TODO
 packages/sdk/src/internal/workerd.ts	TODO		
 packages/sdk/src/logging.ts	DONE	src/sdk/logging.hpp,src/sdk/logging.cpp,tests/sdk/logging_test.cpp	structured log level mapping and entry conversion (annotations/details/spans/data/cause, swallowed writer errors); Effect Logger/Layer runtime adapted to handle/Layer config
 packages/sdk/src/opencode.ts	TODO		
-packages/sdk/src/tool.ts	TODO		
+packages/sdk/src/tool.ts	DONE	src/sdk/tool.hpp	type-only barrel mapped to schema/tool.hpp errors and schema/plugin_promise.hpp ToolContext/Info; compile coverage in sdk contracts test
 packages/sdk/src/workerd.ts	TODO		
 packages/sdk/test/contract-identity.test.ts	TODO		
 packages/sdk/test/embedded.test.ts	TODO		

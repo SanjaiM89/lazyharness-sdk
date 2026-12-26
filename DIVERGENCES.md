@@ -1087,3 +1087,8 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Simulation protocol barrel (`packages/simulation/src/protocol/index.ts`)
 
 - This module only re-exports `@opencode/protocol/simulation` (core RPC/namespace types plus `Terminal` and `Image`). All exported names are already ported in `src/protocol/simulation.hpp`, `src/protocol/simulation/terminal.hpp` and `src/protocol/simulation/image.hpp`, so no additional code is required. The corresponding protocol test row is DONE with all 17 literal upstream cases.
+
+## SDK and client contract barrels (`packages/client/src/contract.ts`, `packages/sdk/src/{contracts,tool,effect/tool}.ts`)
+
+- These modules are type-only/re-export barrels, mapped to compiling C++ headers: `src/client/contract.hpp` forwards to `protocol/client.hpp`; `src/sdk/contracts.hpp` includes every corresponding schema header (with `schema::schema` supplying `AbsolutePath`/`RelativePath`); `src/sdk/tool.hpp` maps the Promise SDK tool exports to `schema/tool.hpp` plus `schema/plugin_promise.hpp` (`ToolContext`, `Info`); `src/sdk/effect/tool.hpp` maps the Effect exports to `schema/tool.hpp` plus `schema/tool_runtime.hpp` (`Context`, `Info`). `tests/sdk/contracts_test.cpp` compiles the headers and checks representative mapped types/helpers.
+- Including the schema barrel exposed an include-order ambiguity in `schema/tool_runtime.hpp`: once `schema/helpers.hpp` defined `lazycode::schema::schema`, unqualified `schema::decode`/`encode` inside `lazycode::schema::tool` resolved to the nested namespace. The `ValueSchema::of` calls are now fully qualified to `::lazycode::schema::*`.

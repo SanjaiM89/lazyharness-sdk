@@ -65,11 +65,11 @@ struct ValueSchema {
   static ValueSchema of() {
     return ValueSchema{
         [](const Json &value) -> lazycode::Result<Json, DecodeError> {
-          auto decoded = schema::decode<T>(value);
+          auto decoded = ::lazycode::schema::decode<T>(value);
           if (!decoded) return lazycode::Result<Json, DecodeError>::err(decoded.error());
-          return lazycode::Result<Json, DecodeError>::ok(schema::encode<T>(decoded.value()));
+          return lazycode::Result<Json, DecodeError>::ok(::lazycode::schema::encode<T>(decoded.value()));
         },
-        [](const Json &value) { return schema::encode<T>(schema::decodeSync<T>(value)); },
+        [](const Json &value) { return ::lazycode::schema::encode<T>(::lazycode::schema::decodeSync<T>(value)); },
     };
   }
 };
