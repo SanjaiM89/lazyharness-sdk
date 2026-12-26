@@ -1099,7 +1099,7 @@ packages/core/src/plugin/provider/databricks.ts	DONE	src/ai/provider_databricks.
 packages/core/src/plugin/provider/digitalocean.ts	TODO		
 packages/core/src/plugin/provider/discovery.ts	TODO		
 packages/core/src/plugin/provider/dynamic.ts	TODO		
-packages/core/src/plugin/provider/gateway.ts	TODO		
+packages/core/src/plugin/provider/gateway.ts	DONE	src/schema/plugin_provider_gateway.hpp,src/schema/plugin_provider_gateway.cpp,tests/schema/plugin_provider_gateway_test.cpp	fingerprint, catalogModel aliases/makers/self, chatAuth named identity and active credential selection; focused tests cover helpers, upstream provider-gateway.test.ts already DONE; provider chat runtime and catalog model loading wiring still pending
 packages/core/src/plugin/provider/github-copilot.ts	TODO		
 packages/core/src/plugin/provider/gitlab.ts	TODO		
 packages/core/src/plugin/provider/google-ai-plan.ts	TODO		
