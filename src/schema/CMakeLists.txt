@@ -52,6 +52,7 @@ add_library(lazycode_schema STATIC
   config_reference_plugin.cpp
   config_session_search_plugin.cpp
   config_skill_plugin.cpp
+  config_source_plugin.cpp
   connection.cpp
   console_access.cpp
   credential.cpp

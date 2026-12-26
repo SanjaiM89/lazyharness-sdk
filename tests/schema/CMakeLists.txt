@@ -18,6 +18,7 @@ add_executable(schema_tests
   config_reference_plugin_test.cpp
   config_session_search_plugin_test.cpp
   config_skill_plugin_test.cpp
+  config_source_plugin_test.cpp
   config_entry_observer_test.cpp
   config_test.cpp
   codemode_agents_test.cpp
