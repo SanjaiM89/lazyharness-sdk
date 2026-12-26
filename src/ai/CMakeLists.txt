@@ -65,6 +65,7 @@ add_library(lazycode_ai STATIC
   providers/cohere.cpp
   providers/cerebras.cpp
   providers/deepseek.cpp
+  providers/fireworks.cpp
   providers/groq.cpp
   providers/togetherai.cpp
   providers/anthropic_compatible.cpp

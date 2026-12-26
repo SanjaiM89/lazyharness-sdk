@@ -383,8 +383,8 @@ packages/ai/src/providers/digitalocean/images.ts	TODO
 packages/ai/src/providers/digitalocean/responses.ts	TODO		
 packages/ai/src/providers/digitalocean.ts	TODO		
 packages/ai/src/providers/elevenlabs.ts	TODO		
-packages/ai/src/providers/fireworks/embeddings.ts	TODO		
-packages/ai/src/providers/fireworks.ts	TODO		
+packages/ai/src/providers/fireworks/embeddings.ts	DONE	src/ai/providers/fireworks.hpp,src/ai/providers/fireworks.cpp	embeddingsModel entrypoint selects openai-embeddings; focused providers_test case passes, media-entrypoints suite remains TODO
+packages/ai/src/providers/fireworks.ts	DONE	src/ai/providers/fireworks.hpp,src/ai/providers/fireworks.cpp	native Chat Completions with cache affinity and Embeddings; FIREWORKS_API_KEY, default/custom baseURL; focused providers_test case passes, native-providers/media-entrypoints suites remain TODO
 packages/ai/src/providers/google/decisions.ts	TODO		
 packages/ai/src/providers/google/embeddings.ts	TODO		
 packages/ai/src/providers/google/images.ts	TODO		

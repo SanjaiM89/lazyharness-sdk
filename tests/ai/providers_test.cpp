@@ -10,6 +10,7 @@
 #include "ai/providers/anthropic_compatible.hpp"
 #include "ai/providers/cerebras.hpp"
 #include "ai/providers/deepseek.hpp"
+#include "ai/providers/fireworks.hpp"
 #include "ai/providers/togetherai.hpp"
 #include "ai/providers/groq.hpp"
 #include "ai/route/client.hpp"
@@ -288,6 +289,51 @@ TEST_CASE("native Chat Completions providers keep their identity and API presets
   REQUIRE(customDeep);
   REQUIRE(api::baseURL(customDeep.value().language->api.host.baseURL, "deepseek-chat") ==
           std::optional<std::string>("https://gateway.example/v1"));
+}
+
+
+TEST_CASE("Fireworks exposes native Chat Completions and Embeddings endpoints", "[providers][fireworks]") {
+  namespace fireworks = lazycode::ai::providers::fireworks;
+  Settings settings;
+  settings.apiKey = provider::ApiKeySetting{std::string("fixture")};
+  settings.headers = std::map<std::string, std::string>{{"x-application", "opencode"}};
+  settings.body = Json{{"service_tier", "priority"}};
+  settings.extra = Json{{"reasoningEffort", "high"}};
+
+  const auto chat = fireworks::model("model", settings);
+  REQUIRE(chat);
+  REQUIRE(chat.value().provider == "fireworks");
+  REQUIRE(chat.value().language->api.name == "chat-completions");
+  REQUIRE(chat.value().language->api.wire->protocol.id == "openai-chat");
+  REQUIRE(chat.value().language->api.host.metadataKey == std::optional<std::string>("fireworks"));
+  REQUIRE(api::baseURL(chat.value().language->api.host.baseURL, "model") ==
+          std::optional<std::string>("https://api.fireworks.ai/inference/v1"));
+  const auto &cache = std::get<ais::Capabilities::Cache>(*chat.value().language->capabilities->cache);
+  REQUIRE(cache.affinity == std::optional<bool>(true));
+  REQUIRE(chat.value().language->options->http->headers ==
+          std::optional<std::map<std::string, std::string>>(settings.headers));
+  REQUIRE(chat.value().language->options->http->body == std::optional<Json>(*settings.body));
+  REQUIRE(chat.value().language->options->native == std::optional<Json>(Json{{"reasoningEffort", "high"}}));
+
+  Settings custom = settings;
+  custom.baseURL = "https://gateway.example/v1";
+  const auto customChat = fireworks::model("model", custom);
+  REQUIRE(customChat);
+  REQUIRE(api::baseURL(customChat.value().language->api.host.baseURL, "model") ==
+          std::optional<std::string>("https://gateway.example/v1"));
+
+  Settings env;
+  const auto embedding = fireworks::embeddingsModel("nomic-ai/nomic-embed-text-v1.5", env);
+  REQUIRE(embedding);
+  REQUIRE(embedding.value().provider == "fireworks");
+  REQUIRE(embedding.value().kind == api::Kind::embedding);
+  REQUIRE(embedding.value().deployment.has_value());
+  const auto &deploymentApi = std::get<api::EmbeddingApi>(embedding.value().deployment->api);
+  REQUIRE(deploymentApi.name == "openai-embeddings");
+  REQUIRE(deploymentApi.host.metadataKey == std::optional<std::string>("fireworks"));
+  REQUIRE(api::baseURL(deploymentApi.host.baseURL, "nomic-ai/nomic-embed-text-v1.5") ==
+          std::optional<std::string>("https://api.fireworks.ai/inference/v1"));
+  REQUIRE(embedding.value().auth.vars == std::vector<std::string>{"FIREWORKS_API_KEY"});
 }
 
 
