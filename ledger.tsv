@@ -349,11 +349,11 @@ packages/ai/src/providers/amazon-bedrock.ts	TODO
 packages/ai/src/providers/anthropic-compatible.ts	DONE	src/ai/providers/anthropic_compatible.hpp,src/ai/providers/anthropic_compatible.cpp	required baseURL, idFromSettings, x-api-key/authToken Messages API
 packages/ai/src/providers/anthropic.ts	DONE	src/ai/providers/anthropic.hpp,src/ai/providers/anthropic.cpp,src/ai/providers/catalog/anthropic.hpp,src/ai/providers/catalog/anthropic.cpp	default baseURL, ANTHROPIC_API_KEY/authToken, bundled catalog, Messages API
 packages/ai/src/providers/assemblyai.ts	TODO		
-packages/ai/src/providers/azure/chat.ts	TODO		
+packages/ai/src/providers/azure/chat.ts	DONE	src/ai/providers/azure.hpp,src/ai/providers/azure.cpp,tests/ai/provider_entrypoints_test.cpp	entrypoint helper chatModel selecting chat-completions
 packages/ai/src/providers/azure/decisions.ts	TODO		
-packages/ai/src/providers/azure/embeddings.ts	TODO		
+packages/ai/src/providers/azure/embeddings.ts	DONE	src/ai/providers/azure.hpp,src/ai/providers/azure.cpp,tests/ai/provider_entrypoints_test.cpp	entrypoint helper embeddingsModel selecting openai-embeddings
 packages/ai/src/providers/azure/images.ts	TODO		
-packages/ai/src/providers/azure/messages.ts	TODO		
+packages/ai/src/providers/azure/messages.ts	DONE	src/ai/providers/azure.hpp,src/ai/providers/azure.cpp,tests/ai/provider_entrypoints_test.cpp	entrypoint helper messagesModel selecting messages
 packages/ai/src/providers/azure/responses.ts	TODO		
 packages/ai/src/providers/azure.ts	TODO		chat, embeddings and Foundry Anthropic Messages wired; Responses/Images/Decisions and Responses WebSocket still wait on those protocols
 packages/ai/src/providers/baseten/decisions.ts	TODO		
