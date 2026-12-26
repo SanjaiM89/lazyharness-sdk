@@ -117,6 +117,7 @@ add_executable(schema_tests
   codemode_instructions_test.cpp
   tool_file_diff_test.cpp
   vcs_patch_test.cpp
+  plugin_domains_test.cpp
   tool_input_repair_test.cpp
   tool_output_test.cpp
   tool_test.cpp

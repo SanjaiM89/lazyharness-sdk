@@ -2071,59 +2071,59 @@ packages/codemode/test/stdlib.test.ts	TODO
 packages/codemode/test/suspend.test.ts	TODO		
 packages/codemode/test/tool-paths.test.ts	TODO		
 packages/plugin/src/app.ts	DONE	src/schema/plugin_contracts.hpp	type-only; App contract mapped to struct
-packages/plugin/src/effect/agent.ts	TODO		
-packages/plugin/src/effect/aisdk.ts	TODO		
-packages/plugin/src/effect/artifact.ts	TODO		
-packages/plugin/src/effect/command.ts	TODO		
-packages/plugin/src/effect/event.ts	TODO		
-packages/plugin/src/effect/index.ts	TODO		
-packages/plugin/src/effect/integration.ts	TODO		
-packages/plugin/src/effect/mcp.ts	TODO		
-packages/plugin/src/effect/model.ts	TODO		
-packages/plugin/src/effect/permission.ts	TODO		
+packages/plugin/src/effect/agent.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only AgentEditor/AgentDomain mapped to callbacks over schema/agent.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/aisdk.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only AISDKHooks/AISDKDomain over schema/model.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/artifact.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only artifact provider/target/publish/editor contracts over schema/artifact.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/command.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only command invocation/definition/editor contracts over schema and prompt types; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/event.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only EventDomain subscribe contract over util::Stream of JSON events; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/index.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only re-exports mapped to plugin_domains.hpp and existing schema headers; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/integration.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only integration methods/OAuth authorization/editor/connection contracts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/mcp.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only MCPEditor/MCPDomain over schema/mcp.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/model.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only ModelEditor/ModelDomain with default and provider views; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/permission.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only PermissionEvaluation/PermissionDomain hook and assert using AssertInput; focused compile/shape coverage in plugin_domains_test.cpp
 packages/plugin/src/effect/plugin.ts	TODO		
-packages/plugin/src/effect/provider.ts	TODO		
-packages/plugin/src/effect/push.ts	TODO		
-packages/plugin/src/effect/reference.ts	TODO		
-packages/plugin/src/effect/registration.ts	TODO		
-packages/plugin/src/effect/rpc.ts	TODO		
-packages/plugin/src/effect/session.ts	TODO		
-packages/plugin/src/effect/shell.ts	TODO		
-packages/plugin/src/effect/skill.ts	TODO		
-packages/plugin/src/effect/storage.ts	TODO		
-packages/plugin/src/effect/tool.ts	TODO		
-packages/plugin/src/effect/vcs.ts	TODO		
-packages/plugin/src/effect/websearch.ts	TODO		
-packages/plugin/src/effect/worktree.ts	TODO		
+packages/plugin/src/effect/provider.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only ProviderRecord/ProviderEditor/ProviderDomain over schema/provider.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/push.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only PushSend/PushNotification/hook and domain contracts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/reference.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only ReferenceEditor/ReferenceDomain over local/git source records; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/registration.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only Registration/ModelHookOptions/Hooks/ModelHooks/Transform; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/rpc.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only RpcCallContext/RpcHandlers/RpcRegistration/RpcDomain over schema/rpc.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/session.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only session request/context/retry/idle/hook payload and domain contracts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/shell.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only ShellCreateBefore/ShellDomain hook contract; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/skill.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only SkillEditor/SkillDomain over schema/skill.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/storage.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only StorageDomain over storage scan contracts using awaitable Result; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/tool.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only ToolEditor/ToolHooks/ToolFailures/ToolDomain over tool_runtime info; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/vcs.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only VcsScope/VcsDiffInput/VcsDefinition/VcsEditor/VcsDomain; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/websearch.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only WebSearchDefinition/WebSearchEditor/WebSearchDomain; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/effect/worktree.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_effect.hpp,tests/schema/plugin_domains_test.cpp	type-only WorktreeDefinition/WorktreeEditor/WorktreeDomain over worktree contracts; focused compile/shape coverage in plugin_domains_test.cpp
 packages/plugin/src/host.ts	TODO		
 packages/plugin/src/message.ts	TODO		
 packages/plugin/src/options.ts	DONE	src/schema/plugin_contracts.hpp	type-only; PluginOptions maps to string-keyed JSON record
 packages/plugin/src/permission.ts	DONE	src/schema/plugin_permission.hpp,src/schema/plugin_permission.cpp,tests/schema/plugin_permission_test.cpp	AssertInput struct and strict codec over Permission.Request fields plus optional agent; focused tests; promise adapter runtime remains TODO
 packages/plugin/src/promise/adapter.ts	TODO		
-packages/plugin/src/promise/agent.ts	TODO		
-packages/plugin/src/promise/aisdk.ts	TODO		
-packages/plugin/src/promise/artifact.ts	TODO		
-packages/plugin/src/promise/command.ts	TODO		
-packages/plugin/src/promise/event.ts	TODO		
-packages/plugin/src/promise/index.ts	TODO		
-packages/plugin/src/promise/integration.ts	TODO		
-packages/plugin/src/promise/mcp.ts	TODO		
-packages/plugin/src/promise/model.ts	TODO		
-packages/plugin/src/promise/permission.ts	TODO		
+packages/plugin/src/promise/agent.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only AgentEditor/AgentDomain with Promise reload over schema/agent.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/aisdk.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only AISDKHooks/AISDKDomain over schema/model.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/artifact.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only artifact provider/target/publish/editor contracts with AbortSignal contexts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/command.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only command invocation/definition/editor contracts with Promise execute; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/event.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only EventDomain subscribe contract with SubscribeOptions/AsyncIterable mapping to util::Stream; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/index.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only re-exports mapped to plugin_domains.hpp and existing schema headers; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/integration.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only integration methods/OAuth authorization/editor/connection Promise contracts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/mcp.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only MCPEditor/MCPDomain over schema/mcp.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/model.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only ModelEditor/ModelDomain with default and provider views; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/permission.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only PermissionEvaluation/PermissionDomain hook and Promise assert using AssertInput; focused compile/shape coverage in plugin_domains_test.cpp
 packages/plugin/src/promise/plugin.ts	TODO		
-packages/plugin/src/promise/provider.ts	TODO		
-packages/plugin/src/promise/push.ts	TODO		
-packages/plugin/src/promise/reference.ts	TODO		
-packages/plugin/src/promise/registration.ts	TODO		
-packages/plugin/src/promise/rpc.ts	TODO		
-packages/plugin/src/promise/session.ts	TODO		
-packages/plugin/src/promise/shell.ts	TODO		
-packages/plugin/src/promise/skill.ts	TODO		
-packages/plugin/src/promise/storage.ts	TODO		
-packages/plugin/src/promise/tool.ts	TODO		
-packages/plugin/src/promise/vcs.ts	TODO		
-packages/plugin/src/promise/websearch.ts	TODO		
-packages/plugin/src/promise/worktree.ts	TODO		
+packages/plugin/src/promise/provider.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only ProviderRecord/ProviderEditor/ProviderDomain over schema/provider.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/push.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only PushSend/PushNotification/hook and domain Promise contracts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/reference.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only ReferenceEditor/ReferenceDomain with Promise reload; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/registration.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only Registration/ModelHookOptions/Hooks/ModelHooks/Transform with Promise callbacks; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/rpc.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only RpcCallContext/RpcHandlers/RpcRegistration/RpcDomain with signal context and RpcEventPayload alias; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/session.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only session request/context/retry/idle/hook payload and domain Promise contracts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/shell.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only ShellCreateBefore/ShellDomain hook contract; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/skill.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only SkillEditor/SkillDomain over schema/skill.hpp; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/storage.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only StorageDomain with Promise get/set/remove/scan callbacks; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/tool.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only ToolContext/Info/ToolEditor/ToolHooks/ToolDomain with Promise execute and stop_token signal; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/vcs.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only VcsScope/VcsDiffInput/VcsDefinition/VcsEditor/VcsDomain with AbortSignal contexts; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/websearch.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only WebSearchDefinition/WebSearchEditor/WebSearchDomain with AbortSignal context; focused compile/shape coverage in plugin_domains_test.cpp
+packages/plugin/src/promise/worktree.ts	DONE	src/schema/plugin_domains.hpp,src/schema/plugin_promise.hpp,tests/schema/plugin_domains_test.cpp	type-only WorktreeDefinition/WorktreeEditor/WorktreeDomain with AbortSignal contexts; focused compile/shape coverage in plugin_domains_test.cpp
 packages/plugin/src/rpc.ts	DONE	src/schema/rpc.hpp,src/schema/rpc.cpp	re-export of @opencode/schema/rpc already ported under schema::rpc
 packages/plugin/src/runtime-modules.ts	TODO		
 packages/plugin/src/runtime.ts	TODO		
