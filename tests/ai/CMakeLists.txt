@@ -82,6 +82,7 @@ add_executable(ai_tests
   claude_agent_accounts_test.cpp
   claude_agent_tools_test.cpp
   claude_agent_pending_hooks_test.cpp
+  claude_agent_integration_test.cpp
   tool_model_policy_test.cpp
   verbosity_test.cpp
   tool_runtime_test.cpp

@@ -129,6 +129,7 @@ add_library(lazycode_ai STATIC
   claude_agent/tools/result.cpp
   claude_agent/tools/pending.cpp
   claude_agent/tools/hooks.cpp
+  claude_agent/integration.cpp
   tool_model_policy.cpp
   verbosity.cpp
   tool_updates.cpp
