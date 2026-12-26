@@ -1,11 +1,30 @@
 #include "schema/config/experimental.hpp"
 
+#include <cmath>
+#include <cstdint>
+#include <iomanip>
+#include <sstream>
+
 #include "schema/automation.hpp"
 #include "schema/config/flag.hpp"
 #include "schema/machine.hpp"
 
 namespace lazycode::schema {
 namespace cfg_experimental = config::experimental;
+
+namespace {
+
+std::string durationString(double millis) {
+  if (std::isfinite(millis) && std::floor(millis) == millis && millis >= -9007199254740991.0 &&
+      millis <= 9007199254740991.0) {
+    return std::to_string(static_cast<int64_t>(millis)) + " millis";
+  }
+  std::ostringstream out;
+  out << std::setprecision(17) << millis << " millis";
+  return out.str();
+}
+
+}  // namespace
 
 cfg_experimental::Info Codec<cfg_experimental::Info>::decode(const Json &value) {
   ObjectDecoder fields(value);
@@ -23,6 +42,7 @@ cfg_experimental::Info Codec<cfg_experimental::Info>::decode(const Json &value) 
     if (item.is_boolean()) {
       out.video_generate = item.get<bool>();
     } else {
+      if (!item.is_object()) fields.fail("video_generate", "expected a boolean or object");
       ObjectDecoder videoFields(item);
       cfg_experimental::VideoGenerate video;
       video.model = videoFields.optional<config::model::Selection>("model");
@@ -37,6 +57,7 @@ cfg_experimental::Info Codec<cfg_experimental::Info>::decode(const Json &value) 
     if (item.is_boolean()) {
       out.image_generate = item.get<bool>();
     } else {
+      if (!item.is_object()) fields.fail("image_generate", "expected a boolean or object");
       ObjectDecoder imageFields(item);
       cfg_experimental::ImageGenerate image;
       image.model = imageFields.optional<config::model::Selection>("model");
@@ -105,8 +126,17 @@ Json Codec<cfg_experimental::Info>::encode(const cfg_experimental::Info &value) 
   }
   put(out, "subagent_depth", value.subagent_depth);
   if (value.location_idle_timeout) {
-    std::visit([&out](const auto &item) { out["location_idle_timeout"] = encodeValue(item); },
-               *value.location_idle_timeout);
+    std::visit(
+        [&out](const auto &item) {
+          using T = std::decay_t<decltype(item)>;
+          if constexpr (std::is_same_v<T, bool>) {
+            out["location_idle_timeout"] = item;
+          } else {
+            const auto millis = automation::durationMillis(item);
+            out["location_idle_timeout"] = millis ? durationString(*millis) : item;
+          }
+        },
+        *value.location_idle_timeout);
   }
   if (value.machine_relays) {
     std::visit([&out](const auto &item) { out["machine_relays"] = encodeValue(item); }, *value.machine_relays);

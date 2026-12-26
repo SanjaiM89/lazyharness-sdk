@@ -15,7 +15,9 @@ DecodeFailure::DecodeFailure(DecodeError error) : error(std::move(error)), rende
 
 const char *DecodeFailure::what() const noexcept { return rendered_.c_str(); }
 
-ObjectDecoder::ObjectDecoder(const Json &value, std::string path) : value_(value), path_(std::move(path)) {}
+ObjectDecoder::ObjectDecoder(const Json &value, std::string path) : value_(value), path_(std::move(path)) {
+  if (!value_.is_object()) detail::mismatch("object", value_);
+}
 
 const Json *ObjectDecoder::find(std::string_view key) const {
   if (!value_.is_object()) return nullptr;

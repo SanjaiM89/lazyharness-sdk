@@ -15,6 +15,7 @@ add_executable(schema_tests
   config_mcp_plugin_test.cpp
   config_policy_plugin_test.cpp
   config_model_test.cpp
+  config_normalize_test.cpp
   config_reference_plugin_test.cpp
   config_session_search_plugin_test.cpp
   config_instruction_plugin_test.cpp

@@ -197,6 +197,7 @@ add_library(lazycode_schema STATIC
   tool_session_interrupt.cpp
   tool_todo.cpp
   tool_runtime.cpp
+  config_normalize.cpp
   v1/config_agent.cpp
   v1/config_command.cpp
   v1/config_mcp.cpp
