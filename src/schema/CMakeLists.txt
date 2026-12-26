@@ -45,6 +45,7 @@ add_library(lazycode_schema STATIC
   config_formatter_plugin.cpp
   config_identity_plugin.cpp
   config_mcp_plugin.cpp
+  config_policy_plugin.cpp
   config_reference_plugin.cpp
   config_session_search_plugin.cpp
   connection.cpp

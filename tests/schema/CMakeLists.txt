@@ -10,6 +10,7 @@ add_executable(schema_tests
   config_formatter_plugin_test.cpp
   config_identity_plugin_test.cpp
   config_mcp_plugin_test.cpp
+  config_policy_plugin_test.cpp
   config_model_test.cpp
   config_reference_plugin_test.cpp
   config_session_search_plugin_test.cpp
