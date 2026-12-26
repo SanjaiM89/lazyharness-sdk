@@ -1015,3 +1015,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Plugin permission AssertInput (`packages/plugin/src/permission.ts`)
 
 - `plugin_permission::AssertInput` and `Codec<AssertInput>` port the Effect `Schema.Struct` fields (`sessionID`, optional `agent`, `action`, `resources`, optional `save`, optional `metadata`, optional `source`) over the existing `Permission.Source` codec; encoding omits absent optionals like Effect's optional transform, and `sessionID` is validated with the `ses_` id rule. The promise adapter's `decodeUnknownEffect` call and permission domain runtime remain TODO; focused tests cover full/minimal round-trips and malformed-field errors.
+
+## Session stop tree (`packages/core/src/session/stop-tree.ts`)
+
+- `session_stop_tree::make(sessions, jobs)` ports the cancellation tree as synchronous callbacks over injected Session/Job services: `cancelPendingInbox` swallows inbox failures and ignores cancel failures per item; `stopTree` marks the session stopping, loops until inbox/active/new-child checks settle, marks known children, cancels jobs quietly before and after interrupt/wait (swallowing `Session.NotFoundError`), recursively stops children, and unmarks known children/session through RAII guards. `CodeModeAgents.markStopping`/`unmarkStopping` use the existing process-local registry. The Effect service implementations and runtime tests in `subagent-report.test.ts`/`tool-cancel.test.ts` remain TODO; focused tests exercise the loop, new-child recheck, error swallowing and direct inbox cancellation.

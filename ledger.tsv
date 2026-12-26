@@ -1239,7 +1239,7 @@ packages/core/src/session/shell.ts	TODO
 packages/core/src/session/skill.ts	DONE	src/schema/session_skill.hpp,src/schema/session_skill.cpp,tests/schema/session_skill_test.cpp	get helper awaits activation, resolves Skill.Service, returns SkillNotFoundError or spreads instructions(skill.id) into content; LoadError carried as message string because skill.ts LoadError schema/runtime unported; Instance context and Skill service wiring pending; session-skill.test.ts TODO
 packages/core/src/session/sql.ts	TODO		
 packages/core/src/session/stats.ts	TODO		
-packages/core/src/session/stop-tree.ts	TODO		
+packages/core/src/session/stop-tree.ts	DONE	src/schema/session_stop_tree.hpp,src/schema/session_stop_tree.cpp,tests/schema/session_stop_tree_test.cpp	make(cancelPendingInbox, stopTree) over injected session/job callbacks: quiet cancellations, interrupt/wait join, recursive children, stop-mark guards, recheck loop for inbox/active/new children; subagent-report/tool-cancel runtime cases TODO
 packages/core/src/session/store.ts	TODO		
 packages/core/src/session/stored.ts	DONE	src/schema/session_stored.hpp,src/schema/session_stored.cpp	Ref/refHash/ref helpers, FileRef/File union, ToolFileRef, stored UserPayload and User codecs with media ref validation and focused tests in tests/schema/session_recent_text_test.cpp
 packages/core/src/session/subagent-completion.ts	DONE	src/ai/subagent_completion.hpp,src/ai/subagent_completion.cpp	text formatting, clean/truncate, background item lines, deliver result with synthetic report and notification ack; all six upstream cases ported

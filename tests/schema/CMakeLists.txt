@@ -101,6 +101,7 @@ add_executable(schema_tests
   session_command_test.cpp
   session_skill_test.cpp
   session_synthetic_test.cpp
+  session_stop_tree_test.cpp
   session_cwd_test.cpp
   session_info_test.cpp
   session_message_test.cpp
