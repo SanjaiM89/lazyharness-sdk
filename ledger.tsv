@@ -2098,7 +2098,7 @@ packages/plugin/src/effect/worktree.ts	TODO
 packages/plugin/src/host.ts	TODO		
 packages/plugin/src/message.ts	TODO		
 packages/plugin/src/options.ts	TODO		
-packages/plugin/src/permission.ts	TODO		
+packages/plugin/src/permission.ts	DONE	src/schema/plugin_permission.hpp,src/schema/plugin_permission.cpp,tests/schema/plugin_permission_test.cpp	AssertInput struct and strict codec over Permission.Request fields plus optional agent; focused tests; promise adapter runtime remains TODO
 packages/plugin/src/promise/adapter.ts	TODO		
 packages/plugin/src/promise/agent.ts	TODO		
 packages/plugin/src/promise/aisdk.ts	TODO		

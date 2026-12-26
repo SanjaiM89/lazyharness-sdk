@@ -50,6 +50,7 @@ add_executable(schema_tests
   plugin_gui_test.cpp
   plugin_optimize_test.cpp
   plugin_plan_test.cpp
+  plugin_permission_test.cpp
   plugin_identity_test.cpp
   plugin_instance_store_test.cpp
   plugin_sdk_store_test.cpp

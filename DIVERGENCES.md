@@ -1011,3 +1011,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Session synthetic (`packages/core/src/session/synthetic.ts`)
 
 - `session_synthetic::make(input, services)` ports the session synthetic admission flow with injected synchronous `get`/`admit`/`poke` callbacks: it requires an existing session (`Session.NotFoundError`), defaults the message ID via `SessionMessage.createID()` and delivery to `steer`, admits a `synthetic` inbox item with `wake: true` unless `resume` is explicitly false, maps `SessionInbox.LifecycleConflict` (or a mismatched admitted item) to `Session.SyntheticConflictError {sessionID, inputID}`, and pokes only when resuming a session without a staged `revert`. Upstream `session-prompt.test.ts` exercises this through the full Session/Store/Inbox runtime, which remains TODO; focused tests cover the admission defaults, resume/revert gating, missing-session, conflict and mismatch paths.
+
+## Plugin permission AssertInput (`packages/plugin/src/permission.ts`)
+
+- `plugin_permission::AssertInput` and `Codec<AssertInput>` port the Effect `Schema.Struct` fields (`sessionID`, optional `agent`, `action`, `resources`, optional `save`, optional `metadata`, optional `source`) over the existing `Permission.Source` codec; encoding omits absent optionals like Effect's optional transform, and `sessionID` is validated with the `ses_` id rule. The promise adapter's `decodeUnknownEffect` call and permission domain runtime remain TODO; focused tests cover full/minimal round-trips and malformed-field errors.

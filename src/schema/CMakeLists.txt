@@ -127,6 +127,7 @@ add_library(lazycode_schema STATIC
   plugin_gui.cpp
   plugin_optimize.cpp
   plugin_plan.cpp
+  plugin_permission.cpp
   plugin_identity.cpp
   plugin_instance_store.cpp
   plugin_sdk_store.cpp
