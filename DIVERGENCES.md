@@ -1096,3 +1096,9 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Code Mode path (`packages/core/src/codemode/path.ts`)
 
 - `src/util/codemode_path.{hpp,cpp}` ports the pure flavor logic: `workingContext` chooses the session cwd first, then a Location directory using its environment rules or host rules, and otherwise returns the `Code Mode path needs a Location.` error; `flavor` builds the host context or fixed POSIX/Win32 root flavors; `resolve` folds multi-part paths with absolute resets; `relative` resolves both arguments against the flavor directory before relativizing. It reuses `util::media::PathFlavor` (host rules default to POSIX on the Linux target). The Effect `Extension` with sandbox globals (`path`, `path.posix`, `path.win32`) and the runtime `machine-paths.test.ts` cases remain TODO. Focused pure tests are in `tests/util/codemode_path_test.cpp`.
+
+## Config discovery helpers (`packages/core/src/config/discovery.ts`)
+
+- `src/util/config_discovery.{hpp,cpp}` ports the pure platform/helper surface: `systemDirectory` (default platform `linux` for the C++ target, explicit `darwin`/`win32` supported; Windows root comes from Node `path.win32.parse(...).root` then Win32 join), `preferencePaths` (single-segment user validation), `registryKey`, and `stripPreferenceMetadata` (ordered JSON object filtering so non-metadata key order is kept; non-object JSON is returned byte-for-byte and malformed JSON throws).
+- `Sources` and `names` now live in `util::config_discovery`; `util::config_watch` aliases them instead of duplicating the mirror.
+- The `discover`/`overlay` Effect services and `tests/core/config/discovery.test.ts` runtime cases remain TODO.

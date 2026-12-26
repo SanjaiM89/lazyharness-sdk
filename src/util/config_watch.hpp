@@ -6,26 +6,12 @@
 #include <string>
 #include <vector>
 
+#include "util/config_discovery.hpp"
+
 namespace lazycode::util::config_watch {
 
-// Mirrors ConfigDiscovery.Sources for the inputs that config watching needs.
-struct Sources {
-  struct System {
-    std::string path;
-    bool present = false;
-  };
-  std::optional<System> system;
-  std::optional<std::string> preferences;
-  bool registry = false;
-  std::optional<std::string> global;
-  std::optional<std::string> explicitPath;
-  std::vector<std::string> direct;
-  std::vector<System> project;
-  std::vector<std::string> claude;
-  std::vector<std::string> agents;
-};
-
-inline constexpr const char *names[] = {"opencode.json", "opencode.jsonc"};
+using config_discovery::Sources;
+using config_discovery::names;
 
 struct WatchInput {
   std::string path;

@@ -21,6 +21,7 @@ add_library(lazycode_util STATIC
   util/config_markdown.cpp
   util/config_variable.cpp
   util/config_watch.cpp
+  util/config_discovery.cpp
   util/config_host.cpp
   util/config_provider_options.cpp
   util/duration.cpp

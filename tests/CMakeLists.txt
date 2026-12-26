@@ -15,6 +15,7 @@ add_executable(util_tests
   util/database_batch_test.cpp
   util/keyed_mutex_test.cpp
   util/config_host_test.cpp
+  util/config_discovery_test.cpp
   util/config_markdown_test.cpp
   util/config_variable_test.cpp
   util/config_watch_test.cpp

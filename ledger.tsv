@@ -756,7 +756,7 @@ packages/core/src/codemode/warmup.ts	TODO
 packages/core/src/codemode/zstd.bun.ts	DONE	src/util/codemode_zstd.hpp,src/util/codemode_zstd.cpp,tests/util/codemode_zstd_test.cpp	Bun native zstd variant mapped to the shared libzstd standard-frame helper; no Bun runtime layer on Linux C++ target, REPL snapshot runtime caller pending
 packages/core/src/codemode/zstd.ts	DONE	src/util/codemode_zstd.hpp,src/util/codemode_zstd.cpp,tests/util/codemode_zstd_test.cpp	synchronous Linux C++ equivalent of Node async zlib zstd compress/decompress: level bounds + pledged content size standard frame, streaming decompression for unknown-size frames, corrupt/truncated errors; async libuv scheduling omitted on sync target, REPL snapshot runtime caller pending
 packages/core/src/command.ts	DONE	src/util/command.hpp,src/util/command.cpp	registry get/list/execute/transform, error mapping and parseArguments; bus publish and global node wiring omitted
-packages/core/src/config/discovery.ts	TODO		
+packages/core/src/config/discovery.ts	DONE	src/util/config_discovery.hpp,src/util/config_discovery.cpp,tests/util/config_discovery_test.cpp	pure systemDirectory/preferencePaths/stripPreferenceMetadata/registryKey and shared Sources/names (config_watch now aliases it); Effect discover/overlay FSUtil/Global/Location runtime and discovery.test.ts remain TODO
 packages/core/src/config/host.bun.ts	TODO		
 packages/core/src/config/host.ts	DONE	src/util/config_host.hpp,src/util/config_host.cpp	represents the Node build: default C:\\Windows directory, effective-user account name from getpwuid_r never USER, reg.exe query output parser preserving embedded CRLF while trimming trailing JS whitespace, and spawner-backed registryConfig mapping exit code 1 to absent policy and missing Config values to an error; focused tests in tests/util/config_host_test.cpp
 packages/core/src/config/integration.ts	TODO		
@@ -1382,7 +1382,7 @@ packages/core/test/config/agent.test.ts	TODO
 packages/core/test/config/command-subagent.test.ts	TODO		
 packages/core/test/config/command.test.ts	TODO		
 packages/core/test/config/compaction.test.ts	TODO		
-packages/core/test/config/config.test.ts	TODO	tests/util/config_variable_test.cpp	Literal env escaping case and focused variable tests pass; Config service loading tests remain
+packages/core/test/config/config.test.ts	TODO	tests/util/config_variable_test.cpp,tests/util/config_discovery_test.cpp	Literal env escaping case, focused variable tests and four literal ConfigDiscovery helper cases pass; Config service loading and discovery.test.ts remain TODO
 packages/core/test/config/discovery.test.ts	TODO		
 packages/core/test/config/entry-observer.test.ts	TODO		
 packages/core/test/config/image.test.ts	TODO		
