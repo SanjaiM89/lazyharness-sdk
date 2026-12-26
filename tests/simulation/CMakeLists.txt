@@ -1,6 +1,7 @@
 add_executable(simulation_tests
   network_test.cpp
   openai_test.cpp
+  semantics_test.cpp
   manifest_test.cpp
   recording_test.cpp
 )

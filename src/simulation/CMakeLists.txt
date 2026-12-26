@@ -1,6 +1,7 @@
 add_library(lazycode_simulation STATIC
   backend/network.cpp
   backend/openai.cpp
+  frontend/semantics.cpp
   manifest.cpp
   recording.cpp
 )

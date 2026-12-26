@@ -2185,7 +2185,7 @@ packages/simulation/src/backend/simulated-provider.ts	TODO
 packages/simulation/src/control-server.ts	TODO		
 packages/simulation/src/frontend/actions.ts	TODO		
 packages/simulation/src/frontend/renderer.ts	TODO		
-packages/simulation/src/frontend/semantics.ts	TODO		
+packages/simulation/src/frontend/semantics.ts	DONE	src/simulation/frontend/semantics.hpp,src/simulation/frontend/semantics.cpp,tests/simulation/semantics_test.cpp	Definition (SemanticNode minus id/element/parent), configurable bind/read slot on Renderable with on-demand definition closure; focused test; OpenTUI renderable runtime and actions.ts caller remain TODO
 packages/simulation/src/frontend/server.ts	TODO		
 packages/simulation/src/frontend/simulation.ts	TODO		
 packages/simulation/src/manifest.ts	DONE	src/simulation/manifest.hpp,src/simulation/manifest.cpp,tests/simulation/manifest_test.cpp	manifest schema validation, endpoint/instance/path rules, env+registry resolution with typed errors and defaults; Effect Config/FileSystem replaced by ResolveInput
