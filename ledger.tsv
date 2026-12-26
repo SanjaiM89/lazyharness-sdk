@@ -1888,10 +1888,10 @@ packages/server/src/handlers.ts	TODO
 packages/server/src/location.ts	TODO		
 packages/server/src/media-uri.ts	DONE	src/server/media_uri.hpp,src/server/media_uri.cpp	experimental-media-uri capability header check
 packages/server/src/middleware/authorization.ts	TODO		
-packages/server/src/middleware/defect-response.ts	TODO		
+packages/server/src/middleware/defect-response.ts	DONE	src/server/middleware/defect_response.hpp,src/server/middleware/defect_response.cpp,tests/server/defect_response_test.cpp	empty-500 detection, StorageFailure message fallback, UnknownError ref body, redacted route annotations and Effect-style URL redaction; focused cases added; HttpRouter middleware wiring and live defect-response.test.ts remain TODO
 packages/server/src/middleware/etag.ts	DONE	src/server/etag.hpp,src/server/etag.cpp,tests/server/etag_test.cpp	requestPathname/isJsonContentType/stripWeak/matchesIfNoneMatch/mergeVary/etagFor and apply decision helper (allowlisted GET/HEAD buffered JSON <=2MiB, skip existing ETag/content-encoding/no-store, weak If-None-Match 304, Vary merge); source helper DONE, HttpMiddleware wiring and 304 response/header emission pending
 packages/server/src/middleware/form-location.ts	TODO		
-packages/server/src/middleware/schema-error.ts	TODO		
+packages/server/src/middleware/schema-error.ts	DONE	src/server/middleware/schema_error.hpp,src/server/middleware/schema_error.cpp,tests/server/schema_error_test.cpp	UTF-16 REASON_LIMIT truncation, Body/ResponseHeaders encode-failure UnknownError ref response, request-decode InvalidRequestError warning; focused cases added; HttpApiMiddleware wiring and live schema-error.test.ts remain TODO
 packages/server/src/middleware/session-location.ts	TODO		
 packages/server/src/options.ts	DONE	src/server/options.hpp,src/server/options.cpp	AppOptions/ServerOptions validation mirroring the Effect schema; embedder fetch is supplied as a C++ callable
 packages/server/src/pairing.ts	DONE	src/server/pairing.hpp,src/server/pairing.cpp	single-use pairing codes with 5 minute TTL and 1000-entry capacity
