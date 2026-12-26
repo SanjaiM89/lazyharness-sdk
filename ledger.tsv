@@ -1326,7 +1326,7 @@ packages/core/src/v1/config/permission.ts	DONE	src/schema/v1/config_permission.h
 packages/core/src/v1/config/plugin.ts	DONE	src/schema/v1/config_plugin.hpp,src/schema/v1/config_plugin.cpp	string-or-entry plugin spec codec; tests/schema/v1_config_test.cpp
 packages/core/src/v1/config/provider-options.ts	DONE	src/util/config_provider_options.hpp,src/util/config_provider_options.cpp	provider/model/compatibleModel option overlays
 packages/core/src/v1/config/provider.ts	DONE	src/schema/v1/config_provider.hpp,src/schema/v1/config_provider.cpp	provider/model/options/variant v1 schemas; tests/schema/v1_config_test.cpp
-packages/core/src/variant.ts	TODO		
+packages/core/src/variant.ts	DONE	src/ai/variant.hpp,src/ai/variant.cpp	pure reasoning-support and per-provider variant protocol resolver (Messages, Chat, Bedrock, Workers AI, Google Interactions, GitLab, Mantle and compatibility routes); focused tests in tests/ai/variant_test.cpp
 packages/core/src/vcs/patch.ts	DONE	src/schema/vcs_patch.hpp,src/schema/vcs_patch.cpp,tests/schema/vcs_patch_test.cpp,src/schema/tool_file_diff.hpp,src/schema/tool_file_diff.cpp	context/byte constants, empty/add/delete jsdiff zero-context patches, countPatch filtering +++/--- headers, quoted path and path-token parsing, fileFromDiffPath/fileFromGitHeader/fileFromPatchChunk, splitGitPatch truncation, ordered chunksByFile with fallback/concatenation; focused tests; git/hg/vcs caller runtime and git.test.ts patch assertions still pending
 packages/core/src/vcs.ts	TODO		
 packages/core/src/video-generation.ts	TODO		
@@ -1766,7 +1766,7 @@ packages/core/test/util/fs-util.test.ts	DONE	tests/util/fs_util_test.cpp	basic p
 packages/core/test/util/git-executable.test.ts	DONE	tests/util/git_executable_test.cpp	all 7 cases
 packages/core/test/util/which.test.ts	DONE	tests/util/which_test.cpp	Linux cases pass; Windows-only cases skipped on Linux like upstream platform guards
 packages/core/test/v1-migration.test.ts	TODO		
-packages/core/test/variant.test.ts	TODO		
+packages/core/test/variant.test.ts	DONE	tests/ai/variant_test.cpp	19 focused Catch2 cases including all 18 upstream test blocks (SAP test.each looped); 83 assertions
 packages/core/test/vcs-hg.test.ts	TODO		
 packages/core/test/vcs.test.ts	TODO		
 packages/core/test/video-generation.test.ts	TODO		
