@@ -7,6 +7,7 @@ add_library(lazycode_server STATIC
   options.cpp
   pairing.cpp
   range.cpp
+  remote_access.cpp
   request_site.cpp
   request_tracing.cpp
   server_info.cpp
