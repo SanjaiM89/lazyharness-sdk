@@ -8,6 +8,7 @@ add_library(lazycode_server STATIC
   pairing.cpp
   range.cpp
   request_site.cpp
+  request_tracing.cpp
   server_info.cpp
   service_status.cpp
   handlers/session_error.cpp

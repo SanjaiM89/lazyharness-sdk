@@ -5,6 +5,7 @@ add_executable(server_tests
   helpers_test.cpp
   options_test.cpp
   request_site_test.cpp
+  request_tracing_test.cpp
   server_info_test.cpp
   service_status_test.cpp
   session_error_test.cpp

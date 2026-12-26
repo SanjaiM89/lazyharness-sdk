@@ -1899,7 +1899,7 @@ packages/server/src/process.ts	TODO
 packages/server/src/range.ts	DONE	src/server/range.hpp,src/server/range.cpp	single byte-range parsing with suffix ranges and unsatisfiable results
 packages/server/src/remote-access.ts	TODO		
 packages/server/src/request-site.ts	TODO	src/server/request_site.hpp,src/server/request_site.cpp	rejected() implemented and pure test ported; HTTP middleware wrapper awaits server runtime
-packages/server/src/request-tracing.ts	TODO		
+packages/server/src/request-tracing.ts	DONE	src/server/request_tracing.hpp,src/server/request_tracing.cpp,tests/server/request_tracing_test.cpp	re-exports util tracing withoutParentSpan and defines REDACTED_URL_PARAMS: Effect 4.1.0 default redacted URL names plus auth_token and machine file ticket; 2 focused cases; test row remains TODO because its Effect tracer and live server-process cases await tracing/HTTP runtime
 packages/server/src/routes.ts	TODO		
 packages/server/src/server-info.ts	DONE	src/server/server_info.hpp,src/server/server_info.cpp	connectionURLs with loopback/interfaces and getifaddrs default
 packages/server/src/service-status.ts	DONE	src/server/service_status.hpp,src/server/service_status.cpp	starting/ready/stopping/failed lifecycle state
