@@ -31,4 +31,11 @@ lazycode::Result<model::Model, schema::AIError> model(const std::string &modelID
   return provider::entrypoint(factory.value(), modelID, settings);
 }
 
+lazycode::Result<model::Model, schema::AIError> embeddingsModel(const std::string &modelID,
+                                                                const Settings &settings) {
+  auto factory = declaration();
+  if (!factory) return decltype(embeddingsModel(modelID, settings))::err(factory.error());
+  return provider::entrypoint(factory.value(), modelID, settings, std::string("openai-embeddings"));
+}
+
 }  // namespace lazycode::ai::providers::openai_compatible

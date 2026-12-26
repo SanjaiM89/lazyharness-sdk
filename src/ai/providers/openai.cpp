@@ -140,4 +140,19 @@ lazycode::Result<model::Model, schema::AIError> model(const std::string &modelID
   return provider::entrypoint([built](const provider::Settings &) { return built; }, modelID, settings);
 }
 
+lazycode::Result<model::Model, schema::AIError> chatModel(const std::string &modelID, const Settings &settings) {
+  auto built = openai(settings);
+  if (!built) return decltype(chatModel(modelID, settings))::err(built.error());
+  return provider::entrypoint([built](const provider::Settings &) { return built; }, modelID, settings,
+                              std::string("chat-completions"));
+}
+
+lazycode::Result<model::Model, schema::AIError> embeddingsModel(const std::string &modelID,
+                                                                const Settings &settings) {
+  auto built = openai(settings);
+  if (!built) return decltype(embeddingsModel(modelID, settings))::err(built.error());
+  return provider::entrypoint([built](const provider::Settings &) { return built; }, modelID, settings,
+                              std::string("openai-embeddings"));
+}
+
 }  // namespace lazycode::ai::providers::openai

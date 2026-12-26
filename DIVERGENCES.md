@@ -1052,3 +1052,7 @@ Effect/runtime concept was mapped onto a C++ one. One entry per substitution.
 ## Claude Agent integration helpers (`packages/core/src/plugin/provider/claude-agent/integration.ts`)
 
 - `ai/claude_agent/integration.{hpp,cpp}` ports `METHOD_ID`, the integration/method metadata (`Claude Agent`, external `claude-login`), and `problem(State)` over the ported probe helpers: missing reports `needs_auth` with the setup URL, failed uses the probe message without URL, and ready reports the login hint only when `probe::isLoggedIn` is false. The Windows login hint is selected by an explicit `windows` flag instead of reading `process.platform`; callers on Linux use the default. Integration editor transforms, the status change stream, and `ProviderRefresh.onSwitch` wiring remain TODO.
+
+## Provider entrypoint wrappers (`packages/ai/src/providers/openai/{chat,embeddings}.ts`, `packages/ai/src/providers/openai-compatible/embeddings.ts`)
+
+- Added `openai::chatModel`/`openai::embeddingsModel` and `openai_compatible::embeddingsModel` over `provider::entrypoint`, mirroring the Cohere precedent. Because the port has no media/speech/transcription/Responses protocols for OpenAI yet, only the named APIs whose protocols are ported (`chat-completions`, `openai-embeddings`) have entrypoint helpers; the remaining OpenAI and OpenAI-compatible wrapper rows stay TODO until those protocols exist. OpenAI settings normalization (`organization`, `project`, `queryParams`) is shared with `openai::model`; focused tests in `tests/ai/provider_entrypoints_test.cpp`.

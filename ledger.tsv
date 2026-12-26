@@ -427,15 +427,15 @@ packages/ai/src/providers/moonshot/messages.ts	TODO
 packages/ai/src/providers/moonshot/responses.ts	TODO		
 packages/ai/src/providers/moonshot.ts	TODO		
 packages/ai/src/providers/open-responses-options.ts	DONE	src/ai/providers/open_responses_options.hpp,src/ai/providers/open_responses_options.cpp	stateless Responses request defaults
-packages/ai/src/providers/openai/chat.ts	TODO		
+packages/ai/src/providers/openai/chat.ts	DONE	src/ai/providers/openai.hpp,src/ai/providers/openai.cpp,tests/ai/provider_entrypoints_test.cpp	entrypoint helper chatModel selecting chat-completions
 packages/ai/src/providers/openai/decisions.ts	TODO		
-packages/ai/src/providers/openai/embeddings.ts	TODO		
+packages/ai/src/providers/openai/embeddings.ts	DONE	src/ai/providers/openai.hpp,src/ai/providers/openai.cpp,tests/ai/provider_entrypoints_test.cpp	entrypoint helper embeddingsModel selecting openai-embeddings
 packages/ai/src/providers/openai/images.ts	TODO		
 packages/ai/src/providers/openai/responses.ts	TODO		
 packages/ai/src/providers/openai/speech.ts	TODO		
 packages/ai/src/providers/openai/transcriptions.ts	TODO		
 packages/ai/src/providers/openai-compatible/decisions.ts	TODO		
-packages/ai/src/providers/openai-compatible/embeddings.ts	TODO		
+packages/ai/src/providers/openai-compatible/embeddings.ts	DONE	src/ai/providers/openai_compatible.hpp,src/ai/providers/openai_compatible.cpp,tests/ai/provider_entrypoints_test.cpp	entrypoint helper embeddingsModel selecting openai-embeddings; baseURL required
 packages/ai/src/providers/openai-compatible/images.ts	TODO		
 packages/ai/src/providers/openai-compatible/responses.ts	TODO		
 packages/ai/src/providers/openai-compatible/speech.ts	TODO		
