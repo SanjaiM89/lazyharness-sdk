@@ -964,9 +964,9 @@ packages/core/src/job/list.ts	TODO
 packages/core/src/job/recovery.ts	DONE	src/schema/job_recovery.hpp,src/schema/job_recovery.cpp,tests/schema/job_recovery_test.cpp	job recovery schema unions and codecs: shell persistent marker (legacy/marked round-trip), image/video/codemode/subagent outstanding items, video recovery videoID+target (Place cwd/agent msg_ messageID callID authorizedExternal), subagent recovery parent/outstanding/afterSeq; focused tests; job.test.ts runtime cases remain pending
 packages/core/src/job/sql.ts	TODO		
 packages/core/src/job.ts	TODO		
-packages/core/src/kv/lease.ts	TODO		
+packages/core/src/kv/lease.ts	DONE	src/schema/kv.hpp,src/schema/kv.cpp,tests/schema/kv_test.cpp	LeaderLease claim/release over injectable Backend with free/owned/expired claim and owner-checked release preserving time_created; focused tests; Database service wiring remains TODO
 packages/core/src/kv/sql.ts	TODO		
-packages/core/src/kv.ts	TODO		
+packages/core/src/kv.ts	DONE	src/schema/kv.hpp,src/schema/kv.cpp,tests/schema/kv_test.cpp	JSON get/set/remove with damaged-row preservation and onInvalid, UTF-8 prefixEnd, paginated scan and scanAll over injectable Backend; focused tests; SQLite/service node wiring remains TODO
 packages/core/src/location-activity.ts	TODO		
 packages/core/src/location-lifecycle.ts	TODO		
 packages/core/src/location-service-map.ts	DONE	src/schema/location_service_map.hpp,src/schema/location_service_map.cpp,tests/schema/location_service_map_test.cpp	canonical uses Node-compatible posix/win32 normalize + root trailing-separator rule (host-platform overload); settle template runs all builds and returns first failure/logs count; focused differential-based tests; Effect LayerMap/service/scope wiring pending
@@ -1448,7 +1448,7 @@ packages/core/test/instructions/index.test.ts	DONE	tests/schema/instructions_tes
 packages/core/test/integration-refresh.test.ts	TODO		
 packages/core/test/integration.test.ts	TODO		
 packages/core/test/job.test.ts	TODO		
-packages/core/test/kv.test.ts	TODO		
+packages/core/test/kv.test.ts	TODO	tests/schema/kv_test.cpp	all seven literal upstream cases ported against in-memory Backend; Database-backed KV, Identity.kvLayer damaged-key seed and service node wiring await SQLite runtime
 packages/core/test/location-activity.test.ts	TODO		
 packages/core/test/location-filesystem.test.ts	TODO		
 packages/core/test/location-host.test.ts	TODO		

@@ -1188,3 +1188,15 @@ prioritization, scoped writer fiber, stream teardown) is not ported here and
 awaits the link runtime. Carrier/cipher failures are returned as error strings;
 `write` folds any carrier or encrypt failure into `"SendFailed"` because the
 upstream effect already terminates the link on the first failed send.
+
+## KV and leader lease
+
+`kv` exposes the upstream KV operations over an injectable row backend instead
+of Drizzle/SQLite. Stored values are raw JSON text so damaged rows are preserved
+verbatim; parse failures behave like SQLite `json_valid` filtering on read and
+scan. `set`, `remove`, and lease operations take explicit timestamps instead of
+reading the wall clock. `LeaderLease` uses read-then-write on the injected
+backend (the helper is single-threaded); a damaged lease row cannot be claimed
+and returns `false`, whereas the upstream `json_extract` error would terminate
+the effect. `packages/core/src/kv/sql.ts` and the global service node remain
+unported with the SQLite runtime.
