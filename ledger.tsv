@@ -715,22 +715,22 @@ packages/ai/test/websocket-pool-lifecycle.test.ts	TODO
 packages/ai/test/websocket-pool-live.test.ts	TODO		
 packages/ai/test/websocket-pool-session.test.ts	TODO		
 packages/ai/test/websocket-pool.test.ts	TODO		
-packages/core/src/account/sql.ts	TODO		
+packages/core/src/account/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	account, account_state and control_account tables with composite primary key and cascade/set-null reference (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/agent.ts	TODO		
 packages/core/src/aisdk-native.ts	DONE	src/ai/aisdk_native.hpp,src/ai/aisdk_native.cpp	native package routing/rewrite/settings, Bedrock/OpenRouter translation and SDK-only option remapping; focused tests added
 packages/core/src/aisdk-provider.ts	TODO		
 packages/core/src/aisdk.ts	TODO		
 packages/core/src/app.ts	DONE	src/util/app.hpp,src/util/app.cpp	App.Info/make/useragent/layer/configured/node; Effect Context service mapped to layer_node
-packages/core/src/artifact/sql.ts	TODO		
+packages/core/src/artifact/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	artifact table descriptor with JSON manifest default, visibility/receipt and project/session indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/artifact.ts	TODO		
 packages/core/src/automation/author.ts	DONE	src/schema/automation_author.hpp	Invocation mirrors Permission.invocation with permission::Source; matchesAuthor checks session id and current agent
 packages/core/src/automation/code.ts	TODO		
 packages/core/src/automation/event.ts	DONE	src/schema/automation_event.hpp,src/schema/automation_event.cpp,tests/schema/automation_event_test.cpp	pure event input, description (Unicode Cc/Cf/whitespace collapse + UTF-16 bounded line truncation, first nonempty description/summary/title) and prompt fence/line-separator escaping; focused tests incl. literal pure upstream notice case; MCP check/follow Effect runtime and automation-event.test.ts Effect cases remain TODO
 packages/core/src/automation/lifecycle.ts	TODO		
 packages/core/src/automation/shell.ts	TODO		
-packages/core/src/automation/sql.ts	TODO		
+packages/core/src/automation/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	automation table descriptor with trigger/action/state JSON, defaults and active partial index (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/automation.ts	TODO		
-packages/core/src/blob-store/sql.ts	TODO		
+packages/core/src/blob-store/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	blob_v2 table descriptor with JSON metadata, timestamps and hash/session indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/blob-store.ts	TODO		
 packages/core/src/bus.ts	TODO		
 packages/core/src/codemode/agents.ts	DONE	src/schema/codemode_agents.hpp,src/schema/codemode_agents.cpp,tests/schema/codemode_agents_test.cpp	METADATA_KEY/OUTPUT_TOOL, sessionMarker strict childID/structured/kind/runID/schema/wrapped/closed parsing, open/release/openWorkerIDs registry, durable closed state and closedMetadata, isWorkerSession, stopping counters, CallError codec, CodeMode guide/llm-only instructions source with transition/removal and display rows; helper source DONE, Effect Service/CodeMode extension, compile/output/check JSON Schema validation and agent()/llm() runtime pending; agents.test.ts row TODO
@@ -750,7 +750,7 @@ packages/core/src/codemode/repl.ts	TODO
 packages/core/src/codemode/snapshot-file.ts	DONE	src/schema/codemode_snapshot_file.hpp,src/schema/codemode_snapshot_file.cpp,src/platform/file_ops.hpp,src/platform/file_ops.cpp	File-backed snapshot store: magic/version/length header, atomic private writes, damaged-file discard, safe run ID checks, retention/grace sweep with injectable clock; focused tests in tests/schema/codemode_snapshot_test.cpp
 packages/core/src/codemode/snapshot-sweep.ts	TODO		
 packages/core/src/codemode/snapshots.ts	DONE	src/schema/codemode_snapshots.hpp,src/schema/codemode_snapshots.cpp	Header/Defect/TooLargeError/WriteError codecs with computed messages, lazy sweep options and in-memory store; focused tests in tests/schema/codemode_snapshot_test.cpp
-packages/core/src/codemode/sql.ts	TODO		
+packages/core/src/codemode/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	codemode_repl_session, codemode_repl_blob and codemode_repl_blob_ref table descriptors with blob columns and indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/codemode/tool.ts	TODO		
 packages/core/src/codemode/warmup.ts	TODO		
 packages/core/src/codemode/zstd.bun.ts	DONE	src/util/codemode_zstd.hpp,src/util/codemode_zstd.cpp,tests/util/codemode_zstd_test.cpp	Bun native zstd variant mapped to the shared libzstd standard-frame helper; no Bun runtime layer on Linux C++ target, REPL snapshot runtime caller pending
@@ -782,7 +782,7 @@ packages/core/src/config/variable.ts	DONE	src/util/config_variable.hpp,src/util/
 packages/core/src/config/watch.ts	DONE	src/util/config_watch.hpp,src/util/config_watch.cpp,tests/util/config_watch_test.cpp	inputs predicate and watch plan ported; Sources mirrors ConfigDiscovery.Sources locally while discovery service remains TODO
 packages/core/src/config.ts	TODO		
 packages/core/src/console-access.ts	DONE	src/schema/console_access.hpp,src/schema/console_access.cpp,tests/schema/console_access_test.cpp	defaultServer/server retired-host rewrite, key/oauth headers with workspace orgID, Accept/JSON/byte request descriptor builder, and readable JSON problem decode; focused tests; HttpClient runtime and usage-limits Effect row remain TODO
-packages/core/src/credential/sql.ts	TODO		
+packages/core/src/credential/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	credential table descriptor with JSON value and shared timestamps (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/credential.ts	TODO		
 packages/core/src/database/batch.ts	DONE	src/util/database_batch.hpp,tests/util/database_batch_test.cpp	batches/insertBatches under the 100-parameter limit; drizzle table metadata replaced by an explicit column count
 packages/core/src/database/database.ts	TODO		
@@ -883,7 +883,7 @@ packages/core/src/database/migration.gen.ts	TODO
 packages/core/src/database/migration.ts	TODO		
 packages/core/src/database/path.ts	DONE	src/schema/database_path.hpp,src/schema/database_path.cpp,tests/schema/database_path_test.cpp	stored path normalization/validation, platform conversion, directory empty preservation and absolute array column codecs with explicit platform flag; helper source DONE, SQLite/Drizzle column runtime wiring pending
 packages/core/src/database/schema.gen.ts	TODO		
-packages/core/src/database/schema.sql.ts	TODO		
+packages/core/src/database/schema.sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	shared time_created/time_updated non-null integer columns defaulting to current millisecond time (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/database/sqlite.bun.ts	TODO		
 packages/core/src/database/sqlite.node.ts	TODO		
 packages/core/src/database/sqlite.workerd.ts	TODO		
@@ -903,7 +903,7 @@ packages/core/src/effect/websocket-constructor/websocket-constructor.bun.ts	TODO
 packages/core/src/effect/websocket-constructor/websocket-constructor.node.ts	TODO		
 packages/core/src/effect/websocket-constructor/websocket-constructor.workerd.ts	TODO		
 packages/core/src/effect/websocket-constructor.ts	TODO		
-packages/core/src/env-secret/sql.ts	TODO		
+packages/core/src/env-secret/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	env_secret table descriptor, project cascade reference and unique scope_key/name index (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/environment/driver.ts	TODO		
 packages/core/src/environment/exec-defaults.ts	TODO		
 packages/core/src/environment/files.ts	TODO		
@@ -914,7 +914,7 @@ packages/core/src/environment/memory.ts	TODO
 packages/core/src/environment/path.ts	DONE	src/schema/environment_path.hpp,src/schema/environment_path.cpp,src/util/media.hpp,tests/schema/environment_path_test.cpp	parse/typed/format/resource/isHomePath/resolvePrefixed/local with tagged error codecs; ported literal EnvironmentPath parse/local/typed/resolvePrefixed cases from environments.test.ts and machine-path.test.ts; runtime env/machine tests remain TODO
 packages/core/src/environment/workspace-connector.ts	TODO		
 packages/core/src/environments.ts	TODO		
-packages/core/src/event/sql.ts	TODO		
+packages/core/src/event/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	event_sequence and event tables with cascade reference, defaults and unique/type indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/event-logger.ts	DONE	src/schema/event_logger.hpp,src/schema/event_logger.cpp,tests/schema/event_logger_test.cpp	allowlist for agent/provider/model/command/config.updated, JSON event filter logging structured event entries, subscribe callback + RAII one-shot unsubscribe; source helper DONE, Bus/Effect Layer/AppNode/structured logger wiring pending
 packages/core/src/experimental/browser-tunnel.ts	TODO		
 packages/core/src/file-access.ts	TODO		
@@ -962,10 +962,10 @@ packages/core/src/integration/connection.ts	DONE	src/schema/connection.hpp,src/s
 packages/core/src/integration.ts	TODO		
 packages/core/src/job/list.ts	TODO		
 packages/core/src/job/recovery.ts	DONE	src/schema/job_recovery.hpp,src/schema/job_recovery.cpp,tests/schema/job_recovery_test.cpp	job recovery schema unions and codecs: shell persistent marker (legacy/marked round-trip), image/video/codemode/subagent outstanding items, video recovery videoID+target (Place cwd/agent msg_ messageID callID authorizedExternal), subagent recovery parent/outstanding/afterSeq; focused tests; job.test.ts runtime cases remain pending
-packages/core/src/job/sql.ts	TODO		
+packages/core/src/job/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	job table descriptor with JSON recovery, timestamps and session/child/id indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/job.ts	TODO		
 packages/core/src/kv/lease.ts	DONE	src/schema/kv.hpp,src/schema/kv.cpp,tests/schema/kv_test.cpp	LeaderLease claim/release over injectable Backend with free/owned/expired claim and owner-checked release preserving time_created; focused tests; Database service wiring remains TODO
-packages/core/src/kv/sql.ts	TODO		
+packages/core/src/kv/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	kv table descriptor: text primary key, non-null JSON value, shared timestamps (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/kv.ts	DONE	src/schema/kv.hpp,src/schema/kv.cpp,tests/schema/kv_test.cpp	JSON get/set/remove with damaged-row preservation and onInvalid, UTF-8 prefixEnd, paginated scan and scanAll over injectable Backend; focused tests; SQLite/service node wiring remains TODO
 packages/core/src/location-activity.ts	TODO		
 packages/core/src/location-lifecycle.ts	TODO		
@@ -984,7 +984,7 @@ packages/core/src/machine/link.ts	TODO
 packages/core/src/machine/machines.ts	TODO		
 packages/core/src/machine/mux.ts	TODO		
 packages/core/src/machine/noise.ts	TODO		
-packages/core/src/machine/sql.ts	TODO		
+packages/core/src/machine/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	machine table descriptor plus unique machine_key_idx (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/machine/wire.ts	TODO		
 packages/core/src/machine/worker-client.ts	TODO		
 packages/core/src/machine/x25519.ts	DONE	src/util/x25519.hpp,src/util/x25519.cpp	derivePublicKey/sharedSecret; one C++ implementation replaces the Node/workerd split
@@ -1020,7 +1020,7 @@ packages/core/src/oauth/redirect.ts	DONE	src/ai/oauth_redirect.hpp,src/ai/oauth_
 packages/core/src/pdf.ts	DONE	src/util/pdf.hpp,src/util/pdf.cpp	needsPassword with PDF object/trailer parsing, RC4/AES-128/256, R5/R6 hardening and public-key filtering
 packages/core/src/permission/policy.ts	DONE	src/schema/permission_policy.hpp,src/schema/permission_policy.cpp	path/machine/workspace case rules, universal patterns, explicit actions, evaluate/evaluateAll, reachableEffects, relevant, scopedRules
 packages/core/src/permission/saved.ts	TODO		
-packages/core/src/permission/sql.ts	TODO		
+packages/core/src/permission/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	permission table descriptor, project cascade reference and unique project/action/resource index (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/permission.ts	TODO		
 packages/core/src/persistent-pty/binary.bun.ts	TODO		
 packages/core/src/persistent-pty/binary.node.ts	TODO		
@@ -1237,7 +1237,7 @@ packages/core/src/session/search.ts	TODO
 packages/core/src/session/session.ts	TODO		
 packages/core/src/session/shell.ts	TODO		
 packages/core/src/session/skill.ts	DONE	src/schema/session_skill.hpp,src/schema/session_skill.cpp,tests/schema/session_skill_test.cpp	get helper awaits activation, resolves Skill.Service, returns SkillNotFoundError or spreads instructions(skill.id) into content; LoadError carried as message string because skill.ts LoadError schema/runtime unported; Instance context and Skill service wiring pending; session-skill.test.ts TODO
-packages/core/src/session/sql.ts	TODO		
+packages/core/src/session/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	session_v2, message, part, inbox, instruction, legacy blob and ref, blob_ref_v2 and session_asset table descriptors with all indexes and defaults (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/session/stats.ts	TODO		
 packages/core/src/session/stop-tree.ts	DONE	src/schema/session_stop_tree.hpp,src/schema/session_stop_tree.cpp,tests/schema/session_stop_tree_test.cpp	make(cancelPendingInbox, stopTree) over injected session/job callbacks: quiet cancellations, interrupt/wait join, recursive children, stop-mark guards, recheck loop for inbox/active/new children; subagent-report/tool-cancel runtime cases TODO
 packages/core/src/session/store.ts	TODO		
@@ -1265,7 +1265,7 @@ packages/core/src/skill/discovery.ts	DONE	src/schema/skill_discovery.hpp,src/sch
 packages/core/src/skill/instructions.ts	DONE	src/schema/skill_instructions.hpp,src/schema/skill_instructions.cpp,src/schema/skill.cpp	skill guidance render/update and policy-filtered load; focused tests added
 packages/core/src/skill.ts	DONE	src/schema/skill_core.hpp,src/schema/skill_core.cpp,tests/schema/skill_core_test.cpp	DirectorySource/UrlSource/EmbeddedSource/Info/Event re-exports already in schema/skill, uri/isUri/locate/manifest/parseFilePath/parseAddress/toModelOutput and prepare with virtual files or injectable/default disk scan; Skill Service State/editor registration/lazy content/files/read/resolve/approval/instructions runtime and bus updates remain TODO
 packages/core/src/snapshot.ts	TODO		
-packages/core/src/space/sql.ts	TODO		
+packages/core/src/space/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	space table descriptor with composite primary key and live/tombstone partial indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/space.ts	TODO		
 packages/core/src/state.ts	DONE	src/schema/state.hpp	header-only generic State/Editor store with lazy replay, transform/dispose, batch/shutdown, group failure detach+refresh, changes projection, inherit, reconcile and synchronous Interrupted/BatchFailure adapters; all 31 literal state/group cases and two 300-trace replay properties pass; Effect fibers/Scope wiring pending
 packages/core/src/tool/html-markdown.ts	TODO		
@@ -1336,11 +1336,11 @@ packages/core/src/wellknown/plugin.ts	DONE	src/schema/wellknown_plugin.hpp,src/s
 packages/core/src/wellknown.ts	TODO		
 packages/core/src/workspace/driver.ts	TODO		
 packages/core/src/workspace/provider.ts	TODO		
-packages/core/src/workspace/sql.ts	TODO		
+packages/core/src/workspace/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	workspace table descriptor: id/provider/binding/created_at/last_used_at (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/workspace.ts	TODO		
 packages/core/src/worktree/directory.ts	DONE	src/schema/worktree_directory.hpp,src/schema/worktree_directory.cpp	canonical(fs, input) resolves and requires a directory; DirectoryUnavailableError keeps input path
 packages/core/src/worktree/git.ts	TODO		
-packages/core/src/worktree/sql.ts	TODO		
+packages/core/src/worktree/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	worktree table descriptor with composite primary key and cascading project reference (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/worktree/strategies.ts	TODO		
 packages/core/src/worktree.ts	TODO		
 packages/core/test/agent.test.ts	TODO		

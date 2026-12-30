@@ -79,6 +79,7 @@ add_executable(schema_tests
   machine_join_test.cpp
   machine_frames_test.cpp
   kv_test.cpp
+  database_tables_test.cpp
   mcp_event_stream_test.cpp
   mcp_resilience_test.cpp
   mcp_socket_client_test.cpp

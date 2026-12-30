@@ -1200,3 +1200,12 @@ backend (the helper is single-threaded); a damaged lease row cannot be claimed
 and returns `false`, whereas the upstream `json_extract` error would terminate
 the effect. `packages/core/src/kv/sql.ts` and the global service node remain
 unported with the SQLite runtime.
+
+## Database table descriptors
+
+The Drizzle `sqliteTable` declarations are represented as portable metadata
+descriptors in `schema::database` (31 tables plus the shared timestamp columns).
+Column modes, defaults, cascade/set-null references, composite primary keys and
+index WHERE clauses are preserved; SQL expressions that reference row values at
+runtime remain query strings. The SQLite/Drizzle execution layer and
+`project/sql.ts` helpers (`visibleProject`, `upsertProject`) are not ported here.
