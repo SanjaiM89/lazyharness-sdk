@@ -69,6 +69,7 @@ add_library(lazycode_schema STATIC
   environment_driver.cpp
   environment_index.cpp
   environment_workspace_connector.cpp
+  environments.cpp
   environment_files.cpp
   environment_local.cpp
   environment_memory.cpp

@@ -54,4 +54,8 @@ Interface workspace(const std::string &id, Driver driver);
 // A total environment handle whose every operation fails loudly with message.
 Interface unavailable(ID id, const std::string &message);
 
+// Like unavailable, but the Environment.Failed cause is the supplied typed
+// error JSON rather than a plain Error carrying message.
+Interface unavailable(ID id, const Json &cause, const std::string &message);
+
 }  // namespace lazycode::schema::environment

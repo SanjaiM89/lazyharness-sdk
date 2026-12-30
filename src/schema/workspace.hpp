@@ -41,6 +41,8 @@ struct Info {
 struct NotFound {
   ID workspaceID;
 
+  std::string message() const;
+
   bool operator==(const NotFound &) const = default;
 };
 

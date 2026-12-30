@@ -1,7 +1,10 @@
 #include "schema/workspace.hpp"
 
 namespace lazycode::schema {
+
 namespace wsp = workspace;
+
+std::string wsp::NotFound::message() const { return "No workspace named " + Json(workspaceID).dump() + "."; }
 
 wsp::DestroyResult Codec<wsp::DestroyResult>::decode(const Json &value) {
   ObjectDecoder fields(value);

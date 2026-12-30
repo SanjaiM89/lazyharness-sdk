@@ -127,8 +127,7 @@ Interface workspace(const std::string &id, Driver driver) {
   return make(id, std::move(driver), std::move(options));
 }
 
-Interface unavailable(ID id, const std::string &message) {
-  const Json cause = errorCause(message);
+Interface unavailable(ID id, const Json &cause, const std::string &message) {
   AcquireDriver acquire = [cause]() -> asio::awaitable<Result<AcquiredDriver, Json>> {
     co_return Result<AcquiredDriver, Json>::err(cause);
   };
@@ -141,6 +140,10 @@ Interface unavailable(ID id, const std::string &message) {
   options.shell = std::string("sh");
   options.available = false;
   return make(std::move(id), std::move(driver), std::move(options));
+}
+
+Interface unavailable(ID id, const std::string &message) {
+  return unavailable(std::move(id), errorCause(message), message);
 }
 
 }  // namespace lazycode::schema::environment
