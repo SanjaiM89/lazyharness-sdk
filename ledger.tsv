@@ -1152,7 +1152,7 @@ packages/core/src/plugin/websearch/tinyfish.ts	DONE	src/schema/websearch_provide
 packages/core/src/plugin.ts	TODO		
 packages/core/src/project/icon.ts	TODO		
 packages/core/src/project/schema.ts	DONE	src/schema/project.hpp,src/schema/project.cpp,tests/schema/project_schema_test.cpp	re-export of @opencode/schema/project ID/Current/Info/UpdateInput/Event already ported; adds core Vcs struct {type,store} with Project.Vcs pattern validation
-packages/core/src/project/sql.ts	TODO		
+packages/core/src/project/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,src/schema/project_sql.hpp,src/schema/project_sql.cpp,tests/schema/project_sql_test.cpp	project and project_directory table descriptors, scratch-prefix visibleProject LIKE filter and upsertProject insert/conflict VCS update contract; SQLite/Drizzle execution runtime remains TODO
 packages/core/src/project.ts	TODO		
 packages/core/src/provider-packages.generated.ts	TODO		provider/api/auth table ported in src/ai/provider_package_metadata.*; dynamic module load entries remain unported
 packages/core/src/provider-packages.ts	TODO		pure aliases/get/usesAPIKeyAuth/oauthTokenKey ported in src/ai/provider_package_metadata.*; dynamic load remains unported

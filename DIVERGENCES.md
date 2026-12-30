@@ -1241,3 +1241,14 @@ passed separately from the editable state directory, matching upstream's
 `location.directory` versus `global.data` distinction. The Effect `Service`,
 `makeLocationNode` dependency graph and Git/Location/Global runtime wiring
 remain outside this helper unit.
+
+## Project SQL helper
+
+`project_sql` adds the `project` and `project_directory` table descriptors and
+models the project query behavior without a SQLite/Drizzle execution layer.
+`visibleProject` is represented as an ASCII case-insensitive `scratch-` prefix
+predicate matching SQLite's default `LIKE` behavior, and `upsertProject`
+models the insert-on-conflict contract over project rows: a new row stores the
+canonical worktree and empty sandboxes, while a conflict only updates the VCS
+column when the provided value differs or clears an existing value. Wiring
+these statements to the database runtime remains outside this helper.

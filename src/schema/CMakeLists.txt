@@ -146,6 +146,7 @@ add_library(lazycode_schema STATIC
   plugin_sdk_store.cpp
   plugin_update.cpp
   project.cpp
+  project_sql.cpp
   prompt.cpp
   prompt_input.cpp
   provider.cpp

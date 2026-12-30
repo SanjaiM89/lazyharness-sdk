@@ -408,6 +408,47 @@ const Table &worktree() {
   return table;
 }
 
+const Table &project() {
+  static const Table table{
+      "project",
+      {
+          pk(text("id")),
+          required(text("worktree")),
+          text("vcs"),
+          text("name"),
+          text("icon_url"),
+          text("icon_url_override"),
+          text("icon_color"),
+          timeCreated(),
+          timeUpdated(),
+          integer("time_initialized"),
+          now(fallback(required(integer("time_active")), 0)),
+          integer("time_archived"),
+          required(text("sandboxes")),
+          json(text("commands")),
+      },
+      {},
+      {},
+  };
+  return table;
+}
+
+const Table &projectDirectory() {
+  static const Table table{
+      "project_directory",
+      {
+          required(ref(text("project_id"), "project.id", "cascade")),
+          required(text("directory")),
+          text("type"),
+          text("strategy"),
+          now(required(integer("time_created"))),
+      },
+      {"project_id", "directory"},
+      {},
+  };
+  return table;
+}
+
 const Table &codeModeReplSession() {
   static const Table table{
       "codemode_repl_session",

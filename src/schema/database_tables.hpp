@@ -67,6 +67,8 @@ const Table &blobV2();
 const Table &artifact();
 const Table &automation();
 const Table &worktree();
+const Table &project();
+const Table &projectDirectory();
 const Table &codeModeReplSession();
 const Table &codeModeReplBlob();
 const Table &codeModeReplBlobRef();
