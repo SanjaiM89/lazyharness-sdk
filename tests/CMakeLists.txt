@@ -1,6 +1,7 @@
 add_executable(util_tests
   util/abort_test.cpp
   util/activity_calendar_test.cpp
+  util/ai_http_client_test.cpp
   util/artifact_test.cpp
   util/base64_test.cpp
   util/binary_test.cpp
@@ -90,6 +91,8 @@ add_executable(util_tests
   util/text_boundary_test.cpp
   util/tracing_test.cpp
   util/uuid_test.cpp
+  util/client_tls_test.cpp
+  util/websocket_constructor_test.cpp
   util/websocket_options_test.cpp
   util/which_test.cpp
   util/x25519_test.cpp

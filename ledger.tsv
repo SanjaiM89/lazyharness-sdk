@@ -892,17 +892,17 @@ packages/core/src/database/v1-migration.bun.ts	TODO
 packages/core/src/database/v1-migration.noop.ts	TODO		
 packages/core/src/database/v1-migration.ts	TODO		
 packages/core/src/effect/app-node-builder.ts	TODO		
-packages/core/src/effect/app-node-platform.ts	TODO		
-packages/core/src/effect/client-tls/client-tls.bun.ts	TODO		
-packages/core/src/effect/client-tls/client-tls.node.ts	TODO		
-packages/core/src/effect/client-tls/client-tls.ts	TODO		
-packages/core/src/effect/client-tls/client-tls.workerd.ts	TODO		
+packages/core/src/effect/app-node-platform.ts	DONE	src/util/ai_http_client.hpp,src/util/ai_http_client.cpp,tests/util/ai_http_client_test.cpp	AI HTTP user-agent mapping, Bun timeout RequestInit and client-certificate sender/redirect policy; LayerNode graph and live HTTP wiring pending
+packages/core/src/effect/client-tls/client-tls.bun.ts	DONE	src/util/client_tls.hpp,src/util/client_tls.cpp,tests/util/client_tls_test.cpp	Bun per-request tls sender; native fetch runtime wiring pending
+packages/core/src/effect/client-tls/client-tls.node.ts	DONE	src/util/client_tls.hpp,src/util/client_tls.cpp,tests/util/client_tls_test.cpp	Node sender with per-certificate agent cache and injectable factory; native undici agent binding pending
+packages/core/src/effect/client-tls/client-tls.ts	DONE	src/util/client_tls.hpp,src/util/client_tls.cpp,tests/util/client_tls_test.cpp	Tls/Sender types, JSON cache key and runtime sender contracts
+packages/core/src/effect/client-tls/client-tls.workerd.ts	DONE	src/util/client_tls.hpp,src/util/client_tls.cpp,tests/util/client_tls_test.cpp	workerd sender reports no client certificate support
 packages/core/src/effect/keyed-mutex.ts	DONE	src/util/keyed_mutex.hpp,src/util/keyed_mutex.cpp	per-key async mutex with cancellation-aware waiter cleanup and entry removal
 packages/core/src/effect/websocket-constructor/options.ts	DONE	src/util/websocket_options.hpp,src/util/websocket_options.cpp,tests/util/websocket_options_test.cpp	WebSocket proxy policy (protocol/standard/ALL fallback, local-host and NO_PROXY parsing) and constructor option normalization; helper source DONE, platform WebSocket layers/runtime tests pending
-packages/core/src/effect/websocket-constructor/websocket-constructor.bun.ts	TODO		
-packages/core/src/effect/websocket-constructor/websocket-constructor.node.ts	TODO		
-packages/core/src/effect/websocket-constructor/websocket-constructor.workerd.ts	TODO		
-packages/core/src/effect/websocket-constructor.ts	TODO		
+packages/core/src/effect/websocket-constructor/websocket-constructor.bun.ts	DONE	src/util/websocket_constructor.hpp,src/util/websocket_constructor.cpp,tests/util/websocket_constructor_test.cpp	Bun constructor headers/protocols and non-empty proxy selection; Effect Socket layer wiring pending
+packages/core/src/effect/websocket-constructor/websocket-constructor.node.ts	DONE	src/util/websocket_constructor.hpp,src/util/websocket_constructor.cpp,tests/util/websocket_constructor_test.cpp	Node proxy agent selection, headers, protocols and redirect rejection; NodeWS constructor binding pending
+packages/core/src/effect/websocket-constructor/websocket-constructor.workerd.ts	DONE	src/util/websocket_constructor.hpp,src/util/websocket_constructor.cpp,tests/util/websocket_constructor_test.cpp	global WebSocket constructor protocols and options-object TypeError rule; layer wiring pending
+packages/core/src/effect/websocket-constructor.ts	DONE	src/util/websocket_constructor.hpp,src/util/websocket_constructor.cpp,tests/util/websocket_constructor_test.cpp	barrel proxy re-export and platform constructor selection; Effect layer wiring pending
 packages/core/src/env-secret/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	env_secret table descriptor, project cascade reference and unique scope_key/name index (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/environment/driver.ts	TODO		
 packages/core/src/environment/exec-defaults.ts	TODO		

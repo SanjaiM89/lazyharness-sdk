@@ -1,6 +1,7 @@
 add_library(lazycode_util STATIC
   util/abort.cpp
   util/activity_calendar.cpp
+  util/ai_http_client.cpp
   util/artifact.cpp
   util/app_node.cpp
   util/app_node_platform.cpp
@@ -10,6 +11,7 @@ add_library(lazycode_util STATIC
   util/bom.cpp
   util/clock.cpp
   util/codemode_input_blocks.cpp
+  util/client_tls.cpp
   util/client_usage.cpp
   util/codemode_fetch.cpp
   util/codemode_path.cpp
@@ -98,6 +100,7 @@ add_library(lazycode_util STATIC
   util/tracing.cpp
   util/uuid.cpp
   util/url.cpp
+  util/websocket_constructor.cpp
   util/websocket_options.cpp
   util/which.cpp
   util/x25519.cpp

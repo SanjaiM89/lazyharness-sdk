@@ -1322,3 +1322,24 @@ each id, `foreignKeys` flag and literal statement text. The 8 imperative
 migrations (database introspection, filesystem blob adoption/hashing and
 session metadata rewrites) remain with the database execution runtime, as do
 `migration.ts` apply/execute and `migration.gen.ts`.
+
+## Platform transport helpers
+
+`client_tls` ports the client certificate sender contracts and selection for
+Node, Bun and workerd: Node keeps one dispatcher per JSON certificate key
+through an injectable agent factory, Bun attaches the certificate per request,
+and workerd reports no sender. The native undici/Node fetch binding and Effect
+layers remain with the platform runtime wiring.
+
+`websocket_constructor` ports the pure constructor policy: Node picks HTTP vs
+HTTPS proxy agents and rejects redirects, Bun forwards headers/protocols and a
+non-empty proxy, and workerd accepts protocols but rejects an options object
+with handshake headers as a TypeError. The actual Socket layer wiring remains
+runtime work.
+
+`ai_http_client` ports the AI HTTP client policy: case-insensitive User-Agent
+defaulting, Bun's `timeout: false` request init, and the HTTPS client
+certificate decision (pass through without TLS or for plain HTTP, fail on a
+runtime without a sender, otherwise apply the sender and force redirects to
+`error` unless the request requested `manual`). LayerNode composition and live
+HTTP requests remain runtime work.
