@@ -912,7 +912,7 @@ packages/core/src/environment/index.ts	TODO
 packages/core/src/environment/local.ts	TODO		
 packages/core/src/environment/memory.ts	TODO		
 packages/core/src/environment/path.ts	DONE	src/schema/environment_path.hpp,src/schema/environment_path.cpp,src/util/media.hpp,tests/schema/environment_path_test.cpp	parse/typed/format/resource/isHomePath/resolvePrefixed/local with tagged error codecs; ported literal EnvironmentPath parse/local/typed/resolvePrefixed cases from environments.test.ts and machine-path.test.ts; runtime env/machine tests remain TODO
-packages/core/src/environment/workspace-connector.ts	TODO		
+packages/core/src/environment/workspace-connector.ts	TODO		fail-closed connector needs environment driver/lazy runtime wiring
 packages/core/src/environments.ts	TODO		
 packages/core/src/event/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	event_sequence and event tables with cascade reference, defaults and unique/type indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/event-logger.ts	DONE	src/schema/event_logger.hpp,src/schema/event_logger.cpp,tests/schema/event_logger_test.cpp	allowlist for agent/provider/model/command/config.updated, JSON event filter logging structured event entries, subscribe callback + RAII one-shot unsubscribe; source helper DONE, Bus/Effect Layer/AppNode/structured logger wiring pending
@@ -1334,8 +1334,8 @@ packages/core/src/voice.ts	TODO
 packages/core/src/websearch.ts	TODO		
 packages/core/src/wellknown/plugin.ts	DONE	src/schema/wellknown_plugin.hpp,src/schema/wellknown_plugin.cpp,tests/schema/wellknown_plugin_test.cpp	integration transform helper: entries with auth name integration from URL origin hostname and method.update login command; Effect reload/Bus subscription and wellknown snapshot runtime pending; no upstream plugin test file, wellknown.test.ts TODO
 packages/core/src/wellknown.ts	TODO		
-packages/core/src/workspace/driver.ts	TODO		
-packages/core/src/workspace/provider.ts	TODO		
+packages/core/src/workspace/driver.ts	DONE	src/schema/workspace_provider.hpp,src/schema/workspace_provider.cpp,src/schema/workspace_driver.hpp,src/schema/workspace_driver.cpp,tests/schema/workspace_provider_test.cpp	legacy driver contract, restricted identity seed denial, toProvider adapter, make and exact-own-key registry; registryNode/node runtime wiring remains TODO
+packages/core/src/workspace/provider.ts	DONE	src/schema/workspace_provider.hpp,src/schema/workspace_provider.cpp,src/schema/workspace_driver.hpp,src/schema/workspace_driver.cpp,tests/schema/workspace_provider_test.cpp	define identity, host identity signer contract, provider callback interface, exact-own-key registry; Effect registryNode/node service wiring remains TODO
 packages/core/src/workspace/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	workspace table descriptor: id/provider/binding/created_at/last_used_at (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/workspace.ts	TODO		
 packages/core/src/worktree/directory.ts	DONE	src/schema/worktree_directory.hpp,src/schema/worktree_directory.cpp	canonical(fs, input) resolves and requires a directory; DirectoryUnavailableError keeps input path
@@ -1774,7 +1774,7 @@ packages/core/test/voice.test.ts	TODO
 packages/core/test/websearch.test.ts	TODO		
 packages/core/test/wellknown.test.ts	TODO		
 packages/core/test/worker-client.test.ts	TODO		
-packages/core/test/workspace.test.ts	TODO		
+packages/core/test/workspace.test.ts	TODO		pure unregistered-provider registry case ported (literal name); remaining DB/Session/Workspace/Driver/TestClock runtime cases pending
 packages/core/test/worktree.test.ts	TODO		
 packages/protocol/src/api.ts	DONE	src/protocol/api.hpp,src/protocol/api.cpp,src/protocol/api_registry.hpp,src/protocol/api_registry.cpp	
 packages/protocol/src/client.ts	DONE	src/protocol/client.hpp,src/protocol/client.cpp	

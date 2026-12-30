@@ -221,7 +221,9 @@ add_library(lazycode_schema STATIC
   websearch_mcp.cpp
   websearch_providers.cpp
   workspace.cpp
+  workspace_driver.cpp
   workspace_event.cpp
+  workspace_provider.cpp
   workspace_id.cpp
   worktree.cpp
   worktree_directory.cpp

@@ -1209,3 +1209,16 @@ Column modes, defaults, cascade/set-null references, composite primary keys and
 index WHERE clauses are preserved; SQL expressions that reference row values at
 runtime remain query strings. The SQLite/Drizzle execution layer and
 `project/sql.ts` helpers (`visibleProject`, `upsertProject`) are not ported here.
+
+## Workspace provider and legacy driver contracts
+
+`WorkspaceProvider` and `WorkspaceDriver` are callback-based contracts over
+`Result` rather than Effect services. `HostIdentity` exposes only `publicKey`
+and `sign`; provider definitions and exact-own-key registries preserve upstream
+lookup semantics (missing, inherited `constructor`/`toString` and `__proto__`
+names fail with `ProviderNotFound`). `WorkspaceDriver.toProvider` passes a
+restricted identity to legacy callbacks whose `seed()` fails with
+`Identity.InvalidKey { file: "workspace", reason: "seed is not exposed to
+workspace drivers" }`. The connected driver handle is a virtual `Driver` with
+static `DriverOptions`; Effect `RegistryService`/node construction and the
+environment runtime remain outside this contract unit.

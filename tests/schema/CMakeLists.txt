@@ -143,6 +143,7 @@ add_executable(schema_tests
   v1_isolation_test.cpp
   vcs_test.cpp
   workspace_id_test.cpp
+  workspace_provider_test.cpp
   worktree_test.cpp
   wellknown_plugin_test.cpp
   worktree_directory_test.cpp
