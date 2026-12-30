@@ -49,6 +49,7 @@ add_executable(schema_tests
   event_manifest_test.cpp
   event_test.cpp
   event_logger_test.cpp
+  file_mutation_test.cpp
   filesystem_v1_test.cpp
   flag_resolve_test.cpp
   flag_store_test.cpp

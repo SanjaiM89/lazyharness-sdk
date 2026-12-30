@@ -71,6 +71,7 @@ add_library(lazycode_schema STATIC
   environment_workspace_connector.cpp
   environments.cpp
   environment_files.cpp
+  file_mutation.cpp
   environment_local.cpp
   environment_memory.cpp
   environment_path.cpp

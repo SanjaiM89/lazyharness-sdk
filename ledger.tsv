@@ -918,7 +918,7 @@ packages/core/src/event/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/da
 packages/core/src/event-logger.ts	DONE	src/schema/event_logger.hpp,src/schema/event_logger.cpp,tests/schema/event_logger_test.cpp	allowlist for agent/provider/model/command/config.updated, JSON event filter logging structured event entries, subscribe callback + RAII one-shot unsubscribe; source helper DONE, Bus/Effect Layer/AppNode/structured logger wiring pending
 packages/core/src/experimental/browser-tunnel.ts	TODO		
 packages/core/src/file-access.ts	TODO		
-packages/core/src/file-mutation.ts	TODO		
+packages/core/src/file-mutation.ts	DONE	src/schema/file_mutation.hpp,src/schema/file_mutation.cpp,tests/schema/file_mutation_test.cpp	pure async readText/readEditableText/readOptionalText/syncTextBom over injectable Files with BOM decode, strict UTF-8 refusal/InvalidUtf8Error message, NotFound-to-nullopt optional reads and conditional BOM-normalized writes; FileAccess/KeyedMutex transaction locking, Effect service, write/append/writeTextPreservingBom orchestration and file-mutation.test.ts live cases remain TODO
 packages/core/src/file-retention.ts	DONE	src/util/file_retention.hpp,src/util/file_retention.cpp	cleanup with injected mtime/remove callbacks, cutoff, stat/remove errors ignored; sequential rather than concurrency 8
 packages/core/src/file-write.ts	TODO		
 packages/core/src/filesystem/error.ts	DONE	src/schema/filesystem_error.hpp,src/schema/filesystem_error.cpp	FileSystem.UnavailableError tagged schema codec with message and focused tests in tests/schema/core_errors_test.cpp
@@ -1423,7 +1423,7 @@ packages/core/test/environments.test.ts	TODO		EnvironmentPath parse/local litera
 packages/core/test/event-logger.test.ts	DONE	tests/schema/event_logger_test.cpp	literal upstream case logs explicitly listed updated events ported with synchronous FakeBus and real schema event payload definitions; full Bus/Database/AppNode runtime integration still TODO
 packages/core/test/file-access-path.test.ts	TODO		
 packages/core/test/file-access.test.ts	TODO		
-packages/core/test/file-mutation.test.ts	TODO		
+packages/core/test/file-mutation.test.ts	TODO		focused pure read/BOM helpers covered in tests/schema/file_mutation_test.cpp; live transaction lock and write cases remain TODO
 packages/core/test/file-write.test.ts	TODO		
 packages/core/test/filesystem/file-watch.test.ts	TODO		
 packages/core/test/filesystem/filesystem.test.ts	DONE	tests/util/core_filesystem_test.cpp	tests FSUtil already ported in src/util/fs_util.*; FileSystem service row still TODO

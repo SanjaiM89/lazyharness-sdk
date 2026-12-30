@@ -1394,3 +1394,7 @@ HTTP requests remain runtime work.
 ## Reference list helpers
 
 `reference_list` ports the pure `SourceMap` editor and `list` mapping from `packages/core/src/reference.ts`. The source map preserves JavaScript Map insertion order on replacement and removal. Listing copies `description` and `hidden` only when present on the source, includes local sources directly, and includes git sources only when `Repository.parse` succeeds for a remote reference and `validateBranch` accepts a non-empty branch; empty branches are treated as absent like JavaScript truthiness, and git paths use `Repository.cachePath` under the injected repos root. Effect State transforms, refresh/cache scheduling, polling fibers, Bus notification and the `reference.test.ts` runtime cases remain unported.
+
+## File mutation helpers
+
+`file_mutation` ports the pure async portions of `packages/core/src/file-mutation.ts` over the environment `Files` callbacks: `readText` BOM decoding, `readEditableText` strict whole-buffer UTF-8 validation with the exact `InvalidUtf8Error` message, `readOptionalText` mapping only `Environment.NotFound` to nullopt, and `syncTextBom` writing canonical BOM bytes only when they differ. The `FileAccess` transaction locks, `KeyedMutex`, `Effect` service layer and `write`/`append`/`writeTextPreservingBom` target orchestration remain unported, along with the live `file-mutation.test.ts` cases.
