@@ -1985,7 +1985,7 @@ packages/client/src/contract.ts	DONE	src/client/contract.hpp	type-only barrel re
 packages/client/src/effect/api/api.ts	TODO		
 packages/client/src/effect/api.ts	TODO		
 packages/client/src/effect/client.ts	TODO		
-packages/client/src/effect/generated/client-error.ts	TODO		
+packages/client/src/effect/generated/client-error.ts	DONE	src/client/client_error.hpp,src/client/client_error.cpp,tests/client/client_error_test.cpp	Schema.TaggedError ClientError codec with _tag and opaque cause defect; runtime generated client wiring remains TODO
 packages/client/src/effect/generated/client.ts	TODO		
 packages/client/src/effect/generated/index.ts	TODO		
 packages/client/src/effect/index.ts	TODO		
@@ -1994,7 +1994,7 @@ packages/client/src/effect/service.ts	TODO
 packages/client/src/mcp.ts	TODO		
 packages/client/src/promise/api.ts	TODO		
 packages/client/src/promise/client.ts	TODO		
-packages/client/src/promise/generated/client-error.ts	TODO		
+packages/client/src/promise/generated/client-error.ts	DONE	src/client/client_error.hpp,src/client/client_error.cpp,tests/client/client_error_test.cpp	ClientError reason union names, detail/cause message fallback and cause retention; runtime generated client wiring remains TODO
 packages/client/src/promise/generated/client.ts	TODO		
 packages/client/src/promise/generated/index.ts	TODO		
 packages/client/src/promise/generated/types.ts	TODO		

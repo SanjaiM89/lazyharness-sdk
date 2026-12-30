@@ -1273,3 +1273,16 @@ reports unavailable; a missing backend returns the configured unavailable
 message. The workerd adapter binds no backend with the upstream message. The
 native Node and Bun backends that load the external fff modules remain outside
 this contract unit.
+
+## Client generated errors
+
+`client_error` combines the generated Promise `ClientError` and Effect
+`ClientError` contracts in one helper. The Promise error keeps the upstream
+reason literals and message composition: an explicit non-null detail wins over
+an Error cause message, an empty detail renders the reason alone, and any
+other detail renders `"<reason>: <detail>"`. `Options::detail` uses
+`std::nullopt` for upstream undefined and null, and `Cause` pairs an opaque
+JSON value with an optional Error message so cause detection stays explicit in
+C++. The Effect tagged error encodes `_tag: "ClientError"` and keeps
+`Schema.Defect()` as an opaque JSON `cause` value, matching the port's other
+Defect boundaries; generated client runtime wiring remains outside this unit.
