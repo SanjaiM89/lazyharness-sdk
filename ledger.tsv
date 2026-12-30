@@ -310,7 +310,7 @@ packages/ai/src/protocols/utils/gemini-generate-content.ts	DONE	src/ai/protocols
 packages/ai/src/protocols/utils/gemini-json-schema.ts	DONE	src/ai/protocols/utils/gemini_json_schema.hpp,src/ai/protocols/utils/gemini_json_schema.cpp	
 packages/ai/src/protocols/utils/google-adc.ts	TODO		
 packages/ai/src/protocols/utils/image-sizing.ts	DONE	src/ai/protocols/utils/image_sizing.hpp,src/ai/protocols/utils/image_sizing.cpp	fit, nearest and exact over the media route identity
-packages/ai/src/protocols/utils/interactions-job.ts	TODO		
+packages/ai/src/protocols/utils/interactions-job.ts	DONE	src/ai/protocols/utils/interactions_job.hpp,src/ai/protocols/utils/interactions_job.cpp,tests/ai/interactions_job_test.cpp	pure Content/NativeUsage/Interaction schemas, status/FAILURE tables, canonical errorCode, blocked, reported, inclusive toUsage/modalities/native, modelOutputs and item/cancel paths; focused tests added; make/Effect media-protocol route runtime remains TODO
 packages/ai/src/protocols/utils/lifecycle.ts	DONE	src/ai/protocols/utils/lifecycle.hpp,src/ai/protocols/utils/lifecycle.cpp	
 packages/ai/src/protocols/utils/media-input.ts	DONE	src/ai/protocols/utils/media_input.hpp,src/ai/protocols/utils/media_input.cpp	inline bytes/query/reference/media output/multipart field helpers; focused tests added
 packages/ai/src/protocols/utils/mistral-tool-id.ts	DONE	src/ai/protocols/utils/mistral_tool_id.hpp,src/ai/protocols/utils/mistral_tool_id.cpp	

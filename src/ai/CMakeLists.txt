@@ -29,6 +29,7 @@ add_library(lazycode_ai STATIC
   protocols/utils/cache.cpp
   protocols/utils/claude_model.cpp
   protocols/utils/image_sizing.cpp
+  protocols/utils/interactions_job.cpp
   protocols/utils/lifecycle.cpp
   protocols/utils/media_input.cpp
   protocols/utils/mistral_tool_id.cpp
