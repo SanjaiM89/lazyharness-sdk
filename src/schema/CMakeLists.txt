@@ -99,6 +99,7 @@ add_library(lazycode_schema STATIC
   interaction_settlement.cpp
   instruction.cpp
   instruction_entry.cpp
+  instruction_discovery.cpp
   instructions.cpp
   integration.cpp
   job.cpp

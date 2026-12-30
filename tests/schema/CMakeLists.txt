@@ -84,6 +84,7 @@ add_executable(schema_tests
   skill_file_test.cpp
   skill_instructions_test.cpp
   instructions_test.cpp
+  instruction_discovery_test.cpp
   legacy_event_test.cpp
   local_providers_test.cpp
   location_binding_test.cpp

@@ -953,7 +953,7 @@ packages/core/src/image/photon.ts	TODO
 packages/core/src/image.ts	DONE	src/schema/image.hpp,src/schema/image.cpp,tests/schema/image_test.cpp	host resizer branch: State limits/editor, base64 decode, size errors, exact messages, resizer fallback warnings and allowed output mimes; Effect layer, Photon adapter load and live resizer tests remain
 packages/core/src/instance/service.ts	TODO		
 packages/core/src/instance.ts	TODO		
-packages/core/src/instruction-discovery.ts	TODO		
+packages/core/src/instruction-discovery.ts	DONE	src/schema/instruction_discovery.hpp,src/schema/instruction_discovery.cpp,tests/schema/instruction_discovery_test.cpp	pure File/filenames/AGENTS+CLAUDE fallback/render and keyed renderUpdate with removed/added/changed wording, context-3 diff patch selection via tool_file_diff and JS-length replacement fallback; Effect State/Service/watcher/config/HTTP/session runtime, InstructionDiscovery sources and instruction-discovery.test.ts runtime cases remain TODO
 packages/core/src/instructions/agent.ts	DONE	src/schema/agent_instructions.hpp,src/schema/agent_instructions.cpp	core/agent instruction source: string wrapper for starting/changed/unselected text, structured selected/unselected exact texts, switch inactive+active, same-id active change, silent removal while selected; 4 focused cases pass; session context/instruction-state integration unported
 packages/core/src/instructions/builtins.ts	DONE	src/schema/builtins_instructions.hpp,src/schema/builtins_instructions.cpp	builtin instruction sources: local Date.toDateString date strings, location/cwd/machine environment blocks, temp-dir preference and remote-machine removal/restoration; injected clock/environment/temp facts and location+git adapter; live Location/Global/DateTime wiring remains unported
 packages/core/src/instructions/index.ts	DONE	src/schema/instructions.hpp,src/schema/instructions.cpp	generic instruction source engine: typed make codecs, combine/read/diff, initial/update rendering, canonical JSON SHA-256 hashing, hash-delta apply, diffByKey/listUpdate; sync reads sequential and Values is std::map; placed in schema library to avoid util/schema dependency cycle
@@ -1441,7 +1441,7 @@ packages/core/test/identity.test.ts	TODO
 packages/core/test/image-photon.test.ts	TODO		
 packages/core/test/image-resizer.test.ts	TODO		
 packages/core/test/instance-vanilla.test.ts	TODO		
-packages/core/test/instruction-discovery.test.ts	TODO		
+packages/core/test/instruction-discovery.test.ts	TODO		pure filenames/render/renderUpdate cases covered in tests/schema/instruction_discovery_test.cpp; Effect service/watcher/config/HTTP runtime cases remain TODO
 packages/core/test/instruction-state.test.ts	TODO		
 packages/core/test/instructions/builtins.test.ts	DONE	tests/schema/builtins_instructions_test.cpp,tests/support/instructions_harness.hpp	all 4 literal upstream cases plus 3 focused branch/date cases ported and passing (25 assertions) with TestClock-style mutable time and temp-dir values
 packages/core/test/instructions/index.test.ts	DONE	tests/schema/instructions_test.cpp	all 14 literal upstream cases ported and passing (28 assertions): initial delta, unchanged, changed/removed/null, unavailable blocking/mid-session, absent source, new source, canonical hash, composition order, duplicate/empty errors, list diff

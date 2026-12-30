@@ -1402,3 +1402,7 @@ HTTP requests remain runtime work.
 ## Cross-session tool helpers
 
 `cross_session` ports the pure portions of `packages/core/src/tool/plugin/cross-session.ts`: the `sessionOrigin` metadata key, lenient `Origin` decoding (requiring a `sessionID` starting with `ses`), the metadata builder, the exact `[From session ...]` notice prepended before each user message from another session, `CreateInput` and `PromptInput` validation, and the tool descriptions. Hook messages are handled as JSON objects with a top-level `metadata` field, matching the stored/hook message contract. The Effect plugin hooks, session/agent/model/environment/file-access runtime, tool registration, output messages and `tool-cross-session.test.ts` runtime cases remain unported.
+
+## Instruction discovery helpers
+
+`instruction_discovery` ports the pure portions of `packages/core/src/instruction-discovery.ts`: the `File` model, `filenames` with `AGENTS.md` and optional `CLAUDE.md` fallback, blank-line-separated `render`, and `renderUpdate` keyed by path. Updates list removals, then additions, then changes, use a context-3 jsdiff patch sliced from the first `@@` and JS `trimEnd` whitespace semantics, and choose the patch only when its UTF-16 length is strictly shorter than the replacement rendering, matching the upstream output. The Effect `State`/`Service` layer, Bus notifications, watcher/config/HTTP discovery, instruction source registration and `instruction-discovery.test.ts` runtime cases remain unported.
