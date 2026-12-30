@@ -996,7 +996,7 @@ packages/core/src/mcp/errors.ts	DONE	src/schema/mcp_errors.hpp,src/schema/mcp_er
 packages/core/src/mcp/event-stream.ts	DONE	src/schema/mcp_event_stream.hpp,src/schema/mcp_event_stream.cpp	capped exponential reopen backoff 1s..30s with configurable jitter and reset, EventStreamRejectedError and EventStreamTerminatedError tagged codecs with optional Json data; focused tests in tests/schema/mcp_event_stream_test.cpp
 packages/core/src/mcp/index.ts	TODO		
 packages/core/src/mcp/instructions.ts	DONE	src/schema/mcp_instructions.hpp,src/schema/mcp_instructions.cpp	MCP guidance render/update, server visibility filtering and catalog path checks; focused tests added
-packages/core/src/mcp/lifecycle.ts	TODO		
+packages/core/src/mcp/lifecycle.ts	DONE	src/schema/mcp_lifecycle.hpp,src/schema/mcp_lifecycle.cpp,tests/schema/mcp_lifecycle_test.cpp	pure shared Latch, Retained and Phase/Transition/OfflineStatus variants with next, settle, starting, disabled, needsAuth, retained, retry, offline and unavailable exact transitions and messages; focused tests added; MCP service/client runtime and lifecycle.test.ts runtime cases remain TODO
 packages/core/src/mcp/oauth.ts	TODO		
 packages/core/src/mcp/pool.ts	TODO		
 packages/core/src/mcp/resilience.ts	DONE	src/schema/mcp_resilience.hpp,src/schema/mcp_resilience.cpp	reconnect and six-step cold-start retry schedules, listing-relevant savedKey hashing (remote/local field selection, canonical JSON + sha256), and Saved tool/instruction/skill codecs; focused tests added; DB prune and MCP runtime wiring remain
@@ -1478,7 +1478,7 @@ packages/core/test/mcp/events.test.ts	TODO
 packages/core/test/mcp/identity.test.ts	TODO		
 packages/core/test/mcp/import-boundary.test.ts	TODO		
 packages/core/test/mcp/instructions.test.ts	DONE	tests/schema/mcp_instructions_test.cpp	
-packages/core/test/mcp/lifecycle.test.ts	TODO		
+packages/core/test/mcp/lifecycle.test.ts	TODO		pure lifecycle transitions covered in tests/schema/mcp_lifecycle_test.cpp; property/model tests over sockets, timers and MCP service operations remain TODO
 packages/core/test/mcp/list-changed.test.ts	TODO		
 packages/core/test/mcp/oauth.test.ts	TODO		
 packages/core/test/mcp/pool.test.ts	TODO		

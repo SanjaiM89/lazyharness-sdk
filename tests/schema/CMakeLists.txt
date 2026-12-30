@@ -98,6 +98,7 @@ add_executable(schema_tests
   database_tables_test.cpp
   mcp_event_stream_test.cpp
   mcp_resilience_test.cpp
+  mcp_lifecycle_test.cpp
   mcp_socket_client_test.cpp
   mcp_test.cpp
   mcp_instructions_test.cpp
