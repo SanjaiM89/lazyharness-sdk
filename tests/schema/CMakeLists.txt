@@ -39,6 +39,7 @@ add_executable(schema_tests
   database_errors_test.cpp
   database_path_test.cpp
   environment_files_test.cpp
+  environment_local_test.cpp
   environment_memory_test.cpp
   environment_path_test.cpp
   event_manifest_test.cpp
