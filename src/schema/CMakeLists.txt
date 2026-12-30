@@ -168,6 +168,7 @@ add_library(lazycode_schema STATIC
   pty_ticket.cpp
   push.cpp
   question.cpp
+  ripgrep.cpp
   reference.cpp
   reference_instructions.cpp
   rpc.cpp

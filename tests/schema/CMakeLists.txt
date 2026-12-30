@@ -162,6 +162,7 @@ add_executable(schema_tests
   worktree_test.cpp
   wellknown_plugin_test.cpp
   worktree_directory_test.cpp
+  ripgrep_test.cpp
   worktree_strategies_test.cpp
 )
 target_link_libraries(schema_tests PRIVATE Catch2::Catch2WithMain lazycode_schema)
