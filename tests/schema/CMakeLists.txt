@@ -39,6 +39,7 @@ add_executable(schema_tests
   database_errors_test.cpp
   database_path_test.cpp
   environment_driver_test.cpp
+  environment_workspace_connector_test.cpp
   environment_exec_defaults_test.cpp
   environment_files_test.cpp
   environment_local_test.cpp
