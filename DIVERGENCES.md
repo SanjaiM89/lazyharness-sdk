@@ -1286,3 +1286,15 @@ JSON value with an optional Error message so cause detection stays explicit in
 C++. The Effect tagged error encodes `_tag: "ClientError"` and keeps
 `Schema.Defect()` as an opaque JSON `cause` value, matching the port's other
 Defect boundaries; generated client runtime wiring remains outside this unit.
+
+## Persistent PTY binary resolution
+
+`persistent_pty_binary` ports the Node, Bun and workerd binary resolvers.
+`Asset` is a variant of absent, path string and embedded descriptor, modeling
+the build-time `pty-binding.ts` contract while the compiled binding value stays
+outside the unit. Node and Bun read `OPENCODE_PTY_BIN` through an injectable
+environment override, with empty values falling through like upstream's `||`.
+Bun's embedded descriptor delegates to the already-ported private executable
+installer under `<bin>/opencode-pty`; when no reader callback is supplied it
+reads the descriptor path from disk. Workerd throws the upstream unavailable
+message. Daemon/index callers and platform process spawning remain TODO.

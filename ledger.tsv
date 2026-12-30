@@ -1022,12 +1022,12 @@ packages/core/src/permission/policy.ts	DONE	src/schema/permission_policy.hpp,src
 packages/core/src/permission/saved.ts	TODO		
 packages/core/src/permission/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	permission table descriptor, project cascade reference and unique project/action/resource index (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/permission.ts	TODO		
-packages/core/src/persistent-pty/binary.bun.ts	TODO		
-packages/core/src/persistent-pty/binary.node.ts	TODO		
-packages/core/src/persistent-pty/binary.workerd.ts	TODO		
+packages/core/src/persistent-pty/binary.bun.ts	DONE	src/util/persistent_pty_binary.hpp,src/util/persistent_pty_binary.cpp,tests/util/persistent_pty_binary_test.cpp	environment override precedence, string asset and embedded private-executable install
+packages/core/src/persistent-pty/binary.node.ts	DONE	src/util/persistent_pty_binary.hpp,src/util/persistent_pty_binary.cpp,tests/util/persistent_pty_binary_test.cpp	nodeAvailable flag, process/eplicit override and default binary resolution
+packages/core/src/persistent-pty/binary.workerd.ts	DONE	src/util/persistent_pty_binary.hpp,src/util/persistent_pty_binary.cpp,tests/util/persistent_pty_binary_test.cpp	workerd unavailable flag and exact failure message
 packages/core/src/persistent-pty/daemon.ts	TODO		
 packages/core/src/persistent-pty/index.ts	TODO		
-packages/core/src/persistent-pty/pty-binding.ts	TODO		
+packages/core/src/persistent-pty/pty-binding.ts	DONE	src/util/persistent_pty_binary.hpp,src/util/persistent_pty_binary.cpp,tests/util/persistent_pty_binary_test.cpp	string/embedded/absent binding contract
 packages/core/src/persistent-pty.ts	TODO		
 packages/core/src/plugin/agent.ts	TODO		
 packages/core/src/plugin/command.ts	TODO		pure append/render, MCP prompt text/name/argument/error helpers and install of built-in init/review plus MCP prompt commands implemented in src/util/command_plugin.hpp,src/util/command_plugin.cpp,src/util/command_templates.hpp; Bus/Mcp/Location plugin runtime registration waits for plugin runtime

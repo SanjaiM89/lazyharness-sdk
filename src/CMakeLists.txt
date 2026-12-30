@@ -65,6 +65,7 @@ add_library(lazycode_util STATIC
   util/app.cpp
   util/patch.cpp
   util/private_executable.cpp
+  util/persistent_pty_binary.cpp
   util/provider_gateway.cpp
   util/push_crypto.cpp
   util/pty_protocol.cpp
