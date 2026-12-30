@@ -64,6 +64,7 @@ add_executable(schema_tests
   plugin_instance_store_test.cpp
   plugin_sdk_store_test.cpp
   plugin_update_test.cpp
+  plugin_source_package_test.cpp
   project_schema_test.cpp
   project_sql_test.cpp
   reference_instructions_test.cpp

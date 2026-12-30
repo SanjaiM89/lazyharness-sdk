@@ -2129,7 +2129,7 @@ packages/plugin/src/runtime-modules.ts	TODO
 packages/plugin/src/runtime.ts	TODO		
 packages/plugin/src/source.bun.ts	TODO		
 packages/plugin/src/source.node.ts	TODO		
-packages/plugin/src/source.package.ts	TODO		
+packages/plugin/src/source.package.ts	DONE	src/schema/plugin_source_package.hpp,src/schema/plugin_source_package.cpp,tests/schema/plugin_source_package_test.cpp	missingPackageTarget scoped/unscoped package name extraction, # import skip, nearest package.json ancestor search and importer-directory fallback with injectable exists; node/bun loaders remain TODO
 packages/plugin/src/source.ts	TODO		
 packages/plugin/src/storage.ts	DONE	src/schema/plugin_contracts.hpp	type-only; StorageEntry/ScanOptions/ScanResult contracts mapped to structs
 packages/plugin/src/tui/context.ts	TODO		

@@ -133,6 +133,7 @@ add_library(lazycode_schema STATIC
   permission.cpp
   permission_policy.cpp
   permission_saved.cpp
+  plugin_source_package.cpp
   persistent_pty.cpp
   plugin.cpp
   plugin_fork_notice.cpp

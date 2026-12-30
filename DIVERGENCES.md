@@ -1252,3 +1252,13 @@ models the insert-on-conflict contract over project rows: a new row stores the
 canonical worktree and empty sandboxes, while a conflict only updates the VCS
 column when the provided value differs or clears an existing value. Wiring
 these statements to the database runtime remains outside this helper.
+
+## Plugin source package target resolution
+
+`plugin_source_package` ports `missingPackageTarget` for POSIX path semantics
+and accepts an optional injected `exists` predicate; when omitted it checks the
+real filesystem. Package-internal `#` imports return nothing, scoped and
+unscoped specifiers reduce to their package name, and the search walks from the
+importer directory to the nearest `package.json`, falling back to the importer
+directory when none exists. The node/bun source loaders that call this helper
+remain outside the unit.
