@@ -1885,7 +1885,7 @@ packages/server/src/handlers/voice.ts	TODO
 packages/server/src/handlers/websearch.ts	TODO		
 packages/server/src/handlers/worktree.ts	TODO		
 packages/server/src/handlers.ts	TODO		
-packages/server/src/location.ts	TODO		
+packages/server/src/location.ts	DONE	src/server/location.hpp,src/server/location.cpp,tests/server/location_test.cpp	location error mapping, response envelope, session ID validation/lookup mapping and requestRef query/header/fallback resolution; LocationMiddleware/HTTP layer wiring remains pending
 packages/server/src/media-uri.ts	DONE	src/server/media_uri.hpp,src/server/media_uri.cpp	experimental-media-uri capability header check
 packages/server/src/middleware/authorization.ts	TODO		
 packages/server/src/middleware/defect-response.ts	DONE	src/server/middleware/defect_response.hpp,src/server/middleware/defect_response.cpp,tests/server/defect_response_test.cpp	empty-500 detection, StorageFailure message fallback, UnknownError ref body, redacted route annotations and Effect-style URL redaction; focused cases added; HttpRouter middleware wiring and live defect-response.test.ts remain TODO

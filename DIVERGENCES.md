@@ -1298,3 +1298,18 @@ Bun's embedded descriptor delegates to the already-ported private executable
 installer under `<bin>/opencode-pty`; when no reader callback is supplied it
 reads the descriptor path from disk. Workerd throws the upstream unavailable
 message. Daemon/index callers and platform process spawning remain TODO.
+
+## Server location helpers
+
+`server/location` ports the synchronous pieces of `packages/server/src/location.ts`.
+`locationError` maps `FileSystem.DirectoryNotFoundError` fields to
+`LocationNotFoundError`; `response` wraps data with the resolved
+`schema::location::Info`; `sessionInfo` validates the raw session ID as a JSON
+value, reports `InvalidRequestError` with field `sessionID`, and maps an absent
+lookup to `SessionNotFoundError` through the existing `missingSession` helper.
+`requestRef` resolves `location[directory]` from the request URL (absolute or
+relative to `http://localhost`), otherwise a non-empty lowercase
+`x-opencode-directory` header decoded with `decodeURIComponent` semantics and
+raw fallback on malformed escapes or invalid UTF-8, otherwise the fallback
+directory (defaulting to `std::filesystem::current_path()`). The `LocationServiceMap`
+and `LocationMiddleware` HTTP layer wiring remains pending.

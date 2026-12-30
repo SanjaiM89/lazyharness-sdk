@@ -13,6 +13,7 @@ add_library(lazycode_server STATIC
   server_info.cpp
   service_status.cpp
   handlers/session_error.cpp
+  location.cpp
   middleware/defect_response.cpp
   middleware/schema_error.cpp
 )

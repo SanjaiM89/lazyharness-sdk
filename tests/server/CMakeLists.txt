@@ -4,6 +4,7 @@ add_executable(server_tests
   defect_response_test.cpp
   etag_test.cpp
   helpers_test.cpp
+  location_test.cpp
   options_test.cpp
   remote_access_test.cpp
   request_site_test.cpp
