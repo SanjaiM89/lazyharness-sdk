@@ -1390,3 +1390,7 @@ HTTP requests remain runtime work.
 ## Job list helpers
 
 `job_list` ports the pure `toItem`/`item` mapping and `read` fold from `packages/core/src/job/list.ts`. `Row.recovery` is the parsed JSON column value (as Drizzle's `mode: "json"` exposes), and `read` decodes it through the schema codec and skips invalid rows. `read` accepts an `Active` ordered map (setting an existing key replaces its value without changing insertion order) and sorts rows by `time_created` then `notification_id` to mirror the database query ordering. The `shell_persistent::present` helper now preserves an explicit `false` marker, matching upstream. The SQL query, SynchronizedRef locking, Effect span and Job service runtime remain unported, and `job.test.ts` runtime cases remain TODO.
+
+## Reference list helpers
+
+`reference_list` ports the pure `SourceMap` editor and `list` mapping from `packages/core/src/reference.ts`. The source map preserves JavaScript Map insertion order on replacement and removal. Listing copies `description` and `hidden` only when present on the source, includes local sources directly, and includes git sources only when `Repository.parse` succeeds for a remote reference and `validateBranch` accepts a non-empty branch; empty branches are treated as absent like JavaScript truthiness, and git paths use `Repository.cachePath` under the injected repos root. Effect State transforms, refresh/cache scheduling, polling fibers, Bus notification and the `reference.test.ts` runtime cases remain unported.

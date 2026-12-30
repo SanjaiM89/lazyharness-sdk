@@ -1169,7 +1169,7 @@ packages/core/src/push/list.ts	TODO
 packages/core/src/push/sender.ts	TODO		
 packages/core/src/push/watcher.ts	TODO		
 packages/core/src/reference/instructions.ts	DONE	src/schema/reference_instructions.hpp,src/schema/reference_instructions.cpp	reference guidance source and injected list Service: filter described references, sort by name, render available_references entries, listUpdate added/changed/removed, removed sentinel when empty; live Reference.Service runtime remains TODO in reference.ts; sorting is bytewise std::string vs localeCompare
-packages/core/src/reference.ts	TODO		
+packages/core/src/reference.ts	DONE	src/schema/reference_list.hpp,src/schema/reference_list.cpp,tests/schema/reference_list_test.cpp	insertion-ordered SourceMap editor and pure list mapping local sources directly plus git sources through repository parse/isRemote/branch validation/cachePath while skipping invalid, local-file and bad-branch entries; Effect State/refresh/polling/Bus/RepositoryCache runtime and reference.test.ts cases remain TODO
 packages/core/src/repository-cache.ts	TODO		
 packages/core/src/repository.ts	DONE	src/util/repository.hpp,src/util/repository.cpp	pure reference parsing: GitHub shorthand/github: prefix, host/path, scp, ssh/https/file URLs, unsafe host/segment rejection, branch validation, typed errors, cache path/identity/same; repository-cache runtime remains unported
 packages/core/src/ripgrep/binary.ts	DONE	src/schema/ripgrep.hpp,src/schema/ripgrep.cpp,tests/schema/ripgrep_test.cpp	download SHA-256 verification helper with exact failure message; binary discovery/download/extraction/private-executable and AppNode service runtime pending
@@ -1611,7 +1611,7 @@ packages/core/test/push-list.test.ts	TODO
 packages/core/test/push-sender.test.ts	TODO		
 packages/core/test/push-watcher.test.ts	TODO		
 packages/core/test/reference-instructions.test.ts	DONE	tests/schema/reference_instructions_test.cpp,tests/support/instructions_harness.hpp	all 4 literal upstream cases ported and passing (8 assertions) using readInitial/readUpdate harness from upstream test/lib/instructions.ts
-packages/core/test/reference.test.ts	TODO		
+packages/core/test/reference.test.ts	TODO		pure reference list and source map behavior covered in tests/schema/reference_list_test.cpp; Effect State/Bus/cache runtime cases remain TODO
 packages/core/test/repository-cache.test.ts	TODO		
 packages/core/test/repository.test.ts	DONE	tests/util/repository_test.cpp	all 7 upstream cases ported and passing, including the parameterized unsafe-host loop
 packages/core/test/ripgrep.test.ts	TODO		literal RipgrepBinary.verify cases and pure preview/UTF-8/submatch/path/failure/arg builder cases ported in tests/schema/ripgrep_test.cpp; live Environment/Ripgrep Service cases remain TODO

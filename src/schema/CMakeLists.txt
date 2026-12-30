@@ -171,6 +171,7 @@ add_library(lazycode_schema STATIC
   question.cpp
   ripgrep.cpp
   reference.cpp
+  reference_list.cpp
   reference_instructions.cpp
   rpc.cpp
   server_event.cpp
