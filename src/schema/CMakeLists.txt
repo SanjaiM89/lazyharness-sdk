@@ -79,6 +79,8 @@ add_library(lazycode_schema STATIC
   formatter_builtins.cpp
   go_refusal.cpp
   identity.cpp
+  image.cpp
+  image_photon.cpp
   generate.cpp
   goal.cpp
   helpers.cpp

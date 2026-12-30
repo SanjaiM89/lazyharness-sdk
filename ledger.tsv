@@ -944,13 +944,13 @@ packages/core/src/git.ts	TODO
 packages/core/src/github-copilot/models.ts	TODO		
 packages/core/src/identity/oidc.ts	TODO		
 packages/core/src/identity.ts	DONE	src/schema/identity.hpp,src/schema/identity.cpp,tests/schema/identity_test.cpp	configured identities merge, {identity:id} placeholder/bearer/requestHeaders helpers, credential owns check, lenient JWT claims/expiry, provider identity map with document filter, command output parser, error messages and codecs; source helper DONE, OIDC signIn/refresh, command cache and Effect Service/Layer runtime pending
-packages/core/src/image/photon-normalize.ts	TODO		
-packages/core/src/image/photon-wasm.bun.ts	TODO		
-packages/core/src/image/photon-wasm.node.ts	TODO		
-packages/core/src/image/photon-wasm.workerd.ts	TODO		
+packages/core/src/image/photon-normalize.ts	DONE	src/schema/image_photon.hpp,src/schema/image_photon.cpp,tests/schema/image_photon_test.cpp	normalize heuristics against injectable Photon binding: passthrough rules, transparency sampling, JPEG recompression, progressive 0.75 resize and encoder ordering; wasm worker runtime remains
+packages/core/src/image/photon-wasm.bun.ts	DONE	src/schema/image_photon.hpp,src/schema/image_photon.cpp,tests/schema/image_photon_test.cpp	compiled file asset path provider contract; bundle wiring remains
+packages/core/src/image/photon-wasm.node.ts	DONE	src/schema/image_photon.hpp,src/schema/image_photon.cpp,tests/schema/image_photon_test.cpp	OPENCODE_PHOTON_WASM_PATH override and package export resolver contract; module resolution wiring remains
+packages/core/src/image/photon-wasm.workerd.ts	DONE	src/schema/image_photon.hpp,src/schema/image_photon.cpp,tests/schema/image_photon_test.cpp	empty workerd path provider, availability and unavailable error contract; runtime wiring remains
 packages/core/src/image/photon-worker.ts	TODO		
 packages/core/src/image/photon.ts	TODO		
-packages/core/src/image.ts	TODO		
+packages/core/src/image.ts	DONE	src/schema/image.hpp,src/schema/image.cpp,tests/schema/image_test.cpp	host resizer branch: State limits/editor, base64 decode, size errors, exact messages, resizer fallback warnings and allowed output mimes; Effect layer, Photon adapter load and live resizer tests remain
 packages/core/src/instance/service.ts	TODO		
 packages/core/src/instance.ts	TODO		
 packages/core/src/instruction-discovery.ts	TODO		

@@ -51,6 +51,8 @@ add_executable(schema_tests
   generate_test.cpp
   go_refusal_test.cpp
   identity_test.cpp
+  image_test.cpp
+  image_photon_test.cpp
   identifier_test.cpp
   interaction_settlement_test.cpp
   job_recovery_test.cpp

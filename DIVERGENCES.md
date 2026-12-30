@@ -1343,3 +1343,9 @@ certificate decision (pass through without TLS or for plain HTTP, fail on a
 runtime without a sender, otherwise apply the sender and force redirects to
 `error` unless the request requested `manual`). LayerNode composition and live
 HTTP requests remain runtime work.
+
+## Image helpers
+
+`image` ports the host-supplied resizer branch: limits state/editor, base64 decode, size and decode error messages, resizer failure/invalid-output warning events and fallback precedence, allowed output MIME set, and exact base64 size enforcement. Throwing callbacks stand in for rejected promises; the Effect layer, dynamic Photon adapter loading, and the worker postMessage protocol stay with the runtime.
+
+`image_photon` ports `photon-normalize.ts` against an injectable Photon binding with `Photon::Image` shared pointers standing in for wasm frees, and provides the Node/Bun/workerd wasm path providers with availability and the exact unavailable error. The concrete photon-node wasm module and worker runtime remain to be wired.
