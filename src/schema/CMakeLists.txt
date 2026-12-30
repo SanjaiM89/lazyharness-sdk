@@ -156,6 +156,7 @@ add_library(lazycode_schema STATIC
   prompt_input.cpp
   provider.cpp
   pty.cpp
+  pty_process.cpp
   pty_ticket.cpp
   push.cpp
   question.cpp

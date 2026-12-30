@@ -1349,3 +1349,7 @@ HTTP requests remain runtime work.
 `image` ports the host-supplied resizer branch: limits state/editor, base64 decode, size and decode error messages, resizer failure/invalid-output warning events and fallback precedence, allowed output MIME set, and exact base64 size enforcement. Throwing callbacks stand in for rejected promises; the Effect layer, dynamic Photon adapter loading, and the worker postMessage protocol stay with the runtime.
 
 `image_photon` ports `photon-normalize.ts` against an injectable Photon binding with `Photon::Image` shared pointers standing in for wasm frees, and provides the Node/Bun/workerd wasm path providers with availability and the exact unavailable error. The concrete photon-node wasm module and worker runtime remain to be wired.
+
+## PTY process contract
+
+`pty_process` ports the `Proc`/`Opts`/`Disp`/`Exit` contracts, the workerd unavailable error, Node module resolution with `OPENCODE_NODE_PTY_PATH`, the Windows single-executable ConPTY flag, and Bun Windows Ctrl+C console preparation with its exact failure message and guaranteed close. Native `node-pty`/`bun-pty` module loading and the stateful PTY Service runtime remain platform/runtime work; spawn adapters forward over injectable bindings; native handles are owned by shared pointers.

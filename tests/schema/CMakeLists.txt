@@ -118,6 +118,7 @@ add_executable(schema_tests
   session_legacy_test.cpp
   persistent_pty_test.cpp
   pty_info_schema_test.cpp
+  pty_process_test.cpp
   session_context_usage_test.cpp
   session_command_test.cpp
   session_skill_test.cpp

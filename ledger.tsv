@@ -1158,10 +1158,10 @@ packages/core/src/provider-packages.generated.ts	TODO		provider/api/auth table p
 packages/core/src/provider-packages.ts	TODO		pure aliases/get/usesAPIKeyAuth/oauthTokenKey ported in src/ai/provider_package_metadata.*; dynamic load remains unported
 packages/core/src/provider.ts	TODO		
 packages/core/src/pty/protocol.ts	DONE	src/util/pty_protocol.hpp,src/util/pty_protocol.cpp	control frame, UTF-8 frame decoding and chunked replay
-packages/core/src/pty/pty.bun.ts	TODO		
-packages/core/src/pty/pty.node.ts	TODO		
-packages/core/src/pty/pty.ts	TODO		
-packages/core/src/pty/pty.workerd.ts	TODO		
+packages/core/src/pty/pty.bun.ts	DONE	src/schema/pty_process.hpp,src/schema/pty_process.cpp,tests/schema/pty_process_test.cpp	Windows console Ctrl+C preparation with error and close semantics plus spawn forwarding adapter over injectable bun-pty binding; FFI loading remains
+packages/core/src/pty/pty.node.ts	DONE	src/schema/pty_process.hpp,src/schema/pty_process.cpp,tests/schema/pty_process_test.cpp	OPENCODE_NODE_PTY_PATH module resolution, Windows SEA conpty option, and spawn forwarding adapter over injectable node-pty binding; native module loading remains
+packages/core/src/pty/pty.ts	DONE	src/schema/pty_process.hpp,src/schema/pty_process.cpp,tests/schema/pty_process_test.cpp	Proc/Disp/Exit/Opts spawn contracts and runtime type aliases; live node/bun bindings and PTY service runtime remain
+packages/core/src/pty/pty.workerd.ts	DONE	src/schema/pty_process.hpp,src/schema/pty_process.cpp,tests/schema/pty_process_test.cpp	workerd spawn failure with exact unavailable message; runtime gating remains
 packages/core/src/pty/ticket.ts	DONE	src/util/pty_ticket.hpp,src/util/pty_ticket.cpp,tests/util/pty_ticket_test.cpp	in-memory TTL store with atomic one-time scoped consume; Effect Cache replaced by store; global node wiring omitted
 packages/core/src/pty.ts	TODO		
 packages/core/src/push/crypto.ts	DONE	src/util/push_crypto.hpp,src/util/push_crypto.cpp	P-256 newServerKey/serverKeyFromPrivate, canonical point check, ECDH + HKDF-SHA256 agreement, AES-256-GCM seal with explicit/random nonce
