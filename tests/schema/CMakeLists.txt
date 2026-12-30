@@ -90,6 +90,7 @@ add_executable(schema_tests
   permission_v1_test.cpp
   modal_models_test.cpp
   model_test.cpp
+  models_dev_v1_test.cpp
   model_parse_test.cpp
   oauth_litellm_test.cpp
   provider_amazon_bedrock_test.cpp

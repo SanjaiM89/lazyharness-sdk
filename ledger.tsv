@@ -1010,7 +1010,7 @@ packages/core/src/model-resolver.ts	TODO
 packages/core/src/model-retry.ts	DONE	src/ai/model_retry.hpp,src/ai/model_retry.cpp	retry policy state, unreachable/certificate detection, exponential backoff with jitter and retry-after, timeout cap, retry/retryOneShot templates
 packages/core/src/model.ts	TODO		
 packages/core/src/models-dev/bundled.ts	TODO		
-packages/core/src/models-dev/v1.ts	TODO		
+packages/core/src/models-dev/v1.ts	DONE	src/schema/models_dev_v1.hpp,src/schema/models_dev_v1.cpp,tests/schema/models_dev_v1_test.cpp	isV1 detection and toV2 provider/model conversion with strict optional-field validation, cost tiers, reasoning options, protocol/interleaved and experimental modes; catalog snapshot/service runtime remains TODO
 packages/core/src/models-dev.ts	TODO		
 packages/core/src/oauth/dpop.ts	DONE	src/util/oauth_dpop.hpp,src/util/oauth_dpop.cpp	Key struct/generation, ES256 DPoP JWK proof with ordered header/claims, URL htu stripping query/fragment, key validation
 packages/core/src/oauth/litellm.ts	DONE	src/schema/oauth_litellm.hpp,src/schema/oauth_litellm.cpp	LiteLLM provider/canonical check, strict browser SignIn metadata decode, gatewayURL /v1 token acceptance; plugin integration row remains

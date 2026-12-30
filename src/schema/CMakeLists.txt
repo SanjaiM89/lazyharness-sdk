@@ -128,6 +128,7 @@ add_library(lazycode_schema STATIC
   modal_models.cpp
   model_compatibility.cpp
   models_dev.cpp
+  models_dev_v1.cpp
   oauth_litellm.cpp
   permission.cpp
   permission_policy.cpp

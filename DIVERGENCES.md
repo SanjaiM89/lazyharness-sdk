@@ -1222,3 +1222,12 @@ restricted identity to legacy callbacks whose `seed()` fails with
 workspace drivers" }`. The connected driver handle is a virtual `Driver` with
 static `DriverOptions`; Effect `RegistryService`/node construction and the
 environment runtime remain outside this contract unit.
+
+## Models.dev v1 catalog conversion
+
+`models_dev_v1` ports the pure `isV1` and `toV2` catalog conversion with JSON
+objects represented by sorted `Json` maps rather than JavaScript insertion
+order. Optional v1 fields are validated strictly, and providers or models that
+fail schema decoding are skipped while v2 and mixed catalog entries are kept.
+The bundled snapshot loader and the models-dev service/refresh runtime remain
+outside this helper.
