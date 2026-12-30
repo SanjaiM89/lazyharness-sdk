@@ -1313,3 +1313,12 @@ relative to `http://localhost`), otherwise a non-empty lowercase
 raw fallback on malformed escapes or invalid UTF-8, otherwise the fallback
 directory (defaulting to `std::filesystem::current_path()`). The `LocationServiceMap`
 and `LocationMiddleware` HTTP layer wiring remains pending.
+
+## Declarative database migrations
+
+`database_migrations` holds the 72 declarative SQL migration descriptors from
+`packages/core/src/database/migration/` in generated application order, keeping
+each id, `foreignKeys` flag and literal statement text. The 8 imperative
+migrations (database introspection, filesystem blob adoption/hashing and
+session metadata rewrites) remain with the database execution runtime, as do
+`migration.ts` apply/execute and `migration.gen.ts`.

@@ -115,6 +115,7 @@ add_library(lazycode_schema STATIC
   machine_join.cpp
   machine_frames.cpp
   kv.cpp
+  database_migrations.cpp
   database_tables.cpp
   managed_policy.cpp
   mcp.cpp
