@@ -73,6 +73,7 @@ add_library(lazycode_schema STATIC
   file_diff.cpp
   filesystem.cpp
   filesystem_error.cpp
+  filesystem_fff.cpp
   form.cpp
   formatter.cpp
   formatter_builtins.cpp

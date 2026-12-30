@@ -1262,3 +1262,14 @@ unscoped specifiers reduce to their package name, and the search walks from the
 importer directory to the nearest `package.json`, falling back to the importer
 directory when none exists. The node/bun source loaders that call this helper
 remain outside the unit.
+
+## Filesystem FFF binding
+
+`filesystem_fff` models the upstream `fff.ts` result union as `Result<T,
+string>` and the picker/backend callbacks as virtual C++ interfaces. `bind`
+delegates availability and creation to an optional shared backend, preserving
+the upstream behavior that a present backend's `create` is called even when it
+reports unavailable; a missing backend returns the configured unavailable
+message. The workerd adapter binds no backend with the upstream message. The
+native Node and Bun backends that load the external fff modules remain outside
+this contract unit.

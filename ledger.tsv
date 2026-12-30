@@ -924,8 +924,8 @@ packages/core/src/file-write.ts	TODO
 packages/core/src/filesystem/error.ts	DONE	src/schema/filesystem_error.hpp,src/schema/filesystem_error.cpp	FileSystem.UnavailableError tagged schema codec with message and focused tests in tests/schema/core_errors_test.cpp
 packages/core/src/filesystem/fff.bun.ts	TODO		
 packages/core/src/filesystem/fff.node.ts	TODO		
-packages/core/src/filesystem/fff.ts	TODO		
-packages/core/src/filesystem/fff.workerd.ts	TODO		
+packages/core/src/filesystem/fff.ts	DONE	src/schema/filesystem_fff.hpp,src/schema/filesystem_fff.cpp,tests/schema/filesystem_fff_test.cpp	Result/Picker/Backend contracts and bind availability/create delegation with configurable unavailable message; native node/bun backends remain TODO
+packages/core/src/filesystem/fff.workerd.ts	DONE	src/schema/filesystem_fff.hpp,src/schema/filesystem_fff.cpp,tests/schema/filesystem_fff_test.cpp	workerd adapter binds no backend with "fff unavailable on workerd runtime" message; runtime wiring remains TODO
 packages/core/src/filesystem/file-watch.ts	TODO		
 packages/core/src/filesystem/location-watcher-policy.ts	DONE	src/schema/location_watcher_policy.hpp,src/schema/location_watcher_policy.cpp,tests/schema/location_watcher_policy_test.cpp	synchronous Policy store: lazy replay of transforms in registration order, Editor add/list, idempotent registration disposal, coalesced batch notifications with fresh reads, nested batches, reentrant latest-current listener delivery, observer disposal and reload; source helper DONE, State/Effect Scope and app-node service wiring pending
 packages/core/src/filesystem/location-watcher.ts	TODO		
