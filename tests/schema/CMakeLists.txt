@@ -152,6 +152,7 @@ add_executable(schema_tests
   plugin_domains_test.cpp
   tool_input_repair_test.cpp
   tool_output_test.cpp
+  tool_render_test.cpp
   tool_test.cpp
   tool_search_test.cpp
   tool_session_interrupt_test.cpp

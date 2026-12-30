@@ -219,6 +219,7 @@ add_library(lazycode_schema STATIC
   vcs_patch.cpp
   tool_input_repair.cpp
   tool_output.cpp
+  tool_render.cpp
   tool_search.cpp
   tool_session_interrupt.cpp
   tool_todo.cpp

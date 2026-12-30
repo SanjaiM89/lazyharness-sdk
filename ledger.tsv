@@ -1282,8 +1282,8 @@ packages/core/src/tool/plugin/codemode-worker.ts	TODO
 packages/core/src/tool/plugin/cross-session.ts	DONE	src/schema/cross_session.hpp,src/schema/cross_session.cpp,tests/schema/cross_session_test.cpp	pure originKey/Origin metadata decode, metadata builder, exact origin notice user-message prepend transform, CreateInput/PromptInput validation and tool descriptions; Effect plugin hooks/agents/sessions/Model/Environment/FSUtil runtime, tool registration and tool-cross-session.test.ts runtime cases remain TODO
 packages/core/src/tool/plugin/edit.ts	TODO		
 packages/core/src/tool/plugin/file-diff.ts	DONE	src/schema/tool_file_diff.hpp,src/schema/tool_file_diff.cpp	jsdiff 8.0.4 line tokenizer/Myers diff/structuredPatch/formatPatch and whole-file fast path with exact status default; literal 2916-pair corpus test plus status check pass; source DONE
-packages/core/src/tool/plugin/glob.ts	TODO		
-packages/core/src/tool/plugin/grep.ts	TODO		
+packages/core/src/tool/plugin/glob.ts	DONE	src/schema/tool_render.hpp,src/schema/tool_render.cpp,tests/schema/tool_render_test.cpp	pure toModelContent empty/path lines and truncation notice; focused tests added; Effect plugin registration, FileAccess/Ripgrep/Location runtime and plugin tests remain TODO
+packages/core/src/tool/plugin/grep.ts	DONE	src/schema/tool_render.hpp,src/schema/tool_render.cpp,tests/schema/tool_render_test.cpp	pure note/render/toModelContent grouping, long-line match notes with UTF-16 length and submatch cap, byte-budget truncation with notice; focused tests added; Effect plugin registration, permission/FileAccess/Ripgrep runtime and plugin tests remain TODO
 packages/core/src/tool/plugin/image-generate.ts	TODO		
 packages/core/src/tool/plugin/machine.ts	TODO		
 packages/core/src/tool/plugin/mcp-events.ts	TODO		
@@ -1614,7 +1614,7 @@ packages/core/test/reference-instructions.test.ts	DONE	tests/schema/reference_in
 packages/core/test/reference.test.ts	TODO		pure reference list and source map behavior covered in tests/schema/reference_list_test.cpp; Effect State/Bus/cache runtime cases remain TODO
 packages/core/test/repository-cache.test.ts	TODO		
 packages/core/test/repository.test.ts	DONE	tests/util/repository_test.cpp	all 7 upstream cases ported and passing, including the parameterized unsafe-host loop
-packages/core/test/ripgrep.test.ts	TODO		literal RipgrepBinary.verify cases and pure preview/UTF-8/submatch/path/failure/arg builder cases ported in tests/schema/ripgrep_test.cpp; live Environment/Ripgrep Service cases remain TODO
+packages/core/test/ripgrep.test.ts	TODO		literal RipgrepBinary.verify cases and pure preview/UTF-8/submatch/path/failure/arg builder cases ported in tests/schema/ripgrep_test.cpp, and GrepTool.toModelContent note/byte-cap cases covered in tests/schema/tool_render_test.cpp; live Environment/Ripgrep Service cases remain TODO
 packages/core/test/rpc-handler-errors.test.ts	TODO		
 packages/core/test/session-activation.test.ts	TODO		
 packages/core/test/session-archive.test.ts	TODO		
