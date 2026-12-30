@@ -66,6 +66,8 @@ add_library(lazycode_schema STATIC
   credential_legacy.cpp
   environment.cpp
   environment_exec_defaults.cpp
+  environment_driver.cpp
+  environment_index.cpp
   environment_files.cpp
   environment_local.cpp
   environment_memory.cpp

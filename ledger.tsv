@@ -904,11 +904,11 @@ packages/core/src/effect/websocket-constructor/websocket-constructor.node.ts	DON
 packages/core/src/effect/websocket-constructor/websocket-constructor.workerd.ts	DONE	src/util/websocket_constructor.hpp,src/util/websocket_constructor.cpp,tests/util/websocket_constructor_test.cpp	global WebSocket constructor protocols and options-object TypeError rule; layer wiring pending
 packages/core/src/effect/websocket-constructor.ts	DONE	src/util/websocket_constructor.hpp,src/util/websocket_constructor.cpp,tests/util/websocket_constructor_test.cpp	barrel proxy re-export and platform constructor selection; Effect layer wiring pending
 packages/core/src/env-secret/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	env_secret table descriptor, project cascade reference and unique scope_key/name index (portable descriptor; SQLite execution wiring remains TODO)
-packages/core/src/environment/driver.ts	TODO		
+packages/core/src/environment/driver.ts	DONE	src/schema/environment_driver.hpp,src/schema/environment_driver.cpp,tests/schema/environment_driver_test.cpp	lazy per-operation acquire/release Driver with lease-preserving spawn/spawnToFile callbacks, Environment.Failed/PlatformError mappings, recursive transient link classification and LinkClosedCause; helper source DONE, Effect Service/driver runtime pending
 packages/core/src/environment/exec-defaults.ts	DONE	src/schema/environment_driver.hpp,src/schema/environment_exec_defaults.hpp,src/schema/environment_exec_defaults.cpp,tests/schema/environment_exec_defaults_test.cpp	GNU process-backed Files operations with 44/45/46 exit protocol, output caps and exact error parsing; spawnToFile wrapper with dash-command guard, umask/mkdir/noclobber script, merged-file output, signal exit and kill; makeFiles override merge; helper source DONE, Environment service/driver runtime pending
 packages/core/src/environment/files.ts	DONE	src/schema/environment_files.hpp,src/schema/environment_files.cpp,tests/schema/environment_files_test.cpp	Files contract and isValidReadRange/typeFollowing/exists/paginate/readAhead/stream; helper source DONE over injectable backend callbacks, process-backed exec helpers now ported, driver/Environment service runtime pending
 packages/core/src/environment/host.ts	DONE	src/util/environment_host.hpp,src/util/environment_host.cpp	Interface.available, unavailableSpawner returning typed PlatformError with location has no execution plane message, unavailableLayer false and global node providing available=true; focused tests in tests/util/environment_host_test.cpp
-packages/core/src/environment/index.ts	TODO		
+packages/core/src/environment/index.ts	DONE	src/schema/environment_index.hpp,src/schema/environment_index.cpp,src/schema/environment_driver.hpp,src/schema/environment_driver.cpp,src/schema/environment_exec_defaults.hpp,src/schema/environment_exec_defaults.cpp,tests/schema/environment_driver_test.cpp	make/bare/local/workspace/unavailable with explicit path/local/available ownership, three-state rg declaration, home/shell defaults and Files/spawnToFile wiring; helper source DONE, Effect Service/node/CurrentWorkingDirectory/workingDirectoryResolver Location runtime pending
 packages/core/src/environment/local.ts	DONE	src/schema/environment_local.hpp,src/schema/environment_local.cpp,src/platform/file_ops.hpp,src/platform/file_ops.cpp,tests/schema/environment_local_test.cpp	host POSIX Files binding: lstat/stat semantics, symlink-following reads/lists, range clamping incl zero-size pseudo-files, atomic writeStream staging/permission stripping/cleanup, native lazy stream, realpath and move-into-directory; makeLocalDriver over shared platform spawner and closeStagedFile; helper source DONE, Environment service/exec driver runtime pending
 packages/core/src/environment/memory.ts	DONE	src/schema/environment_memory.hpp,src/schema/environment_memory.cpp,tests/schema/environment_memory_test.cpp	in-memory Files driver over shared state with deferred callbacks, POSIX path resolution/symlink cycles, exact NotFound/WrongKind/Failed errors, recursive mkdir/remove/move rules, injectable clock and typed memory spawn failure; helper source DONE, Environment service wiring pending
 packages/core/src/environment/path.ts	DONE	src/schema/environment_path.hpp,src/schema/environment_path.cpp,src/util/media.hpp,tests/schema/environment_path_test.cpp	parse/typed/format/resource/isHomePath/resolvePrefixed/local with tagged error codecs; ported literal EnvironmentPath parse/local/typed/resolvePrefixed cases from environments.test.ts and machine-path.test.ts; runtime env/machine tests remain TODO
@@ -925,7 +925,7 @@ packages/core/src/filesystem/error.ts	DONE	src/schema/filesystem_error.hpp,src/s
 packages/core/src/filesystem/fff.bun.ts	TODO		
 packages/core/src/filesystem/fff.node.ts	TODO		
 packages/core/src/filesystem/fff.ts	DONE	src/schema/filesystem_fff.hpp,src/schema/filesystem_fff.cpp,tests/schema/filesystem_fff_test.cpp	Result/Picker/Backend contracts and bind availability/create delegation with configurable unavailable message; native node/bun backends remain TODO
-packages/core/src/filesystem/fff.workerd.ts	DONE	src/schema/filesystem_fff.hpp,src/schema/filesystem_fff.cpp,tests/schema/filesystem_fff_test.cpp	workerd adapter binds no backend with "fff unavailable on workerd runtime" message; runtime wiring remains TODO
+packages/core/src/filesystem/fff.workerd.ts	DONE	src/schema/filesystem_fff.hpp,src/schema/filesystem_fff.cpp,tests/schema/filesystem_fff_test.cpp	"workerd adapter binds no backend with ""fff unavailable on workerd runtime"" message; runtime wiring remains TODO"
 packages/core/src/filesystem/file-watch.ts	TODO		
 packages/core/src/filesystem/location-watcher-policy.ts	DONE	src/schema/location_watcher_policy.hpp,src/schema/location_watcher_policy.cpp,tests/schema/location_watcher_policy_test.cpp	synchronous Policy store: lazy replay of transforms in registration order, Editor add/list, idempotent registration disposal, coalesced batch notifications with fresh reads, nested batches, reentrant latest-current listener delivery, observer disposal and reload; source helper DONE, State/Effect Scope and app-node service wiring pending
 packages/core/src/filesystem/location-watcher.ts	TODO		
@@ -1418,7 +1418,7 @@ packages/core/test/effect/layer-node/node-build.test.ts	TODO
 packages/core/test/effect/observability.test.ts	DONE	tests/util/observability_test.cpp	all 6 cases: resource attr decode/invalid/conflicts, invalid-endpoint local fallback via env layer, concurrent file logger lines, nested flatten; adds optionsFromEnv/one-arg makeLayer and atomic append
 packages/core/test/effect-app-node-platform.test.ts	TODO		
 packages/core/test/effect-simplification-types.test.ts	TODO		
-packages/core/test/environment.test.ts	TODO		typeFollowing and four literal readAhead cases in tests/schema/environment_files_test.cpp; memory driver 11 literal conformance cases, both makeMemoryDriver cases and a symlink loop case in tests/schema/environment_memory_test.cpp; all localFiles literal cases (range clamping/invalid, mode stripping, staged cleanup/closeStagedFile, procfs) and local conformance in tests/schema/environment_local_test.cpp; six literal execSpawnToFile cases plus merged GNU conformance in tests/schema/environment_exec_defaults_test.cpp; Environment service/runtime cases remain TODO
+packages/core/test/environment.test.ts	TODO		typeFollowing and four literal readAhead cases in tests/schema/environment_files_test.cpp; memory driver 11 literal conformance cases, both makeMemoryDriver cases and a symlink loop case in tests/schema/environment_memory_test.cpp; all localFiles literal cases (range clamping/invalid, mode stripping, staged cleanup/closeStagedFile, procfs) and local conformance in tests/schema/environment_local_test.cpp; six literal execSpawnToFile cases plus merged GNU conformance in tests/schema/environment_exec_defaults_test.cpp; Environment service/runtime cases remain TODO; make path defaults, bare capabilities, make/workspace/unavailable resolution and recursive transient-link literal cases in tests/schema/environment_driver_test.cpp; ripgrep and Environment service runtime cases remain TODO
 packages/core/test/environments.test.ts	TODO		
 packages/core/test/event-logger.test.ts	DONE	tests/schema/event_logger_test.cpp	literal upstream case logs explicitly listed updated events ported with synchronous FakeBus and real schema event payload definitions; full Bus/Database/AppNode runtime integration still TODO
 packages/core/test/file-access-path.test.ts	TODO		
@@ -1486,7 +1486,7 @@ packages/core/test/mcp/quirks.test.ts	TODO
 packages/core/test/mcp/resilience-cache.test.ts	TODO		
 packages/core/test/mcp/resilience.test.ts	TODO		
 packages/core/test/mcp/skills.test.ts	TODO		
-packages/core/test/mcp/socket-client.test.ts	TODO	tests/schema/mcp_socket_client_test.cpp	literal property test "delivers, sends and closes as the model says for any sequence" ported with deterministic 300-run seeded model (not fast-check generator); focused parser/queue/error/close cases added; MCP SDK session case "carries an MCP session between the SDK client and server" pending
+packages/core/test/mcp/socket-client.test.ts	TODO	tests/schema/mcp_socket_client_test.cpp	"literal property test ""delivers, sends and closes as the model says for any sequence"" ported with deterministic 300-run seeded model (not fast-check generator); focused parser/queue/error/close cases added; MCP SDK session case ""carries an MCP session between the SDK client and server"" pending"
 packages/core/test/mcp/stdio.test.ts	TODO		
 packages/core/test/mcp/tool.test.ts	TODO		
 packages/core/test/media-limit.test.ts	DONE	tests/ai/media_limit_test.cpp,src/ai/model_request_media.hpp,src/ai/model_request_media.cpp	all five upstream cases ported with literal names; media bounding helpers extracted from model-request.ts
@@ -1724,7 +1724,7 @@ packages/core/test/subagent-idle-e2e.test.ts	TODO
 packages/core/test/subagent-join-restart.test.ts	TODO		
 packages/core/test/subagent-lifetime.test.ts	TODO		
 packages/core/test/subagent-report.test.ts	TODO		
-packages/core/test/tool/file-diff.test.ts	DONE	tests/schema/tool_file_diff_test.cpp,tests/fixtures/file_diff_reference.json.zst	literal "gives the same patch and counts as diffing twice" case with zstd jsdiff 8.0.4 reference fixture (54 texts x 54 pairs); test DONE
+packages/core/test/tool/file-diff.test.ts	DONE	tests/schema/tool_file_diff_test.cpp,tests/fixtures/file_diff_reference.json.zst	"literal ""gives the same patch and counts as diffing twice"" case with zstd jsdiff 8.0.4 reference fixture (54 texts x 54 pairs); test DONE"
 packages/core/test/tool-automation.test.ts	TODO		
 packages/core/test/tool-cancel.test.ts	TODO		
 packages/core/test/tool-cd.test.ts	TODO		
@@ -1773,7 +1773,7 @@ packages/core/test/video-generation.test.ts	TODO
 packages/core/test/voice.test.ts	TODO		
 packages/core/test/websearch.test.ts	TODO		
 packages/core/test/wellknown.test.ts	TODO		
-packages/core/test/worker-client.test.ts	TODO		
+packages/core/test/worker-client.test.ts	TODO		both EnvironmentDriver.lazy literal cases in tests/schema/environment_driver_test.cpp; remaining WorkerClient runtime cases pending
 packages/core/test/workspace.test.ts	TODO		pure unregistered-provider registry case ported (literal name); remaining DB/Session/Workspace/Driver/TestClock runtime cases pending
 packages/core/test/worktree.test.ts	TODO		
 packages/protocol/src/api.ts	DONE	src/protocol/api.hpp,src/protocol/api.cpp,src/protocol/api_registry.hpp,src/protocol/api_registry.cpp	

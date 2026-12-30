@@ -22,9 +22,6 @@ inline constexpr std::size_t EXEC_MAX_ERROR_BYTES = 64u * 1024u;
 // error text, with LC_ALL=C pinning the one stderr match that remains.
 Files execDefaults(std::shared_ptr<platform::Spawner> spawner);
 
-using SpawnToFileFunction =
-    std::function<asio::awaitable<Result<SpawnedFileProcess, SpawnToFileError>>(SpawnToFileInput)>;
-
 // The target's own sh writes merged output straight to the output file. The
 // target path rules decide whether the process starts detached.
 SpawnToFileFunction execSpawnToFile(std::shared_ptr<platform::Spawner> spawner, util::media::PathFlavor paths);

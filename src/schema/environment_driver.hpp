@@ -13,6 +13,8 @@
 
 #include "platform/spawner.hpp"
 #include "schema/environment_files.hpp"
+#include "schema/workspace.hpp"
+#include "util/media.hpp"
 #include "util/result.hpp"
 
 namespace lazycode::schema::environment {
@@ -61,9 +63,63 @@ struct SpawnedFileProcess {
   std::function<Result<void, SpawnToFileError>(const std::string &)> kill;
 };
 
+using SpawnToFileFunction =
+    std::function<asio::awaitable<Result<SpawnedFileProcess, SpawnToFileError>>(SpawnToFileInput)>;
+
+// Defaults a driver can declare for the environment it targets.
+struct DriverOptions {
+  std::optional<util::media::PathFlavor> path;
+  std::optional<bool> caseInsensitive;
+  std::optional<std::string> shell;
+  std::function<Result<std::optional<std::string>, Json>()> home;
+  // Absent means no rg option was declared; an engaged empty function means
+  // the option was declared as undefined, which suppresses the workspace
+  // default search command.
+  std::optional<std::function<Result<std::string, Json>()>> rg;
+
+  bool operator==(const DriverOptions &other) const {
+    return path == other.path && caseInsensitive == other.caseInsensitive && shell == other.shell;
+  }
+};
+
 struct Driver {
   std::shared_ptr<platform::Spawner> spawner;
   std::optional<Files> overrides;
+  std::optional<SpawnToFileFunction> spawnToFile;
+  std::optional<DriverOptions> options;
 };
+
+struct AcquiredDriver {
+  Driver driver;
+  // Releases the scoped backend when the operation finishes. Called once.
+  std::function<void()> release;
+};
+
+using AcquireDriver = std::function<asio::awaitable<Result<AcquiredDriver, Json>>()>;
+
+struct LazyOptions {
+  std::string module;
+  std::string spawnDescription;
+  std::optional<DriverOptions> options;
+};
+
+// Builds a Driver that acquires a scoped backend for every file, spawn and
+// spawnToFile operation, mapping acquire failures into Environment.Failed
+// (files) or a PlatformError (spawn and spawnToFile).
+Driver lazy(AcquireDriver acquire, LazyOptions config);
+
+// A cause value mirroring the upstream Link.Closed tagged error.
+struct LinkClosedCause {
+  static constexpr std::string_view tag = "Link.Closed";
+
+  bool operator==(const LinkClosedCause &) const = default;
+};
+
+// Classifies direct and wrapped transient link failures recursively.
+bool isTransientLinkFailure(const Failed &cause);
+bool isTransientLinkFailure(const workspace::ProviderError &cause);
+bool isTransientLinkFailure(const LinkClosedCause &cause);
+bool isTransientLinkFailure(const Json &cause);
+bool isTransientLinkFailure(std::nullptr_t);
 
 }  // namespace lazycode::schema::environment
