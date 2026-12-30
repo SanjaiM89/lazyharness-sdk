@@ -38,6 +38,7 @@ add_executable(schema_tests
   credential_legacy_test.cpp
   database_errors_test.cpp
   database_path_test.cpp
+  environment_exec_defaults_test.cpp
   environment_files_test.cpp
   environment_local_test.cpp
   environment_memory_test.cpp

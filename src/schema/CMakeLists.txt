@@ -65,6 +65,7 @@ add_library(lazycode_schema STATIC
   durable_event_manifest.cpp
   credential_legacy.cpp
   environment.cpp
+  environment_exec_defaults.cpp
   environment_files.cpp
   environment_local.cpp
   environment_memory.cpp
