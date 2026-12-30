@@ -94,7 +94,7 @@ packages/schema/src/session-status-event.ts	DONE	src/schema/session_status_event
 packages/schema/src/session-transfer.ts	DONE	src/schema/session_transfer.hpp,src/schema/session_transfer.cpp	
 packages/schema/src/session-v1.ts	DONE	src/schema/session_v1.hpp	
 packages/schema/src/session.ts	DONE	src/schema/session.hpp,src/schema/session.cpp	
-packages/schema/src/shell-persistent.ts	DONE	src/schema/shell_persistent.hpp,src/schema/shell_persistent.cpp	
+packages/schema/src/shell-persistent.ts	DONE	src/schema/shell_persistent.hpp,src/schema/shell_persistent.cpp	field name, marker/cleanup wording, input/record fields, marked and isMarked plus present preserving explicit false; focused assertions in tests/schema/job_list_test.cpp
 packages/schema/src/shell.ts	DONE	src/schema/shell.hpp,src/schema/shell.cpp	
 packages/schema/src/skill.ts	DONE	src/schema/skill.hpp,src/schema/skill.cpp	
 packages/schema/src/snapshot.ts	DONE	src/schema/snapshot.hpp	
@@ -960,7 +960,7 @@ packages/core/src/instructions/index.ts	DONE	src/schema/instructions.hpp,src/sch
 packages/core/src/integration/access.ts	TODO		
 packages/core/src/integration/connection.ts	DONE	src/schema/connection.hpp,src/schema/connection.cpp	Connection schema re-exports already ported, plus key() identity helper for credential/id, env/name and undefined connections; focused tests in tests/schema/connection_key_test.cpp
 packages/core/src/integration.ts	TODO		
-packages/core/src/job/list.ts	TODO		
+packages/core/src/job/list.ts	DONE	src/schema/job_list.hpp,src/schema/job_list.cpp,tests/schema/job_list_test.cpp	item mapping across shell/subagent/image/video/codemode recovery records preserving explicit false persistent marker, and read fold over ordered job rows plus insertion-ordered active jobs with same-generation overrides, live-only eligibility and invalid-recovery skips; runtime DB query/SynchronizedRef/Effect span wiring and job.test.ts runtime cases remain TODO
 packages/core/src/job/recovery.ts	DONE	src/schema/job_recovery.hpp,src/schema/job_recovery.cpp,tests/schema/job_recovery_test.cpp	job recovery schema unions and codecs: shell persistent marker (legacy/marked round-trip), image/video/codemode/subagent outstanding items, video recovery videoID+target (Place cwd/agent msg_ messageID callID authorizedExternal), subagent recovery parent/outstanding/afterSeq; focused tests; job.test.ts runtime cases remain pending
 packages/core/src/job/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	job table descriptor with JSON recovery, timestamps and session/child/id indexes (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/job.ts	TODO		
@@ -1447,7 +1447,7 @@ packages/core/test/instructions/builtins.test.ts	DONE	tests/schema/builtins_inst
 packages/core/test/instructions/index.test.ts	DONE	tests/schema/instructions_test.cpp	all 14 literal upstream cases ported and passing (28 assertions): initial delta, unchanged, changed/removed/null, unavailable blocking/mid-session, absent source, new source, canonical hash, composition order, duplicate/empty errors, list diff
 packages/core/test/integration-refresh.test.ts	TODO		
 packages/core/test/integration.test.ts	TODO		
-packages/core/test/job.test.ts	TODO		
+packages/core/test/job.test.ts	TODO		pure job/list item and read behavior covered in tests/schema/job_list_test.cpp; runtime Job service cases remain TODO
 packages/core/test/kv.test.ts	TODO	tests/schema/kv_test.cpp	all seven literal upstream cases ported against in-memory Backend; Database-backed KV, Identity.kvLayer damaged-key seed and service node wiring await SQLite runtime
 packages/core/test/location-activity.test.ts	TODO		
 packages/core/test/location-filesystem.test.ts	TODO		

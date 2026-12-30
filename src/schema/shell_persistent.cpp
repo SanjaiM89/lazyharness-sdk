@@ -8,6 +8,6 @@ bool isMarked(const nlohmann::json &value) {
   return found != value.end() && found->is_boolean() && found->get<bool>();
 }
 
-Marker present(const Marker &value) { return value.persistent ? value : Marker{}; }
+Marker present(const Marker &value) { return value.persistent.has_value() ? value : Marker{}; }
 
 }  // namespace lazycode::schema::shell_persistent

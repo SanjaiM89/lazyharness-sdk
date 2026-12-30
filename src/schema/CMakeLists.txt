@@ -100,6 +100,7 @@ add_library(lazycode_schema STATIC
   instructions.cpp
   integration.cpp
   job.cpp
+  job_list.cpp
   job_recovery.cpp
   llm.cpp
   provider_amazon_bedrock.cpp
