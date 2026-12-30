@@ -1353,3 +1353,7 @@ HTTP requests remain runtime work.
 ## PTY process contract
 
 `pty_process` ports the `Proc`/`Opts`/`Disp`/`Exit` contracts, the workerd unavailable error, Node module resolution with `OPENCODE_NODE_PTY_PATH`, the Windows single-executable ConPTY flag, and Bun Windows Ctrl+C console preparation with its exact failure message and guaranteed close. Native `node-pty`/`bun-pty` module loading and the stateful PTY Service runtime remain platform/runtime work; spawn adapters forward over injectable bindings; native handles are owned by shared pointers.
+
+## Environment files helpers
+
+`schema::environment::Files` is a callback struct over injectable backend operations, with optional realpath/stream/writeStream callbacks empty when unsupported; the generic error channel of `writeStream` is fixed to `FileError`. `typeFollowing`/`exists`, `isValidReadRange` (matching JS safe-integer semantics on doubles), `paginate`, `stream` and `readAhead` port the upstream behavior. Read-ahead preserves the first-alone read, doubling chunk sizes, in-flight byte cap and three-read window, but launches later reads in concurrent batches of up to three via Asio awaitable operators rather than Effect's pull stream scheduler; results are still emitted in request order and stop at the first short read. Local/memory drivers, Environment service composition and the runtime environment test cases remain unported.

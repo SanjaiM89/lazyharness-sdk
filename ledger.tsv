@@ -906,7 +906,7 @@ packages/core/src/effect/websocket-constructor.ts	DONE	src/util/websocket_constr
 packages/core/src/env-secret/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	env_secret table descriptor, project cascade reference and unique scope_key/name index (portable descriptor; SQLite execution wiring remains TODO)
 packages/core/src/environment/driver.ts	TODO		
 packages/core/src/environment/exec-defaults.ts	TODO		
-packages/core/src/environment/files.ts	TODO		
+packages/core/src/environment/files.ts	DONE	src/schema/environment_files.hpp,src/schema/environment_files.cpp,tests/schema/environment_files_test.cpp	Files contract and isValidReadRange/typeFollowing/exists/paginate/readAhead/stream; helper source DONE over injectable backend callbacks, local/memory drivers and Environment service runtime pending
 packages/core/src/environment/host.ts	DONE	src/util/environment_host.hpp,src/util/environment_host.cpp	Interface.available, unavailableSpawner returning typed PlatformError with location has no execution plane message, unavailableLayer false and global node providing available=true; focused tests in tests/util/environment_host_test.cpp
 packages/core/src/environment/index.ts	TODO		
 packages/core/src/environment/local.ts	TODO		
@@ -1418,7 +1418,7 @@ packages/core/test/effect/layer-node/node-build.test.ts	TODO
 packages/core/test/effect/observability.test.ts	DONE	tests/util/observability_test.cpp	all 6 cases: resource attr decode/invalid/conflicts, invalid-endpoint local fallback via env layer, concurrent file logger lines, nested flatten; adds optionsFromEnv/one-arg makeLayer and atomic append
 packages/core/test/effect-app-node-platform.test.ts	TODO		
 packages/core/test/effect-simplification-types.test.ts	TODO		
-packages/core/test/environment.test.ts	TODO		
+packages/core/test/environment.test.ts	TODO		typeFollowing and four literal readAhead cases plus range-validation/pagination fallback coverage in tests/schema/environment_files_test.cpp; driver/local/memory and Environment service runtime cases remain TODO
 packages/core/test/environments.test.ts	TODO		
 packages/core/test/event-logger.test.ts	DONE	tests/schema/event_logger_test.cpp	literal upstream case logs explicitly listed updated events ported with synchronous FakeBus and real schema event payload definitions; full Bus/Database/AppNode runtime integration still TODO
 packages/core/test/file-access-path.test.ts	TODO		
