@@ -64,6 +64,7 @@ add_library(lazycode_schema STATIC
   storage_failure.cpp
   durable_event_manifest.cpp
   credential_legacy.cpp
+  cross_session.cpp
   environment.cpp
   environment_exec_defaults.cpp
   environment_driver.cpp

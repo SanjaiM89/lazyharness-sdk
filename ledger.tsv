@@ -1279,7 +1279,7 @@ packages/core/src/tool/plugin/cd.ts	TODO
 packages/core/src/tool/plugin/classify.ts	TODO		
 packages/core/src/tool/plugin/codemode-agents.ts	TODO		
 packages/core/src/tool/plugin/codemode-worker.ts	TODO		
-packages/core/src/tool/plugin/cross-session.ts	TODO		
+packages/core/src/tool/plugin/cross-session.ts	DONE	src/schema/cross_session.hpp,src/schema/cross_session.cpp,tests/schema/cross_session_test.cpp	pure originKey/Origin metadata decode, metadata builder, exact origin notice user-message prepend transform, CreateInput/PromptInput validation and tool descriptions; Effect plugin hooks/agents/sessions/Model/Environment/FSUtil runtime, tool registration and tool-cross-session.test.ts runtime cases remain TODO
 packages/core/src/tool/plugin/edit.ts	TODO		
 packages/core/src/tool/plugin/file-diff.ts	DONE	src/schema/tool_file_diff.hpp,src/schema/tool_file_diff.cpp	jsdiff 8.0.4 line tokenizer/Myers diff/structuredPatch/formatPatch and whole-file fast path with exact status default; literal 2916-pair corpus test plus status check pass; source DONE
 packages/core/src/tool/plugin/glob.ts	TODO		
@@ -1728,7 +1728,7 @@ packages/core/test/tool/file-diff.test.ts	DONE	tests/schema/tool_file_diff_test.
 packages/core/test/tool-automation.test.ts	TODO		
 packages/core/test/tool-cancel.test.ts	TODO		
 packages/core/test/tool-cd.test.ts	TODO		
-packages/core/test/tool-cross-session.test.ts	TODO		
+packages/core/test/tool-cross-session.test.ts	TODO		pure origin decode/metadata, notice insertion and input validation covered in tests/schema/cross_session_test.cpp; Effect plugin/session/tool runtime cases remain TODO
 packages/core/test/tool-edit.test.ts	TODO		
 packages/core/test/tool-execute.test.ts	TODO		
 packages/core/test/tool-html-markdown-budget.test.ts	TODO		

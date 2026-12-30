@@ -1398,3 +1398,7 @@ HTTP requests remain runtime work.
 ## File mutation helpers
 
 `file_mutation` ports the pure async portions of `packages/core/src/file-mutation.ts` over the environment `Files` callbacks: `readText` BOM decoding, `readEditableText` strict whole-buffer UTF-8 validation with the exact `InvalidUtf8Error` message, `readOptionalText` mapping only `Environment.NotFound` to nullopt, and `syncTextBom` writing canonical BOM bytes only when they differ. The `FileAccess` transaction locks, `KeyedMutex`, `Effect` service layer and `write`/`append`/`writeTextPreservingBom` target orchestration remain unported, along with the live `file-mutation.test.ts` cases.
+
+## Cross-session tool helpers
+
+`cross_session` ports the pure portions of `packages/core/src/tool/plugin/cross-session.ts`: the `sessionOrigin` metadata key, lenient `Origin` decoding (requiring a `sessionID` starting with `ses`), the metadata builder, the exact `[From session ...]` notice prepended before each user message from another session, `CreateInput` and `PromptInput` validation, and the tool descriptions. Hook messages are handled as JSON objects with a top-level `metadata` field, matching the stored/hook message contract. The Effect plugin hooks, session/agent/model/environment/file-access runtime, tool registration, output messages and `tool-cross-session.test.ts` runtime cases remain unported.
