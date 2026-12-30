@@ -1231,3 +1231,13 @@ order. Optional v1 fields are validated strictly, and providers or models that
 fail schema decoding are skipped while v2 and mixed catalog entries are kept.
 The bundled snapshot loader and the models-dev service/refresh runtime remain
 outside this helper.
+
+## Worktree strategies
+
+`worktree_strategies` ports the default state directory calculation, initial git
+strategy map/selection, and the `configure`/`add` editor as a synchronous
+`State` helper over `Result` callbacks. The service-facing `directory` is
+passed separately from the editable state directory, matching upstream's
+`location.directory` versus `global.data` distinction. The Effect `Service`,
+`makeLocationNode` dependency graph and Git/Location/Global runtime wiring
+remain outside this helper unit.

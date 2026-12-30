@@ -1341,7 +1341,7 @@ packages/core/src/workspace.ts	TODO
 packages/core/src/worktree/directory.ts	DONE	src/schema/worktree_directory.hpp,src/schema/worktree_directory.cpp	canonical(fs, input) resolves and requires a directory; DirectoryUnavailableError keeps input path
 packages/core/src/worktree/git.ts	TODO		
 packages/core/src/worktree/sql.ts	DONE	src/schema/database_tables.hpp,src/schema/database_tables.cpp,tests/schema/database_tables_test.cpp	worktree table descriptor with composite primary key and cascading project reference (portable descriptor; SQLite execution wiring remains TODO)
-packages/core/src/worktree/strategies.ts	TODO		
+packages/core/src/worktree/strategies.ts	DONE	src/schema/worktree_strategies.hpp,src/schema/worktree_strategies.cpp,tests/schema/worktree_strategies_test.cpp	synchronous State-backed helper ports default directory, git strategy registration/selection, configure and add/replace editor behavior; Service/Location/Global/Git/AppNode runtime wiring remains TODO
 packages/core/src/worktree.ts	TODO		
 packages/core/test/agent.test.ts	TODO		
 packages/core/test/aisdk-native.test.ts	DONE	tests/ai/aisdk_native_test.cpp	

@@ -229,6 +229,7 @@ add_library(lazycode_schema STATIC
   worktree.cpp
   worktree_directory.cpp
   worktree_event.cpp
+  worktree_strategies.cpp
 )
 
 target_include_directories(lazycode_schema PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
